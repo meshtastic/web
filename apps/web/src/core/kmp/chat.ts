@@ -1,7 +1,8 @@
 import {
   EMPTY_SUMMARIES,
-  mergeStored,
+  type SummaryChange,
   type SummaryMap,
+  summariesFromStored,
   totalUnread,
   unreadCounts,
   unreadMentions,
@@ -477,12 +478,11 @@ export class ChatClient {
   private readonly summaryStore = signal<SummaryMap>(EMPTY_SUMMARIES);
   /** The local node number; 0 until the handshake names it. */
   private readonly me: Signal<number>;
-  /** Conversations read since the summary load started. */
-  private readonly readDuringHydration = new Set<string>();
-  /** Unread counted per conversation since the summary load started. */
-  private readonly liveUnread = new Map<string, number>();
-  /** Unread mentions of me (their senders) since the summary load started. */
-  private readonly liveMentions = new Map<string, number[]>();
+  /**
+   * Summary changes made while the stored summaries load, replayed over them
+   * once they arrive: each then lands as it would have after the load.
+   */
+  private summaryChangesDuringLoad: SummaryChange[] | undefined;
   /** Reply targets fetched from storage because they are out of view. */
   private readonly replyTargets = signal<ReadonlyMap<number, Message>>(
     new Map(),
@@ -630,22 +630,9 @@ export class ChatClient {
     const countUnread = packet.from !== myNodeNum && !active && !filtered;
     const mentionsMe =
       countUnread && textMentionsNode(inbound.text, formatNodeId(myNodeNum));
-    if (countUnread) {
-      this.liveUnread.set(key, (this.liveUnread.get(key) ?? 0) + 1);
-    }
-    if (mentionsMe) {
-      this.liveMentions.set(key, [
-        ...(this.liveMentions.get(key) ?? []),
-        packet.from,
-      ]);
-    }
     if (!filtered) {
-      this.summaryStore.value = withMessage(
-        this.summaryStore.peek(),
-        conv,
-        message,
-        countUnread,
-        mentionsMe,
+      this.applySummaryChange((map) =>
+        withMessage(map, conv, message, countUnread, mentionsMe),
       );
     }
     this.persistAppend(message, conv, active);
@@ -812,10 +799,7 @@ export class ChatClient {
     batch(() => {
       this.store.clearBucket(key);
       this.reactionStore.clear(key);
-      this.summaryStore.value = withoutConversation(
-        this.summaryStore.peek(),
-        conv,
-      );
+      this.applySummaryChange((map) => withoutConversation(map, conv));
     });
     this.hydrated.delete(key);
     await this.enqueue((repo) => repo.clearConversation(conv));
@@ -825,7 +809,7 @@ export class ChatClient {
     batch(() => {
       this.store.clearAll();
       this.reactionStore.clearAll();
-      this.summaryStore.value = EMPTY_SUMMARIES;
+      this.applySummaryChange(() => EMPTY_SUMMARIES);
     });
     this.hydrated.clear();
     await this.enqueue((repo) => repo.clear());
@@ -856,6 +840,8 @@ export class ChatClient {
     this.requestedTargets.clear();
     this.seen.clear();
     this.pruneSchedule = INITIAL_PRUNE_SCHEDULE;
+    // A load for the previous node's history must not replay into this one.
+    this.summaryChangesDuringLoad = undefined;
     this.hydrateSummaries();
     for (const key of conversations)
       this.ensureHydrated(parseConversationKey(key));
@@ -902,11 +888,8 @@ export class ChatClient {
     this.seen.add(message.from, message.id);
     batch(() => {
       this.store.append(conversationKeyString(target.key), message);
-      this.summaryStore.value = withMessage(
-        this.summaryStore.peek(),
-        target.key,
-        message,
-        false,
+      this.applySummaryChange((map) =>
+        withMessage(map, target.key, message, false),
       );
     });
     this.persistAppend(message, target.key, false);
@@ -1085,11 +1068,7 @@ export class ChatClient {
 
   /** Marks the conversation read, here and in storage. */
   markRead(key: ConversationKey): void {
-    const k = conversationKeyString(key);
-    this.readDuringHydration.add(k);
-    this.liveUnread.delete(k);
-    this.liveMentions.delete(k);
-    this.summaryStore.value = withRead(this.summaryStore.peek(), key);
+    this.applySummaryChange((map) => withRead(map, key));
     this.persist((repo) => repo.markRead(key));
   }
 
@@ -1130,10 +1109,8 @@ export class ChatClient {
     const ref: MessageRef = { id: message.id, from: message.from };
     batch(() => {
       this.store.patch(message.id, patch);
-      this.summaryStore.value = withMessagePatched(
-        this.summaryStore.peek(),
-        message.id,
-        patch,
+      this.applySummaryChange((map) =>
+        withMessagePatched(map, message.id, patch),
       );
     });
     this.persist((repo) => repo.updateDelivery(ref, patch));
@@ -1179,41 +1156,40 @@ export class ChatClient {
    * Loads every conversation's preview and unread count from storage. Waits
    * for the local node number (unread excludes my own messages) and for
    * the writes queued so far, so storage has every message counted before
-   * the load started; ones counted since are added on top. Conversations
-   * read while the load was in flight stay read.
+   * the load started. Changes made since (messages, reads, clears) are
+   * replayed over what storage held, in order.
    */
   private hydrateSummaries(): void {
     const repo = this.repository;
     const me = this.me.peek();
     if (!repo || me <= 0) return;
-    const epoch = this.epoch;
-    this.readDuringHydration.clear();
-    this.liveUnread.clear();
-    this.liveMentions.clear();
+    const changes: SummaryChange[] = [];
+    this.summaryChangesDuringLoad = changes;
     void this.writes
       .then(() => repo.loadConversations(me))
       .then((stored) => {
-        if (epoch !== this.epoch) return;
-        // A read during the load clears what storage held, not what was
-        // counted after it.
-        const read = new Set(this.readDuringHydration);
-        if (this.activeKey) read.add(this.activeKey);
-        let next = mergeStored(
-          this.summaryStore.peek(),
-          stored.map((s) =>
-            read.has(conversationKeyString(s.key))
-              ? { key: s.key, lastMessage: s.lastMessage, unread: 0 }
-              : s,
-          ),
-          this.liveUnread,
-          this.liveMentions,
-        );
+        // Superseded by a newer load or a rescope.
+        if (this.summaryChangesDuringLoad !== changes) return;
+        this.summaryChangesDuringLoad = undefined;
+        let next = summariesFromStored(stored);
+        for (const change of changes) next = change(next);
         if (this.activeKey) {
           next = withRead(next, parseConversationKey(this.activeKey));
         }
         this.summaryStore.value = next;
       })
-      .catch(() => {});
+      .catch(() => {
+        // Nothing stored to load: what is shown already has every change.
+        if (this.summaryChangesDuringLoad === changes) {
+          this.summaryChangesDuringLoad = undefined;
+        }
+      });
+  }
+
+  /** Records `change` while the summaries load, then applies it, so replay keeps the order changes ran in. */
+  private applySummaryChange(change: SummaryChange): void {
+    this.summaryChangesDuringLoad?.push(change);
+    this.summaryStore.value = change(this.summaryStore.peek());
   }
 
   private ensureHydrated(conv: ConversationKey): void {
