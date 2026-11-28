@@ -11,11 +11,14 @@ import { AppRail } from "./AppRail.tsx";
 import { BottomTabBar } from "./BottomTabBar.tsx";
 import { remoteNodeCount, shouldHideTabBar } from "./navItems.ts";
 import { useRailUnread } from "./railUnread.ts";
+import { ShellFooter } from "./ShellFooter.tsx";
 import { useDeviceSummary } from "./useDeviceSummary.ts";
 
 /**
- * App frame around every routed page: the icon rail on desktop, the bottom
- * tab bar on mobile (unless the route sets `staticData.hideTabBar`).
+ * App frame around every routed page: the icon rail and footer on desktop,
+ * the bottom tab bar on mobile (unless the route sets
+ * `staticData.hideTabBar`). Phones show the footer's notice in Settings >
+ * About instead.
  */
 export const AppShell = ({ children }: { children: ReactNode }) => {
   const isMobile = useIsMobile();
@@ -44,6 +47,7 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
       )}
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         {children}
+        {isMobile ? null : <ShellFooter />}
         {isMobile && !hideTabBar ? (
           <BottomTabBar pathname={pathname} unreadCount={unreadCount} />
         ) : null}
