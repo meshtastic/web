@@ -10,7 +10,7 @@ import {
   createRowStabilizer,
   EMPTY_SUMMARIES,
   mentionAttention,
-  mergeStored,
+  summariesFromStored,
   sidebarAccessors,
   stabilizeRows,
   totalUnread,
@@ -77,24 +77,20 @@ describe("summary reducers", () => {
     expect(withoutConversation(map, DM).size).toBe(0);
   });
 
-  it("adds what arrived since the load started to the stored counts", () => {
-    // A live preview arrived after anything stored, whatever its rxTime.
-    const live = withMessage(EMPTY_SUMMARIES, DM, msg(5, 1), true);
-    const merged = mergeStored(
-      live,
-      [
-        { key: DM, lastMessage: msg(4, 4000), unread: 3 },
-        { key: PRIMARY, lastMessage: msg(2, 2000), unread: 0 },
-      ],
-      new Map([["direct:7", 1]]),
-    );
-    expect(merged.get("direct:7")).toMatchObject({
-      lastMessage: { id: 5 },
-      unread: 4,
+  it("reads previews, counts and mentions from what storage holds", () => {
+    const map = summariesFromStored([
+      { key: DM, lastMessage: msg(4, 4000), unread: 3 },
+      { key: PRIMARY, lastMessage: msg(2, 2000), unread: 0, mentionedBy: [7] },
+    ]);
+    expect(map.get("direct:7")).toMatchObject({
+      lastMessage: { id: 4 },
+      unread: 3,
     });
-    expect(merged.get("channel:0")).toMatchObject({
+    expect(map.get("direct:7")?.mentionedBy).toBeUndefined();
+    expect(map.get("channel:0")).toMatchObject({
       lastMessage: { id: 2 },
       unread: 0,
+      mentionedBy: [7],
     });
   });
 
@@ -234,18 +230,13 @@ describe("unread mentions of me", () => {
     expect(map.get("channel:0")?.mentionedBy).toBeUndefined();
   });
 
-  it("merges stored mentions with ones that arrived since", () => {
-    const live = withMessage(EMPTY_SUMMARIES, PRIMARY, from(5, 9), true, true);
-    const merged = mergeStored(
-      live,
-      [{ key: PRIMARY, lastMessage: from(4, 7), unread: 2, mentionedBy: [7] }],
-      new Map([["channel:0", 1]]),
-      new Map([["channel:0", [9]]]),
-    );
-    expect(merged.get("channel:0")).toMatchObject({
-      unread: 3,
-      mentionedBy: [7, 9],
-    });
+  it("adds a mention that arrived since to the stored ones", () => {
+    const stored = summariesFromStored([
+      { key: PRIMARY, lastMessage: from(4, 7), unread: 2, mentionedBy: [7] },
+    ]);
+    expect(
+      withMessage(stored, PRIMARY, from(5, 9), true, true).get("channel:0"),
+    ).toMatchObject({ unread: 3, mentionedBy: [7, 9] });
   });
 
   it("counts only mentions from nodes that aren't muted", () => {

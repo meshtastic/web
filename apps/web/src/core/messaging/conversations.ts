@@ -121,35 +121,25 @@ export const withoutConversation = (
   return next;
 };
 
-/**
- * Folds what storage held when hydration started into what arrived since.
- * A preview that arrived live is newer than anything stored; unread is the
- * stored count plus `liveUnread`, the messages counted since hydration
- * started (storage hadn't seen those yet); unread mentions of me likewise
- * with `liveMentions`.
- */
-export const mergeStored = (
-  map: SummaryMap,
+/** One change to the summaries, such as a message arriving or a read. */
+export type SummaryChange = (map: SummaryMap) => SummaryMap;
+
+/** The summaries storage holds, keyed by `conversationKeyString`. */
+export const summariesFromStored = (
   stored: readonly StoredConversation[],
-  liveUnread: ReadonlyMap<string, number>,
-  liveMentions: ReadonlyMap<string, readonly number[]> = new Map(),
 ): SummaryMap => {
-  if (stored.length === 0) return map;
-  const next = new Map(map);
-  for (const s of stored) {
-    const k = conversationKeyString(s.key);
-    const current = next.get(k);
-    next.set(k, {
-      key: s.key,
-      lastMessage: current?.lastMessage ?? s.lastMessage,
-      unread: s.unread + (liveUnread.get(k) ?? 0),
-      ...withMention(
-        [...(s.mentionedBy ?? []), ...(liveMentions.get(k) ?? [])],
-        undefined,
-      ),
-    });
-  }
-  return next;
+  if (stored.length === 0) return EMPTY_SUMMARIES;
+  return new Map(
+    stored.map((s) => [
+      conversationKeyString(s.key),
+      {
+        key: s.key,
+        lastMessage: s.lastMessage,
+        unread: s.unread,
+        ...withMention(s.mentionedBy, undefined),
+      },
+    ]),
+  );
 };
 
 /** Unread mentions of me per conversation, keyed by `conversationKeyString`. */

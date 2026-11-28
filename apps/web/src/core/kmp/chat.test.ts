@@ -61,7 +61,23 @@ async function setup() {
       initialLoadLimit: limit,
     });
   const repo = () => new SqlocalMessageRepository(db, { deviceId: ME });
-  return { open, repo };
+  /** `open`, but the summary load answers only on `release` (it reads when asked). */
+  const openWithHeldSummaryLoad = () => {
+    const stored = repo();
+    let release!: () => void;
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const repository: SqlocalMessageRepository = Object.create(stored);
+    repository.loadConversations = async (me) => {
+      const rows = await stored.loadConversations(me);
+      await held;
+      return rows;
+    };
+    const chat = new ChatClient(transport(ME), { repository });
+    return { chat, release };
+  };
+  return { open, repo, openWithHeldSummaryLoad };
 }
 
 describe("conversationFor", () => {
@@ -160,6 +176,38 @@ describe("ChatClient with storage", () => {
     expect(second.unread.mentionsByKey.value).toEqual(
       new Map([[`direct:${PEER}`, [PEER]]]),
     );
+  });
+
+  it("keeps a conversation cleared while the load is in flight cleared", async () => {
+    const { open, openWithHeldSummaryLoad } = await setup();
+    const first = open();
+    first.receive(inbound(1, "dm"));
+    first.receive(inbound(2, "all", { type: "broadcast", to: BROADCAST_NUM }));
+    await first.flush();
+
+    const { chat, release } = openWithHeldSummaryLoad();
+    await chat.clearConversation({ kind: "direct", peer: PEER });
+    release();
+    await vi.waitFor(() => expect(chat.summaries.value.size).toBe(1));
+    expect(chat.summaries.value.has(`direct:${PEER}`)).toBe(false);
+    expect(chat.unread.byKey.value).toEqual(new Map([["channel:0", 1]]));
+  });
+
+  it("brings nothing back after clearing everything while the load is in flight", async () => {
+    const { open, openWithHeldSummaryLoad } = await setup();
+    const first = open();
+    first.receive(inbound(1, "dm"));
+    first.receive(inbound(2, "all", { type: "broadcast", to: BROADCAST_NUM }));
+    await first.flush();
+
+    const { chat, release } = openWithHeldSummaryLoad();
+    await chat.clearAll();
+    chat.receive(inbound(3, "after"));
+    release();
+    await chat.flush();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(chat.unread.byKey.value).toEqual(new Map([[`direct:${PEER}`, 1]]));
+    expect(chat.summaries.value.has("channel:0")).toBe(false);
   });
 
   it("doesn't count a mention in the open conversation", () => {
