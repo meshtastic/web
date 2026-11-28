@@ -3,7 +3,13 @@ import { Callout } from "@components/UI/Callout.tsx";
 import { StepDots } from "@components/UI/StepDots.tsx";
 import { useLocalNetworkAccess } from "@core/hooks/useLocalNetworkAccess.ts";
 import { useMyNodeAsProto } from "@core/hooks/useNodesAsProto.ts";
-import { useConnectionProgress } from "@core/kmp/hooks";
+import type { RadioConfig } from "@core/kmp/configEditor.ts";
+import {
+  useConfigEditor,
+  useConnectionProgress,
+  useSignal,
+} from "@core/kmp/hooks";
+import { constantSignal } from "@core/kmp/signals.ts";
 import {
   detectBrowserEnvironment,
   detectBrowserFeatures,
@@ -15,7 +21,11 @@ import {
   type HttpAddressError,
   httpTarget,
 } from "@core/onboarding/validation.ts";
-import { type RestoreNotice, restoreNotice } from "@core/onboarding/restore.ts";
+import {
+  isRadioSetUp,
+  type RestoreNotice,
+  restoreNotice,
+} from "@core/onboarding/restore.ts";
 import { markWelcomeDismissed } from "@core/onboarding/welcome.ts";
 import {
   type BackAction,
@@ -81,6 +91,8 @@ interface RestartNotice {
     | RestoreNotice;
 }
 
+const NO_RADIO = constantSignal<RadioConfig>({});
+
 const NEXT_LABEL: Record<NextAction, string> = {
   getStarted: "actions.getStarted",
   connect: "actions.connect",
@@ -88,6 +100,7 @@ const NEXT_LABEL: Record<NextAction, string> = {
   tryAgain: "actions.tryAgain",
   continue: "actions.continue",
   setUpNew: "actions.continue",
+  keepSettings: "actions.continue",
   chooseFile: "actions.chooseFile",
   restoreAndContinue: "actions.restoreAndContinue",
   saveAndContinue: "actions.saveAndContinue",
@@ -185,6 +198,9 @@ export const OnboardingWizard = ({ onFinish }: OnboardingWizardProps) => {
   const radioName =
     myNode?.user?.shortName || myNode?.user?.longName || connection?.name;
   const radioReady = connection?.status === "configured";
+  const editor = useConfigEditor();
+  const radioConfig = useSignal(editor?.radio ?? NO_RADIO);
+  const radioSetUp = isRadioSetUp(radioConfig.lora);
   const hasRadio =
     connection !== undefined &&
     (connection.status === "configured" || connection.status === "connected");
@@ -294,10 +310,13 @@ export const OnboardingWizard = ({ onFinish }: OnboardingWizardProps) => {
         beginAttempt({ type: "retry" });
         return;
       case "continue":
-        dispatch({ type: "continue" });
+        dispatch({ type: "continue", radioSetUp });
         return;
       case "setUpNew":
         dispatch({ type: "setUpNew" });
+        return;
+      case "keepSettings":
+        dispatch({ type: "keepSettings" });
         return;
       case "openWebClient":
         onFinish();

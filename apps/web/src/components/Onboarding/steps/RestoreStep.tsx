@@ -5,6 +5,7 @@ import type { RadioConfig } from "@core/kmp/configEditor.ts";
 import { useConfigEditor, useSignal } from "@core/kmp/hooks";
 import { constantSignal } from "@core/kmp/signals.ts";
 import {
+  isRadioSetUp,
   planRestore,
   regionUnsetAfter,
   type RestoreNote,
@@ -29,6 +30,7 @@ import { importTarget, stageImportPlan } from "@core/utils/profileImport.ts";
 import { Result } from "better-result";
 import {
   ArchiveRestoreIcon,
+  CircleCheckIcon,
   FileIcon,
   type LucideIcon,
   SparklesIcon,
@@ -41,6 +43,7 @@ import {
   useRef,
   useState,
 } from "react";
+import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import {
   StepBody,
@@ -80,6 +83,12 @@ const NOTE_TEXT = {
 } as const satisfies Record<RestoreNote, string>;
 
 const CHOICES = [
+  {
+    choice: "keep",
+    title: "restore.keepTitle",
+    body: "restore.keepBody",
+    icon: CircleCheckIcon,
+  },
   {
     choice: "new",
     title: "restore.newTitle",
@@ -128,9 +137,15 @@ export interface RestoreStepProps {
   ) => void;
 }
 
+const Region = Protobuf.Config.Config_LoRaConfig_RegionCode;
+const Preset = Protobuf.Config.Config_LoRaConfig_ModemPreset;
+
 /**
- * Set up as new, or restore a `.cfg` backup: the Settings import, written
- * in one go. The file replaces the radio's settings, LoRa included.
+ * Keep an already set-up radio as it is, set it up as new, or restore a
+ * `.cfg` backup: the Settings import, written in one go. The file replaces
+ * the radio's settings, LoRa included. A radio with a region is greeted as
+ * one coming back, with its name, region and channels, so connecting it
+ * here for the first time doesn't read as a reset.
  */
 export const RestoreStep = ({
   actions,
@@ -285,6 +300,10 @@ export const RestoreStep = ({
 
   if (view.view === "choose" || !reviewing) {
     const choice = view.view === "choose" ? view.choice : "restore";
+    const setUp = isRadioSetUp(radio.lora);
+    const choices = setUp
+      ? CHOICES
+      : CHOICES.filter((option) => option.choice !== "keep");
     return (
       <StepShell
         actions={{
@@ -295,11 +314,33 @@ export const RestoreStep = ({
           },
         }}
       >
-        <StepHeading key="choose">{t("restore.title")}</StepHeading>
-        <StepBody>{t("restore.body")}</StepBody>
+        {setUp ? (
+          <>
+            <StepHeading key="choose" large>
+              {t("restore.welcomeBackTitle")}
+            </StepHeading>
+            <StepBody>{t("restore.welcomeBackBody")}</StepBody>
+            <RadioFacts
+              facts={radioFacts({
+                name: owner?.longName || myNode?.user?.longName,
+                lora: radio.lora,
+                channelCount: [...channels.values()].filter(
+                  (channel) =>
+                    channel.role !== Protobuf.Channel.Channel_Role.DISABLED,
+                ).length,
+                t,
+              })}
+            />
+          </>
+        ) : (
+          <>
+            <StepHeading key="choose">{t("restore.title")}</StepHeading>
+            <StepBody>{t("restore.body")}</StepBody>
+          </>
+        )}
         <fieldset className="flex flex-col gap-2.5">
           <legend className="sr-only">{t("restore.choiceGroup")}</legend>
-          {CHOICES.map((option) => {
+          {choices.map((option) => {
             const checked = option.choice === choice;
             const Icon = option.icon;
             return (
@@ -423,6 +464,62 @@ export const RestoreStep = ({
     </StepShell>
   );
 };
+
+interface RadioFact {
+  readonly title: string;
+  readonly body: string;
+}
+
+/** The set-up radio's name, region and preset, and channel count. */
+const radioFacts = ({
+  name,
+  lora,
+  channelCount,
+  t,
+}: {
+  name: string | undefined;
+  lora: Protobuf.Config.Config_LoRaConfig | undefined;
+  channelCount: number;
+  t: TFunction<"onboarding">;
+}): RadioFact[] => {
+  const facts: RadioFact[] = [];
+  if (name) facts.push({ title: t("restore.factName"), body: name });
+  if (lora) {
+    const region = Region[lora.region] ?? String(lora.region);
+    const preset = lora.usePreset
+      ? (Preset[lora.modemPreset] ?? String(lora.modemPreset))
+      : t("restore.customPreset");
+    facts.push({
+      title: t("restore.factRegion"),
+      body: `${region} · ${preset}`,
+    });
+  }
+  if (channelCount > 0) {
+    facts.push({
+      title: t("restore.factChannels"),
+      body: t("sync.channelCount", { count: channelCount }),
+    });
+  }
+  return facts;
+};
+
+/** The welcome step's dot list, for what the radio already has. */
+const RadioFacts = ({ facts }: { facts: readonly RadioFact[] }) => (
+  <ul className="mt-2 mb-2 flex flex-col gap-3">
+    {facts.map((fact) => (
+      <li key={fact.title} className="flex items-start gap-3 text-header">
+        <span
+          aria-hidden="true"
+          className="mt-1.5 size-2.5 shrink-0 rounded-full bg-accent"
+        />
+        <span>
+          <strong className="font-semibold text-primary">{fact.title}</strong>{" "}
+          <span className="text-muted">{fact.body}</span>
+        </span>
+      </li>
+    ))}
+  </ul>
+);
 
 interface OptionCardProps {
   checked: boolean;

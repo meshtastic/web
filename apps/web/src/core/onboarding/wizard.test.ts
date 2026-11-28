@@ -52,7 +52,7 @@ describe("wizardReducer", () => {
     const synced = run(
       state,
       { type: "devicePicked" },
-      { type: "continue" },
+      { type: "continue", radioSetUp: false },
       { type: "setUpNew" },
       { type: "profileSaved" },
       { type: "channelDone" },
@@ -197,12 +197,28 @@ describe("wizardReducer", () => {
     expect(run(profile, { type: "cancelConnect" })).toBe(profile);
   });
 
-  it("asks new or restore once the radio has synced", () => {
-    expect(run(at({ name: "sync" }), { type: "continue" }).step).toEqual({
-      name: "restore",
-      view: "choose",
-      choice: "new",
-    });
+  it("asks new or restore once a radio with no region has synced", () => {
+    expect(
+      run(at({ name: "sync" }), { type: "continue", radioSetUp: false }).step,
+    ).toEqual({ name: "restore", view: "choose", choice: "new" });
+  });
+
+  it("offers to keep a set-up radio's settings first", () => {
+    expect(
+      run(at({ name: "sync" }), { type: "continue", radioSetUp: true }).step,
+    ).toEqual({ name: "restore", view: "choose", choice: "keep" });
+  });
+
+  it("keeps the settings and ends, coming back to the choice", () => {
+    const keep = { name: "restore", view: "choose", choice: "keep" } as const;
+    const done = run(at(keep), { type: "keepSettings" });
+    expect(done.step).toEqual({ name: "done", skipped: false, returnTo: keep });
+    expect(run(done, { type: "back" }).step).toEqual(keep);
+  });
+
+  it("only keeps the settings from the choice view", () => {
+    const review = at({ name: "restore", view: "review" });
+    expect(run(review, { type: "keepSettings" })).toBe(review);
   });
 
   it("sets up as new from the choice", () => {
@@ -326,6 +342,9 @@ describe("stepInfo", () => {
     expect(
       stepInfo({ name: "restore", view: "choose", choice: "restore" }),
     ).toMatchObject({ number: 3, next: "chooseFile", secondary: "skipForNow" });
+    expect(
+      stepInfo({ name: "restore", view: "choose", choice: "keep" }),
+    ).toMatchObject({ number: 3, next: "keepSettings", secondary: undefined });
     expect(stepInfo({ name: "restore", view: "review" })).toMatchObject({
       number: 3,
       next: "restoreAndContinue",

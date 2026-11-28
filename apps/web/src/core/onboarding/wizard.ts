@@ -9,15 +9,20 @@ import {
 /**
  * The onboarding wizard as a pure state machine: welcome → connect →
  * pairing → sync → restore → profile → channel → done, with the
- * pairing-error side state. A restore from a backup file skips profile and
- * channel unless it leaves the radio without a region. Skip jumps to done from anywhere. Components dispatch events and
- * run the side effects (pickers, connects, saves) the transitions call for.
+ * pairing-error side state. A radio that is already set up can keep its
+ * settings and go straight to done. A restore from a backup file skips
+ * profile and channel unless it leaves the radio without a region. Skip
+ * jumps to done from anywhere. Components dispatch events and run the side
+ * effects (pickers, connects, saves) the transitions call for.
  */
 
 export type PickerState = "open" | "closed";
 
-/** Set up as a new radio, or restore a backup file onto it. */
-export type RestoreChoice = "new" | "restore";
+/**
+ * Keep an already set-up radio as it is, set it up as new, or restore a
+ * backup file onto it.
+ */
+export type RestoreChoice = "keep" | "new" | "restore";
 
 export type WizardStep =
   | { readonly name: "welcome" }
@@ -33,7 +38,7 @@ export type WizardStep =
     }
   /** Connected or connecting; the radio streams its config and nodes. */
   | { readonly name: "sync" }
-  /** Choosing new or restore, then reviewing the picked file. */
+  /** Choosing keep, new or restore, then reviewing the picked file. */
   | {
       readonly name: "restore";
       readonly view: "choose";
@@ -99,10 +104,16 @@ export type WizardEvent =
   | { readonly type: "retry" }
   /** Cancel while the radio hasn't answered yet; back to the options. */
   | { readonly type: "cancelConnect" }
-  | { readonly type: "continue" }
+  /**
+   * On from sync. `radioSetUp` when the radio already has a region, so the
+   * restore step offers to keep its settings first.
+   */
+  | { readonly type: "continue"; readonly radioSetUp: boolean }
   | { readonly type: "selectRestoreChoice"; readonly choice: RestoreChoice }
   /** Set up as new: on to the profile step. */
   | { readonly type: "setUpNew" }
+  /** Keep the radio's settings: on to done. */
+  | { readonly type: "keepSettings" }
   /** A backup file was read; review what it holds. */
   | { readonly type: "restoreFileLoaded" }
   /**
@@ -171,7 +182,7 @@ const toReturnStep = (step: WizardStep): ReturnStep => {
       return step;
     case "restore":
       // A reviewed file lives in the step's view; coming back starts over.
-      return RESTORE_CHOICE;
+      return step.view === "choose" ? step : RESTORE_CHOICE;
     case "pairing":
     case "pairingError":
       return { name: "connect" };
@@ -199,6 +210,12 @@ const backStep = (step: WizardStep): WizardStep | undefined => {
     case "done":
       return step.returnTo;
   }
+};
+
+const RESTORE_CHOICE_KEEP: RestoreChooseStep = {
+  name: "restore",
+  view: "choose",
+  choice: "keep",
 };
 
 const RESTORE_CHOICE_RESTORE: RestoreChooseStep = {
@@ -269,7 +286,12 @@ export function wizardReducer(
         ? withStep(state, { name: "connect" })
         : state;
     case "continue":
-      return step.name === "sync" ? withStep(state, RESTORE_CHOICE) : state;
+      return step.name === "sync"
+        ? withStep(
+            state,
+            event.radioSetUp ? RESTORE_CHOICE_KEEP : RESTORE_CHOICE,
+          )
+        : state;
     case "selectRestoreChoice":
       return step.name === "restore" && step.view === "choose"
         ? withStep(state, { ...step, choice: event.choice })
@@ -277,6 +299,10 @@ export function wizardReducer(
     case "setUpNew":
       return step.name === "restore"
         ? withStep(state, { name: "profile" })
+        : state;
+    case "keepSettings":
+      return step.name === "restore" && step.view === "choose"
+        ? withStep(state, { name: "done", skipped: false, returnTo: step })
         : state;
     case "restoreFileLoaded":
       return step.name === "restore"
@@ -335,6 +361,7 @@ export type NextAction =
   | "tryAgain"
   | "continue"
   | "setUpNew"
+  | "keepSettings"
   | "chooseFile"
   | "restoreAndContinue"
   | "saveAndContinue"
@@ -390,7 +417,9 @@ export function stepInfo(step: WizardStep): StepInfo {
       if (step.view === "review") {
         return info(3, "restore", "restoreAndContinue", "chooseAnotherFile");
       }
-      // A radio that is already set up can skip straight to the end.
+      // Keeping the settings already ends the setup, so it needs no skip.
+      if (step.choice === "keep") return info(3, "restore", "keepSettings");
+      // Skip for now goes straight to the end.
       return info(
         3,
         "restore",
