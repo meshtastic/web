@@ -55,13 +55,24 @@ describe("channelSettingsByIndex", () => {
     expect(byIndex[2]?.name).toBe("B");
     expect(byIndex[3]).toBeUndefined();
   });
+
+  it("keeps the slot of an enabled channel with no settings", () => {
+    const byIndex = channelSettingsByIndex([
+      { index: 1, role: Role.SECONDARY },
+    ]);
+    expect(byIndex[1]).toEqual(create(Protobuf.Channel.ChannelSettingsSchema));
+    expect(firstFreeSecondarySlot(byIndex)).toBe(2);
+  });
 });
 
 describe("firstFreeSecondarySlot", () => {
-  it("skips the primary and treats blank settings as free", () => {
+  it("skips the primary and keeps a slot holding an unnamed open channel", () => {
+    expect(
+      firstFreeSecondarySlot([primary, settings("A", [1]), undefined]),
+    ).toBe(2);
     expect(
       firstFreeSecondarySlot([primary, settings("A", [1]), settings("", [])]),
-    ).toBe(2);
+    ).toBe(3);
     expect(
       firstFreeSecondarySlot(
         Array.from({ length: 8 }, (_, i) => settings(`C${i}`, [i])),

@@ -14,8 +14,8 @@ type ChannelSettings = Protobuf.Channel.ChannelSettings;
 const MAX_CHANNELS = 8;
 
 /**
- * Channel settings indexed by channel index, undefined for a disabled or
- * missing slot. The SDK beacon helpers read array position 0 as the
+ * Channel settings indexed by channel index, undefined only for a disabled
+ * or missing slot. The SDK beacon helpers read array position 0 as the
  * primary, so the list must be in index order with no gaps.
  */
 export function channelSettingsByIndex(
@@ -27,18 +27,22 @@ export function channelSettingsByIndex(
   for (const channel of channels) {
     if (channel.index < 0 || channel.index >= MAX_CHANNELS) continue;
     if (channel.role === Protobuf.Channel.Channel_Role.DISABLED) continue;
-    byIndex[channel.index] = channel.settings;
+    byIndex[channel.index] =
+      channel.settings ?? create(Protobuf.Channel.ChannelSettingsSchema);
   }
   return byIndex;
 }
 
-/** The first secondary slot holding no channel, or undefined if all are used. */
+/**
+ * The first secondary slot holding no channel, or undefined if all are used.
+ * A channel with no name and no key still holds its slot (an open channel
+ * named by the preset); only a disabled slot is free, as on Android.
+ */
 export function firstFreeSecondarySlot(
   channels: ReadonlyArray<ChannelSettings | undefined>,
 ): number | undefined {
   for (let index = 1; index < MAX_CHANNELS; index++) {
-    const s = channels[index];
-    if (!s || (!s.name && s.psk.length === 0)) return index;
+    if (channels[index] === undefined) return index;
   }
   return undefined;
 }

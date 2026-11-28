@@ -4,6 +4,7 @@ import {
   DEFAULT_LORA,
   sameIdentity,
 } from "@core/channels/channelIdentity.ts";
+import { firstFreeSecondarySlot } from "@core/utils/beaconJoin.ts";
 import { channelSetFromUrl } from "@core/utils/channelUrl.ts";
 import { Protobuf } from "@core/protobuf.ts";
 import { Result } from "better-result";
@@ -79,8 +80,7 @@ export const defaultImportMode = (link: ChannelSet): ChannelImportMode =>
 const bytesEqual = (a: Uint8Array, b: Uint8Array): boolean =>
   a.length === b.length && a.every((byte, i) => byte === b[i]);
 
-// A slot holding a channel is used even with no name and no key (an open
-// channel named by the preset); only a disabled slot is free, as on Android.
+// Only a disabled slot is free, as in `firstFreeSecondarySlot`.
 const isFreeSlot = (s: ChannelSettings | undefined): boolean => s === undefined;
 
 /**
@@ -155,8 +155,6 @@ export function planChannelImport(
   const alreadyOnRadio: number[] = [];
   const duplicates: number[] = [];
   const noSlot: number[] = [];
-  // Slots this add fills, which `slots` still shows as free.
-  const taken = new Set<number>();
   for (const { settings, from } of picked) {
     const identity = channelIdentity(settings, lora);
     if (onRadio.some((c) => sameIdentity(c, identity))) {
@@ -167,10 +165,8 @@ export function planChannelImport(
       duplicates.push(from);
       continue;
     }
-    const slot = slots.findIndex(
-      (s, i) => i > 0 && !taken.has(i) && isFreeSlot(s),
-    );
-    if (slot === -1) {
+    const slot = firstFreeSecondarySlot(slots);
+    if (slot === undefined) {
       noSlot.push(from);
       continue;
     }
@@ -178,7 +174,7 @@ export function planChannelImport(
       nameConflicts.push(from);
     }
     fromLink.push(identity);
-    taken.add(slot);
+    slots[slot] = settings;
     assignments.push({ from, slot, role: "secondary" });
   }
   return {

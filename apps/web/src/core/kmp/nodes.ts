@@ -112,7 +112,7 @@ export class NodesClient {
    * Node changes made while the stored nodes load, applied in order once they
    * are in: each then lands on the stored node, as it would after the load.
    */
-  private queued: Array<() => void> | undefined;
+  private changesDuringLoad: Array<() => void> | undefined;
   private epoch = 0;
 
   readonly list: ReadonlySignal<ReadonlyArray<Node>>;
@@ -153,15 +153,16 @@ export class NodesClient {
   }
 
   applyChange(change: NodeChangeJs): void {
-    this.whenLoaded(() => this.applyNow(change));
+    this.applyAfterStoredNodesLoad(() => this.applyNodeChange(change));
   }
 
-  private whenLoaded(apply: () => void): void {
-    if (this.queued) this.queued.push(apply);
+  /** Runs `apply` now, or once the stored nodes are in while they load. */
+  private applyAfterStoredNodesLoad(apply: () => void): void {
+    if (this.changesDuringLoad) this.changesDuringLoad.push(apply);
     else apply();
   }
 
-  private applyNow(change: NodeChangeJs): void {
+  private applyNodeChange(change: NodeChangeJs): void {
     switch (change.kind) {
       case "snapshot": {
         const next = new Map<number, Node>();
@@ -234,7 +235,7 @@ export class NodesClient {
 
   patch(nodeNum: number, partial: Partial<Node>): void {
     if (nodeNum === 0) return;
-    this.whenLoaded(() => {
+    this.applyAfterStoredNodesLoad(() => {
       const existing = this.current().get(nodeNum);
       if (!existing) {
         this.set({
@@ -322,8 +323,8 @@ export class NodesClient {
   private async hydrate(): Promise<void> {
     if (!this.repository) return;
     const epoch = this.epoch;
-    const queued: Array<() => void> = [];
-    this.queued = queued;
+    const changes: Array<() => void> = [];
+    this.changesDuringLoad = changes;
     let timer: ReturnType<typeof setTimeout> | undefined;
     try {
       const persisted = await Promise.race([
@@ -342,9 +343,9 @@ export class NodesClient {
       // nothing stored yet, or not in time: go ahead without it
     } finally {
       clearTimeout(timer);
-      if (this.queued === queued) {
-        this.queued = undefined;
-        for (const apply of queued) apply();
+      if (this.changesDuringLoad === changes) {
+        this.changesDuringLoad = undefined;
+        for (const apply of changes) apply();
       }
     }
   }
@@ -421,7 +422,7 @@ export class NodesClient {
   }
 
   remove(nodeNum: number): Promise<Result<unknown, Error>> {
-    this.whenLoaded(() => this.delete(nodeNum));
+    this.applyAfterStoredNodesLoad(() => this.delete(nodeNum));
     return this.admin.sendAdmin({ case: "removeByNodenum", value: nodeNum });
   }
 
@@ -437,9 +438,9 @@ export class NodesClient {
     this.replace(me ? new Map([[me.num, me]]) : new Map());
     this.errorMap.value = new Map();
     // Everything a load still under way would bring back is being cleared.
-    if (this.queued) {
+    if (this.changesDuringLoad) {
       this.epoch++;
-      this.queued = undefined;
+      this.changesDuringLoad = undefined;
     }
     try {
       await this.repository?.clear();
