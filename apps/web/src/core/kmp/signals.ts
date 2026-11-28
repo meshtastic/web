@@ -1,6 +1,7 @@
-import type {
-  ReadonlySignal as PreactReadonlySignal,
-  Signal,
+import {
+  computed,
+  type ReadonlySignal as PreactReadonlySignal,
+  type Signal,
 } from "@preact/signals-core";
 
 /**
@@ -38,32 +39,16 @@ export function constantSignal<T>(value: T): ReadonlySignal<T> {
   return { value, peek: () => value, subscribe: () => () => {} };
 }
 
-/** A read-only view of `pick(source.value)`, recomputed only when the source changes. */
+/**
+ * A read-only view of `pick(source.value)`, recomputed only when the source
+ * changes. Takes the Preact signal itself: a `toReadonly` view already hides
+ * the first emit, so deriving from one would miss the first real change.
+ */
 export function deriveSignal<T, U>(
-  source: ReadonlySignal<T>,
+  source: Signal<T> | PreactReadonlySignal<T>,
   pick: (value: T) => U,
 ): ReadonlySignal<U> {
-  let last: { from: T; to: U } | undefined;
-  const memo = (from: T): U => {
-    if (!last || last.from !== from) last = { from, to: pick(from) };
-    return last.to;
-  };
-  return {
-    get value() {
-      return memo(source.value);
-    },
-    peek: () => memo(source.peek()),
-    subscribe: (listener) => {
-      let first = true;
-      return source.subscribe((v) => {
-        if (first) {
-          first = false;
-          return;
-        }
-        listener(memo(v));
-      });
-    },
-  };
+  return toReadonly(computed(() => pick(source.value)));
 }
 
 /**
@@ -72,7 +57,7 @@ export function deriveSignal<T, U>(
  * identity (React's `useSyncExternalStore`) skip the update.
  */
 export function deriveStableSignal<T, U>(
-  source: ReadonlySignal<T>,
+  source: Signal<T> | PreactReadonlySignal<T>,
   pick: (value: T) => U,
   equals: (a: U, b: U) => boolean,
 ): ReadonlySignal<U> {
