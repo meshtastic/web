@@ -512,7 +512,8 @@ const RadioFacts = ({ facts }: { facts: readonly RadioFact[] }) => (
           aria-hidden="true"
           className="mt-1.5 size-2.5 shrink-0 rounded-full bg-accent"
         />
-        <span>
+        {/* A long unbroken name wraps instead of being clipped at 200% text. */}
+        <span className="min-w-0 wrap-anywhere">
           <strong className="font-semibold text-primary">{fact.title}</strong>{" "}
           <span className="text-muted">{fact.body}</span>
         </span>
