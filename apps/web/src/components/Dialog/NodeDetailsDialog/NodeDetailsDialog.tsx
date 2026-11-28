@@ -403,7 +403,7 @@ export const NodeDetailsDialog = ({
                     <tr>
                       <td className="pr-2">{t("nodeDetails.publicKey")}</td>
                       <td>
-                        <pre className="text-xs pt-0.5">
+                        <pre className="text-meta pt-0.5">
                           {node.user?.publicKey &&
                           node.user?.publicKey.length > 0
                             ? base64Encode(node.user.publicKey)
@@ -521,7 +521,7 @@ export const NodeDetailsDialog = ({
                     </p>
                   </AccordionTrigger>
                   <AccordionContent className="overflow-x-scroll">
-                    <pre className="text-xs w-full">
+                    <pre className="text-meta w-full">
                       {JSON.stringify(node, null, 2)}
                     </pre>
                   </AccordionContent>

@@ -37,7 +37,7 @@ export const TelemetrySections = ({
             <h3 className="font-semibold">
               {t(`nodeDetails.telemetry.kind.${section.kind}`)}
             </h3>
-            <span className="text-xs text-muted">
+            <span className="text-meta text-muted">
               <TimeAgo timestamp={section.time} />
             </span>
           </div>
