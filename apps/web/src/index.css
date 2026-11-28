@@ -23,6 +23,23 @@
   navigation: auto;
 }
 
+/* The onboarding card grows or shrinks to the next step while its old and
+   new content cross-fade, pinned to the top so nothing stretches. */
+::view-transition-group(onboarding-card) {
+  animation-duration: 250ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+::view-transition-image-pair(onboarding-card) {
+  overflow: clip;
+}
+::view-transition-old(onboarding-card),
+::view-transition-new(onboarding-card) {
+  animation-duration: 200ms;
+  height: 100%;
+  object-fit: none;
+  object-position: top;
+}
+
 @theme {
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",

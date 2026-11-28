@@ -3,6 +3,7 @@ import { transportSupport } from "./capabilities.ts";
 import {
   effectiveUseHttps,
   initWizard,
+  isSameScreen,
   stepInfo,
   type WizardEvent,
   type WizardState,
@@ -398,6 +399,22 @@ describe("effectiveUseHttps", () => {
         pageIsHttps: true,
         httpsRequired: true,
       }),
+    ).toBe(true);
+  });
+});
+
+describe("isSameScreen", () => {
+  it("is a new screen for another step or restore view, not a new choice", () => {
+    const keep = { name: "restore", view: "choose", choice: "keep" } as const;
+    const fresh = { name: "restore", view: "choose", choice: "new" } as const;
+    expect(isSameScreen(keep, fresh)).toBe(true);
+    expect(isSameScreen(keep, { name: "restore", view: "review" })).toBe(false);
+    expect(isSameScreen({ name: "sync" }, keep)).toBe(false);
+    expect(
+      isSameScreen(
+        { name: "pairing", picker: "open" },
+        { name: "pairing", picker: "closed" },
+      ),
     ).toBe(true);
   });
 });

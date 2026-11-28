@@ -224,6 +224,14 @@ const RESTORE_CHOICE_RESTORE: RestoreChooseStep = {
   choice: "restore",
 };
 
+/**
+ * Whether two steps show the same screen: the same step, and for restore
+ * the same view. A new restore choice or picker state is the same screen.
+ */
+export const isSameScreen = (a: WizardStep, b: WizardStep): boolean =>
+  a.name === b.name &&
+  ("view" in a ? a.view : undefined) === ("view" in b ? b.view : undefined);
+
 const withStep = (state: WizardState, step: WizardStep): WizardState => ({
   ...state,
   step,
