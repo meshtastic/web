@@ -36,13 +36,21 @@ vi.mock("react-map-gl/maplibre", () => ({
   useMap: () => ({ default: mapRef }),
   Marker: ({
     children,
+    anchor,
+    offset,
     onClick,
   }: {
     children?: ReactNode;
+    anchor?: string;
+    offset?: [number, number];
     onClick?: (event: { originalEvent: MouseEvent }) => void;
   }) => (
     // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- stands in for maplibre's marker element
-    <div onClick={(event) => onClick?.({ originalEvent: event.nativeEvent })}>
+    <div
+      data-anchor={anchor}
+      data-offset={offset?.join(",")}
+      onClick={(event) => onClick?.({ originalEvent: event.nativeEvent })}
+    >
       {children}
     </div>
   ),
@@ -227,11 +235,29 @@ describe("Map page", () => {
     await user.click(screen.getByRole("option", { name: "Full name" }));
     expect(pin("Charlie Relay")).not.toHaveTextContent("CR");
     expect(pin("Charlie Relay")).toHaveTextContent("Charlie Relay");
+    expect(pin("Charlie Relay").parentElement).toHaveAttribute(
+      "data-anchor",
+      "left",
+    );
+    expect(pin("Charlie Relay").parentElement).toHaveAttribute(
+      "data-offset",
+      "-16,0",
+    );
 
-    // Dot only: hides both text elements while keeping the accessible name.
+    // Dot only: hides both text elements while keeping the accessible name,
+    // hover title, and left-anchored center offset.
     await user.click(screen.getByRole("combobox", { name: "Labels" }));
     await user.click(screen.getByRole("option", { name: "Dot only" }));
     expect(pin("Charlie Relay").textContent).toBe("");
+    expect(pin("Charlie Relay")).toHaveAttribute("title", "Charlie Relay");
+    expect(pin("Charlie Relay").parentElement).toHaveAttribute(
+      "data-anchor",
+      "left",
+    );
+    expect(pin("Charlie Relay").parentElement).toHaveAttribute(
+      "data-offset",
+      "-12,0",
+    );
     expect(localStorage.getItem(MAP_PIN_LABEL_MODE_STORAGE_KEY)).toBe("dot");
 
     // Restores the saved mode on remount.
