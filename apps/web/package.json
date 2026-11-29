@@ -62,7 +62,7 @@
     "idb-keyval": "^6.3.0",
     "immer": "^11.2.10",
     "js-cookie": "^3.0.8",
-    "lucide-react": "^1.80.0",
+    "lucide-react": "^1.81.0",
     "maplibre-gl": "6.19.0",
     "radix-ui": "^1.8.1",
     "react": "^19.3.1",
