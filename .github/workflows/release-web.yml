@@ -36,26 +36,17 @@ jobs:
           ref: ${{ inputs.ref != '' && inputs.ref || github.ref }}
           submodules: true
 
-      - name: Setup pnpm + Node.js
-        uses: pnpm/setup@v3
+      # The requested ref may predate the shared setup action, so load it from
+      # this workflow's own revision.
+      - name: Checkout workflow actions
+        uses: actions/checkout@v7
         with:
-          cache: true
-          # Automatically uses the Node.js version specified in .nvmrc
+          ref: ${{ github.sha }}
+          path: .workflow
+          sparse-checkout: .github/actions
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Setup JDK 21 (for @meshtastic/sdk-kmp)
-        uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: 21
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6
-
-      - name: Build @meshtastic/sdk-kmp
-        run: pnpm --filter @meshtastic/sdk-kmp build
+      - name: Set up workspace
+        uses: ./.workflow/.github/actions/setup-workspace
 
       - name: Build web package
         working-directory: apps/web

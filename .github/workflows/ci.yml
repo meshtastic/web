@@ -1,87 +1,50 @@
-name: Push to Main CI
+name: CI
 
 on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  # build-and-package is a required check, so it has to report on the merge
+  # queue's temporary branch too, or every queued PR waits for it and times out.
+  merge_group:
   push:
-    branches:
-      - main
+    branches: [main]
 
 permissions:
-  contents: write
-  packages: write
+  contents: read
+
+concurrency:
+  # A new push to a pull request cancels its older run. Merge queue and main
+  # runs each get their own group, so none is cancelled or left pending.
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+env:
+  CI: true
 
 jobs:
+  # Keep this job name: branch protection requires a check called build-and-package.
   build-and-package:
     runs-on: ubuntu-latest
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.draft == false }}
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
         with:
           submodules: true
 
-      - name: Setup pnpm + Node.js
-        uses: pnpm/setup@v3
-        with:
-          cache: true
-          # Automatically uses the Node.js version specified in .nvmrc
+      - name: Set up workspace
+        uses: ./.github/actions/setup-workspace
 
-      - name: Prewarm & Install (workspace)
-        run: |
-          set -euo pipefail
-          pnpm fetch
-          pnpm install --frozen-lockfile --offline
+      - name: Run linter
+        run: pnpm run lint
 
-      - name: Setup JDK 21 (for @meshtastic/sdk-kmp)
-        uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: 21
+      - name: Check formatter
+        run: pnpm run check
+        continue-on-error: true
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6
+      - name: Run tests
+        run: pnpm run test
 
-      - name: Build @meshtastic/sdk-kmp
-        run: pnpm --filter @meshtastic/sdk-kmp build
-
-      - name: Build All Packages (with exclusions)
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          # List packages to exclude (full paths under repo root)
-          EXCLUDED_DIRS=("packages/protobufs" "packages/sdk-kmp" "packages/ui" "packages/web")
-
-          is_excluded() {
-            local dir="$1"
-            for ex in "${EXCLUDED_DIRS[@]}"; do
-              if [[ "$dir" == "$ex" ]]; then
-                return 0
-              fi
-            done
-            return 1
-          }
-
-          for pkg_dir in packages/*/; do
-            pkg_dir="${pkg_dir%/}"  # trim trailing slash
-
-            # Must be a directory with a package.json
-            if [[ ! -f "$pkg_dir/package.json" ]]; then
-              echo "⚠️  Skipping $pkg_dir (no package.json)"
-              continue
-            fi
-
-            # Allow for exclusions
-            if is_excluded "$pkg_dir"; then
-              echo "🚫 Skipping $pkg_dir (excluded)"
-              continue
-            fi
-
-            # Optionally skip Deno-first packages automatically
-            if [[ -f "$pkg_dir/deno.json" || -f "$pkg_dir/deno.jsonc" ]]; then
-              echo "🦕 Skipping $pkg_dir (deno project)"
-              continue
-            fi
-
-            echo "🔧 Building: $pkg_dir"
-            # No per-package install needed; workspace install already done
-            pnpm -C "$pkg_dir" run build:npm
-          done
+      - name: Build web app
+        run: pnpm --filter "./apps/web" run build

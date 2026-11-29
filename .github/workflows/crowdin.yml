@@ -1,0 +1,65 @@
+name: Crowdin
+
+on:
+  # New or changed English strings go up as sources.
+  push:
+    branches: [main]
+    paths:
+      - "apps/web/public/i18n/locales/en/*.json"
+  # Weekly, finished translations come back as a pull request.
+  schedule:
+    - cron: "0 0 * * 0" # Sundays 00:00 UTC
+  workflow_dispatch:
+    inputs:
+      task:
+        description: What to sync with Crowdin
+        type: choice
+        required: true
+        default: download-translations
+        options:
+          - upload-sources
+          - upload-translations
+          - download-translations
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  # One group per task: a newer source upload may replace a pending one, but
+  # never a pending translation download.
+  group: crowdin-${{ github.event_name == 'push' && 'upload-sources' || github.event_name == 'schedule' && 'download-translations' || inputs.task }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      # push uploads sources, schedule downloads, a manual run does what it's asked.
+      TASK: ${{ github.event_name == 'push' && 'upload-sources' || github.event_name == 'schedule' && 'download-translations' || inputs.task }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Sync with Crowdin
+        uses: crowdin/github-action@v3
+        with:
+          base_url: "https://meshtastic.crowdin.com/api/v2"
+          config: "./apps/web/crowdin.yml"
+          crowdin_branch_name: "main"
+          upload_sources: ${{ env.TASK == 'upload-sources' }}
+          upload_translations: ${{ env.TASK == 'upload-translations' }}
+          download_translations: ${{ env.TASK == 'download-translations' }}
+          # Used only when downloading.
+          localization_branch_name: i18n_crowdin_translations
+          commit_message: "chore(i18n): New Crowdin Translations by GitHub Action"
+          create_pull_request: ${{ env.TASK == 'download-translations' }}
+          pull_request_title: "chore(i18n): New Crowdin Translations"
+          pull_request_body: "New Crowdin translations by [Crowdin GH Action](https://github.com/crowdin/github-action)"
+          pull_request_base_branch_name: "main"
+          pull_request_labels: "i18n"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
+          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}

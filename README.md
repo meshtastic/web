@@ -80,7 +80,7 @@ For how the SDK is wrapped, built and pinned, see [`packages/sdk-kmp/README.md`]
 | `packages/ui` | Shared Radix + Tailwind component library. |
 | `packages/protobufs` | TypeScript stubs generated from [`meshtastic/protobufs`](https://github.com/meshtastic/protobufs) with `buf generate`. The source of truth for every wire-level type. |
 
-All packages under `packages/` are private workspace packages; none are published to npm or JSR from this repository.
+All packages under `packages/` are private workspace packages. Packages released from this repository go to npm only, through the Release Packages workflow.
 
 ## Getting Started
 

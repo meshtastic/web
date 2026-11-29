@@ -1,0 +1,39 @@
+name: Set up workspace
+description: >-
+  pnpm with the Node.js version from .nvmrc, the workspace's dependencies,
+  and the Kotlin SDK (@meshtastic/sdk-kmp) built with JDK 21. Run after
+  actions/checkout with submodules, since the SDK is a submodule.
+
+inputs:
+  build-sdk:
+    description: Build @meshtastic/sdk-kmp, which the web app and web-sdk need.
+    required: false
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - name: Setup pnpm + Node.js
+      uses: pnpm/setup@v3
+      with:
+        cache: true
+
+    - name: Install dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile
+
+    - name: Setup JDK 21
+      if: ${{ inputs.build-sdk == 'true' }}
+      uses: actions/setup-java@v6
+      with:
+        distribution: temurin
+        java-version: 21
+
+    - name: Setup Gradle
+      if: ${{ inputs.build-sdk == 'true' }}
+      uses: gradle/actions/setup-gradle@v6
+
+    - name: Build @meshtastic/sdk-kmp
+      if: ${{ inputs.build-sdk == 'true' }}
+      shell: bash
+      run: pnpm --filter @meshtastic/sdk-kmp build
