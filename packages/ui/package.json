@@ -48,7 +48,7 @@
     "@tanstack/react-router": "^1.170.46",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "lucide-react": "^1.77.0",
+    "lucide-react": "^1.80.0",
     "tailwind-merge": "^3.7.1"
   },
   "devDependencies": {
@@ -64,7 +64,7 @@
     "vite": "^8.3.8",
     "vite-plugin-dts": "^5.1.2",
     "vite-plugin-static-copy": "^4.1.1",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "@radix-ui/react-slot": ">=1.0.2",
