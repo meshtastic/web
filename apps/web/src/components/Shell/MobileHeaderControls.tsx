@@ -5,8 +5,8 @@ import { useAppStore } from "@core/stores";
 import { SearchIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { DeviceMenu } from "./DeviceMenu.tsx";
-import { presenceForState } from "./deviceSummary.ts";
-import { stateLabelKeys } from "./shellLabels.ts";
+import { presenceForState, shownDevice } from "./deviceSummary.ts";
+import { deviceButtonLabel } from "./shellLabels.ts";
 import { useDeviceSummary } from "./useDeviceSummary.ts";
 
 /**
@@ -18,10 +18,8 @@ export const MobileHeaderControls = () => {
   const { t } = useTranslation("ui");
   const summary = useDeviceSummary();
   const setCommandPaletteOpen = useAppStore((s) => s.setCommandPaletteOpen);
-  const label = t("shell.deviceWithStatus", {
-    name: summary.name,
-    status: t(stateLabelKeys[summary.state]),
-  });
+  const shown = shownDevice(summary);
+  const label = deviceButtonLabel(summary, t);
 
   return (
     <div className="flex shrink-0 items-center gap-1">
@@ -40,9 +38,10 @@ export const MobileHeaderControls = () => {
         >
           <span className="flex h-9 items-center gap-2 rounded-full border border-input bg-app pr-3 pl-0.5 text-help font-medium text-primary group-hover:bg-raised group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-focus">
             <NodeAvatar
-              initials={summary.initials}
+              initials={shown.initials}
               tone={{ kind: "device" }}
               size="xs"
+              adminAccess={shown.via !== undefined}
             />
             <StatusDot
               status={presenceForState[summary.state]}

@@ -20,6 +20,7 @@ import {
   presenceForState,
 } from "./deviceSummary.ts";
 import { useDeviceMenu } from "./useDeviceMenu.ts";
+import type { RemoteAdminListItem } from "./useRemoteAdminList.tsx";
 import {
   deviceMenuActionLabels,
   stateLabelKeys,
@@ -40,12 +41,145 @@ const StatTile = ({ label, value, detail }: StatTileProps) => (
   </div>
 );
 
+interface DeviceRowProps {
+  name: string;
+  avatar: ReactNode;
+  /** What the shell shows now. */
+  current: boolean;
+  /** Status at the row's end, e.g. "Active". */
+  trailing?: ReactNode;
+  /** Accessible name when not current: what choosing it does. */
+  label: string;
+  /** Working on it: announced, and can't be chosen again meanwhile. */
+  busy?: boolean;
+  onClick: () => void;
+}
+
+/** One choosable row in the device menu's lists. */
+const DeviceRow = ({
+  name,
+  avatar,
+  current,
+  trailing,
+  label,
+  busy = false,
+  onClick,
+}: DeviceRowProps) => (
+  <button
+    type="button"
+    aria-current={current || undefined}
+    aria-label={current ? undefined : label}
+    aria-busy={busy || undefined}
+    // Not `disabled`: that would drop keyboard focus out of the menu.
+    aria-disabled={busy || undefined}
+    onClick={busy ? undefined : onClick}
+    className={cn(
+      "flex w-full cursor-pointer items-center gap-2.5 rounded-control p-2 text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus aria-disabled:cursor-progress",
+      current ? "bg-selected" : "hover:bg-raised",
+    )}
+  >
+    {avatar}
+    <span className="min-w-0 flex-1 truncate font-medium">{name}</span>
+    {trailing}
+  </button>
+);
+
+const RowStatus = ({
+  tone,
+  children,
+}: {
+  tone: "accent" | "muted";
+  children: ReactNode;
+}) => (
+  <span
+    className={cn(
+      "flex shrink-0 items-center gap-1 text-meta",
+      tone === "accent" ? "text-accent" : "text-muted",
+    )}
+  >
+    {children}
+  </span>
+);
+
+interface RemoteAdminRowProps {
+  node: RemoteAdminListItem;
+  onManage: (nodeNum: number) => void;
+  onCheckAccess: (nodeNum: number) => void;
+}
+
+/**
+ * A confirmed node opens its settings; an unchecked one is checked first
+ * and turns confirmed once it accepts this radio's key.
+ */
+const RemoteAdminRow = ({
+  node,
+  onManage,
+  onCheckAccess,
+}: RemoteAdminRowProps) => {
+  const { t } = useTranslation("ui");
+  const confirmed = node.access === "confirmed";
+  const avatar = (
+    <NodeAvatar
+      initials={node.initials}
+      tone={{ kind: "node", nodeNum: node.nodeNum }}
+      size="xs"
+      adminAccess={confirmed}
+    />
+  );
+
+  if (confirmed) {
+    return (
+      <DeviceRow
+        name={node.name}
+        avatar={avatar}
+        current={node.managing}
+        trailing={
+          node.managing ? (
+            <RowStatus tone="accent">{t("shell.managingDevice")}</RowStatus>
+          ) : null
+        }
+        label={t("shell.manageRemotely", { name: node.name })}
+        onClick={() => onManage(node.nodeNum)}
+      />
+    );
+  }
+
+  return (
+    <DeviceRow
+      name={node.name}
+      avatar={avatar}
+      current={false}
+      busy={node.checking}
+      trailing={
+        <RowStatus tone="muted">
+          {node.checking ? (
+            <LoaderCircleIcon
+              aria-hidden="true"
+              className="size-3 animate-spin"
+            />
+          ) : null}
+          {t(node.checking ? "shell.checkingAccess" : "shell.checkAccess")}
+        </RowStatus>
+      }
+      label={t(
+        node.checking ? "shell.checkingAccessOn" : "shell.checkAccessOn",
+        { name: node.name },
+      )}
+      onClick={() => onCheckAccess(node.nodeNum)}
+    />
+  );
+};
+
 export interface DeviceMenuPanelProps {
   summary: DeviceSummary;
   devices: readonly DeviceListEntry[];
+  /** Nodes to manage over the mesh: confirmed, or worth checking. */
+  remoteNodes: readonly RemoteAdminListItem[];
   titleId: string;
   onAction: (action: DeviceMenuActionId) => void;
   onSelectDevice: (deviceId: number) => void;
+  onManageRemotely: (nodeNum: number) => void;
+  onCheckAccess: (nodeNum: number) => void;
   onConnectAnother: () => void;
 }
 
@@ -53,9 +187,12 @@ export interface DeviceMenuPanelProps {
 export const DeviceMenuPanel = ({
   summary,
   devices,
+  remoteNodes,
   titleId,
   onAction,
   onSelectDevice,
+  onManageRemotely,
+  onCheckAccess,
   onConnectAnother,
 }: DeviceMenuPanelProps) => {
   const { t } = useTranslation("ui");
@@ -189,40 +326,49 @@ export const DeviceMenuPanel = ({
         ))}
       </div>
 
+      {remoteNodes.length > 0 ? (
+        <div className="flex flex-col gap-2 border-t border-subtle px-4 pt-3 pb-3">
+          <SectionHeader as="h3" title={t("shell.remotelyManaged")} />
+          <ul className="m-0 flex list-none flex-col gap-1 p-0">
+            {remoteNodes.map((node) => (
+              <li key={node.nodeNum}>
+                <RemoteAdminRow
+                  node={node}
+                  onManage={onManageRemotely}
+                  onCheckAccess={onCheckAccess}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
       <div className="flex flex-col gap-2 border-t border-subtle px-4 pt-3 pb-4">
-        <SectionHeader as="h3" title={t("shell.devices")} />
+        <SectionHeader as="h3" title={t("shell.directlyConnected")} />
         {devices.length > 0 ? (
           <ul className="m-0 flex list-none flex-col gap-1 p-0">
             {devices.map((device) => (
               <li key={device.id}>
-                <button
-                  type="button"
-                  aria-current={device.active || undefined}
-                  aria-label={
-                    device.active
-                      ? undefined
-                      : t("shell.switchToDevice", { name: device.name })
+                <DeviceRow
+                  name={device.name}
+                  avatar={
+                    <NodeAvatar
+                      initials={device.initials}
+                      tone={{ kind: "device" }}
+                      size="xs"
+                    />
                   }
+                  current={device.active}
+                  trailing={
+                    device.active ? (
+                      <RowStatus tone="accent">
+                        {t("shell.activeDevice")}
+                      </RowStatus>
+                    ) : null
+                  }
+                  label={t("shell.switchToDevice", { name: device.name })}
                   onClick={() => onSelectDevice(device.id)}
-                  className={cn(
-                    "flex w-full cursor-pointer items-center gap-2.5 rounded-control p-2 text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
-                    device.active ? "bg-selected" : "hover:bg-raised",
-                  )}
-                >
-                  <NodeAvatar
-                    initials={device.initials}
-                    tone={{ kind: "device" }}
-                    size="xs"
-                  />
-                  <span className="min-w-0 flex-1 truncate font-medium">
-                    {device.name}
-                  </span>
-                  {device.active ? (
-                    <span className="text-meta text-accent">
-                      {t("shell.activeDevice")}
-                    </span>
-                  ) : null}
-                </button>
+                />
               </li>
             ))}
           </ul>
@@ -262,6 +408,7 @@ const DeviceMenuBody = ({ titleId, close }: DeviceMenuBodyProps) => {
     <DeviceMenuPanel
       summary={menu.summary}
       devices={menu.devices}
+      remoteNodes={menu.remoteAdmin.items}
       titleId={titleId}
       onAction={(action) => {
         close();
@@ -271,6 +418,12 @@ const DeviceMenuBody = ({ titleId, close }: DeviceMenuBodyProps) => {
         close();
         menu.selectDevice(deviceId);
       }}
+      onManageRemotely={(nodeNum) => {
+        close();
+        menu.remoteAdmin.manage(nodeNum);
+      }}
+      // Stays open: the row shows the check's progress and its outcome.
+      onCheckAccess={menu.remoteAdmin.checkAccess}
       onConnectAnother={() => {
         close();
         menu.connectAnother();
@@ -297,7 +450,9 @@ export const DeviceMenu = ({
         sideOffset={8}
         collisionPadding={8}
         aria-labelledby={titleId}
-        className="w-[340px] max-w-[calc(100vw-16px)] overflow-hidden p-0"
+        // As tall as the space Radix finds, scrolling past it: a long
+        // remote list mustn't push direct connections off screen.
+        className="max-h-(--radix-popover-content-available-height) w-[340px] max-w-[calc(100vw-16px)] overflow-x-hidden overflow-y-auto p-0"
       >
         <DeviceMenuBody titleId={titleId} close={() => setOpen(false)} />
       </PopoverContent>

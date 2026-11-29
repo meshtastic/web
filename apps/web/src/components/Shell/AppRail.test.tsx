@@ -45,18 +45,23 @@ vi.mock("./useDeviceMenu.ts", () => ({
     devices: [{ id: 1, name: "EAO1", initials: "EAO1", active: true }],
     runAction: controller.runAction,
     selectDevice: controller.selectDevice,
+    remoteAdmin: { items: [], manage: vi.fn(), checkAccess: vi.fn() },
     connectAnother: controller.connectAnother,
   }),
 }));
 
-const renderRail = (pathname: string, unreadCount = 0) => {
+const renderRail = (
+  pathname: string,
+  unreadCount = 0,
+  device: DeviceSummary = summary,
+) => {
   const onOpenCommandMenu = vi.fn();
   render(
     <AppRail
       pathname={pathname}
       unreadCount={unreadCount}
       nodeCount={243}
-      device={summary}
+      device={device}
       onOpenCommandMenu={onOpenCommandMenu}
     />,
   );
@@ -152,6 +157,17 @@ describe("AppRail", () => {
     expect(
       within(panel).getByText("Connected via Serial · 303a:1001"),
     ).toBeInTheDocument();
+  });
+
+  it("shows the node whose settings are open remotely", () => {
+    renderRail("/settings/lora", 0, {
+      ...summary,
+      managingRemotely: { nodeNum: 0x2222, name: "Garage", initials: "GR" },
+    });
+    const device = screen.getByRole("button", {
+      name: "Garage, remotely managed via EAO1",
+    });
+    expect(within(device).getByText("GR")).toBeInTheDocument();
   });
 });
 

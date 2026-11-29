@@ -36,12 +36,17 @@ export type {
 // Re-export idb-keyval functions for clearing all stores, expand this if we add more local storage types
 export { clear as clearAllStores } from "idb-keyval";
 
-export const useDevice = (): Device => {
+/**
+ * The connected radio's own record, even while another node's settings
+ * are open. For the app's chrome and anything that acts on the radio.
+ */
+export const useLocalDevice = (): Device => {
   const { deviceId } = useDeviceContext();
+  return useDeviceStore((s) => s.getDevice(deviceId) ?? s.addDevice(deviceId));
+};
 
-  const device = useDeviceStore(
-    (s) => s.getDevice(deviceId) ?? s.addDevice(deviceId),
-  );
+export const useDevice = (): Device => {
+  const device = useLocalDevice();
   // Remote settings read another node's config through the same record.
   return useRemoteSettings()?.device ?? device;
 };

@@ -145,7 +145,8 @@
   "adminAccess": {
     "refusedTitle": "{{name}} doesn’t list this radio’s key",
     "refusedDescription": "To manage {{name}} from here, add this radio’s public key as an admin key on {{name}}, in Settings → Security → Remote admin. Then check again.",
-    "localPublicKey": "This radio’s public key"
+    "localPublicKey": "This radio’s public key",
+    "copyKey": "Copy key"
   },
   "avatar": {
     "adminAccess": "You can manage this node remotely"

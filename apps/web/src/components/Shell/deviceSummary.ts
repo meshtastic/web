@@ -65,7 +65,58 @@ export interface DeviceSummary {
   readonly airUtilTx?: string;
   /** The radio is managed and drops this app's admin messages. */
   readonly managed?: boolean;
+  /**
+   * Another node whose settings are open through this radio. The rail,
+   * device card and header show it in the radio's place; the device menu
+   * still describes the radio itself.
+   */
+  readonly managingRemotely?: RemotelyManagedNode;
 }
+
+/** A node managed through the connected radio, as the shell names it. */
+export interface RemotelyManagedNode {
+  readonly nodeNum: number;
+  readonly name: string;
+  readonly initials: string;
+}
+
+/** Names a remotely managed node like the rest of the shell does. */
+export const remotelyManagedNode = (
+  nodeNum: number,
+  names: NodeNames | undefined,
+  fallbackName: (idSuffix: string) => string,
+): RemotelyManagedNode => ({
+  nodeNum,
+  name: nodeDisplayName(names ?? {}, nodeNum, fallbackName),
+  initials: initialsFor(names ?? {}, nodeNum),
+});
+
+/** What the rail, device card and header show for the device. */
+export interface ShownDevice {
+  readonly name: string;
+  readonly initials: string;
+  /** Set while managing another node: the radio it goes through. */
+  readonly via?: string;
+}
+
+/**
+ * The remotely managed node in the radio's place, else the radio. Only
+ * while the radio is connected: connecting, reconnecting or an error is
+ * about the radio, and the shell shows that instead.
+ */
+export const shownDevice = ({
+  name,
+  initials,
+  connected,
+  managingRemotely,
+}: DeviceSummary): ShownDevice => {
+  if (!managingRemotely || !connected) return { name, initials };
+  return {
+    name: managingRemotely.name,
+    initials: managingRemotely.initials,
+    via: name,
+  };
+};
 
 export interface DeviceMetricsInput {
   readonly batteryLevel?: number | null;

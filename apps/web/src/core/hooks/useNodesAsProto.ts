@@ -50,7 +50,7 @@ export function useNodesAsProto(): NodeInfoWithStatus[] {
 }
 
 export function useNodeAsProto(
-  nodeNum: number,
+  nodeNum: number | undefined,
 ): NodeInfoWithStatus | undefined {
   const nodes = useSdkNodesSafe();
   return useMemo(() => {

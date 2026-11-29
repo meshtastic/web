@@ -71,8 +71,8 @@ vi.mock("@core/hooks/useDeviceCapabilities.ts", () => ({
   }),
 }));
 
-vi.mock("@core/stores", () => ({
-  useDevice: () => ({
+vi.mock("@core/stores", () => {
+  const device = () => ({
     getEffectiveConfig: () => undefined,
     moduleConfig: {},
     config: {
@@ -84,9 +84,13 @@ vi.mock("@core/stores", () => ({
     adminAccessNodes: env.adminAccessNodes,
     adminAccessKey: "AQID",
     setAdminAccess: vi.fn(),
-  }),
-  useAppStore: () => vi.fn(),
-}));
+  });
+  return {
+    useDevice: device,
+    useLocalDevice: device,
+    useAppStore: () => vi.fn(),
+  };
+});
 
 vi.mock("@core/kmp/hooks", () => ({
   useConfigEditor: () => ({
