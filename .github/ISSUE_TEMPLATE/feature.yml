@@ -1,65 +1,97 @@
 name: Feature Request
-description: Request a new feature
+description: Request a new feature or improvement.
 title: "[Feature Request]: "
-labels: ["enhancement"]
+labels: [enhancement]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for your request. While we can't guarantee implementation, all requests will be carefully reviewed.
+        Thanks for your request! We can't promise to build every idea, but we read and review them all.
+
   - type: checkboxes
-    id: prerequisites
+    id: checklist
     attributes:
-      label: Prerequisites
-      description: Please confirm the following before submitting your feature request
+      label: Before submitting
+      description: |
+        Please check the [open](https://github.com/meshtastic/web/issues) and [closed](https://github.com/meshtastic/web/issues?q=is%3Aissue+is%3Aclosed) issues first. A closed issue may mean the feature is already done and waiting for a release, or was turned down.
       options:
-        - label: I have searched existing issues to ensure this feature hasn't already been requested
+        - label: I searched the open and closed issues and this feature hasn't already been requested.
           required: true
-        - label: I have checked the documentation to verify this feature doesn't already exist
+        - label: I checked the latest version at https://client.meshtastic.org and the feature isn't there yet.
           required: true
+        - label: This request is for one feature, not a list of several.
+          required: true
+
   - type: textarea
     id: problem
     attributes:
-      label: Problem Statement
-      description: What problem are you trying to solve? Describe the challenge or limitation you're facing.
+      label: Problem to solve
+      description: What are you trying to do, and what gets in the way today?
       placeholder: I'm frustrated when...
     validations:
       required: true
+
   - type: textarea
-    id: solution
+    id: feature
     attributes:
-      label: Proposed Solution
-      description: Describe your idea for solving the problem. What would you like to see implemented?
+      label: Feature or improvement you want
+      description: Be as specific as you can. Explain what the feature does and how you'd use it.
       placeholder: It would be great if...
     validations:
       required: true
+
+  - type: dropdown
+    id: other-apps
+    attributes:
+      label: Do the other Meshtastic apps have this?
+      description: The web client shares its core with the Android app, so features there are often quicker to bring to the web.
+      multiple: true
+      options:
+        - Android app
+        - iOS / macOS app
+        - Neither
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: firmware
+    attributes:
+      label: Firmware support
+      description: Does the feature need something from the radio firmware? Link any related firmware issues or pull requests.
+    validations:
+      required: false
+
   - type: textarea
     id: alternatives
     attributes:
-      label: Current Alternatives
-      description: Are there any workarounds or alternative solutions you're currently using?
+      label: Current workarounds
+      description: Is there anything you do today to work around this?
       placeholder: Currently, I'm working around this by...
     validations:
       required: false
-  - type: dropdown
-    id: importance
-    attributes:
-      label: Importance
-      description: How important is this feature to you?
-      options:
-        - Nice to have
-        - Important
-        - Critical
-    validations:
-      required: true
+
   - type: textarea
-    id: context
+    id: screenshots
     attributes:
-      label: Additional Context
-      description: Add any other context, screenshots, mockups, or examples that might help us understand your request better.
+      label: Screenshots, mockups or technical details
+      description: If the request changes or adds to the interface, describe or sketch how it would look and how you'd use it. Screenshots from other apps help too.
     validations:
       required: false
-  - type: markdown
+
+  - type: checkboxes
+    id: participation
     attributes:
-      value: |
-        Thank you for taking the time to fill out this feature request!
+      label: Participation
+      options:
+        - label: I am willing to submit a pull request for this feature.
+          required: false
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Code of Conduct
+      description: By submitting this issue, you agree to follow our [Code of Conduct](https://meshtastic.org/docs/legal/conduct/).
+      options:
+        - label: I agree to follow this project's Code of Conduct
+          required: true
