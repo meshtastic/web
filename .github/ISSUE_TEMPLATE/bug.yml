@@ -21,6 +21,8 @@ body:
           required: true
         - label: I can reproduce the bug on the latest version at https://client.meshtastic.org.
           required: true
+        - label: If my web client is self-hosted, I'm using the latest Docker image (`ghcr.io/meshtastic/web:latest`).
+          required: true
         - label: This issue describes only one bug.
           required: true
 
