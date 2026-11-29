@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "strictPropertyInitialization": false,
+    "types": ["@types/w3c-web-serial", "@types/web-bluetooth"]
+  },
+  "include": ["src"]
+}
