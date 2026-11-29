@@ -52,7 +52,7 @@ export const MeshIllustration = ({
     <aside
       aria-hidden="true"
       className={cn(
-        "relative min-h-[620px] overflow-hidden border-l border-subtle bg-app",
+        "relative min-h-[620px] overflow-hidden border-l border-subtle bg-app short:min-h-0",
         className,
       )}
     >
