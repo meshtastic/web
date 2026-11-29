@@ -59,7 +59,9 @@ vi.mock("./useDeviceMenu.ts", () => ({
 const openMenu = async () => {
   const user = userEvent.setup();
   render(<DeviceCard />);
-  const trigger = screen.getByRole("button", { name: "Device details" });
+  const trigger = screen.getByRole("button", {
+    name: /^Device EAO1,/,
+  });
   trigger.focus();
   await user.keyboard("{Enter}");
   const panel = await screen.findByRole("dialog", { name: "EAO1" });

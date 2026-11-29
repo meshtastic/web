@@ -390,7 +390,6 @@
     "statusConnecting": "Connecting…",
     "statusConfiguring": "Syncing with device…",
     "statusError": "Connection error",
-    "deviceDetails": "Device details",
     "transportSerial": "Serial",
     "transportBluetooth": "Bluetooth",
     "transportHttp": "HTTP",
