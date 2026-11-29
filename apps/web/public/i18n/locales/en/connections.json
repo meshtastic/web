@@ -124,12 +124,12 @@
   "certGuide": {
     "title": "Your browser doesn't trust this radio's certificate yet",
     "titleUncertain": "If the radio is on, your browser may not trust its certificate yet",
-    "description": "Radios use a self-signed certificate. Accept it once and your browser remembers it for this radio; you don't need to install anything.",
+    "description": "Radios use a self-signed certificate. Accept and trust the certificate once and your browser remembers it for this radio; you don't need to install anything.",
     "steps": {
       "firefox": [
         "Click Open radio below.",
         "On the warning page, click Advanced…",
-        "Click Accept the Risk and Continue.",
+        "Click Accept the Risk and Continue to accept and trust the certificate.",
         "Come back to this tab. The connection is checked again automatically."
       ],
       "safari": [
@@ -147,8 +147,8 @@
     },
     "openRadio": "Open radio",
     "openAgain": "Open radio again",
-    "waiting": "Waiting for you to accept the certificate…",
-    "timedOut": "Still not trusted. Open the radio again and accept the warning.",
+    "waiting": "Waiting for you to accept and trust the certificate…",
+    "timedOut": "Still not trusted. Open the radio again and accept and trust the certificate.",
     "trusted": "Certificate accepted. The radio is reachable."
   },
   "firmwareUpdate": {
