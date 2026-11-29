@@ -112,8 +112,9 @@ export interface StepShellProps {
 /** A step's content, pushed apart from its actions at the bottom of the card. */
 export const StepShell = ({ children, actions }: StepShellProps) => (
   <>
-    <div className="flex flex-col gap-4 short:md:min-h-0 short:md:overflow-y-auto">
-      {children}
+    <div className="short:scroll-fade short:min-h-0 short:overflow-y-auto short:pb-4 short:[container-type:scroll-state]">
+      <div className="flex flex-col gap-4">{children}</div>
+      <div aria-hidden="true" className="short:scroll-fade-edge" />
     </div>
     <div className="min-h-4 flex-1" />
     <StepActions {...actions} />

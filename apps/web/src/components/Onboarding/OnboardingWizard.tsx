@@ -551,9 +551,9 @@ export const OnboardingWizard = ({ onFinish }: OnboardingWizardProps) => {
           )}
         </nav>
       </header>
-      <main className="flex flex-1 items-start justify-center px-0 py-0 md:items-center md:px-6 md:py-10 short:md:min-h-0 short:md:py-4">
-        <div className="flex w-full max-w-[1040px] flex-wrap overflow-hidden bg-surface [view-transition-name:onboarding-card] short:md:h-full short:md:flex-nowrap md:rounded-[20px] md:border md:border-subtle">
-          <section className="flex min-h-[calc(100dvh-4rem-env(safe-area-inset-top))] min-w-0 flex-[1_1_480px] flex-col gap-5 px-4 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:min-h-[620px] md:px-11 md:py-10 short:md:min-h-0 short:md:py-7">
+      <main className="flex flex-1 items-start justify-center px-0 py-0 md:items-center md:px-6 md:py-10 short:min-h-0 short:md:py-4">
+        <div className="flex w-full max-w-[1040px] flex-wrap overflow-hidden bg-surface [view-transition-name:onboarding-card] short:h-full short:flex-nowrap md:rounded-[20px] md:border md:border-subtle">
+          <section className="flex min-h-[calc(100dvh-4rem-env(safe-area-inset-top))] min-w-0 flex-[1_1_480px] flex-col gap-5 px-4 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:min-h-[620px] md:px-11 md:py-10 short:min-h-0 short:md:py-7">
             {/* Each step's heading takes focus and is described by this
                 counter, so "Step n of m" is read with it. */}
             <div id={counterId}>
@@ -571,7 +571,7 @@ export const OnboardingWizard = ({ onFinish }: OnboardingWizardProps) => {
             <StepCounterContext.Provider value={counterId}>
               <div
                 key={step.name}
-                className="flex flex-1 flex-col gap-5 short:md:min-h-0"
+                className="flex flex-1 flex-col gap-5 short:min-h-0"
               >
                 {renderStep()}
               </div>

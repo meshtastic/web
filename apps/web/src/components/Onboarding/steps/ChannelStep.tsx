@@ -268,31 +268,6 @@ export const ChannelStep = ({
             </span>
           </label>
         </fieldset>
-        {confirming && channelSet ? (
-          <div className="short:md:sticky short:md:bottom-0 short:md:bg-surface">
-            <Callout tone="warning" title={t("channel.confirmTitle")}>
-              <div className="flex flex-col gap-2">
-                {regionChange ? (
-                  <p>
-                    {t("channel.confirmRegion", {
-                      from: regionChange.from,
-                      to: regionChange.to,
-                    })}
-                  </p>
-                ) : null}
-                <p>{t("channel.confirmRestart")}</p>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="self-start"
-                  onClick={() => setConfirming(false)}
-                >
-                  {t("channel.keepChannels")}
-                </Button>
-              </div>
-            </Callout>
-          </div>
-        ) : null}
         {nothingToAdd ? (
           <output className="block text-help text-secondary">
             {(plan?.noSlot.length ?? 0) > 0
@@ -313,6 +288,31 @@ export const ChannelStep = ({
           {saveError ? t("channel.saveFailed", { message: saveError }) : ""}
         </p>
       </form>
+      {confirming && channelSet ? (
+        <div className="short:sticky short:bottom-4 short:bg-surface">
+          <Callout tone="warning" title={t("channel.confirmTitle")}>
+            <div className="flex flex-col gap-2">
+              {regionChange ? (
+                <p>
+                  {t("channel.confirmRegion", {
+                    from: regionChange.from,
+                    to: regionChange.to,
+                  })}
+                </p>
+              ) : null}
+              <p>{t("channel.confirmRestart")}</p>
+              <Button
+                variant="outline"
+                size="sm"
+                className="self-start"
+                onClick={() => setConfirming(false)}
+              >
+                {t("channel.keepChannels")}
+              </Button>
+            </div>
+          </Callout>
+        </div>
+      ) : null}
     </StepShell>
   );
 };
