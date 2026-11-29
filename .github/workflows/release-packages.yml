@@ -40,7 +40,7 @@ jobs:
             ALL=("${ALL[@]/#/packages/}")
           fi
           # Only publish packages that are not marked "private": true
-          # (protobufs, sdk-kmp and ui are all private workspace packages).
+          # (protobufs and ui are private workspace packages).
           TARGETS=()
           for dir in "${ALL[@]}"; do
             if [ -f "$dir/package.json" ] && [ "$(node -p "require('./$dir/package.json').private === true")" = "false" ]; then
@@ -103,7 +103,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # pnpm/setup writes no ~/.npmrc and npm ignores pnpm's config, so write one for `npm publish`.
+          # pnpm/setup writes no ~/.npmrc, so write one for `npm whoami` and `pnpm publish`.
           # The token stays an unexpanded ${NODE_AUTH_TOKEN} placeholder; steps using npm auth must set it.
           npm config set --location=user registry https://registry.npmjs.org/
           # shellcheck disable=SC2016 # intentionally unexpanded
@@ -122,7 +122,9 @@ jobs:
               echo "Publishing $dir to npm…"
               ( cd "$dir"
                 [ -d dist ] || pnpm run build
-                npm publish --access public --provenance
+                # pnpm rewrites workspace:* dependencies to exact versions and applies
+                # publishConfig; the bump commit lives on version_bump, not main.
+                pnpm publish --access public --provenance --no-git-checks
               )
             fi
           done
