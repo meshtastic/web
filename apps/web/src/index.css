@@ -50,12 +50,13 @@
 
   /*
    * Type scale. Keys are distinct from Tailwind's xs..9xl steps so both work.
-   * meta 13 · help 14 · body 15 · header 16 · header-lg 17 · title 22 ·
+   * meta 14 · help 14 · body 15 · header 16 · header-lg 17 · title 22 ·
    * title-lg 28 · display 34 · display-lg 38 (onboarding headings).
    */
   /* One step (about 1px) above the mockups' scale, for readability. */
-  --text-meta: 0.8125rem;
-  --text-meta--line-height: 1.125rem;
+  /* Meta matches help: 13px captions were too small to read comfortably. */
+  --text-meta: 0.875rem;
+  --text-meta--line-height: 1.25rem;
   --text-help: 0.875rem;
   --text-help--line-height: 1.25rem;
   --text-body: 0.9375rem;
@@ -510,7 +511,7 @@ body {
 }
 
 /*
- * The map's scale bar defaults to 10px; keep it at the 12px minimum.
+ * The map's scale bar defaults to 10px; keep it at the meta size.
  * Unlayered, like maplibre's own stylesheet, so it wins over it.
  */
 .maplibregl-ctrl.maplibregl-ctrl-scale {

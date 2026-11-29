@@ -34,7 +34,7 @@ export function ConnectionStatusBadge({
         className={`h-2.5 w-2.5 rounded-full ${color}`}
         aria-hidden="true"
       />
-      <span className="text-xs capitalize text-slate-500 dark:text-slate-400">
+      <span className="text-meta capitalize text-slate-500 dark:text-slate-400">
         {displayStatus}
       </span>
     </Button>

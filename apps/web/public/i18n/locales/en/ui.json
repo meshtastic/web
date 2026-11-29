@@ -420,6 +420,11 @@
     "connectAnother": "Connect another device",
     "connectAnotherHint": "Bluetooth, Serial or HTTP. Each device keeps its own chats and nodes.",
     "details": "Details",
-    "resizeDetails": "Resize {{name}}"
+    "resizeDetails": "Resize {{name}}",
+    "footer": {
+      "poweredBy": "Powered by <0>▲ Vercel</0>",
+      "trademark": "Meshtastic® is a registered trademark of Meshtastic LLC.",
+      "legal": "Legal Information"
+    }
   }
 }

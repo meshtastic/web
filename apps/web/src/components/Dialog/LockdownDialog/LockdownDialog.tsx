@@ -314,7 +314,7 @@ const NumberField = ({
       value={value}
       onChange={(e) => onChange(e.target.value)}
     />
-    <p className="text-xs text-muted">{description}</p>
+    <p className="text-meta text-muted">{description}</p>
   </div>
 );
 

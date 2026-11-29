@@ -204,7 +204,7 @@ const MenubarShortcut = ({
   return (
     <span
       className={cn(
-        "ml-auto text-xs tracking-widest text-slate-500",
+        "ml-auto text-meta tracking-widest text-slate-500",
         className,
       )}
       {...props}

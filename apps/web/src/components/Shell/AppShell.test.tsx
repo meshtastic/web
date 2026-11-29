@@ -101,6 +101,12 @@ describe("AppShell", () => {
     expect(
       screen.queryByRole("link", { name: /^Chats/ }),
     ).not.toBeInTheDocument();
+    expect(screen.getByRole("contentinfo")).toHaveTextContent(
+      "Meshtastic® is a registered trademark of Meshtastic LLC.",
+    );
+    expect(
+      screen.getByRole("link", { name: "Legal Information" }),
+    ).toHaveAttribute("href", "https://meshtastic.org/docs/legal");
   });
 
   it("swaps the rail for the bottom tab bar on mobile", () => {
@@ -112,6 +118,7 @@ describe("AppShell", () => {
     expect(
       screen.queryByRole("button", { name: "Command menu" }),
     ).not.toBeInTheDocument();
+    expect(screen.queryByRole("contentinfo")).not.toBeInTheDocument();
   });
 
   it("hides the tab bar when a matched route asks to", () => {
