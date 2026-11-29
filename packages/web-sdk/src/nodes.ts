@@ -85,7 +85,11 @@ export function validateIncomingNode(
   return { accepted: undefined, error: undefined };
 }
 
-/** How long node changes wait for the stored nodes before going ahead without them. */
+/**
+ * How long node changes wait for the stored nodes before going ahead
+ * without them. A fixed timeout callers can rely on: a repository slower
+ * than this loses its initial load.
+ */
 export const NODE_LOAD_TIMEOUT_MS = 10_000;
 
 export interface NodesAdmin {

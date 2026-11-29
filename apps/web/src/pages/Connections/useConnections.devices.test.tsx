@@ -1,12 +1,11 @@
+import { FakeKmpClient, state } from "@meshtastic/web-sdk/testing";
 import {
   FakeBluetoothDevice,
-  FakeKmpClient,
   FakeSerialPort,
   installBluetooth as installFakeBluetooth,
   installSerial as installFakeSerial,
-  state,
   uninstallBrowserDevices,
-} from "@meshtastic/web-sdk/testing";
+} from "@meshtastic/web-sdk/testing/browser-devices";
 import { type BluetoothTarget, type SerialTarget } from "@meshtastic/web-sdk";
 import { meshRegistry } from "@core/meshRegistry.ts";
 import type { Connection } from "@app/core/stores/deviceStore/types";

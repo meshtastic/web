@@ -126,4 +126,32 @@ describe("createBluetoothClient (Kotlin facade over a fake navigator.bluetooth)"
     expect(device.connects).toBe(2);
     expect(bluetooth.requestDevice).not.toHaveBeenCalled();
   }, 15_000);
+
+  it("reconnects up to the attempts the caller asked for", async () => {
+    const device = new FakeBluetoothDevice(
+      "radio-1",
+      undefined,
+      new FakeRadio(),
+    );
+    installBluetooth([device]);
+    const client = await createBluetoothClient(
+      { deviceId: "radio-1" },
+      undefined,
+      { maxReconnectAttempts: 3 },
+    );
+    clients.push(client);
+    await client.connect();
+    await connected(client);
+
+    device.dropLink();
+
+    await vi.waitFor(
+      () => expect(client.connectionState.kind).toBe("reconnecting"),
+      { timeout: 2_000, interval: 10 },
+    );
+    expect(client.connectionState).toMatchObject({
+      attempt: 1,
+      maxAttempts: 3,
+    });
+  }, 15_000);
 });

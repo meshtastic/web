@@ -5,8 +5,8 @@ import {
   type MentionName,
   mentionsToText,
   NO_MENTION_NAMES,
-  type SidebarConversation,
 } from "@meshtastic/web-sdk";
+import type { SidebarConversation } from "@meshtastic/web-sdk/messaging";
 import { previewAuthor } from "@core/messaging/sidebarView.ts";
 import { formatListTimestamp } from "@core/utils/timeFormat.ts";
 import { useCallback, useMemo, useState } from "react";

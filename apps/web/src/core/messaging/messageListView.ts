@@ -1,9 +1,6 @@
 import { Protobuf } from "@core/protobuf.ts";
-import {
-  type Message,
-  shownRelayNode,
-  type ThreadMessage,
-} from "@meshtastic/web-sdk";
+import type { Message, ThreadMessage } from "@meshtastic/web-sdk";
+import { shownRelayNode } from "@meshtastic/web-sdk/messaging";
 import {
   type LoRaSignalSettings,
   rssiQuality,

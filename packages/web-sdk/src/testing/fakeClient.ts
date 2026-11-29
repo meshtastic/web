@@ -59,7 +59,7 @@ export class FakeAdmin implements AdminJs {
 
 /**
  * A scripted stand-in for the facade's client, for tests: callers push
- * frames, states, nodes and packets, and record what the web client sent.
+ * frames, states, nodes and packets, and record what the code under test sent.
  */
 export class FakeKmpClient implements MeshtasticClient {
   connectionState: ConnectionStateJs = state("disconnected");

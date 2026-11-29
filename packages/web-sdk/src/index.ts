@@ -11,11 +11,11 @@ export { Protobuf, Types } from "./protobuf.ts";
 export {
   type BluetoothTarget,
   type ConnectionStateJs,
+  type CreateClientOptions,
   createBluetoothClient,
   createHttpClient,
   createSerialClient,
   loadKmp,
-  MAX_RECONNECT_ATTEMPTS,
   type MeshtasticClient,
   type SdkStorage,
   type SerialTarget,
@@ -36,7 +36,12 @@ export {
   type SessionOptions,
 } from "./session.ts";
 export { MeshRegistry } from "./registry.ts";
-export type { DeviceClient } from "./device.ts";
+export {
+  DEFAULT_UNLOCK_BOOTS,
+  type DeviceAdmin,
+  type DeviceClient,
+  type UnlockOptions,
+} from "./device.ts";
 export type { Channel, ChannelsClient, MeshBeaconOffer } from "./channels.ts";
 export {
   NODE_LOAD_TIMEOUT_MS,
@@ -45,16 +50,16 @@ export {
   type NodesAdmin,
   NodesClient,
 } from "./nodes.ts";
-export type { TelemetryClient } from "./telemetry.ts";
-export { BROADCAST_NUM } from "./packets.ts";
+export type { TelemetryClient, TelemetryClientOptions } from "./telemetry.ts";
+export { BROADCAST_NUM, type OutboundPacket } from "./packets.ts";
 
 // Chat
 export {
   ChatClient,
   type ChatClientOptions,
+  type ChatDrafts,
   type ChatTransport,
   type ChatUnread,
-  conversationFor,
   DIRECT_SEND_HOOK_TIMEOUT_MS,
   type SendReactionInput,
   SendTextError,
@@ -63,19 +68,25 @@ export {
 } from "./chat.ts";
 export {
   type AddFilterWordError,
+  type ChatFilter,
   MessageFilterClient,
 } from "./messageFilter.ts";
 
 // Radio and module settings
 export {
+  type CommitEachOptions,
+  type CommitOptions,
   ConfigEditor,
   type ConfigEditorIo,
+  type ConfigEditorOptions,
   ManagedModeNotAloneError,
   type ModuleConfig,
   type ModuleConfigSection,
   type RadioConfig,
   type RadioConfigSection,
   type SaveOutcome,
+  type SavePart,
+  type SectionInit,
 } from "./configEditor.ts";
 export { editorFor } from "./configEditorIo.ts";
 export {
@@ -131,49 +142,35 @@ export {
   type TelemetryRetentionPolicy,
 } from "./storage/types.ts";
 
-// Conversation lists
-export {
-  type ConversationFilter,
-  filterConversations,
-  matchesSearch,
-  normalizeForSearch,
-} from "./messaging/conversationList.ts";
-export {
-  buildSidebarConversations,
-  createRowStabilizer,
-  EMPTY_SUMMARIES,
-  mentionAttention,
-  type SidebarConversation,
-  sidebarAccessors,
-  type SummaryMap,
+// What a chat client's summaries and threads hold. Helpers for turning them
+// into a chat UI are in `@meshtastic/web-sdk/messaging`.
+export type {
+  ConversationSummary,
+  SummaryMap,
 } from "./messaging/conversations.ts";
-
-// Threads, delivery, reactions and relays
-export { excerpt, type ThreadMessage } from "./messaging/thread.ts";
+export type { ReplyRef, ThreadMessage } from "./messaging/thread.ts";
 export type { DeliveryState } from "./messaging/deliveryState.ts";
-export { type ReactionChip, reactionKey } from "./messaging/reactions.ts";
-export { relayNodeLabel, shownRelayNode } from "./messaging/relayNode.ts";
+export type {
+  OwnReactionDelivery,
+  ReactionChip,
+} from "./messaging/reactions.ts";
 
-// Mentions and the composer
+// Mentions in message text
 export {
-  applyComposerEdit,
-  composerMentionQuery,
-  composerText,
-  deleteMention,
-  insertMention,
-  type MentionCandidate,
   type MentionName,
-  matchMentionCandidates,
-  mentionLabel,
+  type MentionSegment,
   mentionsToText,
   NO_MENTION_NAMES,
   parseMentions,
   textMentionsNode,
-  wireToDisplayOffset,
 } from "./messaging/mentions.ts";
 
 // Message filter entries
 export {
+  type FilterEntry,
+  type FilterEntryError,
+  type FilterMatcher,
+  type FilterState,
   parseFilterEntry,
   sortFilterEntries,
   validateFilterEntry,

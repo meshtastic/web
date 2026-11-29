@@ -12,11 +12,11 @@ import {
   parseConversationKey,
   type Reaction,
   type ReactionDeliveryPatch,
-  reactionKey,
   type RetentionPolicy,
   type StoredConversation,
   textMentionsNode,
 } from "@meshtastic/web-sdk";
+import { reactionKey } from "@meshtastic/web-sdk/messaging";
 import {
   and,
   asc,

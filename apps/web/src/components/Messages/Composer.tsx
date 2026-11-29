@@ -6,6 +6,7 @@ import {
   composerKeyAction,
   composerStatus,
 } from "@core/messaging/composer.ts";
+import { type MentionName, NO_MENTION_NAMES } from "@meshtastic/web-sdk";
 import {
   applyComposerEdit,
   composerMentionQuery,
@@ -13,10 +14,8 @@ import {
   deleteMention,
   insertMention,
   matchMentionCandidates,
-  type MentionName,
-  NO_MENTION_NAMES,
   wireToDisplayOffset,
-} from "@meshtastic/web-sdk";
+} from "@meshtastic/web-sdk/messaging";
 import { cn } from "@core/utils/cn.ts";
 import { SendIcon, SmileIcon } from "lucide-react";
 import {

@@ -96,7 +96,7 @@ export type ReactionDeliveryPatch = {
   -readonly [K in "state" | "routingError"]?: Reaction[K];
 };
 
-/** A conversation as the sidebar first loads it from storage. */
+/** A conversation as a chat client first loads it from storage. */
 export interface StoredConversation {
   readonly key: ConversationKey;
   /** Latest text message (reactions never count). */

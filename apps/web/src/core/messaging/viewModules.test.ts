@@ -1,4 +1,5 @@
-import { MessageState, type SidebarConversation } from "@meshtastic/web-sdk";
+import { MessageState } from "@meshtastic/web-sdk";
+import type { SidebarConversation } from "@meshtastic/web-sdk/messaging";
 import { Protobuf } from "@core/protobuf.ts";
 import { describe, expect, it } from "vitest";
 import { NOW, makeRow } from "@core/nodes/testNodes.ts";

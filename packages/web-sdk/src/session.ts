@@ -83,12 +83,12 @@ export interface SessionOptions {
 type Packet<T> = Types.PacketMetadata<T>;
 
 /**
- * Everything the web reads from one radio, built on the Kotlin SDK facade:
+ * Everything the app reads from one radio, built on the Kotlin SDK facade:
  * the decoded FromRadio and MeshPacket streams as typed events, and the
  * device, nodes, channels, chat and telemetry views over them. The SDK
  * owns the connection, handshake and node DB; this owns what the SDK does
  * not keep (messages, drafts, telemetry history, per-node errors) and the
- * web's view of the rest.
+ * app's view of the rest.
  */
 export class MeshSession {
   readonly events = {
@@ -434,7 +434,7 @@ export class MeshSession {
 
   /**
    * The SDK keeps the handshake's own-node state itself; a `my_info` or own
-   * `node_info` frame the web failed to decode must not leave the session
+   * `node_info` frame this package failed to decode must not leave the session
    * without its node.
    */
   private adoptSdkIdentity(): void {

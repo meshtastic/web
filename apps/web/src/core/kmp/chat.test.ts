@@ -4,7 +4,6 @@ import {
   BROADCAST_NUM,
   ChatClient,
   type ChatTransport,
-  conversationFor,
   type ConversationKey,
   DIRECT_SEND_HOOK_TIMEOUT_MS,
   type Message,
@@ -77,21 +76,6 @@ async function setup() {
   };
   return { open, repo, openWithHeldSummaryLoad };
 }
-
-describe("conversationFor", () => {
-  it("files DMs under the peer and broadcasts under the channel", () => {
-    expect(conversationFor(PEER, 3)).toEqual({
-      key: { kind: "direct", peer: PEER },
-      to: PEER,
-      type: "direct",
-    });
-    expect(conversationFor("broadcast", 3)).toEqual({
-      key: { kind: "channel", channel: 3 },
-      to: BROADCAST_NUM,
-      type: "broadcast",
-    });
-  });
-});
 
 describe("ChatClient with storage", () => {
   it("restores unread counts and previews after a reload", async () => {

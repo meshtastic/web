@@ -50,16 +50,25 @@ export function loadKmp(): Promise<KmpModule> {
   return loading;
 }
 
+export interface CreateClientOptions {
+  /**
+   * Reconnect attempts the SDK makes after the link drops before giving up.
+   * Defaults to 10.
+   */
+  maxReconnectAttempts?: number;
+}
+
 export async function createHttpClient(
   url: string,
   allowPrompt: boolean,
   storage?: SdkStorage,
+  options: CreateClientOptions = {},
 ): Promise<MeshtasticClient> {
   const kmp = await loadKmp();
   return kmp.createHttpClient(
     url,
     allowPrompt,
-    MAX_RECONNECT_ATTEMPTS,
+    options.maxReconnectAttempts ?? MAX_RECONNECT_ATTEMPTS,
     storage,
   );
 }
@@ -80,13 +89,14 @@ export interface BluetoothTarget {
 export async function createSerialClient(
   target: SerialTarget,
   storage?: SdkStorage,
+  options: CreateClientOptions = {},
 ): Promise<MeshtasticClient> {
   const kmp = await loadKmp();
   return kmp.createSerialClient(
     target.port,
     target.usbVendorId,
     target.usbProductId,
-    MAX_RECONNECT_ATTEMPTS,
+    options.maxReconnectAttempts ?? MAX_RECONNECT_ATTEMPTS,
     storage,
   );
 }
@@ -94,12 +104,13 @@ export async function createSerialClient(
 export async function createBluetoothClient(
   target: BluetoothTarget,
   storage?: SdkStorage,
+  options: CreateClientOptions = {},
 ): Promise<MeshtasticClient> {
   const kmp = await loadKmp();
   return kmp.createBluetoothClient(
     target.device,
     target.deviceId,
-    MAX_RECONNECT_ATTEMPTS,
+    options.maxReconnectAttempts ?? MAX_RECONNECT_ATTEMPTS,
     storage,
   );
 }

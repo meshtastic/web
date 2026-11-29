@@ -1,21 +1,23 @@
 import {
-  buildSidebarConversations,
   constantSignal,
   type ConversationKey,
   conversationKeyString,
-  createRowStabilizer,
-  EMPTY_SUMMARIES,
   type Message,
   parseConversationKey,
   type ReadonlySignal,
   type SendReactionInput,
   SendTextError,
   type SendTextInput,
-  type SidebarConversation,
   type SummaryMap,
   type ThreadMessage,
   type ToggleReactionOutcome,
 } from "@meshtastic/web-sdk";
+import {
+  buildSidebarConversations,
+  createRowStabilizer,
+  EMPTY_SUMMARIES,
+  type SidebarConversation,
+} from "@meshtastic/web-sdk/messaging";
 import { Protobuf } from "@core/protobuf.ts";
 import { Result } from "better-result";
 import { useCallback, useMemo, useState } from "react";

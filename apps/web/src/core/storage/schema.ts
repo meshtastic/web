@@ -104,7 +104,7 @@ export const messages = sqliteTable(
     relayNode: integer("relay_node"),
     /**
      * Hidden by the message filter when it arrived: never unread, never the
-     * preview (see core/messaging/messageFilter.ts).
+     * preview (see packages/web-sdk/src/messaging/messageFilter.ts).
      */
     filtered: integer("filtered", { mode: "boolean" }).notNull().default(false),
   },
@@ -135,8 +135,8 @@ export type MessageInsert = typeof messages.$inferInsert;
  * - All reactions for a page of messages load with one indexed lookup on
  *   `target_id`.
  *
- * `emoji_key` is the emoji without variation selectors (see
- * core/messaging/reactions.ts `reactionKey`); `emoji` is the spelling
+ * `emoji_key` is the emoji without variation selectors (see `reactionKey`
+ * in packages/web-sdk/src/messaging/reactions.ts); `emoji` is the spelling
  * received. `packet_id` is the reaction packet itself, which acks refer to;
  * `to_node` is where it went, so an ack from the peer counts as delivered.
  */
@@ -256,7 +256,8 @@ export type TelemetryInsert = typeof telemetry.$inferInsert;
 
 /**
  * Message filter entries, per radio: a word, or `regex:` and a pattern
- * (see core/messaging/messageFilter.ts). Stored as typed, trimmed.
+ * (see packages/web-sdk/src/messaging/messageFilter.ts). Stored as typed,
+ * trimmed.
  */
 export const filterWords = sqliteTable(
   "filter_words",

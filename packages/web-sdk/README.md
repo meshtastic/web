@@ -57,6 +57,16 @@ connectButton.addEventListener("click", async () => {
 open the other transports the same way. When you are done, call
 `session.disconnect()` and then `session.close()`.
 
+After the link drops, the SDK tries to reconnect 10 times before giving up.
+Each `create*Client` takes a `CreateClientOptions` as its last argument to
+change that:
+
+```ts
+const client = await createSerialClient({ port }, undefined, {
+  maxReconnectAttempts: 3,
+});
+```
+
 Each signal has `value`, `peek()` and `subscribe(listener)`; `subscribe`
 fires on changes only, not with the current value. Fallible calls return
 [`better-result`](https://github.com/dmmulroy/better-result) `Result`s.
@@ -100,8 +110,8 @@ const session = new MeshSession(client, {
 ```
 
 Separately, the Kotlin SDK keeps its own node database and handshake cache in
-an `SdkStorage`. Every `create*Client` takes one as its last argument; without
-it the SDK keeps that state in memory. To persist it, build one with
+an `SdkStorage`. Every `create*Client` takes one just before its options;
+without it the SDK keeps that state in memory. To persist it, build one with
 `(await loadKmp()).createBrowserStorage(baseDir, createWorker, timeoutMs)`,
 where `createWorker(dbFile)` starts a module worker whose URL carries
 `?db=<dbFile>` and which calls `serveSqliteWorker(sqlite3InitModule)` from
@@ -109,14 +119,37 @@ where `createWorker(dbFile)` starts a module worker whose URL carries
 module. How that worker is bundled depends on your build tool, which is why
 the package does not start it for you.
 
+## Building a chat UI
+
+`session.chat` holds what a chat screen shows: conversation summaries
+(`ConversationSummary`) and threads of `ThreadMessage`s. Helpers for turning
+those into a UI are in `@meshtastic/web-sdk/messaging`:
+
+- **Conversation lists:** `buildSidebarConversations` turns summaries and
+  channels into sidebar rows; `filterConversations` with `sidebarAccessors`
+  sorts, searches and filters them; `createRowStabilizer` keeps unchanged
+  rows identical between renders.
+- **Message display:** `excerpt` for previews, `reactionKey` to group
+  reactions by emoji, `relayNodeLabel` and `shownRelayNode` to name the node
+  that relayed a message.
+- **The composer:** `composerText`, `applyComposerEdit`, `insertMention` and
+  `deleteMention` edit text that holds @mentions, showing names while
+  keeping the node numbers the radio sends; `composerMentionQuery` finds the
+  mention being typed and `matchMentionCandidates` suggests nodes for it.
+
+Parsing mentions out of message text (`parseMentions`, `mentionsToText`,
+`textMentionsNode`) needs no UI, so those are in the root entry.
+
 ## Testing
 
-`@meshtastic/web-sdk/testing` exports test doubles: `FakeKmpClient`, a
-scripted stand-in for the Kotlin client that you can hand to `MeshSession`,
-`interceptAdmin` to answer its admin requests, and fake Web Serial and Web
-Bluetooth devices (`installSerial`, `installBluetooth`, `FakeRadio`). The
-browser-device fakes use [Vitest](https://vitest.dev)'s `vi.fn`, so that
-entry expects Vitest to be installed.
+`@meshtastic/web-sdk/testing` exports test doubles that work with any test
+runner: `FakeKmpClient`, a scripted stand-in for the Kotlin client that you
+can hand to `MeshSession`, and `interceptAdmin` to answer its admin requests.
+
+`@meshtastic/web-sdk/testing/browser-devices` exports fake Web Serial and Web
+Bluetooth devices (`installSerial`, `installBluetooth`, `FakeRadio`) that the
+real transports can connect to. They use [Vitest](https://vitest.dev)'s
+`vi.fn`, so that entry, and only that entry, needs Vitest installed.
 
 ## License
 

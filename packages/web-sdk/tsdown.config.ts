@@ -2,7 +2,9 @@ import { defineConfig } from "tsdown";
 
 const ENTRIES = {
   index: "src/index.ts",
+  "messaging/index": "src/messaging/index.ts",
   "testing/index": "src/testing/index.ts",
+  "testing/fakeBrowserDevices": "src/testing/fakeBrowserDevices.ts",
 };
 
 /**

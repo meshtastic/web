@@ -1,10 +1,6 @@
 import { useNodeRows } from "@components/Nodes/useNodeRows.ts";
-import {
-  mentionLabel,
-  type MentionName,
-  nodeIdSuffix,
-  relayNodeLabel,
-} from "@meshtastic/web-sdk";
+import { type MentionName, nodeIdSuffix } from "@meshtastic/web-sdk";
+import { mentionLabel, relayNodeLabel } from "@meshtastic/web-sdk/messaging";
 import type { NodeRow } from "@core/nodes/nodeRow.ts";
 import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";

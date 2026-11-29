@@ -1,7 +1,8 @@
 /**
  * Test doubles for code built on @meshtastic/web-sdk: a scripted Kotlin
- * client, an admin-request interceptor for it, and fake Web Serial and Web
- * Bluetooth devices. The browser-device fakes use vitest's `vi.fn`.
+ * client and an admin-request interceptor for it. They need no test runner;
+ * the fake Web Serial and Web Bluetooth devices, which use vitest's `vi.fn`,
+ * are in `@meshtastic/web-sdk/testing/browser-devices`.
  */
 
 export {
@@ -16,15 +17,3 @@ export {
   type HeldSend,
   interceptAdmin,
 } from "./adminInterceptor.ts";
-export {
-  FakeBluetooth,
-  FakeBluetoothDevice,
-  FakeRadio,
-  FakeSerial,
-  FakeSerialPort,
-  FrameSplitter,
-  framed,
-  installBluetooth,
-  installSerial,
-  uninstallBrowserDevices,
-} from "./fakeBrowserDevices.ts";

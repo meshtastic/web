@@ -3,7 +3,7 @@ import {
   filterConversations,
   sidebarAccessors,
   type SidebarConversation,
-} from "@meshtastic/web-sdk";
+} from "@meshtastic/web-sdk/messaging";
 
 /**
  * The sidebar's filter chips. The narrow layout lists channels and DMs in

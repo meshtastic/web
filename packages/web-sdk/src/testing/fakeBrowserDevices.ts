@@ -349,7 +349,7 @@ const noProperties: BluetoothCharacteristicProperties = {
   writeWithoutResponse: false,
 };
 
-class FakeCharacteristic
+export class FakeCharacteristic
   extends EventTarget
   implements BluetoothRemoteGATTCharacteristic
 {
@@ -409,7 +409,10 @@ class FakeCharacteristic
   }
 }
 
-class FakeService extends EventTarget implements BluetoothRemoteGATTService {
+export class FakeService
+  extends EventTarget
+  implements BluetoothRemoteGATTService
+{
   oncharacteristicvaluechanged = () => {};
   onserviceadded = () => {};
   onservicechanged = () => {};
@@ -445,7 +448,7 @@ class FakeService extends EventTarget implements BluetoothRemoteGATTService {
   }
 }
 
-class FakeGattServer implements BluetoothRemoteGATTServer {
+export class FakeGattServer implements BluetoothRemoteGATTServer {
   connected = false;
 
   constructor(

@@ -18,7 +18,9 @@
   "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
-    "./testing": "./src/testing/index.ts"
+    "./messaging": "./src/messaging/index.ts",
+    "./testing": "./src/testing/index.ts",
+    "./testing/browser-devices": "./src/testing/fakeBrowserDevices.ts"
   },
   "publishConfig": {
     "main": "./dist/index.js",
@@ -28,9 +30,17 @@
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
       },
+      "./messaging": {
+        "types": "./dist/messaging/index.d.ts",
+        "default": "./dist/messaging/index.js"
+      },
       "./testing": {
         "types": "./dist/testing/index.d.ts",
         "default": "./dist/testing/index.js"
+      },
+      "./testing/browser-devices": {
+        "types": "./dist/testing/fakeBrowserDevices.d.ts",
+        "default": "./dist/testing/fakeBrowserDevices.js"
       }
     }
   },

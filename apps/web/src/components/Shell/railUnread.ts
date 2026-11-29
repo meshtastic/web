@@ -5,7 +5,8 @@ import {
   useUnreadByKey,
   useUnreadMentionsByKey,
 } from "@core/kmp/hooks";
-import { conversationKeyString, mentionAttention } from "@meshtastic/web-sdk";
+import { conversationKeyString } from "@meshtastic/web-sdk";
+import { mentionAttention } from "@meshtastic/web-sdk/messaging";
 import { useMemo } from "react";
 
 /**

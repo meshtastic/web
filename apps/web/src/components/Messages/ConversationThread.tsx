@@ -3,15 +3,14 @@ import { useToast } from "@core/hooks/useToast.ts";
 import { useDraft, useMessagingActions, useThread } from "@core/kmp/hooks";
 import {
   type ConversationKey,
-  excerpt,
   type MentionName,
   mentionsToText,
   type Message,
   NO_MENTION_NAMES,
-  shownRelayNode,
   type ThreadMessage,
   type Types,
 } from "@meshtastic/web-sdk";
+import { excerpt, shownRelayNode } from "@meshtastic/web-sdk/messaging";
 import { buildTimeline, messageKey } from "@core/messaging/messageListView.ts";
 import type { TracerouteView } from "@core/messaging/tracerouteView.ts";
 import type { LoRaSignalSettings } from "@core/utils/signalQuality.ts";

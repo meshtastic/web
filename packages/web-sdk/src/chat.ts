@@ -432,7 +432,11 @@ export interface ChatClientOptions {
   onDirectSend?: (peer: number) => Promise<void>;
 }
 
-/** How long a direct message waits for `onDirectSend` before going out. */
+/**
+ * How long a direct message waits for `onDirectSend` before going out. A
+ * fixed timeout callers can rely on: the send goes out after this even if
+ * the hook hangs.
+ */
 export const DIRECT_SEND_HOOK_TIMEOUT_MS = 3000;
 
 /** The conversation a send to `destination` on `channel` belongs to. */
@@ -460,7 +464,7 @@ type Settled =
  * Chat over the Kotlin SDK: message and reaction buckets keyed by channel
  * or peer, drafts keyed the same way, conversation summaries with unread
  * counts, and sending text and reactions. The SDK has no message store, so
- * history lives in the web's repositories, keyed by node number.
+ * history lives in the caller's repositories, keyed by node number.
  */
 export class ChatClient {
   private readonly store = new ChatStore();
