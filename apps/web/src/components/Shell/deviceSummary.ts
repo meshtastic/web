@@ -65,7 +65,53 @@ export interface DeviceSummary {
   readonly airUtilTx?: string;
   /** The radio is managed and drops this app's admin messages. */
   readonly managed?: boolean;
+  /**
+   * Another node whose settings are open through this radio. The rail,
+   * device card and header show it in the radio's place; the device menu
+   * still describes the radio itself.
+   */
+  readonly managingRemotely?: RemotelyManagedNode;
 }
+
+/** A node managed through the connected radio, as the shell names it. */
+export interface RemotelyManagedNode {
+  readonly nodeNum: number;
+  readonly name: string;
+  readonly initials: string;
+}
+
+/** Names a remotely managed node like the rest of the shell does. */
+export const remotelyManagedNode = (
+  nodeNum: number,
+  names: NodeNames | undefined,
+  fallbackName: (idSuffix: string) => string,
+): RemotelyManagedNode => ({
+  nodeNum,
+  name: nodeDisplayName(names ?? {}, nodeNum, fallbackName),
+  initials: initialsFor(names ?? {}, nodeNum),
+});
+
+/** What the rail, device card and header show for the device. */
+export interface ShownDevice {
+  readonly name: string;
+  readonly initials: string;
+  /** Set while managing another node: the radio it goes through. */
+  readonly via?: string;
+}
+
+/** The remotely managed node in the radio's place, else the radio. */
+export const shownDevice = ({
+  name,
+  initials,
+  managingRemotely,
+}: DeviceSummary): ShownDevice =>
+  managingRemotely
+    ? {
+        name: managingRemotely.name,
+        initials: managingRemotely.initials,
+        via: name,
+      }
+    : { name, initials };
 
 export interface DeviceMetricsInput {
   readonly batteryLevel?: number | null;
@@ -352,3 +398,20 @@ export const deviceListEntries = (
       },
     ];
   });
+
+export interface RemoteAdminEntry extends RemotelyManagedNode {
+  /** Its settings are open now. */
+  readonly managing: boolean;
+}
+
+/** The device menu's "Remotely managed" list: nodes this radio can manage. */
+export const remoteAdminEntries = (
+  nodeNums: readonly number[],
+  namesFor: (nodeNum: number) => NodeNames | undefined,
+  fallbackName: (idSuffix: string) => string,
+  managingNodeNum: number | undefined,
+): readonly RemoteAdminEntry[] =>
+  nodeNums.map((nodeNum) => ({
+    ...remotelyManagedNode(nodeNum, namesFor(nodeNum), fallbackName),
+    managing: nodeNum === managingNodeNum,
+  }));

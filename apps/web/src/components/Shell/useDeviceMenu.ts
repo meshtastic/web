@@ -1,6 +1,7 @@
 import { useNodesAsProto } from "@core/hooks/useNodesAsProto.ts";
 import { useActiveClient } from "@core/kmp/hooks";
-import { useAppStore, useDevice, useDeviceStore } from "@core/stores";
+import { rememberedAdminAccess } from "@core/nodes/adminAccess.ts";
+import { useAppStore, useDeviceStore, useLocalDevice } from "@core/stores";
 import { useConnections } from "@pages/Connections/useConnections.ts";
 import { useNavigate } from "@tanstack/react-router";
 import { useCallback, useMemo } from "react";
@@ -10,14 +11,22 @@ import {
   type DeviceMenuActionId,
   type DeviceSummary,
   deviceListEntries,
+  type RemoteAdminEntry,
+  remoteAdminEntries,
 } from "./deviceSummary.ts";
 import { useDeviceSummary } from "./useDeviceSummary.ts";
 
 export interface DeviceMenuController {
   summary: DeviceSummary;
+  /** Radios to connect to directly. */
   devices: readonly DeviceListEntry[];
+  /** Nodes the connected radio can manage over the mesh. */
+  remoteNodes: readonly RemoteAdminEntry[];
   runAction: (action: DeviceMenuActionId) => void;
+  /** Connects to a radio directly, ending the current connection. */
   selectDevice: (deviceId: number) => void;
+  /** Opens a node's settings over the mesh, keeping the connection. */
+  manageRemotely: (nodeNum: number) => void;
   connectAnother: () => void;
 }
 
@@ -27,37 +36,96 @@ export function useDeviceMenu(): DeviceMenuController {
   const summary = useDeviceSummary();
   const navigate = useNavigate();
   const client = useActiveClient();
-  const { disconnect } = useConnections();
+  const { connect, disconnect } = useConnections();
   const activeConnectionId = useDeviceStore((s) => s.activeConnectionId);
   const savedConnections = useDeviceStore((s) => s.savedConnections);
   const storedDevices = useDeviceStore((s) => s.devices);
-  const { setDialogOpen } = useDevice();
+  const local = useLocalDevice();
+  const { setDialogOpen } = local;
   const openConnections = useAppStore((s) => s.openConnections);
   const selectedDeviceId = useAppStore((s) => s.selectedDeviceId);
-  const setSelectedDevice = useAppStore((s) => s.setSelectedDevice);
   const nodes = useNodesAsProto();
+
+  const knownRadios = useMemo(
+    () =>
+      Array.from(storedDevices.values(), (device) => {
+        const myNodeNum = device.myNodeNum ?? device.hardware.myNodeNum;
+        const connection =
+          savedConnections.find((c) => c.id === device.connectionId) ??
+          savedConnections.find(
+            (c) => myNodeNum !== 0 && c.nodeNum === myNodeNum,
+          );
+        return {
+          id: device.id,
+          myNodeNum,
+          connectionId: connection?.id,
+          connectionName: connection?.name,
+        };
+      }),
+    [storedDevices, savedConnections],
+  );
+  const namesFor = useCallback(
+    (nodeNum: number) => nodes.find((node) => node.num === nodeNum)?.user,
+    [nodes],
+  );
+  const fallbackName = useCallback(
+    (last4: string) => t("fallbackName", { last4 }),
+    [t],
+  );
 
   const devices = useMemo(
     () =>
-      deviceListEntries(
-        Array.from(storedDevices.values(), (device) => {
-          const myNodeNum = device.myNodeNum ?? device.hardware.myNodeNum;
-          const connection =
-            savedConnections.find((c) => c.id === device.connectionId) ??
-            savedConnections.find(
-              (c) => myNodeNum !== 0 && c.nodeNum === myNodeNum,
-            );
-          return {
-            id: device.id,
-            myNodeNum,
-            connectionName: connection?.name,
-          };
-        }),
-        selectedDeviceId,
-        (nodeNum) => nodes.find((node) => node.num === nodeNum)?.user,
-        (last4) => t("fallbackName", { last4 }),
+      deviceListEntries(knownRadios, selectedDeviceId, namesFor, fallbackName),
+    [knownRadios, selectedDeviceId, namesFor, fallbackName],
+  );
+
+  const managingNodeNum = summary.managingRemotely?.nodeNum;
+  const remoteNodes = useMemo(
+    () =>
+      remoteAdminEntries(
+        rememberedAdminAccess(local, local.config.security?.publicKey),
+        namesFor,
+        fallbackName,
+        managingNodeNum,
       ),
-    [storedDevices, savedConnections, selectedDeviceId, nodes, t],
+    [local, namesFor, fallbackName, managingNodeNum],
+  );
+
+  // Runs straight from the click, so a Bluetooth or USB picker can open.
+  const selectDevice = useCallback(
+    (deviceId: number) => {
+      if (deviceId === selectedDeviceId) {
+        // Already connected: just leave another node's settings, if open.
+        if (managingNodeNum !== undefined) {
+          void navigate({ to: "/settings", search: { node: undefined } });
+        }
+        return;
+      }
+      const connectionId = knownRadios.find(
+        (radio) => radio.id === deviceId,
+      )?.connectionId;
+      if (connectionId === undefined) {
+        openConnections("add");
+        return;
+      }
+      // Ends the current connection and selects this radio once it's up.
+      void connect(connectionId, { allowPrompt: true });
+    },
+    [
+      selectedDeviceId,
+      managingNodeNum,
+      knownRadios,
+      navigate,
+      openConnections,
+      connect,
+    ],
+  );
+
+  const manageRemotely = useCallback(
+    (nodeNum: number) => {
+      void navigate({ to: "/settings", search: { node: nodeNum } });
+    },
+    [navigate],
   );
 
   const runAction = useCallback(
@@ -99,8 +167,10 @@ export function useDeviceMenu(): DeviceMenuController {
   return {
     summary,
     devices,
+    remoteNodes,
     runAction,
-    selectDevice: setSelectedDevice,
+    selectDevice,
+    manageRemotely,
     connectAnother: () => openConnections("add"),
   };
 }

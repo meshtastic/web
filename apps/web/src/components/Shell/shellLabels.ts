@@ -1,7 +1,10 @@
 import type { ConnectionType } from "@core/stores/deviceStore/types.ts";
-import type {
-  DeviceConnectionState,
-  DeviceMenuActionId,
+import type { TFunction } from "i18next";
+import {
+  type DeviceConnectionState,
+  type DeviceMenuActionId,
+  type DeviceSummary,
+  shownDevice,
 } from "./deviceSummary.ts";
 import type { NavDestination } from "./navItems.ts";
 
@@ -43,3 +46,17 @@ export const stateLabelKeys = {
   error: "shell.statusError",
   offline: "shell.notConnected",
 } as const satisfies Record<DeviceConnectionState, string>;
+
+/** Accessible name of the button that opens the device menu. */
+export const deviceButtonLabel = (
+  summary: DeviceSummary,
+  t: TFunction<"ui">,
+): string => {
+  const shown = shownDevice(summary);
+  return shown.via
+    ? t("shell.managingVia", { name: shown.name, radio: shown.via })
+    : t("shell.deviceWithStatus", {
+        name: shown.name,
+        status: t(stateLabelKeys[summary.state]),
+      });
+};

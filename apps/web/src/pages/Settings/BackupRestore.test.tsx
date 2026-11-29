@@ -4,11 +4,15 @@ import { BackupRestore } from "./BackupRestore.tsx";
 
 const env = vi.hoisted(() => ({ managed: false }));
 
-vi.mock("@core/stores", () => ({
-  useDevice: () => ({
+vi.mock("@core/stores", () => {
+  const device = () => ({
     config: { security: { isManaged: env.managed } },
-  }),
-}));
+  });
+  return {
+    useDevice: device,
+    useLocalDevice: device,
+  };
+});
 vi.mock("@core/kmp/hooks", () => ({
   useActiveClient: () => undefined,
   useConfigEditor: () => undefined,

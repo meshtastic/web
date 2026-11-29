@@ -13,7 +13,7 @@ import {
   type RemoteSettingsScope,
 } from "@core/settings/remoteContext.ts";
 import { RemoteSettings } from "@core/settings/remoteSettings.ts";
-import { type Device, useDevice } from "@core/stores";
+import { type Device, useLocalDevice } from "@core/stores";
 import { useRouterState } from "@tanstack/react-router";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -69,9 +69,9 @@ export function resolveRemoteTarget(input: {
 const NO_NODE_NUM = constantSignal<number | undefined>(undefined);
 
 /** What `?node=<node>` resolves to now; see `resolveRemoteTarget`. */
-export function useRemoteTarget(node: number): RemoteTarget {
+export function useRemoteTarget(node: number | undefined): RemoteTarget {
   const client = useActiveClient();
-  const device = useDevice();
+  const device = useLocalDevice();
   const myNodeNum = useSignal(client?.device.myNodeNum ?? NO_NODE_NUM);
   return resolveRemoteTarget({
     node,
@@ -80,6 +80,19 @@ export function useRemoteTarget(node: number): RemoteTarget {
     localPublicKey: device.config.security?.publicKey,
     device,
   });
+}
+
+/**
+ * The node whose settings are open remotely right now, for chrome outside
+ * the settings page (the rail) as well as inside it.
+ */
+export function useRemotelyManagedNodeNum(): number | undefined {
+  const onSettings = useRouterState({
+    select: (state) => state.location.pathname.startsWith("/settings"),
+  });
+  const node = useRemoteNodeParam();
+  const target = useRemoteTarget(onSettings ? node : undefined);
+  return target.kind === "remote" ? target.nodeNum : undefined;
 }
 
 /** The node's name as this radio knows it, or the usual fallback. */
@@ -148,7 +161,7 @@ export function RemoteSettingsProvider({
   children: ReactNode;
 }) {
   const client = useActiveClient();
-  const local = useDevice();
+  const local = useLocalDevice();
   const name = useNodeName(nodeNum);
   const [remote, setRemote] = useState<RemoteSettings>();
 

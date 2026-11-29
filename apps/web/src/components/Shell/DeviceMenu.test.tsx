@@ -16,6 +16,7 @@ const state = vi.hoisted(() => {
     summary,
     runAction: vi.fn(),
     selectDevice: vi.fn(),
+    manageRemotely: vi.fn(),
     connectAnother: vi.fn(),
   };
 });
@@ -45,8 +46,12 @@ vi.mock("./useDeviceMenu.ts", () => ({
       { id: 1, name: "EAO1", initials: "EAO1", active: true },
       { id: 2, name: "Base", initials: "BS", active: false },
     ],
+    remoteNodes: [
+      { nodeNum: 0x2222, name: "Garage", initials: "GR", managing: false },
+    ],
     runAction: state.runAction,
     selectDevice: state.selectDevice,
+    manageRemotely: state.manageRemotely,
     connectAnother: state.connectAnother,
   }),
 }));
@@ -167,6 +172,24 @@ describe("DeviceMenu", () => {
       within(panel).getByRole("button", { name: "Switch to Base" }),
     );
     expect(state.selectDevice).toHaveBeenCalledWith(2);
+  });
+
+  it("lists nodes it can manage remotely apart from direct connections", async () => {
+    const { user, panel } = await openMenu();
+    const remote = within(panel).getByRole("heading", {
+      name: "Remotely managed",
+    });
+    const direct = within(panel).getByRole("heading", {
+      name: "Directly connected devices",
+    });
+    expect(
+      remote.compareDocumentPosition(direct) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+
+    await user.click(
+      within(panel).getByRole("button", { name: "Manage Garage remotely" }),
+    );
+    expect(state.manageRemotely).toHaveBeenCalledWith(0x2222);
   });
 
   it("starts a new connection", async () => {

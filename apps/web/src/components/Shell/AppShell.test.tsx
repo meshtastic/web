@@ -70,6 +70,8 @@ vi.mock("./useDeviceMenu.ts", () => ({
     devices: [],
     runAction: vi.fn(),
     selectDevice: vi.fn(),
+    remoteNodes: [],
+    manageRemotely: vi.fn(),
     connectAnother: vi.fn(),
   }),
 }));

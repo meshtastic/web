@@ -1,3 +1,4 @@
+import { base64Encode } from "@bufbuild/protobuf/wire";
 import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { DeviceSummary } from "./deviceSummary.ts";
@@ -37,9 +38,14 @@ const env = vi.hoisted(() => {
     setDialogOpen: vi.fn(),
     openConnections: vi.fn(),
     setSelectedDevice: vi.fn(),
+    connect: vi.fn(() => Promise.resolve(true)),
     activeConnectionId: 7,
+    /** Nodes the connected radio has admin access to. */
+    adminAccessNodes: [] as number[],
   };
 });
+
+const LOCAL_KEY = new Uint8Array(32).fill(7);
 
 const deviceStore = (): FakeDeviceStore => ({
   activeConnectionId: env.activeConnectionId,
@@ -78,7 +84,10 @@ vi.mock("@core/kmp/hooks", () => ({
 }));
 
 vi.mock("@pages/Connections/useConnections.ts", () => ({
-  useConnections: () => ({ disconnect: env.connectionsDisconnect }),
+  useConnections: () => ({
+    connect: env.connect,
+    disconnect: env.connectionsDisconnect,
+  }),
 }));
 
 vi.mock("@core/hooks/useNodesAsProto.ts", () => ({
@@ -88,7 +97,12 @@ vi.mock("@core/hooks/useNodesAsProto.ts", () => ({
 }));
 
 vi.mock("@core/stores", () => ({
-  useDevice: () => ({ setDialogOpen: env.setDialogOpen }),
+  useLocalDevice: () => ({
+    setDialogOpen: env.setDialogOpen,
+    config: { security: { publicKey: LOCAL_KEY } },
+    adminAccessNodes: env.adminAccessNodes,
+    adminAccessKey: base64Encode(LOCAL_KEY),
+  }),
   useDeviceStore: <T,>(select: (state: FakeDeviceStore) => T): T =>
     select(deviceStore()),
   useAppStore: <T,>(select: (state: FakeAppStore) => T): T =>
@@ -104,7 +118,15 @@ vi.mock("./useDeviceSummary.ts", () => ({
 }));
 
 beforeEach(() => {
+  vi.clearAllMocks();
   env.activeConnectionId = 7;
+  env.adminAccessNodes = [];
+  env.summary = {
+    name: "EAO1",
+    initials: "EAO1",
+    state: "connected",
+    connected: true,
+  };
 });
 
 describe("useDeviceMenu", () => {
@@ -133,10 +155,58 @@ describe("useDeviceMenu", () => {
     expect(env.setDialogOpen).toHaveBeenCalledWith("reboot", true);
   });
 
-  it("switches devices and starts a new connection", () => {
+  it("lists the nodes the radio can manage and opens their settings", () => {
+    env.adminAccessNodes = [0x2222];
+    env.summary = {
+      ...env.summary,
+      managingRemotely: { nodeNum: 0x2222, name: "Garage", initials: "GR" },
+    };
+    const { result } = renderHook(() => useDeviceMenu());
+    expect(result.current.remoteNodes).toEqual([
+      {
+        nodeNum: 0x2222,
+        name: "Meshtastic 2222",
+        initials: "2222",
+        managing: true,
+      },
+    ]);
+    act(() => result.current.manageRemotely(0x2222));
+    expect(env.navigate).toHaveBeenCalledWith({
+      to: "/settings",
+      search: { node: 0x2222 },
+    });
+  });
+
+  it("connects directly to another radio, even one it can manage", () => {
+    env.adminAccessNodes = [0x2222];
     const { result } = renderHook(() => useDeviceMenu());
     act(() => result.current.selectDevice(2));
-    expect(env.setSelectedDevice).toHaveBeenCalledWith(2);
+    // Straight from the click, so the picker can open; `connect` selects it.
+    expect(env.connect).toHaveBeenCalledWith(8, { allowPrompt: true });
+    expect(env.setSelectedDevice).not.toHaveBeenCalled();
+    expect(env.navigate).not.toHaveBeenCalled();
+  });
+
+  it("leaves remote settings when the connected radio is chosen", () => {
+    const { result } = renderHook(() => useDeviceMenu());
+    act(() => result.current.selectDevice(1));
+    expect(env.navigate).not.toHaveBeenCalled();
+
+    env.summary = {
+      ...env.summary,
+      managingRemotely: { nodeNum: 0x2222, name: "Garage", initials: "GR" },
+    };
+    const { result: managing } = renderHook(() => useDeviceMenu());
+    act(() => managing.current.selectDevice(1));
+    expect(env.navigate).toHaveBeenCalledWith({
+      to: "/settings",
+      search: { node: undefined },
+    });
+    expect(env.connect).not.toHaveBeenCalled();
+  });
+
+  it("starts a new connection", () => {
+    const { result } = renderHook(() => useDeviceMenu());
     act(() => result.current.connectAnother());
     expect(env.openConnections).toHaveBeenCalledWith("add");
   });

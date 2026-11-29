@@ -16,6 +16,7 @@ import {
   type DeviceMenuActionId,
   type DeviceSummary,
   deviceMenuActions,
+  type RemoteAdminEntry,
   isInProgress,
   presenceForState,
 } from "./deviceSummary.ts";
@@ -40,12 +41,50 @@ const StatTile = ({ label, value, detail }: StatTileProps) => (
   </div>
 );
 
+interface DeviceRowProps {
+  name: string;
+  avatar: ReactNode;
+  /** What the shell shows now; `marker` says so. */
+  current: boolean;
+  marker: string;
+  /** Accessible name when not current: what choosing it does. */
+  label: string;
+  onClick: () => void;
+}
+
+const DeviceRow = ({
+  name,
+  avatar,
+  current,
+  marker,
+  label,
+  onClick,
+}: DeviceRowProps) => (
+  <button
+    type="button"
+    aria-current={current || undefined}
+    aria-label={current ? undefined : label}
+    onClick={onClick}
+    className={cn(
+      "flex w-full cursor-pointer items-center gap-2.5 rounded-control p-2 text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
+      current ? "bg-selected" : "hover:bg-raised",
+    )}
+  >
+    {avatar}
+    <span className="min-w-0 flex-1 truncate font-medium">{name}</span>
+    {current ? <span className="text-meta text-accent">{marker}</span> : null}
+  </button>
+);
+
 export interface DeviceMenuPanelProps {
   summary: DeviceSummary;
   devices: readonly DeviceListEntry[];
+  /** Nodes the connected radio can manage over the mesh. */
+  remoteNodes: readonly RemoteAdminEntry[];
   titleId: string;
   onAction: (action: DeviceMenuActionId) => void;
   onSelectDevice: (deviceId: number) => void;
+  onManageRemotely: (nodeNum: number) => void;
   onConnectAnother: () => void;
 }
 
@@ -53,9 +92,11 @@ export interface DeviceMenuPanelProps {
 export const DeviceMenuPanel = ({
   summary,
   devices,
+  remoteNodes,
   titleId,
   onAction,
   onSelectDevice,
+  onManageRemotely,
   onConnectAnother,
 }: DeviceMenuPanelProps) => {
   const { t } = useTranslation("ui");
@@ -189,40 +230,53 @@ export const DeviceMenuPanel = ({
         ))}
       </div>
 
+      {remoteNodes.length > 0 ? (
+        <div className="flex flex-col gap-2 border-t border-subtle px-4 pt-3 pb-3">
+          <SectionHeader as="h3" title={t("shell.remotelyManaged")} />
+          <ul className="m-0 flex list-none flex-col gap-1 p-0">
+            {remoteNodes.map((node) => (
+              <li key={node.nodeNum}>
+                <DeviceRow
+                  name={node.name}
+                  avatar={
+                    <NodeAvatar
+                      initials={node.initials}
+                      tone={{ kind: "node", nodeNum: node.nodeNum }}
+                      size="xs"
+                      adminAccess
+                    />
+                  }
+                  current={node.managing}
+                  marker={t("shell.managingDevice")}
+                  label={t("shell.manageRemotely", { name: node.name })}
+                  onClick={() => onManageRemotely(node.nodeNum)}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
       <div className="flex flex-col gap-2 border-t border-subtle px-4 pt-3 pb-4">
-        <SectionHeader as="h3" title={t("shell.devices")} />
+        <SectionHeader as="h3" title={t("shell.directlyConnected")} />
         {devices.length > 0 ? (
           <ul className="m-0 flex list-none flex-col gap-1 p-0">
             {devices.map((device) => (
               <li key={device.id}>
-                <button
-                  type="button"
-                  aria-current={device.active || undefined}
-                  aria-label={
-                    device.active
-                      ? undefined
-                      : t("shell.switchToDevice", { name: device.name })
+                <DeviceRow
+                  name={device.name}
+                  avatar={
+                    <NodeAvatar
+                      initials={device.initials}
+                      tone={{ kind: "device" }}
+                      size="xs"
+                    />
                   }
+                  current={device.active}
+                  marker={t("shell.activeDevice")}
+                  label={t("shell.switchToDevice", { name: device.name })}
                   onClick={() => onSelectDevice(device.id)}
-                  className={cn(
-                    "flex w-full cursor-pointer items-center gap-2.5 rounded-control p-2 text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
-                    device.active ? "bg-selected" : "hover:bg-raised",
-                  )}
-                >
-                  <NodeAvatar
-                    initials={device.initials}
-                    tone={{ kind: "device" }}
-                    size="xs"
-                  />
-                  <span className="min-w-0 flex-1 truncate font-medium">
-                    {device.name}
-                  </span>
-                  {device.active ? (
-                    <span className="text-meta text-accent">
-                      {t("shell.activeDevice")}
-                    </span>
-                  ) : null}
-                </button>
+                />
               </li>
             ))}
           </ul>
@@ -262,6 +316,7 @@ const DeviceMenuBody = ({ titleId, close }: DeviceMenuBodyProps) => {
     <DeviceMenuPanel
       summary={menu.summary}
       devices={menu.devices}
+      remoteNodes={menu.remoteNodes}
       titleId={titleId}
       onAction={(action) => {
         close();
@@ -270,6 +325,10 @@ const DeviceMenuBody = ({ titleId, close }: DeviceMenuBodyProps) => {
       onSelectDevice={(deviceId) => {
         close();
         menu.selectDevice(deviceId);
+      }}
+      onManageRemotely={(nodeNum) => {
+        close();
+        menu.manageRemotely(nodeNum);
       }}
       onConnectAnother={() => {
         close();

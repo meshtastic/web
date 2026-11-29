@@ -12,9 +12,13 @@ import { CommandIcon, CookieIcon } from "lucide-react";
 import type { ReactElement } from "react";
 import { useTranslation } from "react-i18next";
 import { DeviceMenu } from "./DeviceMenu.tsx";
-import { type DeviceSummary, presenceForState } from "./deviceSummary.ts";
+import {
+  type DeviceSummary,
+  presenceForState,
+  shownDevice,
+} from "./deviceSummary.ts";
 import { navIcons } from "./navIcons.ts";
-import { navLabelKeys, stateLabelKeys } from "./shellLabels.ts";
+import { deviceButtonLabel, navLabelKeys } from "./shellLabels.ts";
 import {
   activeDestination,
   type NavDestination,
@@ -99,10 +103,8 @@ export const AppRail = ({
     );
   };
 
-  const deviceLabel = t("shell.deviceWithStatus", {
-    name: device.name,
-    status: t(stateLabelKeys[device.state]),
-  });
+  const shown = shownDevice(device);
+  const deviceLabel = deviceButtonLabel(device, t);
 
   return (
     <TooltipProvider delayDuration={300}>
@@ -120,17 +122,18 @@ export const AppRail = ({
                 className="w-auto"
                 icon={
                   <NodeAvatar
-                    initials={device.initials}
+                    initials={shown.initials}
                     tone={{ kind: "device" }}
                     size="md"
                     presence={presenceForState[device.state]}
                     cutout="rail"
+                    adminAccess={shown.via !== undefined}
                   />
                 }
               />
             </TooltipTrigger>
           </DeviceMenu>
-          <TooltipContent side="right">{device.name}</TooltipContent>
+          <TooltipContent side="right">{shown.name}</TooltipContent>
         </Tooltip>
         <div aria-hidden="true" className="my-1.5 h-px w-8 bg-raised" />
         {railPrimaryDestinations.map(navLink)}

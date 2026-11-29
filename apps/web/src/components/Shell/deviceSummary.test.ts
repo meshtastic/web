@@ -7,6 +7,9 @@ import {
   deviceConnectionState,
   deviceListEntries,
   deviceMenuActions,
+  remoteAdminEntries,
+  remotelyManagedNode,
+  shownDevice,
   formatPercent,
   deviceVoltage,
   isConnectedStatus,
@@ -335,5 +338,68 @@ describe("deviceListEntries", () => {
       { id: 21, name: "Kitchen", initials: "Kitc", active: false },
       { id: 22, name: "Base", initials: "B", active: false },
     ]);
+  });
+});
+
+describe("remoteAdminEntries", () => {
+  it("names each manageable node and marks the one open now", () => {
+    expect(
+      remoteAdminEntries(
+        [0xabcd, 0x1234],
+        (num) => (num === 0xabcd ? { longName: "Garage" } : undefined),
+        fallbackName,
+        0x1234,
+      ),
+    ).toEqual([
+      { nodeNum: 0xabcd, name: "Garage", initials: "G", managing: false },
+      {
+        nodeNum: 0x1234,
+        name: "Meshtastic 1234",
+        initials: "1234",
+        managing: true,
+      },
+    ]);
+  });
+});
+
+describe("shownDevice", () => {
+  const radio = {
+    name: "Base",
+    initials: "BS",
+    state: "connected",
+    connected: true,
+  } as const;
+
+  it("shows the radio itself", () => {
+    expect(shownDevice(radio)).toEqual({ name: "Base", initials: "BS" });
+  });
+
+  it("shows a remotely managed node in the radio's place", () => {
+    expect(
+      shownDevice({
+        ...radio,
+        managingRemotely: { nodeNum: 0x2222, name: "Garage", initials: "GR" },
+      }),
+    ).toEqual({ name: "Garage", initials: "GR", via: "Base" });
+  });
+});
+
+describe("remotelyManagedNode", () => {
+  it("names the node by its owner", () => {
+    expect(
+      remotelyManagedNode(
+        0xeaee,
+        { longName: "eao1", shortName: "EAO1" },
+        fallbackName,
+      ),
+    ).toEqual({ nodeNum: 0xeaee, name: "eao1", initials: "EAO1" });
+  });
+
+  it("falls back to the node id before its user info arrives", () => {
+    expect(remotelyManagedNode(0xeaee, undefined, fallbackName)).toEqual({
+      nodeNum: 0xeaee,
+      name: "Meshtastic EAEE",
+      initials: "EAEE",
+    });
   });
 });

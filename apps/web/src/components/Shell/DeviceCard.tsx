@@ -8,6 +8,7 @@ import {
   deviceCardFacts,
   isInProgress,
   presenceForState,
+  shownDevice,
 } from "./deviceSummary.ts";
 import { stateLabelKeys, transportLabelKeys } from "./shellLabels.ts";
 import { useDeviceSummary } from "./useDeviceSummary.ts";
@@ -29,24 +30,29 @@ export const DeviceCard = () => {
         return t("shell.firmwareShort", { version: fact.version });
     }
   };
-  const facts = deviceCardFacts(summary).map(factText).join(" · ");
+  const shown = shownDevice(summary);
+  // While managing another node, the subtitle names the radio it goes through.
+  const facts = shown.via
+    ? t("shell.viaRadio", { radio: shown.via })
+    : deviceCardFacts(summary).map(factText).join(" · ");
 
   return (
     <div className="m-2 flex items-center gap-2.5 rounded-card border border-subtle bg-app p-2.5">
       <NodeAvatar
-        initials={summary.initials}
+        initials={shown.initials}
         tone={{ kind: "device" }}
         size="sm"
         presence={presenceForState[summary.state]}
         // Other states are spelled out in the subtitle.
         presenceLabel={summary.connected ? t(stateLabelKeys.connected) : null}
         cutout="app"
+        adminAccess={shown.via !== undefined}
       />
       <div className="flex min-w-0 flex-1 flex-col gap-px">
-        <span className="truncate text-help font-semibold">{summary.name}</span>
+        <span className="truncate text-help font-semibold">{shown.name}</span>
         {facts ? (
           <span className="flex min-w-0 items-center gap-1 text-meta text-muted">
-            {isInProgress(summary.state) ? (
+            {!shown.via && isInProgress(summary.state) ? (
               <LoaderCircleIcon
                 aria-hidden="true"
                 className="size-3 shrink-0 animate-spin"
