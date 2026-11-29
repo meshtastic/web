@@ -67,4 +67,36 @@ describe("LayersControl", () => {
     await userEvent.setup().click(screen.getByRole("radio", { name: "SNR" }));
     expect(onMode).toHaveBeenCalledWith("snr");
   });
+
+  it("offers pin label modes only while Nodes is on and reports changes", async () => {
+    const onPinLabelModeChange = vi.fn();
+    const { rerender } = render(
+      <LayersControl
+        visibility={{ ...defaultVisibilityState, nodeMarkers: false }}
+        onToggle={vi.fn()}
+        pinLabelMode="auto"
+        onPinLabelModeChange={onPinLabelModeChange}
+        heatmapMode="density"
+        onHeatmapModeChange={vi.fn()}
+      />,
+    );
+    expect(
+      screen.queryByRole("combobox", { name: "Labels" }),
+    ).not.toBeInTheDocument();
+
+    rerender(
+      <LayersControl
+        visibility={defaultVisibilityState}
+        onToggle={vi.fn()}
+        pinLabelMode="auto"
+        onPinLabelModeChange={onPinLabelModeChange}
+        heatmapMode="density"
+        onHeatmapModeChange={vi.fn()}
+      />,
+    );
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("combobox", { name: "Labels" }));
+    await user.click(screen.getByRole("option", { name: "Short name" }));
+    expect(onPinLabelModeChange).toHaveBeenCalledWith("short");
+  });
 });

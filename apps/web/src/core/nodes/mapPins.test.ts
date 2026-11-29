@@ -6,10 +6,15 @@ import {
   makeClusterKey,
 } from "./cluster.ts";
 import {
+  DEFAULT_PIN_LABEL_MODE,
   derivePins,
+  isPinLabelMode,
   nodeAtLngLat,
+  parsePinLabelMode,
   PIN_LABEL_MIN_ZOOM,
+  PIN_LABEL_MODES,
   pinLabelsAtZoom,
+  pinPresentation,
   showPinLabel,
 } from "./mapPins.ts";
 
@@ -109,6 +114,65 @@ describe("showPinLabel", () => {
     if (!pin) throw new Error("no pin");
     expect(showPinLabel({ ...pin, isSelected: true }, false)).toBe(true);
     expect(showPinLabel({ ...pin, isSelf: true }, false)).toBe(true);
+  });
+});
+
+describe("pinPresentation", () => {
+  const [pin] = derivePins(nodes).pins;
+
+  it("matches zoom/selected/self behavior in auto mode", () => {
+    if (!pin) throw new Error("no pin");
+    expect(pinPresentation(pin, false, "auto")).toEqual({
+      showShortName: true,
+      showFullName: false,
+    });
+    expect(pinPresentation(pin, true, "auto")).toEqual({
+      showShortName: true,
+      showFullName: true,
+    });
+    expect(
+      pinPresentation({ ...pin, isSelected: true }, false, "auto"),
+    ).toEqual({
+      showShortName: true,
+      showFullName: true,
+    });
+    expect(pinPresentation({ ...pin, isSelf: true }, false, "auto")).toEqual({
+      showShortName: true,
+      showFullName: true,
+    });
+  });
+
+  it("enforces explicit modes strictly regardless of zoom, selection, or self", () => {
+    if (!pin) throw new Error("no pin");
+    const highlighted = { ...pin, isSelected: true, isSelf: true };
+
+    expect(pinPresentation(highlighted, true, "short")).toEqual({
+      showShortName: true,
+      showFullName: false,
+    });
+    expect(pinPresentation(highlighted, false, "full")).toEqual({
+      showShortName: false,
+      showFullName: true,
+    });
+    expect(pinPresentation(pin, false, "both")).toEqual({
+      showShortName: true,
+      showFullName: true,
+    });
+    expect(pinPresentation(highlighted, true, "dot")).toEqual({
+      showShortName: false,
+      showFullName: false,
+    });
+  });
+
+  it("parses stored modes and falls back to auto on invalid values", () => {
+    for (const mode of PIN_LABEL_MODES) {
+      expect(isPinLabelMode(mode)).toBe(true);
+      expect(parsePinLabelMode(mode)).toBe(mode);
+    }
+    expect(isPinLabelMode("invalid")).toBe(false);
+    expect(isPinLabelMode(null)).toBe(false);
+    expect(parsePinLabelMode(null)).toBe(DEFAULT_PIN_LABEL_MODE);
+    expect(parsePinLabelMode("bogus")).toBe(DEFAULT_PIN_LABEL_MODE);
   });
 });
 
