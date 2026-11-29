@@ -91,10 +91,6 @@
         "title": "Web Serial not supported",
         "description": "Your browser or device does not support Web Serial"
       },
-      "portSelected": {
-        "title": "Serial port selected",
-        "description": "Port permissions granted."
-      },
       "port": "Port",
       "selectPort": "Select port",
       "deviceName": "USB {{vendorId}}:{{productId}}",
@@ -125,10 +121,6 @@
         "success": {
           "title": "Connection test successful",
           "description": "The device appears to be reachable."
-        },
-        "failure": {
-          "title": "Connection test failed",
-          "description": "Could not reach the device. Check the URL and try again."
         }
       }
     }

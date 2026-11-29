@@ -21,14 +21,7 @@ import {
 import type { ConnectionStatus } from "@core/stores/deviceStore/types.ts";
 import { channelSettingsByIndex } from "@core/utils/beaconJoin.ts";
 import { Result } from "better-result";
-import {
-  type FormEvent,
-  useEffect,
-  useId,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { type FormEvent, useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   StepBody,
@@ -74,12 +67,6 @@ export const ChannelStep = ({
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string>();
   const [confirming, setConfirming] = useState(false);
-  // On a short screen the warning can open below the fold, behind the
-  // sticky buttons that confirm it, so bring it into view first.
-  const warningRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (confirming) warningRef.current?.scrollIntoView?.({ block: "nearest" });
-  }, [confirming]);
   const radio = useSignal(editor?.radio ?? NO_RADIO);
 
   const parsed = parseChannelLink(link);
@@ -281,31 +268,6 @@ export const ChannelStep = ({
             </span>
           </label>
         </fieldset>
-        {confirming && channelSet ? (
-          <div ref={warningRef}>
-            <Callout tone="warning" title={t("channel.confirmTitle")}>
-              <div className="flex flex-col gap-2">
-                {regionChange ? (
-                  <p>
-                    {t("channel.confirmRegion", {
-                      from: regionChange.from,
-                      to: regionChange.to,
-                    })}
-                  </p>
-                ) : null}
-                <p>{t("channel.confirmRestart")}</p>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="self-start"
-                  onClick={() => setConfirming(false)}
-                >
-                  {t("channel.keepChannels")}
-                </Button>
-              </div>
-            </Callout>
-          </div>
-        ) : null}
         {nothingToAdd ? (
           <output className="block text-help text-secondary">
             {(plan?.noSlot.length ?? 0) > 0
@@ -326,6 +288,31 @@ export const ChannelStep = ({
           {saveError ? t("channel.saveFailed", { message: saveError }) : ""}
         </p>
       </form>
+      {confirming && channelSet ? (
+        <div className="short:sticky short:bottom-10 short:bg-surface">
+          <Callout tone="warning" title={t("channel.confirmTitle")}>
+            <div className="flex flex-col gap-2">
+              {regionChange ? (
+                <p>
+                  {t("channel.confirmRegion", {
+                    from: regionChange.from,
+                    to: regionChange.to,
+                  })}
+                </p>
+              ) : null}
+              <p>{t("channel.confirmRestart")}</p>
+              <Button
+                variant="outline"
+                size="sm"
+                className="self-start"
+                onClick={() => setConfirming(false)}
+              >
+                {t("channel.keepChannels")}
+              </Button>
+            </div>
+          </Callout>
+        </div>
+      ) : null}
     </StepShell>
   );
 };

@@ -62,13 +62,9 @@ export interface StepActionsProps {
   next?: StepAction;
 }
 
-/**
- * Back on the left; a quiet secondary and the accent next on the right. On
- * a short screen the row sticks to the bottom of the window, so the step's
- * buttons stay in view while its content scrolls behind them.
- */
+/** Back on the left; a quiet secondary and the accent next on the right. */
 export const StepActions = ({ back, secondary, next }: StepActionsProps) => (
-  <div className="flex flex-wrap items-center gap-2.5 short:md:sticky short:md:bottom-0 short:md:z-10 short:md:-mx-11 short:md:-mb-7 short:md:border-t short:md:border-subtle short:md:bg-surface short:md:px-11 short:md:py-4">
+  <div className="flex flex-wrap items-center gap-2.5">
     {back ? (
       <Button
         variant="outline"
@@ -116,7 +112,10 @@ export interface StepShellProps {
 /** A step's content, pushed apart from its actions at the bottom of the card. */
 export const StepShell = ({ children, actions }: StepShellProps) => (
   <>
-    <div className="flex flex-col gap-4">{children}</div>
+    <div className="short:scroll-fade short:min-h-0 short:overflow-y-auto short:pb-4 short:[container-type:scroll-state]">
+      <div className="flex flex-col gap-4">{children}</div>
+      <div aria-hidden="true" className="short:scroll-fade-edge" />
+    </div>
     <div className="min-h-4 flex-1" />
     <StepActions {...actions} />
   </>

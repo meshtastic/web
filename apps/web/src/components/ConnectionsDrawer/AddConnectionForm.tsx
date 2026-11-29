@@ -40,7 +40,7 @@ import {
   MousePointerClick,
   XCircle,
 } from "lucide-react";
-import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
+import { useCallback, useEffect, useMemo, useReducer } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { urlOrIpv4Schema } from "@core/connections/address.ts";
 
@@ -366,21 +366,6 @@ export function AddConnectionForm({
   const [state, dispatch] = useReducer(dialogReducer, initialState, () =>
     dialogStateInitializer(isHTTPS ? { protocol: "https" } : {}),
   );
-  // Lets an async test check whether the form changed while it ran.
-  const stateRef = useRef(state);
-  useEffect(() => {
-    stateRef.current = state;
-  }, [state]);
-  // A passing HTTP test makes Save the next step; on a short screen it can
-  // sit just below the drawer's fold, so bring it into view. Only on the
-  // HTTP tab: the result can land after a switch to another tab, and
-  // returning to HTTP should bring its Save back into view.
-  const saveRowRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (state.tab === "http" && state.testStatus === "success") {
-      saveRowRef.current?.scrollIntoView?.({ block: "nearest" });
-    }
-  }, [state.tab, state.testStatus]);
   const { unsupported } = useBrowserFeatureDetection();
   const { t } = useTranslation();
 
@@ -487,12 +472,6 @@ export function AddConnectionForm({
         const p = info.usbProductId ? info.usbProductId.toString(16) : "?";
         dispatch({ type: "SET_NAME", payload: `Serial: ${v}:${p}` });
       }
-      toast({
-        title: t("addConnection.serialConnection.portSelected.title"),
-        description: t(
-          "addConnection.serialConnection.portSelected.description",
-        ),
-      });
     } catch (err) {
       makeToastErrorHandler("Serial")(err);
     }
@@ -530,19 +509,6 @@ export function AddConnectionForm({
           new URL(validatedURL.data).hostname.endsWith(".local"),
       },
     });
-    const current = stateRef.current;
-    if (
-      status === "failure" &&
-      current.protocol === tested.protocol &&
-      current.url === tested.url
-    ) {
-      toast({
-        title: t("addConnection.httpConnection.connectionTest.failure.title"),
-        description: t(
-          "addConnection.httpConnection.connectionTest.failure.description",
-        ),
-      });
-    }
   }, [state.protocol, state.url, toast, t]);
 
   const PANES: Record<TabKey, Pane> = useMemo(
@@ -840,7 +806,7 @@ export function AddConnectionForm({
                   />
                 </div>
                 {PANES[key].children()}
-                <div ref={saveRowRef} className="flex justify-end">
+                <div className="flex justify-end">
                   <Button
                     onClick={submit(onSave)}
                     disabled={!canCreate}

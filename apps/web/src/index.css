@@ -18,9 +18,8 @@
 /* @import '@meshtastic/ui/theme/default.css'; */
 /* @source "../node_modules/@meshtastic/ui";  */
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
-/* Windows too short for the full onboarding card, such as a 720p laptop
-   once the browser's toolbars and the taskbar take their share. */
-@custom-variant short (@media (max-height: 799px));
+/* The onboarding frame on a short (720p) screen. */
+@custom-variant short (@container onboarding (max-height: 799px));
 
 @view-transition {
   navigation: auto;
@@ -682,6 +681,63 @@ body {
 
     [data-touch] .message-actions[data-side="start"] {
       justify-content: flex-end;
+    }
+  }
+}
+
+/*
+ * "More below" cue for a scroll area, since macOS hides overlay scrollbars.
+ * Chrome and Edge: .scroll-fade-edge (the area's last child) fades in while
+ * its scroll-state container can scroll further. Firefox and Safari, without
+ * scroll-state queries: .scroll-fade fades the bottom 3.5rem, which the
+ * edge pads out so the last line isn't left faded.
+ * Sticky stops at the padding edge, so the fade reaches down past it by
+ * --scroll-fade-inset (the area's bottom padding).
+ */
+@utility scroll-fade {
+  @supports not (container-type: scroll-state) {
+    mask-image: linear-gradient(
+      to bottom,
+      #000 calc(100% - 3.5rem),
+      rgb(0 0 0 / 0.25) calc(100% - 1.5rem),
+      transparent
+    );
+  }
+}
+
+@utility scroll-fade-edge {
+  position: sticky;
+  bottom: 0;
+  height: 0;
+  pointer-events: none;
+
+  @supports not (container-type: scroll-state) {
+    height: 2.5rem;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(-1 * var(--scroll-fade-inset, 1rem));
+    height: 3.5rem;
+    background: linear-gradient(
+      transparent,
+      color-mix(
+          in srgb,
+          var(--scroll-fade-color, var(--mt-bg-surface)) 75%,
+          transparent
+        )
+        2rem,
+      var(--scroll-fade-color, var(--mt-bg-surface))
+    );
+    opacity: 0;
+    transition: opacity 150ms;
+  }
+
+  @container scroll-state(scrollable: bottom) {
+    &::before {
+      opacity: 1;
     }
   }
 }

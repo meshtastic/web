@@ -151,7 +151,7 @@ function DrawerBody() {
           <XIcon className="size-5" />
         </DrawerClose>
       </DrawerHeader>
-      <div className="@container min-h-0 flex-1 overflow-y-auto px-4 pb-[max(env(safe-area-inset-bottom),1rem)]">
+      <div className="scroll-fade min-h-0 flex-1 overflow-y-auto px-4 pb-[max(env(safe-area-inset-bottom),1rem)] [--scroll-fade-color:var(--color-background)] [--scroll-fade-inset:max(env(safe-area-inset-bottom),1rem)] @container supports-[container-type:scroll-state]:[container-type:inline-size_scroll-state]">
         {isList ? (
           <ConnectionsList addButtonRef={addButtonRef} />
         ) : (
@@ -178,6 +178,7 @@ function DrawerBody() {
             }}
           />
         )}
+        <div aria-hidden="true" className="scroll-fade-edge" />
       </div>
     </>
   );
