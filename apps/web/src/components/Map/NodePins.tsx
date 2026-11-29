@@ -27,6 +27,9 @@ const AVATAR_CENTER_PX = 31;
 /** Border (2px) + left padding (8px) + half the full-name pin's 12px dot. */
 const FULL_DOT_CENTER_PX = 16;
 
+/** Half the dot-only pin's 24px width (`size-6`). */
+const DOT_CENTER_PX = 12;
+
 /** Stops a marker click reaching the map, whose click clears the selection. */
 const swallow = (event: MarkerEvent<MouseEvent>) => {
   event.originalEvent.stopPropagation();
@@ -75,19 +78,21 @@ const Pin = memo(function Pin({
   const dotColor =
     !showShortName && !isSelf ? nodeAvatarColors(num).background : undefined;
 
-  const anchor = isDotOnly ? "center" : "left";
-  const offset: [number, number] = isDotOnly
-    ? [dx, dy]
-    : [dx - (showShortName ? AVATAR_CENTER_PX : FULL_DOT_CENTER_PX), dy];
+  const centerPx = showShortName
+    ? AVATAR_CENTER_PX
+    : showFullName
+      ? FULL_DOT_CENTER_PX
+      : DOT_CENTER_PX;
 
   return (
     <Marker
       longitude={lng}
       latitude={lat}
-      // Left-anchored when showing an avatar or full-name pill so the anchor
-      // glyph sits on the point regardless of label width; centered for dots.
-      anchor={anchor}
-      offset={offset}
+      // react-map-gl reads `anchor` only on mount; keeping "left" across every
+      // mode and shifting by the active glyph's center keeps the pin on its
+      // GPS point without remounting markers when switching modes.
+      anchor="left"
+      offset={[dx - centerPx, dy]}
       style={{ zIndex: isSelected ? 2 : isSelf ? 1 : 0 }}
       onClick={(event) => {
         swallow(event);
@@ -99,6 +104,7 @@ const Pin = memo(function Pin({
         type="button"
         tabIndex={-1}
         aria-label={name}
+        title={name}
         aria-pressed={isSelected}
         className={cn(
           "relative flex cursor-pointer items-center border-2 bg-surface pointer-coarse:touch-target text-meta font-medium text-primary shadow-floating transition-opacity",
