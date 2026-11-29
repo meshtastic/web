@@ -512,9 +512,11 @@ export const OnboardingWizard = ({ onFinish }: OnboardingWizardProps) => {
     // indicator once the page draws edge to edge (viewport-fit=cover).
     // The frame scrolls itself: index.css stops the page from scrolling,
     // so on a short screen a taller card would be cut off, not scrolled.
+    // Its bottom scroll padding (6rem) keeps a focused field clear of the
+    // sticky StepActions row (about 5rem); keep them in step.
     <div
       ref={frameRef}
-      className="flex h-dvh flex-col overflow-y-auto bg-app pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] text-primary"
+      className="flex h-dvh flex-col overflow-y-auto bg-app pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] text-primary short:md:scroll-pb-24"
     >
       <header className="flex h-[calc(4rem+env(safe-area-inset-top))] shrink-0 items-center justify-between border-b border-subtle px-4 pt-[env(safe-area-inset-top)] md:px-8">
         <span className="flex items-center gap-2.5 text-title font-bold">
