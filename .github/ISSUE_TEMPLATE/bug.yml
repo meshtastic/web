@@ -19,7 +19,7 @@ body:
       options:
         - label: I searched the open and closed issues and this bug isn't already reported.
           required: true
-        - label: I can reproduce the bug on the latest version at https://client.meshtastic.org.
+        - label: I tried the latest version at https://client.meshtastic.org. If the bug only happens when self-hosted or served by the radio, I say so below.
           required: true
         - label: If my web client is self-hosted, I'm using the latest Docker image (`ghcr.io/meshtastic/web:latest`).
           required: true
@@ -139,16 +139,14 @@ body:
         - on the "No radio connected" screen
         - under a failed connection in the **Connections** panel
 
-        It saves a `meshtastic-diagnostics-….txt` file. Radio addresses, locations and keys are removed from it.
+        It saves a `meshtastic-diagnostics-….txt` file with the app's recent logs, including debug detail. Radio addresses, locations and keys are removed from it.
 
-        **For more detail**, turn on debug logging before you reproduce the bug:
+        **If the app won't load at all**, save the browser console instead:
         1. Open the browser's developer tools (F12, or Cmd+Option+I on a Mac) and select the **Console** tab.
-        2. Run `localStorage.setItem("mesh-debug", "1")`, then reload the page.
-        3. Reproduce the bug, then click **Download diagnostics**.
-
-        **If the app won't load at all**, save the browser console instead. In the Console tab:
-        - **Chrome or Edge:** right-click and choose **Save as…**
-        - **Firefox:** right-click and choose **Export Visible Messages To › File**
+        2. Run `localStorage.setItem("mesh-debug", "1")` and reload the page, so the console shows debug logs too.
+        3. Reproduce the bug, then save the console:
+           - **Chrome or Edge:** right-click and choose **Save as…**
+           - **Firefox:** right-click and choose **Export Visible Messages To › File**
 
         A saved console is not redacted and may contain IP addresses, so check it before attaching it.
 
