@@ -27,13 +27,13 @@ import { traceroutesForPeer } from "@core/messaging/tracerouteView.ts";
 import { formatLastHeard } from "@core/nodes/format.ts";
 import { matchesNodeSearch } from "@core/nodes/nodeFilters.ts";
 import { knownNodeCount } from "@core/nodes/nodeRow.ts";
-import { Types } from "@core/protobuf.ts";
 import {
   type ConversationKey,
   conversationKeyString,
-} from "@core/storage/types.ts";
+  formatNodeId,
+  Types,
+} from "@meshtastic/web-sdk";
 import { useAppStore, useDevice } from "@core/stores";
-import { formatNodeId } from "@core/utils/nodeIdentity.ts";
 import type { LoRaSignalSettings } from "@core/utils/signalQuality.ts";
 import { useNavigate } from "@tanstack/react-router";
 import { type ReactNode, useCallback, useMemo, useState } from "react";

@@ -1,7 +1,7 @@
 import { create, toBinary } from "@bufbuild/protobuf";
-import { FakeKmpClient, state } from "@core/kmp/fakeClient.ts";
+import { FakeKmpClient, state } from "@meshtastic/web-sdk/testing";
 import type { Connection } from "@app/core/stores/deviceStore/types";
-import { meshRegistry } from "@core/kmp/registry.ts";
+import { meshRegistry } from "@core/meshRegistry.ts";
 import { useDeviceStore } from "@core/stores";
 import { Protobuf } from "@core/protobuf.ts";
 import type { SdkStorage } from "@meshtastic/sdk-kmp";
@@ -50,9 +50,10 @@ vi.mock("@core/kmp/browserStorage.ts", () => ({
   resetSdkStorage: sdkStorage.reset,
 }));
 
-vi.mock("@core/kmp/client.ts", async () => {
-  const { FakeKmpClient } = await import("@core/kmp/fakeClient.ts");
+vi.mock("@meshtastic/web-sdk", async (importOriginal) => {
+  const { FakeKmpClient } = await import("@meshtastic/web-sdk/testing");
   return {
+    ...(await importOriginal<typeof import("@meshtastic/web-sdk")>()),
     createHttpClient: async (
       _url: string,
       _allowPrompt: boolean,

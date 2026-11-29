@@ -1,8 +1,11 @@
 import { create, fromBinary, toBinary } from "@bufbuild/protobuf";
-import { AdminError, type AdminVariant } from "@core/kmp/admin.ts";
-import { editorFor } from "@core/kmp/configEditorIo.ts";
-import { adminOk, FakeKmpClient, state } from "@core/kmp/fakeClient.ts";
-import { MeshSession } from "@core/kmp/session.ts";
+import {
+  AdminError,
+  type AdminVariant,
+  editorFor,
+  MeshSession,
+} from "@meshtastic/web-sdk";
+import { adminOk, FakeKmpClient, state } from "@meshtastic/web-sdk/testing";
 import { Protobuf } from "@core/protobuf.ts";
 import type { AdminResultJs } from "@meshtastic/sdk-kmp";
 import { Result } from "better-result";

@@ -1,7 +1,7 @@
 import { create, toBinary } from "@bufbuild/protobuf";
 import { emojiCatalogLoader } from "@core/emoji/loadCatalog.ts";
-import { FakeKmpClient, state } from "@core/kmp/fakeClient.ts";
-import { MeshSession } from "@core/kmp/session.ts";
+import { FakeKmpClient, state } from "@meshtastic/web-sdk/testing";
+import { MeshSession } from "@meshtastic/web-sdk";
 import { Protobuf } from "@core/protobuf.ts";
 import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";

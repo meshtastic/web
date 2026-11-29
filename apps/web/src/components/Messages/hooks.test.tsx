@@ -1,4 +1,4 @@
-import type { SidebarConversation } from "@core/messaging/conversations.ts";
+import type { SidebarConversation } from "@meshtastic/web-sdk";
 import { act, fireEvent, render, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useConversationRowViews } from "./useConversationRowViews.ts";

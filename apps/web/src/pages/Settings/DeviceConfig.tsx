@@ -8,7 +8,7 @@ import { SettingsCard } from "@components/Settings/SettingsCard.tsx";
 import { SettingRow } from "@components/UI/SettingRow.tsx";
 import { useDeviceCapabilities } from "@core/hooks/useDeviceCapabilities.ts";
 import { useConfigEditor, useSignal } from "@core/kmp/hooks";
-import { constantSignal } from "@core/kmp/signals.ts";
+import { constantSignal } from "@meshtastic/web-sdk";
 import type { Protobuf } from "@core/protobuf.ts";
 import { dirtyDeviceTabs } from "@core/settings/dirty.ts";
 import type { DeviceSubsectionId } from "@core/settings/registry.ts";

@@ -1,5 +1,5 @@
 import { useNewNodeNum } from "@core/hooks/useNewNodeNum";
-import type { MeshSession } from "@core/kmp/session.ts";
+import type { MeshSession } from "@meshtastic/web-sdk";
 import { type Device } from "@core/stores";
 import { Protobuf } from "@core/protobuf.ts";
 

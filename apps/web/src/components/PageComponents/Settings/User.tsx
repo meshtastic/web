@@ -16,11 +16,10 @@ import { useWaitForConfig } from "@core/hooks/useWaitForConfig.ts";
 import { useRemoteSettings } from "@core/settings/remoteContext.ts";
 import { useDevice } from "@core/stores";
 import { isModuleExcluded } from "@core/utils/excludedModules.ts";
-import { firmwareAtLeast } from "@core/utils/firmware.ts";
+import { constantSignal, firmwareAtLeast } from "@meshtastic/web-sdk";
 import type { TextLimitSpec } from "@core/utils/textLimit.ts";
 import { Protobuf } from "@core/protobuf.ts";
 import { useConfigEditor, useSignal } from "@core/kmp/hooks";
-import { constantSignal } from "@core/kmp/signals.ts";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 

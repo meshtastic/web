@@ -12,14 +12,13 @@ import {
 import { Input } from "@components/UI/Input.tsx";
 import { Label } from "@components/UI/Label.tsx";
 import { Segmented } from "@components/UI/Segmented.tsx";
-import type { RadioConfig } from "@core/kmp/configEditor.ts";
+import { constantSignal, type RadioConfig } from "@meshtastic/web-sdk";
 import {
   useChannels,
   useConfigEditor,
   useConnectionProgress,
   useSignal,
 } from "@core/kmp/hooks";
-import { constantSignal } from "@core/kmp/signals.ts";
 import {
   type ChannelImportMode,
   type ChannelImportPlan,

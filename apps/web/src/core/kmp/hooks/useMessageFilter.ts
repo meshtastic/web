@@ -1,11 +1,11 @@
-import type { AddFilterWordError } from "@core/kmp/messageFilter.ts";
-import { constantSignal } from "@core/kmp/signals.ts";
 import {
+  type AddFilterWordError,
+  constantSignal,
   type ConversationKey,
   conversationKeyString,
   MessageFilterStorageError,
   parseConversationKey,
-} from "@core/storage/types.ts";
+} from "@meshtastic/web-sdk";
 import { Result } from "better-result";
 import { useMemo } from "react";
 import { useActiveClient } from "./registry.tsx";

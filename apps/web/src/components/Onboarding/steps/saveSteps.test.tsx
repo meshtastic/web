@@ -1,5 +1,5 @@
 import { create } from "@bufbuild/protobuf";
-import { constantSignal } from "@core/kmp/signals.ts";
+import { constantSignal } from "@meshtastic/web-sdk";
 import { COMMIT_DISCONNECTED_MESSAGE } from "@core/onboarding/saves.ts";
 import { Protobuf } from "@core/protobuf.ts";
 import { channelSetToUrl } from "@core/utils/channelUrl.ts";

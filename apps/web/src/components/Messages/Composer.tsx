@@ -16,7 +16,7 @@ import {
   type MentionName,
   NO_MENTION_NAMES,
   wireToDisplayOffset,
-} from "@core/messaging/mentions.ts";
+} from "@meshtastic/web-sdk";
 import { cn } from "@core/utils/cn.ts";
 import { SendIcon, SmileIcon } from "lucide-react";
 import {

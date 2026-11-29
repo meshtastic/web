@@ -1,18 +1,19 @@
-import { FakeKmpClient, state } from "@core/kmp/fakeClient.ts";
-import type { BluetoothTarget, SerialTarget } from "@core/kmp/client.ts";
-import type { Connection } from "@app/core/stores/deviceStore/types";
-import { useDeviceStore } from "@core/stores";
 import {
   FakeBluetoothDevice,
+  FakeKmpClient,
   FakeSerialPort,
   installBluetooth as installFakeBluetooth,
   installSerial as installFakeSerial,
+  state,
   uninstallBrowserDevices,
-} from "@app/tests/fakeBrowserDevices.ts";
+} from "@meshtastic/web-sdk/testing";
+import { type BluetoothTarget, type SerialTarget } from "@meshtastic/web-sdk";
+import { meshRegistry } from "@core/meshRegistry.ts";
+import type { Connection } from "@app/core/stores/deviceStore/types";
+import { useDeviceStore } from "@core/stores";
 import { create, toBinary } from "@bufbuild/protobuf";
 import { useMyNodeAsProto } from "@core/hooks/useNodesAsProto.ts";
 import { MeshRegistryProvider, useChannels } from "@core/kmp/hooks";
-import { meshRegistry } from "@core/kmp/registry.ts";
 import { Protobuf } from "@core/protobuf.ts";
 import { act, renderHook } from "@testing-library/react";
 import type { ReactNode } from "react";
@@ -42,9 +43,10 @@ vi.mock("@core/kmp/browserStorage.ts", () => ({
   resetSdkStorage: () => {},
 }));
 
-vi.mock("@core/kmp/client.ts", async () => {
-  const { FakeKmpClient } = await import("@core/kmp/fakeClient.ts");
+vi.mock("@meshtastic/web-sdk", async (importOriginal) => {
+  const { FakeKmpClient } = await import("@meshtastic/web-sdk/testing");
   return {
+    ...(await importOriginal<typeof import("@meshtastic/web-sdk")>()),
     createSerialClient: async (target: SerialTarget) => {
       kmp.serialTargets.push(target);
       kmp.client = new FakeKmpClient();

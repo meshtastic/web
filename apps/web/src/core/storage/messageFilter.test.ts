@@ -4,7 +4,10 @@ import { adoptProvisionalRows, discardStatements } from "./adopt.ts";
 import type { SqlocalDb } from "./db.ts";
 import { createMemoryStorage } from "./memoryDb.ts";
 import { SqlocalMessageFilterRepository } from "./messageFilter.ts";
-import type { MessageFilterRepository, StoredMessageFilter } from "./types.ts";
+import type {
+  MessageFilterRepository,
+  StoredMessageFilter,
+} from "@meshtastic/web-sdk";
 import type { RunAtomically } from "./adopt.ts";
 
 const RADIO = 0x0a0b0c0d;

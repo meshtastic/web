@@ -2,7 +2,7 @@ import type {
   Connection,
   ConnectionStatus,
 } from "@app/core/stores/deviceStore/types";
-import { connectErrorKind } from "@core/kmp/connectionState.ts";
+import { connectErrorKind } from "@meshtastic/web-sdk";
 import { t } from "i18next";
 
 export interface ConnectFailure {

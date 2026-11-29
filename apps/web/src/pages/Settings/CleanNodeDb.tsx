@@ -18,12 +18,11 @@ import {
   minDays,
   nodesToClean,
 } from "@core/utils/cleanNodes.ts";
-import type { Node } from "@core/storage/types.ts";
+import { constantSignal, type Node } from "@meshtastic/web-sdk";
 import { useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ConfigProps } from "./sectionProps.ts";
 import { useActiveClient, useSignal } from "@core/kmp/hooks";
-import { constantSignal } from "@core/kmp/signals.ts";
 
 const EMPTY_NODES_SIGNAL = constantSignal<ReadonlyArray<Node>>([]);
 const EMPTY_NUM_SIGNAL = constantSignal<number | undefined>(undefined);

@@ -1,4 +1,4 @@
-import type { ModuleConfigSection } from "@core/kmp/configEditor.ts";
+import type { ModuleConfigSection } from "@meshtastic/web-sdk";
 /**
  * The Settings section map, grouped like Android's Settings screen. Pure
  * data: labels are i18n keys in the `config` namespace, resolved by the

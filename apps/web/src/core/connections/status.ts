@@ -1,4 +1,4 @@
-import { type NodeNames, nodeDisplayName } from "@core/utils/nodeIdentity.ts";
+import { nodeDisplayName, type NodeNames } from "@meshtastic/web-sdk";
 import type {
   Connection,
   ConnectionId,

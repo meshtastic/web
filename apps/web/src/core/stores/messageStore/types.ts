@@ -2,7 +2,8 @@ import type {
   MessageState,
   MessageType,
 } from "@core/messaging/messageEnums.ts";
-import type { Protobuf, Types } from "@core/protobuf.ts";
+import type { Protobuf } from "@core/protobuf.ts";
+import type { Types } from "@meshtastic/web-sdk";
 
 type NodeNum = number;
 type MessageId = number;

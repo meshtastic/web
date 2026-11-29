@@ -9,7 +9,8 @@ import { createRoot } from "react-dom/client";
 import "./i18n-config.ts";
 import { router } from "@app/routes.tsx";
 import { TabLockGate } from "@components/TabLockGate.tsx";
-import { meshRegistry } from "@core/kmp/registry.ts";
+import { setLoggerFactory } from "@meshtastic/web-sdk";
+import { meshRegistry } from "@core/meshRegistry.ts";
 import { useAppStore } from "@core/stores";
 import { resumeStorageDb } from "@core/sdkStorage.ts";
 import { createBrowserTabLock } from "@core/tabLock.ts";
@@ -21,7 +22,6 @@ import { applyStoredTheme } from "@core/hooks/useTheme.ts";
 import { startDiagnosticsCapture } from "@core/diagnostics/capture.ts";
 import { startTracing } from "@core/diagnostics/tracing.ts";
 import { createLogger, diagnosticsLog } from "@core/log.ts";
-import { setLoggerFactory } from "@core/kmp/logger.ts";
 
 // Route the mesh client's log lines through the app logger and diagnostics.
 setLoggerFactory(createLogger);

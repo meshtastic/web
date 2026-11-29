@@ -1,6 +1,22 @@
-import { textMentionsNode } from "@core/messaging/mentions.ts";
-import { reactionKey } from "@core/messaging/reactions.ts";
-import { formatNodeId } from "@core/utils/nodeIdentity.ts";
+import {
+  type ConversationKey,
+  conversationKeyString,
+  formatNodeId,
+  inferConversation,
+  type Message,
+  type MessageCursor,
+  type MessageDeliveryPatch,
+  type MessageRef,
+  type MessageRepository,
+  type MessageState,
+  parseConversationKey,
+  type Reaction,
+  type ReactionDeliveryPatch,
+  reactionKey,
+  type RetentionPolicy,
+  type StoredConversation,
+  textMentionsNode,
+} from "@meshtastic/web-sdk";
 import {
   and,
   asc,
@@ -29,22 +45,6 @@ import {
   readMarkers,
 } from "./schema.ts";
 import { type ScopeOptions, type StorageScope, scopeOf } from "./scope.ts";
-import {
-  type ConversationKey,
-  conversationKeyString,
-  inferConversation,
-  type Message,
-  type MessageCursor,
-  type MessageDeliveryPatch,
-  type MessageRef,
-  type MessageRepository,
-  type MessageState,
-  parseConversationKey,
-  type Reaction,
-  type ReactionDeliveryPatch,
-  type RetentionPolicy,
-  type StoredConversation,
-} from "./types.ts";
 
 /**
  * `scope` (or a fixed `deviceId`) is the `device_id` rows are stored and read

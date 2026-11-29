@@ -1,14 +1,15 @@
 import { create, fromBinary } from "@bufbuild/protobuf";
-import type { AdminVariant } from "@core/kmp/admin.ts";
 import {
+  type AdminVariant,
   ConfigEditor,
   type ConfigEditorIo,
+  Emitter,
   type ModuleConfigSection,
   type RadioConfigSection,
+  type ReadonlySignal,
   type SaveOutcome,
-} from "@core/kmp/configEditor.ts";
-import { Emitter } from "@core/kmp/emitter.ts";
-import { type ReadonlySignal, toReadonly } from "@core/kmp/signals.ts";
+  toReadonly,
+} from "@meshtastic/web-sdk";
 import { adminFailureKind } from "@core/nodes/adminAccess.ts";
 import { Protobuf } from "@core/protobuf.ts";
 import type { AdminResultJs } from "@meshtastic/sdk-kmp";

@@ -8,7 +8,7 @@ import {
 } from "@components/UI/Dialog.tsx";
 import { NodeAvatar } from "@components/UI/NodeAvatar.tsx";
 import { SearchField } from "@components/UI/SearchField.tsx";
-import { matchesSearch } from "@core/messaging/conversationList.ts";
+import { matchesSearch } from "@meshtastic/web-sdk";
 import type { AdminKeyCandidate } from "@core/settings/securityKeys.ts";
 import { ShieldCheckIcon } from "lucide-react";
 import { useDeferredValue, useMemo, useState } from "react";

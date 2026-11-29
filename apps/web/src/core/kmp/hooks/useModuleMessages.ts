@@ -1,8 +1,8 @@
 import {
+  constantSignal,
   type ModuleMessageKind,
   moduleMessagesFor,
-} from "@core/kmp/moduleMessages.ts";
-import { constantSignal } from "@core/kmp/signals.ts";
+} from "@meshtastic/web-sdk";
 import { useActiveClient } from "./registry.tsx";
 import { Result } from "better-result";
 import { useCallback, useEffect, useRef, useState } from "react";

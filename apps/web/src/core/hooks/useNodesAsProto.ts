@@ -1,5 +1,5 @@
 import { create } from "@bufbuild/protobuf";
-import type { Node as SdkNode } from "@core/storage/types.ts";
+import type { Node as SdkNode } from "@meshtastic/web-sdk";
 import { Protobuf } from "@core/protobuf.ts";
 import { useMemo } from "react";
 import { useActiveClient, useSignal } from "@core/kmp/hooks";

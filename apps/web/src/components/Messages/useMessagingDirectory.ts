@@ -1,8 +1,11 @@
 import { useNodeRows } from "@components/Nodes/useNodeRows.ts";
-import { mentionLabel, type MentionName } from "@core/messaging/mentions.ts";
-import { relayNodeLabel } from "@core/messaging/relayNode.ts";
+import {
+  mentionLabel,
+  type MentionName,
+  nodeIdSuffix,
+  relayNodeLabel,
+} from "@meshtastic/web-sdk";
 import type { NodeRow } from "@core/nodes/nodeRow.ts";
-import { nodeIdSuffix } from "@core/utils/nodeIdentity.ts";
 import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import type { BubbleSender } from "./MessageBubble.tsx";

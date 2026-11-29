@@ -8,7 +8,7 @@ import {
   text,
   uniqueIndex,
 } from "drizzle-orm/sqlite-core";
-import { MessageState } from "./types.ts";
+import { MessageState } from "@meshtastic/web-sdk";
 
 /**
  * The web app's own SQLite database (OPFS, via sqlocal): message history,

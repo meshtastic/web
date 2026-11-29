@@ -1,5 +1,6 @@
 import { create } from "@bufbuild/protobuf";
-import { Protobuf, type Types } from "@core/protobuf.ts";
+import { Protobuf } from "@core/protobuf.ts";
+import type { Types } from "@meshtastic/web-sdk";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const idbMem = new Map<string, string>();
@@ -12,7 +13,7 @@ const registry = vi.hoisted(() => ({
     | undefined,
 }));
 
-vi.mock("@core/kmp/registry.ts", () => ({
+vi.mock("@core/meshRegistry.ts", () => ({
   meshRegistry: { active: { peek: () => registry.session } },
 }));
 

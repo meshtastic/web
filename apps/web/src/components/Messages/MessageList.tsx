@@ -28,14 +28,14 @@ import {
   shouldLoadOlder,
 } from "@core/messaging/scrollAnchor.ts";
 import {
+  formatNodeId,
   type MentionName,
   mentionsToText,
   NO_MENTION_NAMES,
   textMentionsNode,
-} from "@core/messaging/mentions.ts";
-import type { ThreadMessage } from "@core/messaging/thread.ts";
+  type ThreadMessage,
+} from "@meshtastic/web-sdk";
 import { cn } from "@core/utils/cn.ts";
-import { formatNodeId } from "@core/utils/nodeIdentity.ts";
 import type { LoRaSignalSettings } from "@core/utils/signalQuality.ts";
 import { ArrowDownIcon } from "lucide-react";
 import {

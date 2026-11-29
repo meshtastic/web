@@ -9,7 +9,7 @@ import {
   formatNodeId,
   initialsFor,
   nodeDisplayName,
-} from "@core/utils/nodeIdentity.ts";
+} from "@meshtastic/web-sdk";
 import {
   type LoRaSignalSettings,
   type SignalQuality,

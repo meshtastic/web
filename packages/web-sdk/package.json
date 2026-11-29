@@ -46,11 +46,11 @@
     "@meshtastic/protobufs": "workspace:*",
     "@meshtastic/sdk-kmp": "workspace:*",
     "@preact/signals-core": "^1.14.5",
+    "@types/w3c-web-serial": "^1.0.9",
+    "@types/web-bluetooth": "^0.0.22",
     "better-result": "^3.0.1"
   },
   "devDependencies": {
-    "@types/w3c-web-serial": "^1.0.9",
-    "@types/web-bluetooth": "^0.0.22",
     "happy-dom": "^21.0.4",
     "tsdown": "^0.23.7",
     "typescript": "^7.0.2",

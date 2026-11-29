@@ -1,4 +1,4 @@
-import type { ReadonlySignal } from "@core/kmp/signals.ts";
+import type { ReadonlySignal } from "@meshtastic/web-sdk";
 import { useSyncExternalStore } from "react";
 
 /** Subscribes a component to a signal and returns its current value. */

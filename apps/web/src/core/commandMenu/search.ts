@@ -1,4 +1,4 @@
-import { normalizeForSearch } from "@core/messaging/conversationList.ts";
+import { normalizeForSearch } from "@meshtastic/web-sdk";
 import type { Command, CommandKind } from "./types.ts";
 
 /** Typing this first limits results to commands (navigation + actions). */

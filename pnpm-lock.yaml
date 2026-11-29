@@ -550,16 +550,16 @@ importers:
       '@preact/signals-core':
         specifier: ^1.14.5
         version: 1.14.5
-      better-result:
-        specifier: ^3.0.1
-        version: 3.0.1
-    devDependencies:
       '@types/w3c-web-serial':
         specifier: ^1.0.9
         version: 1.0.9
       '@types/web-bluetooth':
         specifier: ^0.0.22
         version: 0.0.22
+      better-result:
+        specifier: ^3.0.1
+        version: 3.0.1
+    devDependencies:
       happy-dom:
         specifier: ^21.0.4
         version: 21.0.4

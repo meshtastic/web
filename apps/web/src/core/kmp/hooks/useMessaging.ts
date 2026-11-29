@@ -1,25 +1,22 @@
 import {
+  buildSidebarConversations,
+  constantSignal,
+  type ConversationKey,
+  conversationKeyString,
+  createRowStabilizer,
+  EMPTY_SUMMARIES,
+  type Message,
+  parseConversationKey,
+  type ReadonlySignal,
   type SendReactionInput,
   SendTextError,
   type SendTextInput,
-  type ToggleReactionOutcome,
-} from "@core/kmp/chat.ts";
-import { constantSignal, type ReadonlySignal } from "@core/kmp/signals.ts";
-import {
-  buildSidebarConversations,
-  createRowStabilizer,
-  EMPTY_SUMMARIES,
   type SidebarConversation,
   type SummaryMap,
-} from "@core/messaging/conversations.ts";
-import type { ThreadMessage } from "@core/messaging/thread.ts";
+  type ThreadMessage,
+  type ToggleReactionOutcome,
+} from "@meshtastic/web-sdk";
 import { Protobuf } from "@core/protobuf.ts";
-import {
-  type ConversationKey,
-  conversationKeyString,
-  type Message,
-  parseConversationKey,
-} from "@core/storage/types.ts";
 import { Result } from "better-result";
 import { useCallback, useMemo, useState } from "react";
 import { useActiveClient } from "./registry.tsx";

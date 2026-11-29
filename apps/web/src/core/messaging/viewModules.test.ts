@@ -1,4 +1,4 @@
-import { MessageState } from "@core/storage/types.ts";
+import { MessageState, type SidebarConversation } from "@meshtastic/web-sdk";
 import { Protobuf } from "@core/protobuf.ts";
 import { describe, expect, it } from "vitest";
 import { NOW, makeRow } from "@core/nodes/testNodes.ts";
@@ -15,7 +15,6 @@ import {
   composerKeyAction,
   composerStatus,
 } from "./composer.ts";
-import type { SidebarConversation } from "./conversations.ts";
 import { deliveryLine, deliveryStatus } from "./deliveryView.ts";
 import { nextGridIndex, nextToolbarIndex } from "./emojiPicker.ts";
 import {

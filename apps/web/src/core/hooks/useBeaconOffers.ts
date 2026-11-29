@@ -6,7 +6,7 @@ import {
   channelSettingsByIndex,
   planBeaconJoin,
 } from "@core/utils/beaconJoin.ts";
-import type { MeshBeaconOffer } from "@core/kmp/channels.ts";
+import type { MeshBeaconOffer } from "@meshtastic/web-sdk";
 import { useCallback, useMemo } from "react";
 import { useActiveClient, useChannels, useSignal } from "@core/kmp/hooks";
 

@@ -1,4 +1,4 @@
-import { type MentionName, parseMentions } from "@core/messaging/mentions.ts";
+import { type MentionName, parseMentions } from "@meshtastic/web-sdk";
 import { cn } from "@core/utils/cn.ts";
 import { memo, useMemo } from "react";
 

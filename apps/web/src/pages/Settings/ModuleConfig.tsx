@@ -16,13 +16,13 @@ import { Telemetry } from "@components/PageComponents/ModuleConfig/Telemetry.tsx
 import { SettingsCard } from "@components/Settings/SettingsCard.tsx";
 import { SettingRow } from "@components/UI/SettingRow.tsx";
 import { useDeviceCapabilities } from "@core/hooks/useDeviceCapabilities.ts";
-import type {
-  ConfigEditor,
-  ModuleConfigSection,
-  RadioConfig,
-} from "@core/kmp/configEditor.ts";
+import {
+  type ConfigEditor,
+  constantSignal,
+  type ModuleConfigSection,
+  type RadioConfig,
+} from "@meshtastic/web-sdk";
 import { useConfigEditor, useSignal } from "@core/kmp/hooks";
-import { constantSignal } from "@core/kmp/signals.ts";
 import { Protobuf } from "@core/protobuf.ts";
 import { dirtyModuleTabs } from "@core/settings/dirty.ts";
 import { moduleState } from "@core/settings/moduleState.ts";

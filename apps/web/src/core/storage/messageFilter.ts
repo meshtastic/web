@@ -9,7 +9,7 @@ import {
   type MessageFilterRepository,
   MessageFilterStorageError,
   type StoredMessageFilter,
-} from "./types.ts";
+} from "@meshtastic/web-sdk";
 
 const storageError =
   (what: string) =>

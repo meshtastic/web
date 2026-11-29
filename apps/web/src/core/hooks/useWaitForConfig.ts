@@ -1,5 +1,5 @@
 import { useSignal } from "@core/kmp/hooks/useSignal.ts";
-import { constantSignal } from "@core/kmp/signals.ts";
+import { constantSignal } from "@meshtastic/web-sdk";
 import { useRemoteSettings } from "@core/settings/remoteContext.ts";
 import type {
   RemoteFailure,

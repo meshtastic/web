@@ -10,8 +10,11 @@ import {
 } from "@components/UI/Select.tsx";
 import { useMyNodeAsProto } from "@core/hooks/useNodesAsProto.ts";
 import { useActiveClient, useConfigEditor, useSignal } from "@core/kmp/hooks";
-import { constantSignal } from "@core/kmp/signals.ts";
-import type { RadioConfig } from "@core/kmp/configEditor.ts";
+import {
+  constantSignal,
+  firmwareAtLeast,
+  type RadioConfig,
+} from "@meshtastic/web-sdk";
 import { parseRegion, regionChoices } from "@core/onboarding/region.ts";
 import { buildProfileEdits, classifyCommit } from "@core/onboarding/saves.ts";
 import type { ConnectionStatus } from "@core/stores/deviceStore/types.ts";
@@ -24,7 +27,6 @@ import {
   validateProfile,
 } from "@core/onboarding/validation.ts";
 import { Protobuf } from "@core/protobuf.ts";
-import { firmwareAtLeast } from "@core/utils/firmware.ts";
 import {
   getAllowedRegions,
   getDefaultPreset,

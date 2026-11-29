@@ -1,14 +1,11 @@
-import { editorFor } from "@core/kmp/configEditorIo.ts";
-import { FakeKmpClient } from "@core/kmp/fakeClient.ts";
+import { editorFor, MeshRegistry, MeshSession } from "@meshtastic/web-sdk";
+import { FakeKmpClient, interceptAdmin } from "@meshtastic/web-sdk/testing";
 import { MeshRegistryProvider } from "@core/kmp/hooks";
-import { MeshRegistry } from "@core/kmp/registry.ts";
-import { MeshSession } from "@core/kmp/session.ts";
 import type { Protobuf } from "@core/protobuf.ts";
 import { CurrentDeviceContext, useDeviceStore } from "@core/stores";
 import { cleanup, render } from "@testing-library/react";
 import { type ReactElement, Suspense } from "react";
 import { afterEach } from "vitest";
-import { interceptAdmin } from "./adminInterceptor.ts";
 
 let nextDeviceId = 1000;
 const teardowns: (() => void)[] = [];

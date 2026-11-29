@@ -1,6 +1,9 @@
 import type { MessageActionsAvailability } from "@core/messaging/messageListView.ts";
-import type { ThreadMessage } from "@core/messaging/thread.ts";
-import { type Message, MessageState } from "@core/storage/types.ts";
+import {
+  type Message,
+  MessageState,
+  type ThreadMessage,
+} from "@meshtastic/web-sdk";
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";

@@ -10,12 +10,12 @@ import { IconButton } from "@components/UI/IconButton.tsx";
 import { Input } from "@components/UI/Input.tsx";
 import { SettingRow } from "@components/UI/SettingRow.tsx";
 import { useMessageFilter } from "@core/kmp/hooks";
-import type { AddFilterWordError } from "@core/kmp/messageFilter.ts";
 import {
+  type AddFilterWordError,
+  type MessageFilterStorageError,
   parseFilterEntry,
   sortFilterEntries,
-} from "@core/messaging/messageFilter.ts";
-import type { MessageFilterStorageError } from "@core/storage/types.ts";
+} from "@meshtastic/web-sdk";
 import type { Result } from "better-result";
 import type { TFunction } from "i18next";
 import { PlusIcon, TrashIcon } from "lucide-react";
