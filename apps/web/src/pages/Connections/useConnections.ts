@@ -32,10 +32,10 @@ import {
 } from "@core/kmp/client.ts";
 import { editorFor } from "@core/kmp/configEditorIo.ts";
 import {
-  connectFailure,
   reconnectAttempt,
   toConnectionStatus,
 } from "@core/kmp/connectionState.ts";
+import { connectFailure } from "@core/connections/connectFailure.ts";
 import { resetSdkStorage } from "@core/kmp/browserStorage.ts";
 import { meshRegistry } from "@core/kmp/registry.ts";
 import { MeshSession } from "@core/kmp/session.ts";

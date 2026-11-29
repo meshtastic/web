@@ -3,42 +3,13 @@ import { Result } from "better-result";
 import type { SqlocalDb } from "./db.ts";
 import { filterOptOuts, filterSettings, filterWords } from "./schema.ts";
 import { type ScopeOptions, type StorageScope, scopeOf } from "./scope.ts";
-import { type ConversationKey, conversationKeyString } from "./types.ts";
-
-/** One radio's message filter as stored. */
-export interface StoredMessageFilter {
-  readonly enabled: boolean;
-  /** Entries in the order they were added. */
-  readonly words: readonly string[];
-  /** `conversationKeyString`s of conversations that opted out. */
-  readonly optedOut: readonly string[];
-}
-
-export const EMPTY_STORED_FILTER: StoredMessageFilter = {
-  enabled: false,
-  words: [],
-  optedOut: [],
-};
-
-/** A filter read or write that the database refused. */
-export class MessageFilterStorageError extends Error {
-  override readonly name = "MessageFilterStorageError";
-}
-
-export interface MessageFilterRepository {
-  load(): Promise<Result<StoredMessageFilter, MessageFilterStorageError>>;
-  setEnabled(
-    enabled: boolean,
-  ): Promise<Result<void, MessageFilterStorageError>>;
-  /** Adds an entry; adding one already stored changes nothing. */
-  addWord(pattern: string): Promise<Result<void, MessageFilterStorageError>>;
-  removeWord(pattern: string): Promise<Result<void, MessageFilterStorageError>>;
-  setOptedOut(
-    key: ConversationKey,
-    optedOut: boolean,
-  ): Promise<Result<void, MessageFilterStorageError>>;
-  setScope?(scope: number): void;
-}
+import {
+  type ConversationKey,
+  conversationKeyString,
+  type MessageFilterRepository,
+  MessageFilterStorageError,
+  type StoredMessageFilter,
+} from "./types.ts";
 
 const storageError =
   (what: string) =>

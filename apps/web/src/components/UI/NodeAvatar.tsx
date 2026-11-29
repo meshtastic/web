@@ -1,7 +1,7 @@
 import { StatusDot, type StatusDotStatus } from "@components/UI/StatusDot.tsx";
 import { cn } from "@core/utils/cn.ts";
 import { initialsScale } from "@core/utils/avatarFit.ts";
-import { nodeAvatarColors } from "@core/utils/nodeIdentity.ts";
+import { nodeAvatarColors } from "@core/utils/nodeAvatarColors.ts";
 import { cva } from "class-variance-authority";
 import { ShieldKeyholeIcon } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";

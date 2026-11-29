@@ -1,4 +1,5 @@
 import type { Protobuf, Types } from "@core/protobuf.ts";
+import type { Result } from "better-result";
 
 /**
  * Delivery state of a message, after the Android app's MessageStatus.
@@ -240,6 +241,41 @@ export interface TelemetryRepository {
   prune(policy: TelemetryRetentionPolicy): Promise<void>;
   clearNode(nodeNum: number): Promise<void>;
   clear(): Promise<void>;
+  setScope?(scope: number): void;
+}
+
+/** One radio's message filter as stored. */
+export interface StoredMessageFilter {
+  readonly enabled: boolean;
+  /** Entries in the order they were added. */
+  readonly words: readonly string[];
+  /** `conversationKeyString`s of conversations that opted out. */
+  readonly optedOut: readonly string[];
+}
+
+export const EMPTY_STORED_FILTER: StoredMessageFilter = {
+  enabled: false,
+  words: [],
+  optedOut: [],
+};
+
+/** A filter read or write that the database refused. */
+export class MessageFilterStorageError extends Error {
+  override readonly name = "MessageFilterStorageError";
+}
+
+export interface MessageFilterRepository {
+  load(): Promise<Result<StoredMessageFilter, MessageFilterStorageError>>;
+  setEnabled(
+    enabled: boolean,
+  ): Promise<Result<void, MessageFilterStorageError>>;
+  /** Adds an entry; adding one already stored changes nothing. */
+  addWord(pattern: string): Promise<Result<void, MessageFilterStorageError>>;
+  removeWord(pattern: string): Promise<Result<void, MessageFilterStorageError>>;
+  setOptedOut(
+    key: ConversationKey,
+    optedOut: boolean,
+  ): Promise<Result<void, MessageFilterStorageError>>;
   setScope?(scope: number): void;
 }
 

@@ -1,6 +1,6 @@
 import type { AddFilterWordError } from "@core/kmp/messageFilter.ts";
 import { validateFilterEntry } from "@core/messaging/messageFilter.ts";
-import { MessageFilterStorageError } from "@core/storage/messageFilter.ts";
+import { MessageFilterStorageError } from "@core/storage/types.ts";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Result } from "better-result";

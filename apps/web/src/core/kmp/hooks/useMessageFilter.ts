@@ -1,9 +1,9 @@
 import type { AddFilterWordError } from "@core/kmp/messageFilter.ts";
 import { constantSignal } from "@core/kmp/signals.ts";
-import { MessageFilterStorageError } from "@core/storage/messageFilter.ts";
 import {
   type ConversationKey,
   conversationKeyString,
+  MessageFilterStorageError,
   parseConversationKey,
 } from "@core/storage/types.ts";
 import { Result } from "better-result";

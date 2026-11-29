@@ -1,16 +1,16 @@
 import { create, fromBinary, toBinary } from "@bufbuild/protobuf";
-import { createLogger } from "@core/log.ts";
+import { createNamedLogger } from "./logger.ts";
 import { packetRelayNode } from "@core/messaging/relayNode.ts";
 import { Protobuf, Types } from "@core/protobuf.ts";
 import type {
   DraftRepository,
+  MessageFilterRepository,
   MessageRepository,
   NodesRepository,
   RetentionPolicy,
   TelemetryRepository,
   TelemetryRetentionPolicy,
 } from "@core/storage/types.ts";
-import type { MessageFilterRepository } from "@core/storage/messageFilter.ts";
 import type {
   AdminResultJs,
   ConnectionStateJs,
@@ -45,7 +45,7 @@ import {
 import { type ReadonlySignal, toReadonly } from "./signals.ts";
 import { TelemetryClient } from "./telemetry.ts";
 
-const log = createLogger("session");
+const log = createNamedLogger("session");
 
 export interface ConnectionProgressCounters {
   config: number;

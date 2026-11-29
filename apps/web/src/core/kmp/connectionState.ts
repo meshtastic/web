@@ -1,9 +1,4 @@
-import type {
-  Connection,
-  ConnectionStatus,
-} from "@app/core/stores/deviceStore/types";
 import type { ConnectionStateJs } from "@meshtastic/sdk-kmp";
-import { t } from "i18next";
 
 /**
  * How a connect failure is classified. The facade sets `error.name` to one
@@ -39,61 +34,22 @@ export function connectErrorKind(error: unknown): ConnectErrorKind {
   return "transport";
 }
 
-export interface ConnectFailure {
-  status: ConnectionStatus;
-  error: string;
-  errorKind: Connection["errorKind"];
-}
+/** Where a session's link stands, as a connection list shows it. */
+export type SessionConnectionStatus =
+  | "connecting"
+  | "configuring"
+  | "configured"
+  | "disconnected";
 
 /**
- * Saved-connection fields for a failed connect. A denied Local Network
- * Access permission is terminal (only the user can lift it); a pending
- * prompt means an automatic connect stopped short of prompting, so the
- * connection just stays disconnected until the user clicks Connect.
+ * Collapses the SDK's connection state into a status to show. `configuring`
+ * is the SDK handshake and `connected` means it finished, which is reported
+ * as `configured`. A `sleeping` radio is one the SDK keeps reconnecting to
+ * while it sleeps.
  */
-export function connectFailure(error: unknown): ConnectFailure {
-  const kind = connectErrorKind(error);
-  const message = error instanceof Error ? error.message : String(error);
-  switch (kind) {
-    case "lna-denied":
-      return {
-        status: "error",
-        error: t("connections:errors.localNetworkDenied"),
-        errorKind: "lna-denied",
-      };
-    case "lna-prompt":
-      return {
-        status: "disconnected",
-        error: t("connections:errors.localNetworkPrompt"),
-        errorKind: "network",
-      };
-    case "handshake-timeout":
-      return {
-        status: "error",
-        error: t("connections:errors.handshakeTimeout"),
-        errorKind: "interrupted",
-      };
-    case "firmware-too-old":
-      return { status: "error", error: message, errorKind: undefined };
-    // Another tab, possibly on another site, or another app holds the port.
-    case "serial-busy":
-      return {
-        status: "error",
-        error: t("connections:errors.serialBusy"),
-        errorKind: "busy",
-      };
-    default:
-      return { status: "error", error: message, errorKind: "network" };
-  }
-}
-
-/**
- * Maps the SDK's connection state onto the saved-connection status the
- * drawer and overlay render. `configuring` is the SDK handshake and
- * `connected` means it finished, which the app calls `configured`. A
- * `sleeping` radio is one the SDK keeps reconnecting to while it sleeps.
- */
-export function toConnectionStatus(state: ConnectionStateJs): ConnectionStatus {
+export function toConnectionStatus(
+  state: ConnectionStateJs,
+): SessionConnectionStatus {
   switch (state.kind) {
     case "connecting":
     case "reconnecting":

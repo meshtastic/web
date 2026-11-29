@@ -20,8 +20,11 @@ import { useTranslation } from "react-i18next";
 import { applyStoredTheme } from "@core/hooks/useTheme.ts";
 import { startDiagnosticsCapture } from "@core/diagnostics/capture.ts";
 import { startTracing } from "@core/diagnostics/tracing.ts";
-import { diagnosticsLog } from "@core/log.ts";
+import { createLogger, diagnosticsLog } from "@core/log.ts";
+import { setLoggerFactory } from "@core/kmp/logger.ts";
 
+// Route the mesh client's log lines through the app logger and diagnostics.
+setLoggerFactory(createLogger);
 // Bring back the log saved before a reload, and catch uncaught errors.
 startDiagnosticsCapture(diagnosticsLog, window);
 // Time each request to a radio, for the diagnostics file and trace export.

@@ -1,4 +1,4 @@
-import { createLogger } from "@core/log.ts";
+import { createNamedLogger } from "./logger.ts";
 import type { MeshtasticClient, SdkStorage } from "@meshtastic/sdk-kmp";
 
 export type {
@@ -14,7 +14,7 @@ type KmpModule = typeof import("@meshtastic/sdk-kmp");
 
 let loading: Promise<KmpModule> | undefined;
 
-const sdkLog = createLogger("sdk");
+const sdkLog = createNamedLogger("sdk");
 
 /** Routes the SDK's own log lines into the web logger, prefixed with their tag. */
 function routeSdkLogs(kmp: KmpModule): KmpModule {

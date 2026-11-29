@@ -1,19 +1,10 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
   connectErrorKind,
-  connectFailure,
   reconnectAttempt,
   toConnectionStatus,
 } from "./connectionState.ts";
 import { state } from "./fakeClient.ts";
-
-vi.mock("i18next", () => ({ t: (key: string) => key }));
-
-function named(name: string, message = name): Error {
-  const error = new Error(message);
-  error.name = name;
-  return error;
-}
 
 describe("toConnectionStatus", () => {
   it("maps every SDK state onto a saved-connection status", () => {
@@ -42,55 +33,21 @@ describe("reconnectAttempt", () => {
   });
 });
 
-describe("connectFailure", () => {
-  it("treats a denied Local Network Access permission as terminal", () => {
+function named(name: string): Error {
+  const error = new Error(name);
+  error.name = name;
+  return error;
+}
+
+describe("connectErrorKind", () => {
+  it("reads the SDK's exception kind from the error name", () => {
     expect(connectErrorKind(named("lna-denied"))).toBe("lna-denied");
-    expect(connectFailure(named("lna-denied"))).toEqual({
-      status: "error",
-      error: "connections:errors.localNetworkDenied",
-      errorKind: "lna-denied",
-    });
+    expect(connectErrorKind(named("serial-busy"))).toBe("serial-busy");
   });
 
-  it("leaves a connection disconnected when the permission still needs a prompt", () => {
-    expect(connectFailure(named("lna-prompt"))).toMatchObject({
-      status: "disconnected",
-      errorKind: "network",
-    });
-  });
-
-  it("surfaces handshake timeouts and firmware errors", () => {
-    expect(connectFailure(named("handshake-timeout"))).toEqual({
-      status: "error",
-      error: "connections:errors.handshakeTimeout",
-      errorKind: "interrupted",
-    });
-    expect(
-      connectFailure(
-        named("firmware-too-old", "Firmware requires newer client"),
-      ),
-    ).toEqual({
-      status: "error",
-      error: "Firmware requires newer client",
-      errorKind: undefined,
-    });
-  });
-
-  it("marks a serial port held by another tab or app as busy", () => {
-    expect(connectFailure(named("serial-busy"))).toEqual({
-      status: "error",
-      error: "connections:errors.serialBusy",
-      errorKind: "busy",
-    });
-  });
-
-  it("classifies anything else as a network error with its message", () => {
+  it("classifies anything else as a transport error", () => {
     expect(connectErrorKind(new Error("boom"))).toBe("transport");
-    expect(connectFailure(new Error("boom"))).toEqual({
-      status: "error",
-      error: "boom",
-      errorKind: "network",
-    });
-    expect(connectFailure("oops")).toMatchObject({ error: "oops" });
+    expect(connectErrorKind(named("SomethingElse"))).toBe("transport");
+    expect(connectErrorKind("oops")).toBe("transport");
   });
 });

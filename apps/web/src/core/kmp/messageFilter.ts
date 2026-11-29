@@ -5,14 +5,12 @@ import {
   validateFilterEntry,
 } from "@core/messaging/messageFilter.ts";
 import {
+  type ConversationKey,
+  conversationKeyString,
   EMPTY_STORED_FILTER,
   type MessageFilterRepository,
   MessageFilterStorageError,
   type StoredMessageFilter,
-} from "@core/storage/messageFilter.ts";
-import {
-  type ConversationKey,
-  conversationKeyString,
 } from "@core/storage/types.ts";
 import { computed, signal } from "@preact/signals-core";
 import { Result } from "better-result";

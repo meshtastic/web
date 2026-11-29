@@ -3,11 +3,8 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { adoptProvisionalRows, discardStatements } from "./adopt.ts";
 import type { SqlocalDb } from "./db.ts";
 import { createMemoryStorage } from "./memoryDb.ts";
-import {
-  type MessageFilterRepository,
-  SqlocalMessageFilterRepository,
-  type StoredMessageFilter,
-} from "./messageFilter.ts";
+import { SqlocalMessageFilterRepository } from "./messageFilter.ts";
+import type { MessageFilterRepository, StoredMessageFilter } from "./types.ts";
 import type { RunAtomically } from "./adopt.ts";
 
 const RADIO = 0x0a0b0c0d;

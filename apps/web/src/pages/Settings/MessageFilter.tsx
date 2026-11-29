@@ -15,7 +15,7 @@ import {
   parseFilterEntry,
   sortFilterEntries,
 } from "@core/messaging/messageFilter.ts";
-import type { MessageFilterStorageError } from "@core/storage/messageFilter.ts";
+import type { MessageFilterStorageError } from "@core/storage/types.ts";
 import type { Result } from "better-result";
 import type { TFunction } from "i18next";
 import { PlusIcon, TrashIcon } from "lucide-react";
