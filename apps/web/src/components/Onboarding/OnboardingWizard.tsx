@@ -214,6 +214,12 @@ export const OnboardingWizard = ({ onFinish }: OnboardingWizardProps) => {
 
   const [addressError, setAddressError] = useState<HttpAddressError>();
   const counterId = useId();
+  // The wizard scrolls inside its own frame (the page itself never
+  // scrolls), so each step opens at the top, not where the last one ended.
+  const frameRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (frameRef.current) frameRef.current.scrollTop = 0;
+  }, [step.name]);
   const connectionId = connection?.id;
   // Saves read the status after their commit, not the render's copy.
   const statusNow = useCallback(
@@ -504,7 +510,14 @@ export const OnboardingWizard = ({ onFinish }: OnboardingWizardProps) => {
   return (
     // Safe-area padding keeps the frame clear of notches and the home
     // indicator once the page draws edge to edge (viewport-fit=cover).
-    <div className="flex min-h-dvh flex-col bg-app pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] text-primary">
+    // The frame scrolls itself: index.css stops the page from scrolling,
+    // so on a short screen a taller card would be cut off, not scrolled.
+    // Its bottom scroll padding (6rem) keeps a focused field clear of the
+    // sticky StepActions row (about 5rem); keep them in step.
+    <div
+      ref={frameRef}
+      className="flex h-dvh flex-col overflow-y-auto bg-app pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] text-primary short:md:scroll-pb-24"
+    >
       <header className="flex h-[calc(4rem+env(safe-area-inset-top))] shrink-0 items-center justify-between border-b border-subtle px-4 pt-[env(safe-area-inset-top)] md:px-8">
         <span className="flex items-center gap-2.5 text-title font-bold">
           <span
@@ -550,9 +563,12 @@ export const OnboardingWizard = ({ onFinish }: OnboardingWizardProps) => {
           )}
         </nav>
       </header>
-      <main className="flex flex-1 items-start justify-center px-0 py-0 md:items-center md:px-6 md:py-10">
-        <div className="flex w-full max-w-[1040px] flex-wrap overflow-hidden bg-surface [view-transition-name:onboarding-card] md:rounded-[20px] md:border md:border-subtle">
-          <section className="flex min-h-[calc(100dvh-4rem-env(safe-area-inset-top))] min-w-0 flex-[1_1_480px] flex-col gap-5 px-4 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:min-h-[620px] md:px-11 md:py-10">
+      {/* On short screens (720p laptops) the card drops its fixed height
+          and some padding, and StepActions sticks to the bottom so the
+          step's buttons stay in view. */}
+      <main className="flex flex-1 items-start justify-center px-0 py-0 md:items-center md:px-6 md:py-10 short:md:py-4">
+        <div className="flex w-full max-w-[1040px] flex-wrap overflow-hidden bg-surface short:md:overflow-clip [view-transition-name:onboarding-card] md:rounded-[20px] md:border md:border-subtle">
+          <section className="flex min-h-[calc(100dvh-4rem-env(safe-area-inset-top))] min-w-0 flex-[1_1_480px] flex-col gap-5 px-4 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:min-h-[620px] md:px-11 md:py-10 short:md:min-h-0 short:md:py-7">
             {/* Each step's heading takes focus and is described by this
                 counter, so "Step n of m" is read with it. */}
             <div id={counterId}>
