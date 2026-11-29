@@ -70,8 +70,7 @@ vi.mock("./useDeviceMenu.ts", () => ({
     devices: [],
     runAction: vi.fn(),
     selectDevice: vi.fn(),
-    remoteNodes: [],
-    manageRemotely: vi.fn(),
+    remoteAdmin: { items: [], manage: vi.fn(), checkAccess: vi.fn() },
     connectAnother: vi.fn(),
   }),
 }));

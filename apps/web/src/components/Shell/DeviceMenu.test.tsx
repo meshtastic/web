@@ -17,6 +17,7 @@ const state = vi.hoisted(() => {
     runAction: vi.fn(),
     selectDevice: vi.fn(),
     manageRemotely: vi.fn(),
+    checkAccess: vi.fn(),
     connectAnother: vi.fn(),
   };
 });
@@ -46,12 +47,38 @@ vi.mock("./useDeviceMenu.ts", () => ({
       { id: 1, name: "EAO1", initials: "EAO1", active: true },
       { id: 2, name: "Base", initials: "BS", active: false },
     ],
-    remoteNodes: [
-      { nodeNum: 0x2222, name: "Garage", initials: "GR", managing: false },
-    ],
+    remoteAdmin: {
+      items: [
+        {
+          nodeNum: 0x2222,
+          name: "Garage",
+          initials: "GR",
+          access: "confirmed",
+          managing: false,
+          checking: false,
+        },
+        {
+          nodeNum: 0x3333,
+          name: "Kitchen",
+          initials: "KT",
+          access: "unchecked",
+          managing: false,
+          checking: false,
+        },
+        {
+          nodeNum: 0x4444,
+          name: "Shed",
+          initials: "SH",
+          access: "unchecked",
+          managing: false,
+          checking: true,
+        },
+      ],
+      manage: state.manageRemotely,
+      checkAccess: state.checkAccess,
+    },
     runAction: state.runAction,
     selectDevice: state.selectDevice,
-    manageRemotely: state.manageRemotely,
     connectAnother: state.connectAnother,
   }),
 }));
@@ -69,6 +96,7 @@ const openMenu = async () => {
 };
 
 beforeEach(() => {
+  vi.clearAllMocks();
   state.summary = connectedSummary;
 });
 
@@ -192,6 +220,24 @@ describe("DeviceMenu", () => {
       within(panel).getByRole("button", { name: "Manage Garage remotely" }),
     );
     expect(state.manageRemotely).toHaveBeenCalledWith(0x2222);
+  });
+
+  it("checks a radio's access in place, keeping the menu open", async () => {
+    const { user, panel } = await openMenu();
+    await user.click(
+      within(panel).getByRole("button", {
+        name: "Check admin access on Kitchen",
+      }),
+    );
+    expect(state.checkAccess).toHaveBeenCalledWith(0x3333);
+    expect(state.manageRemotely).not.toHaveBeenCalled();
+    expect(panel).toBeInTheDocument();
+
+    const checking = within(panel).getByRole("button", {
+      name: "Checking admin access on Shed",
+    });
+    expect(checking).toBeDisabled();
+    expect(checking).toHaveAttribute("aria-busy", "true");
   });
 
   it("starts a new connection", async () => {

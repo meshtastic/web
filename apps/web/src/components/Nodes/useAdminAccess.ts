@@ -1,23 +1,14 @@
-import { useToast } from "@core/hooks/useToast.ts";
-import { useActiveClient } from "@core/kmp/hooks";
-import {
-  canCheckAdminAccess,
-  checkAdminAccess,
-} from "@core/nodes/adminAccess.ts";
+import { canCheckAdminAccess } from "@core/nodes/adminAccess.ts";
 import type { NodeRow } from "@core/nodes/nodeRow.ts";
-import { useDevice } from "@core/stores";
-import { base64Encode } from "@bufbuild/protobuf/wire";
+import { useLocalDevice } from "@core/stores";
 import { useNavigate } from "@tanstack/react-router";
-import { Result } from "better-result";
 import { useCallback, useMemo, useState } from "react";
-import { useTranslation } from "react-i18next";
+import {
+  type AdminAccessRefusal,
+  useAdminAccessCheck,
+} from "./useAdminAccessCheck.ts";
 
-/** A node that refused this radio's key, for the explanation dialog. */
-export interface AdminAccessRefusal {
-  readonly name: string;
-  /** This radio's public key, base64. */
-  readonly localPublicKey: string;
-}
+export type { AdminAccessRefusal } from "./useAdminAccessCheck.ts";
 
 /** The remote-admin quick action for one node, ready for the panel. */
 export interface AdminAccessControl {
@@ -39,13 +30,9 @@ export interface AdminAccessControl {
  * opens an explanation with this radio's key to copy.
  */
 export function useAdminAccess(node: NodeRow | undefined): AdminAccessControl {
-  const { t } = useTranslation("nodes");
-  const connection = useActiveClient();
-  const { toast } = useToast();
-  const { config, setAdminAccess } = useDevice();
-  const localPublicKey = config.security?.publicKey;
-  const [inFlight, setInFlight] = useState<ReadonlySet<number>>(new Set());
+  const localPublicKey = useLocalDevice().config.security?.publicKey;
   const [refusal, setRefusal] = useState<AdminAccessRefusal | undefined>();
+  const { check: checkNode, isChecking } = useAdminAccessCheck(setRefusal);
 
   const num = node?.num;
   const name = node?.name ?? "";
@@ -53,63 +40,9 @@ export function useAdminAccess(node: NodeRow | undefined): AdminAccessControl {
     node !== undefined && canCheckAdminAccess(node, localPublicKey);
 
   const check = useCallback(() => {
-    if (
-      !connection ||
-      !available ||
-      num === undefined ||
-      !localPublicKey ||
-      inFlight.has(num)
-    ) {
-      return;
-    }
-    const settle = (next: boolean) =>
-      setInFlight((current) => {
-        const copy = new Set(current);
-        if (next) {
-          copy.add(num);
-        } else {
-          copy.delete(num);
-        }
-        return copy;
-      });
-    settle(true);
-    const keyText = base64Encode(localPublicKey);
-    void checkAdminAccess(
-      {
-        sendAdmin: (variant, dest) => connection.sendAdmin(variant, dest),
-        setAdminAccess: (nodeNum, authorized) =>
-          setAdminAccess(nodeNum, authorized, keyText),
-      },
-      num,
-    ).then((result) => {
-      settle(false);
-      if (Result.isError(result)) {
-        toast({ title: t("toast.adminAccessFailed", { name }) });
-        return;
-      }
-      switch (result.value) {
-        case "authorized":
-          toast({ title: t("toast.adminAccessGranted", { name }) });
-          return;
-        case "unauthorized":
-          setRefusal({ name, localPublicKey: keyText });
-          return;
-        case "unreachable":
-          toast({ title: t("toast.adminAccessUnreachable", { name }) });
-          return;
-      }
-    });
-  }, [
-    connection,
-    available,
-    num,
-    name,
-    localPublicKey,
-    inFlight,
-    setAdminAccess,
-    toast,
-    t,
-  ]);
+    if (!available || num === undefined) return;
+    checkNode(num, name);
+  }, [available, num, name, checkNode]);
 
   const dismissRefusal = useCallback(() => setRefusal(undefined), []);
 
@@ -119,10 +52,11 @@ export function useAdminAccess(node: NodeRow | undefined): AdminAccessControl {
     void navigate({ to: "/settings", search: { node: num } });
   }, [navigate, num]);
 
+  const checking = num !== undefined && isChecking(num);
   return useMemo<AdminAccessControl>(
     () => ({
       available,
-      checking: num !== undefined && inFlight.has(num),
+      checking,
       authorized: node?.hasAdminAccess ?? false,
       check,
       openRemoteAdmin,
@@ -131,8 +65,7 @@ export function useAdminAccess(node: NodeRow | undefined): AdminAccessControl {
     }),
     [
       available,
-      num,
-      inFlight,
+      checking,
       node?.hasAdminAccess,
       check,
       openRemoteAdmin,

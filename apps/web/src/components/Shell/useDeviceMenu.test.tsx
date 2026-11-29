@@ -1,4 +1,3 @@
-import { base64Encode } from "@bufbuild/protobuf/wire";
 import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { DeviceSummary } from "./deviceSummary.ts";
@@ -40,18 +39,17 @@ const env = vi.hoisted(() => {
     setSelectedDevice: vi.fn(),
     connect: vi.fn(() => Promise.resolve(true)),
     activeConnectionId: 7,
-    /** Nodes the connected radio has admin access to. */
-    adminAccessNodes: [] as number[],
+    remoteAdmin: { items: [], manage: vi.fn(), checkAccess: vi.fn() },
+    remoteAdminOptions: undefined as unknown,
   };
 });
-
-const LOCAL_KEY = new Uint8Array(32).fill(7);
 
 const deviceStore = (): FakeDeviceStore => ({
   activeConnectionId: env.activeConnectionId,
   savedConnections: [
     { id: 7, name: "USB radio", nodeNum: 0x1111 },
     { id: 8, name: "Garage radio", nodeNum: 0x2222 },
+    { id: 9, name: "Kitchen radio", nodeNum: 0x3333 },
   ],
   devices: new Map([
     [
@@ -70,6 +68,16 @@ const deviceStore = (): FakeDeviceStore => ({
         myNodeNum: undefined,
         connectionId: null,
         hardware: { myNodeNum: 0x2222 },
+      },
+    ],
+    [
+      // Never reported its node number; its connection knows it.
+      3,
+      {
+        id: 3,
+        myNodeNum: undefined,
+        connectionId: 9,
+        hardware: { myNodeNum: 0 },
       },
     ],
   ]),
@@ -96,13 +104,15 @@ vi.mock("@core/hooks/useNodesAsProto.ts", () => ({
   ],
 }));
 
+vi.mock("./useRemoteAdminList.ts", () => ({
+  useRemoteAdminList: (options: unknown) => {
+    env.remoteAdminOptions = options;
+    return env.remoteAdmin;
+  },
+}));
+
 vi.mock("@core/stores", () => ({
-  useLocalDevice: () => ({
-    setDialogOpen: env.setDialogOpen,
-    config: { security: { publicKey: LOCAL_KEY } },
-    adminAccessNodes: env.adminAccessNodes,
-    adminAccessKey: base64Encode(LOCAL_KEY),
-  }),
+  useLocalDevice: () => ({ setDialogOpen: env.setDialogOpen }),
   useDeviceStore: <T,>(select: (state: FakeDeviceStore) => T): T =>
     select(deviceStore()),
   useAppStore: <T,>(select: (state: FakeAppStore) => T): T =>
@@ -120,7 +130,7 @@ vi.mock("./useDeviceSummary.ts", () => ({
 beforeEach(() => {
   vi.clearAllMocks();
   env.activeConnectionId = 7;
-  env.adminAccessNodes = [];
+  env.remoteAdminOptions = undefined;
   env.summary = {
     name: "EAO1",
     initials: "EAO1",
@@ -155,30 +165,22 @@ describe("useDeviceMenu", () => {
     expect(env.setDialogOpen).toHaveBeenCalledWith("reboot", true);
   });
 
-  it("lists the nodes the radio can manage and opens their settings", () => {
-    env.adminAccessNodes = [0x2222];
+  it("hands the remote list the direct radios and what's connected", () => {
     env.summary = {
       ...env.summary,
       managingRemotely: { nodeNum: 0x2222, name: "Garage", initials: "GR" },
     };
     const { result } = renderHook(() => useDeviceMenu());
-    expect(result.current.remoteNodes).toEqual([
-      {
-        nodeNum: 0x2222,
-        name: "Meshtastic 2222",
-        initials: "2222",
-        managing: true,
-      },
-    ]);
-    act(() => result.current.manageRemotely(0x2222));
-    expect(env.navigate).toHaveBeenCalledWith({
-      to: "/settings",
-      search: { node: 0x2222 },
+    expect(env.remoteAdminOptions).toEqual({
+      nodes: expect.any(Array),
+      directRadios: [0x1111, 0x2222, 0x3333],
+      myNodeNum: 0x1111,
+      managingNodeNum: 0x2222,
     });
+    expect(result.current.remoteAdmin).toBe(env.remoteAdmin);
   });
 
   it("connects directly to another radio, even one it can manage", () => {
-    env.adminAccessNodes = [0x2222];
     const { result } = renderHook(() => useDeviceMenu());
     act(() => result.current.selectDevice(2));
     // Straight from the click, so the picker can open; `connect` selects it.
@@ -216,6 +218,7 @@ describe("useDeviceMenu", () => {
     expect(result.current.devices).toEqual([
       { id: 1, name: "EAO1 base", initials: "EAO1", active: true },
       { id: 2, name: "Garage radio", initials: "Gara", active: false },
+      { id: 3, name: "Kitchen radio", initials: "Kitc", active: false },
     ]);
   });
 });

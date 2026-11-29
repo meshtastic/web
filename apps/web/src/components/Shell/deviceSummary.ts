@@ -398,20 +398,3 @@ export const deviceListEntries = (
       },
     ];
   });
-
-export interface RemoteAdminEntry extends RemotelyManagedNode {
-  /** Its settings are open now. */
-  readonly managing: boolean;
-}
-
-/** The device menu's "Remotely managed" list: nodes this radio can manage. */
-export const remoteAdminEntries = (
-  nodeNums: readonly number[],
-  namesFor: (nodeNum: number) => NodeNames | undefined,
-  fallbackName: (idSuffix: string) => string,
-  managingNodeNum: number | undefined,
-): readonly RemoteAdminEntry[] =>
-  nodeNums.map((nodeNum) => ({
-    ...remotelyManagedNode(nodeNum, namesFor(nodeNum), fallbackName),
-    managing: nodeNum === managingNodeNum,
-  }));

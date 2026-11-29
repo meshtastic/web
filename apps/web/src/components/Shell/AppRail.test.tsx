@@ -45,8 +45,7 @@ vi.mock("./useDeviceMenu.ts", () => ({
     devices: [{ id: 1, name: "EAO1", initials: "EAO1", active: true }],
     runAction: controller.runAction,
     selectDevice: controller.selectDevice,
-    remoteNodes: [],
-    manageRemotely: vi.fn(),
+    remoteAdmin: { items: [], manage: vi.fn(), checkAccess: vi.fn() },
     connectAnother: controller.connectAnother,
   }),
 }));

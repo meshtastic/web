@@ -7,7 +7,6 @@ import {
   deviceConnectionState,
   deviceListEntries,
   deviceMenuActions,
-  remoteAdminEntries,
   remotelyManagedNode,
   shownDevice,
   formatPercent,
@@ -337,27 +336,6 @@ describe("deviceListEntries", () => {
       { id: 20, name: "Garage radio", initials: "Gara", active: true },
       { id: 21, name: "Kitchen", initials: "Kitc", active: false },
       { id: 22, name: "Base", initials: "B", active: false },
-    ]);
-  });
-});
-
-describe("remoteAdminEntries", () => {
-  it("names each manageable node and marks the one open now", () => {
-    expect(
-      remoteAdminEntries(
-        [0xabcd, 0x1234],
-        (num) => (num === 0xabcd ? { longName: "Garage" } : undefined),
-        fallbackName,
-        0x1234,
-      ),
-    ).toEqual([
-      { nodeNum: 0xabcd, name: "Garage", initials: "G", managing: false },
-      {
-        nodeNum: 0x1234,
-        name: "Meshtastic 1234",
-        initials: "1234",
-        managing: true,
-      },
     ]);
   });
 });

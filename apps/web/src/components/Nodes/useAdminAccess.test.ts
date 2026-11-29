@@ -27,7 +27,7 @@ vi.mock("@core/hooks/useToast.ts", () => ({
 }));
 
 vi.mock("@core/stores", () => ({
-  useDevice: () => ({
+  useLocalDevice: () => ({
     config: { security: { publicKey: env.localKey } },
     setAdminAccess: env.setAdminAccess,
   }),
