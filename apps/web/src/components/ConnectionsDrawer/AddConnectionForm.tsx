@@ -371,6 +371,16 @@ export function AddConnectionForm({
   useEffect(() => {
     stateRef.current = state;
   }, [state]);
+  // A passing HTTP test makes Save the next step; on a short screen it can
+  // sit just below the drawer's fold, so bring it into view. Only on the
+  // HTTP tab: the result can land after a switch to another tab, and
+  // returning to HTTP should bring its Save back into view.
+  const saveRowRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (state.tab === "http" && state.testStatus === "success") {
+      saveRowRef.current?.scrollIntoView?.({ block: "nearest" });
+    }
+  }, [state.tab, state.testStatus]);
   const { unsupported } = useBrowserFeatureDetection();
   const { t } = useTranslation();
 
@@ -830,7 +840,7 @@ export function AddConnectionForm({
                   />
                 </div>
                 {PANES[key].children()}
-                <div className="flex justify-end">
+                <div ref={saveRowRef} className="flex justify-end">
                   <Button
                     onClick={submit(onSave)}
                     disabled={!canCreate}
