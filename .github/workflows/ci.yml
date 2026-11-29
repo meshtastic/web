@@ -13,9 +13,10 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.ref }}
-  # Superseded PR pushes are cancelled; every commit on main runs to the end.
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # A new push to a pull request cancels its older run. Merge queue and main
+  # runs each get their own group, so none is cancelled or left pending.
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 
 env:
   CI: true

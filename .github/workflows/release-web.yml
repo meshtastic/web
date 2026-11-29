@@ -36,8 +36,17 @@ jobs:
           ref: ${{ inputs.ref != '' && inputs.ref || github.ref }}
           submodules: true
 
+      # The requested ref may predate the shared setup action, so load it from
+      # this workflow's own revision.
+      - name: Checkout workflow actions
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          path: .workflow
+          sparse-checkout: .github/actions
+
       - name: Set up workspace
-        uses: ./.github/actions/setup-workspace
+        uses: ./.workflow/.github/actions/setup-workspace
 
       - name: Build web package
         working-directory: apps/web

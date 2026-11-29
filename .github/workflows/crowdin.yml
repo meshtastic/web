@@ -26,7 +26,9 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: crowdin
+  # One group per task: a newer source upload may replace a pending one, but
+  # never a pending translation download.
+  group: crowdin-${{ github.event_name == 'push' && 'upload-sources' || github.event_name == 'schedule' && 'download-translations' || inputs.task }}
   cancel-in-progress: false
 
 jobs:
