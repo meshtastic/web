@@ -1,0 +1,93 @@
+name: Deploy Production
+
+# Deploys client.meshtastic.org (the "web" Vercel project) from each stable
+# release. The app is built here, where the shared setup action has JDK 21 for
+# the Kotlin SDK, and the finished build is uploaded with `vercel deploy
+# --prebuilt`, so Vercel never builds the repo itself.
+#
+# Needs, on the "production" environment:
+#   secrets.VERCEL_TOKEN       a Vercel token with access to the meshtastic team
+#   vars.VERCEL_ORG_ID         from .vercel/project.json after `vercel link`
+#   vars.VERCEL_PROJECT_ID     the "web" project's id
+on:
+  release:
+    types: [released]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Git ref to deploy (defaults to stable)"
+        required: false
+        default: "stable"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: production
+      url: https://client.meshtastic.org
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    env:
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.ref }}
+          submodules: true
+
+      - name: Record deployed commit
+        id: commit
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      # The requested ref may predate the shared setup action, so load it from
+      # this workflow's own revision.
+      - name: Checkout workflow actions
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          path: .workflow
+          sparse-checkout: .github/actions
+
+      - name: Set up workspace
+        uses: ./.workflow/.github/actions/setup-workspace
+
+      - name: Check Vercel settings
+        run: |
+          set -euo pipefail
+          for name in VERCEL_TOKEN VERCEL_ORG_ID VERCEL_PROJECT_ID; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::$name is not set on the production environment."
+              exit 1
+            fi
+          done
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@62.7.0
+
+      - name: Pull production settings
+        run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+
+      - name: Build
+        run: vercel build --prod --token="$VERCEL_TOKEN"
+
+      - name: Deploy
+        run: vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+
+  notify:
+    needs: deploy
+    uses: ./.github/workflows/notify-discord.yml
+    with:
+      environment: "Production – web"
+      sha: ${{ needs.deploy.outputs.sha }}
+    secrets: inherit

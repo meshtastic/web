@@ -7,8 +7,20 @@ name: Notify Discord on Deploy
 #   "Production – web"         -> production, client.meshtastic.org (stable releases)
 # deployment_status runs the workflow file at the deployed commit, so the
 # production path only fires once this file has shipped in a release.
+#
+# Deploy Production uploads to "Production – web" with the Vercel CLI and
+# calls this directly once the upload succeeds, instead of relying on Vercel to
+# report the deploy back to GitHub.
 on:
   deployment_status:
+  workflow_call:
+    inputs:
+      environment:
+        type: string
+        required: true
+      sha:
+        type: string
+        required: true
 
 permissions:
   contents: read
@@ -16,15 +28,16 @@ permissions:
 jobs:
   notify:
     if: >-
-      github.event.deployment_status.state == 'success' &&
-      (github.event.deployment.environment == 'Production – web' ||
-       github.event.deployment.environment == 'Production – web-staging')
+      inputs.environment != '' ||
+      (github.event.deployment_status.state == 'success' &&
+       (github.event.deployment.environment == 'Production – web' ||
+        github.event.deployment.environment == 'Production – web-staging'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
       DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_WEB }}
-      ENVIRONMENT: ${{ github.event.deployment.environment }}
-      SHA: ${{ github.event.deployment.sha }}
+      ENVIRONMENT: ${{ inputs.environment || github.event.deployment.environment }}
+      SHA: ${{ inputs.sha || github.event.deployment.sha }}
       REPO: ${{ github.repository }}
       GH_TOKEN: ${{ github.token }}
     steps:
