@@ -2,7 +2,7 @@
   "name": "@meshtastic/protobufs",
   "version": "0.0.0",
   "private": true,
-  "description": "Workspace package for Meshtastic protobuf stubs (local dev only). This package is published to the JSR registry separately.",
+  "description": "Workspace package for Meshtastic protobuf stubs (local dev only). Published to npm as @meshtastic/protobufs from meshtastic/protobufs.",
   "license": "GPL-3.0-only",
   "files": [
     "./packages/ts/dist/"
