@@ -21,14 +21,7 @@ import {
 import type { ConnectionStatus } from "@core/stores/deviceStore/types.ts";
 import { channelSettingsByIndex } from "@core/utils/beaconJoin.ts";
 import { Result } from "better-result";
-import {
-  type FormEvent,
-  useEffect,
-  useId,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { type FormEvent, useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   StepBody,
@@ -74,12 +67,6 @@ export const ChannelStep = ({
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string>();
   const [confirming, setConfirming] = useState(false);
-  // On a short screen the warning can open below the fold, behind the
-  // sticky buttons that confirm it, so bring it into view first.
-  const warningRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (confirming) warningRef.current?.scrollIntoView?.({ block: "nearest" });
-  }, [confirming]);
   const radio = useSignal(editor?.radio ?? NO_RADIO);
 
   const parsed = parseChannelLink(link);
@@ -282,7 +269,7 @@ export const ChannelStep = ({
           </label>
         </fieldset>
         {confirming && channelSet ? (
-          <div ref={warningRef}>
+          <div className="short:md:sticky short:md:bottom-0 short:md:bg-surface">
             <Callout tone="warning" title={t("channel.confirmTitle")}>
               <div className="flex flex-col gap-2">
                 {regionChange ? (

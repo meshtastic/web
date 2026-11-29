@@ -18,9 +18,8 @@
 /* @import '@meshtastic/ui/theme/default.css'; */
 /* @source "../node_modules/@meshtastic/ui";  */
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
-/* Windows too short for the full onboarding card, such as a 720p laptop
-   once the browser's toolbars and the taskbar take their share. */
-@custom-variant short (@media (max-height: 799px));
+/* The onboarding frame on a short (720p) screen. */
+@custom-variant short (@container onboarding (max-height: 799px));
 
 @view-transition {
   navigation: auto;
