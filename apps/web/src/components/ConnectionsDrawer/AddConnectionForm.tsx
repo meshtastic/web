@@ -371,6 +371,14 @@ export function AddConnectionForm({
   useEffect(() => {
     stateRef.current = state;
   }, [state]);
+  // A passing test makes Save the next step; on a short screen it can sit
+  // just below the drawer's fold, so bring it into view.
+  const saveRowRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (state.testStatus === "success") {
+      saveRowRef.current?.scrollIntoView?.({ block: "nearest" });
+    }
+  }, [state.testStatus]);
   const { unsupported } = useBrowserFeatureDetection();
   const { t } = useTranslation();
 
@@ -830,7 +838,7 @@ export function AddConnectionForm({
                   />
                 </div>
                 {PANES[key].children()}
-                <div className="flex justify-end">
+                <div ref={saveRowRef} className="flex justify-end">
                   <Button
                     onClick={submit(onSave)}
                     disabled={!canCreate}
