@@ -6,10 +6,11 @@ import {
   type StepActionsProps,
 } from "../StepLayout.tsx";
 
+/** The Android app's introduction, so both apps greet the same way. */
 const FEATURES = [
-  { title: "welcome.offGridTitle", body: "welcome.offGridBody" },
-  { title: "welcome.encryptedTitle", body: "welcome.encryptedBody" },
-  { title: "welcome.meshTitle", body: "welcome.meshBody" },
+  { title: "welcome.connectedTitle", body: "welcome.connectedBody" },
+  { title: "welcome.networksTitle", body: "welcome.networksBody" },
+  { title: "welcome.locationsTitle", body: "welcome.locationsBody" },
 ] as const;
 
 export const WelcomeStep = ({ actions }: { actions: StepActionsProps }) => {

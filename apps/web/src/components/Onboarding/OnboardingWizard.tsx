@@ -3,7 +3,13 @@ import { Callout } from "@components/UI/Callout.tsx";
 import { StepDots } from "@components/UI/StepDots.tsx";
 import { useLocalNetworkAccess } from "@core/hooks/useLocalNetworkAccess.ts";
 import { useMyNodeAsProto } from "@core/hooks/useNodesAsProto.ts";
-import { useConnectionProgress } from "@core/kmp/hooks";
+import type { RadioConfig } from "@core/kmp/configEditor.ts";
+import {
+  useConfigEditor,
+  useConnectionProgress,
+  useSignal,
+} from "@core/kmp/hooks";
+import { constantSignal } from "@core/kmp/signals.ts";
 import {
   detectBrowserEnvironment,
   detectBrowserFeatures,
@@ -15,7 +21,11 @@ import {
   type HttpAddressError,
   httpTarget,
 } from "@core/onboarding/validation.ts";
-import { type RestoreNotice, restoreNotice } from "@core/onboarding/restore.ts";
+import {
+  isRadioSetUp,
+  type RestoreNotice,
+  restoreNotice,
+} from "@core/onboarding/restore.ts";
 import { markWelcomeDismissed } from "@core/onboarding/welcome.ts";
 import {
   type BackAction,
@@ -55,6 +65,7 @@ import { ProfileStep } from "./steps/ProfileStep.tsx";
 import { RestoreStep } from "./steps/RestoreStep.tsx";
 import { SyncStep } from "./steps/SyncStep.tsx";
 import { WelcomeStep } from "./steps/WelcomeStep.tsx";
+import { useDispatchWithScreenTransition } from "./useDispatchWithScreenTransition.ts";
 import { useWizardConnection } from "./useWizardConnection.ts";
 
 const IN_PROGRESS: ReadonlyArray<ConnectionStatus> = [
@@ -81,6 +92,8 @@ interface RestartNotice {
     | RestoreNotice;
 }
 
+const NO_RADIO = constantSignal<RadioConfig>({});
+
 const NEXT_LABEL: Record<NextAction, string> = {
   getStarted: "actions.getStarted",
   connect: "actions.connect",
@@ -88,6 +101,7 @@ const NEXT_LABEL: Record<NextAction, string> = {
   tryAgain: "actions.tryAgain",
   continue: "actions.continue",
   setUpNew: "actions.continue",
+  keepSettings: "actions.continue",
   chooseFile: "actions.chooseFile",
   restoreAndContinue: "actions.restoreAndContinue",
   saveAndContinue: "actions.saveAndContinue",
@@ -163,7 +177,7 @@ export const OnboardingWizard = ({ onFinish }: OnboardingWizardProps) => {
   const pageIsHttps = globalThis.location?.protocol === "https:";
   const httpsLocked = isHttpsRequired(pageIsHttps, useLocalNetworkAccess());
 
-  const [state, dispatch] = useReducer(wizardReducer, undefined, () => {
+  const [state, dispatchNow] = useReducer(wizardReducer, undefined, () => {
     const { activeConnectionId, savedConnections } = useDeviceStore.getState();
     const active = savedConnections.find((c) => c.id === activeConnectionId);
     return initWizard({
@@ -172,6 +186,7 @@ export const OnboardingWizard = ({ onFinish }: OnboardingWizardProps) => {
     });
   });
   const { step } = state;
+  const dispatch = useDispatchWithScreenTransition(state, dispatchNow);
   const useHttps = effectiveUseHttps(state, {
     pageIsHttps,
     httpsRequired: httpsLocked,
@@ -185,6 +200,9 @@ export const OnboardingWizard = ({ onFinish }: OnboardingWizardProps) => {
   const radioName =
     myNode?.user?.shortName || myNode?.user?.longName || connection?.name;
   const radioReady = connection?.status === "configured";
+  const editor = useConfigEditor();
+  const radioConfig = useSignal(editor?.radio ?? NO_RADIO);
+  const radioSetUp = isRadioSetUp(radioConfig.lora);
   const hasRadio =
     connection !== undefined &&
     (connection.status === "configured" || connection.status === "connected");
@@ -241,6 +259,7 @@ export const OnboardingWizard = ({ onFinish }: OnboardingWizardProps) => {
     connection?.error,
     connection?.errorKind,
     t,
+    dispatch,
   ]);
 
   // A radio that never answers ends in the error screen, not a spinner.
@@ -252,7 +271,7 @@ export const OnboardingWizard = ({ onFinish }: OnboardingWizardProps) => {
       dispatch({ type: "connectFailed", detail: t("error.timeout") });
     }, CONNECT_TIMEOUT_MS);
     return () => clearTimeout(timer);
-  }, [waitingForRadio, cancel, t]);
+  }, [waitingForRadio, cancel, t, dispatch]);
 
   // The wizard opens on its own once: seeing it counts, whether it is
   // finished, skipped or left part way.
@@ -294,10 +313,13 @@ export const OnboardingWizard = ({ onFinish }: OnboardingWizardProps) => {
         beginAttempt({ type: "retry" });
         return;
       case "continue":
-        dispatch({ type: "continue" });
+        dispatch({ type: "continue", radioSetUp });
         return;
       case "setUpNew":
         dispatch({ type: "setUpNew" });
+        return;
+      case "keepSettings":
+        dispatch({ type: "keepSettings" });
         return;
       case "openWebClient":
         onFinish();
@@ -529,7 +551,7 @@ export const OnboardingWizard = ({ onFinish }: OnboardingWizardProps) => {
         </nav>
       </header>
       <main className="flex flex-1 items-start justify-center px-0 py-0 md:items-center md:px-6 md:py-10">
-        <div className="flex w-full max-w-[1040px] flex-wrap overflow-hidden bg-surface md:rounded-[20px] md:border md:border-subtle">
+        <div className="flex w-full max-w-[1040px] flex-wrap overflow-hidden bg-surface [view-transition-name:onboarding-card] md:rounded-[20px] md:border md:border-subtle">
           <section className="flex min-h-[calc(100dvh-4rem-env(safe-area-inset-top))] min-w-0 flex-[1_1_480px] flex-col gap-5 px-4 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:min-h-[620px] md:px-11 md:py-10">
             {/* Each step's heading takes focus and is described by this
                 counter, so "Step n of m" is read with it. */}

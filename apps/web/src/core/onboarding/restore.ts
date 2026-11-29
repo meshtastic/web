@@ -98,3 +98,13 @@ export function restoreNotice(
     ? "restore.savedRestarting"
     : "restore.saved";
 }
+
+/**
+ * A radio that already has a LoRa region has been set up before; one with
+ * none can't transmit yet. Android offers its radio setup on the same test.
+ */
+export const isRadioSetUp = (
+  lora: Protobuf.Config.Config_LoRaConfig | undefined,
+): boolean =>
+  lora !== undefined &&
+  lora.region !== Protobuf.Config.Config_LoRaConfig_RegionCode.UNSET;

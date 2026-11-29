@@ -129,8 +129,9 @@ const backupFile = (
 
 beforeEach(() => {
   localStorage.clear();
+  // A radio with no region yet; the "Welcome back" tests set one.
   editor.radio = constantSignal({
-    lora: lora(Region.US),
+    lora: lora(Region.UNSET),
     security: radioSecurity,
   });
   for (const fn of [
@@ -189,7 +190,7 @@ describe("RestoreStep", () => {
   it("asks new or restore, with new as the default", async () => {
     await openRestoreStep();
     const heading = screen.getByRole("heading", {
-      name: "Set up as new or restore?",
+      name: "Set up your radio",
     });
     expect(heading).toHaveFocus();
     expect(heading).toHaveAccessibleDescription("Step 3 of 6 · Restore");
@@ -204,7 +205,7 @@ describe("RestoreStep", () => {
 
     await userEv.click(screen.getByRole("button", { name: "Back" }));
     expect(
-      screen.getByRole("heading", { name: "Set up as new or restore?" }),
+      screen.getByRole("heading", { name: "Set up your radio" }),
     ).toBeVisible();
   });
 
@@ -274,6 +275,11 @@ describe("RestoreStep", () => {
   });
 
   it("leaves out what's unticked", async () => {
+    // Keeping the radio's own settings keeps its region, so it ends here.
+    editor.radio = constantSignal({
+      lora: lora(Region.US),
+      security: radioSecurity,
+    });
     const userEv = await openRestoreStep();
     await chooseRestore(userEv, backupFile(Region.EU_868));
     await userEv.click(
@@ -320,7 +326,7 @@ describe("RestoreStep", () => {
       screen.getByText(/notes.cfg isn't a Meshtastic backup/),
     ).toBeVisible();
     expect(
-      screen.getByRole("heading", { name: "Set up as new or restore?" }),
+      screen.getByRole("heading", { name: "Set up your radio" }),
     ).toBeVisible();
 
     await userEv.upload(
@@ -364,7 +370,54 @@ describe("RestoreStep", () => {
 
     await userEv.click(screen.getByRole("button", { name: "Back" }));
     expect(
-      screen.getByRole("heading", { name: "Set up as new or restore?" }),
+      screen.getByRole("heading", { name: "Set up your radio" }),
     ).toBeVisible();
+  });
+
+  it("welcomes back a radio that is already set up, keeping its settings by default", async () => {
+    editor.radio = constantSignal({
+      lora: lora(Region.US),
+      security: radioSecurity,
+    });
+    await openRestoreStep();
+    const heading = screen.getByRole("heading", { name: "Welcome back" });
+    expect(heading).toHaveAccessibleDescription("Step 3 of 6 · Restore");
+    expect(screen.getByText("Old name")).toBeVisible();
+    expect(screen.getByText("US · LONG_FAST")).toBeVisible();
+    expect(screen.getByText("1 channel")).toBeVisible();
+    expect(
+      screen.getByRole("radio", { name: /Keep this radio's settings/ }),
+    ).toBeChecked();
+    expect(
+      screen.getByRole("radio", { name: /Set up as new/ }),
+    ).not.toBeChecked();
+    expect(
+      screen.queryByRole("button", { name: "Skip for now" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("keeps a set-up radio's settings and goes to the end without saving", async () => {
+    editor.radio = constantSignal({
+      lora: lora(Region.US),
+      security: radioSecurity,
+    });
+    const userEv = await openRestoreStep();
+    await userEv.click(screen.getByRole("button", { name: "Continue" }));
+    expect(
+      screen.getByRole("heading", { name: "You're on the mesh" }),
+    ).toHaveAccessibleDescription("Step 6 of 6 · Done");
+    expect(editor.commit).not.toHaveBeenCalled();
+
+    await userEv.click(screen.getByRole("button", { name: "Back" }));
+    expect(
+      screen.getByRole("radio", { name: /Keep this radio's settings/ }),
+    ).toBeChecked();
+  });
+
+  it("doesn't offer to keep the settings of a radio with no region", async () => {
+    await openRestoreStep();
+    expect(
+      screen.queryByRole("radio", { name: /Keep this radio's settings/ }),
+    ).not.toBeInTheDocument();
   });
 });
