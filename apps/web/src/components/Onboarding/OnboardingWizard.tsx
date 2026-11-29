@@ -505,7 +505,11 @@ export const OnboardingWizard = ({ onFinish }: OnboardingWizardProps) => {
     // Safe-area padding keeps the frame clear of notches and the home
     // indicator once the page draws edge to edge (viewport-fit=cover).
     // index.css stops the page scrolling, so the frame scrolls itself.
-    <div className="flex h-dvh flex-col overflow-y-auto bg-app pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] text-primary [container:onboarding/size]">
+    // Keyed by step so each step opens scrolled to the top.
+    <div
+      key={step.name}
+      className="flex h-dvh flex-col overflow-y-auto bg-app pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] text-primary [container:onboarding/size]"
+    >
       <header className="flex h-[calc(4rem+env(safe-area-inset-top))] shrink-0 items-center justify-between border-b border-subtle px-4 pt-[env(safe-area-inset-top)] md:px-8">
         <span className="flex items-center gap-2.5 text-title font-bold">
           <span
@@ -569,10 +573,7 @@ export const OnboardingWizard = ({ onFinish }: OnboardingWizardProps) => {
               </Callout>
             ) : null}
             <StepCounterContext.Provider value={counterId}>
-              <div
-                key={step.name}
-                className="flex flex-1 flex-col gap-5 short:min-h-0"
-              >
+              <div className="flex flex-1 flex-col gap-5 short:min-h-0">
                 {renderStep()}
               </div>
             </StepCounterContext.Provider>
