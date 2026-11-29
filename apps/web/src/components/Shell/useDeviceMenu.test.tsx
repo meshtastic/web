@@ -181,6 +181,22 @@ describe("useDeviceMenu", () => {
     expect(result.current.remoteAdmin).toBe(env.remoteAdmin);
   });
 
+  it("leaves remote settings and reconnects a radio that has dropped", () => {
+    env.summary = {
+      ...env.summary,
+      state: "offline",
+      connected: false,
+      managingRemotely: { nodeNum: 0x2222, name: "Garage", initials: "GR" },
+    };
+    const { result } = renderHook(() => useDeviceMenu());
+    act(() => result.current.selectDevice(1));
+    expect(env.navigate).toHaveBeenCalledWith({
+      to: "/settings",
+      search: { node: undefined },
+    });
+    expect(env.connect).toHaveBeenCalledWith(7, { allowPrompt: true });
+  });
+
   it("reconnects the current radio once it has dropped", () => {
     env.summary = { ...env.summary, state: "offline", connected: false };
     const { result } = renderHook(() => useDeviceMenu());

@@ -450,7 +450,9 @@ export const DeviceMenu = ({
         sideOffset={8}
         collisionPadding={8}
         aria-labelledby={titleId}
-        className="w-[340px] max-w-[calc(100vw-16px)] overflow-hidden p-0"
+        // As tall as the space Radix finds, scrolling past it: a long
+        // remote list mustn't push direct connections off screen.
+        className="max-h-(--radix-popover-content-available-height) w-[340px] max-w-[calc(100vw-16px)] overflow-x-hidden overflow-y-auto p-0"
       >
         <DeviceMenuBody titleId={titleId} close={() => setOpen(false)} />
       </PopoverContent>

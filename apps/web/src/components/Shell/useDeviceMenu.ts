@@ -101,7 +101,6 @@ export function useDeviceMenu(): DeviceMenuController {
     (deviceId: number) => {
       if (deviceId === selectedDeviceId && managingNodeNum !== undefined) {
         void navigate({ to: "/settings", search: { node: undefined } });
-        return;
       }
       // The current radio reconnects only once it has dropped.
       if (deviceId === selectedDeviceId && summary.connected) return;
