@@ -1,13 +1,32 @@
 /**
  * @meshtastic/web-sdk: a framework-agnostic Meshtastic client for the
- * browser, over the Kotlin SDK. Open a client for a transport, wrap it in a
- * `MeshSession`, and read the radio through the session's signals.
+ * browser, over the Kotlin SDK. `connect` opens a radio and waits for its
+ * handshake; read the radio through the session's signals.
  */
 
 // Protobufs and shared packet types
 export { Protobuf, Types } from "./protobuf.ts";
 
 // Opening a radio
+export {
+  type BluetoothConnectOptions,
+  connect,
+  ConnectError,
+  type ConnectFailureKind,
+  type ConnectOptions,
+  DEFAULT_CONNECT_TIMEOUT_MS,
+  type HandshakeOptions,
+  type HttpConnectOptions,
+  type MeshConnection,
+  type SerialConnectOptions,
+} from "./connect.ts";
+export {
+  DevicePickerError,
+  type DevicePickerErrorKind,
+  MESHTASTIC_BLE_SERVICE,
+  requestBluetoothDevice,
+  requestSerialPort,
+} from "./devicePickers.ts";
 export {
   type BluetoothTarget,
   type ConnectionStateJs,

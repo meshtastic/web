@@ -7,7 +7,7 @@ export type {
   SdkStorage,
 } from "@meshtastic/sdk-kmp";
 
-/** Reconnect attempts the SDK makes before giving up, as the user approved. */
+/** How many times the SDK tries to reconnect a dropped radio before giving up. */
 export const MAX_RECONNECT_ATTEMPTS = 10;
 
 type KmpModule = typeof import("@meshtastic/sdk-kmp");

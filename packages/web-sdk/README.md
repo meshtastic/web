@@ -22,40 +22,53 @@ The package is ESM-only and ships TypeScript declarations.
 ## Connect and send a message
 
 ```ts
-import { createSerialClient, MeshSession, Types } from "@meshtastic/web-sdk";
+import { connect, requestSerialPort, Types } from "@meshtastic/web-sdk";
 
-// Web Serial only shows its port picker from a user gesture.
+// Browsers only show their device pickers from a user gesture.
 connectButton.addEventListener("click", async () => {
-  const port = await navigator.serial.requestPort();
-  const client = await createSerialClient({ port });
-  const session = new MeshSession(client);
+  const picked = await requestSerialPort();
+  if (picked.isErr()) return console.error(picked.error.message);
 
-  session.nodes.list.subscribe((nodes) => {
-    console.log(`${nodes.length} nodes in the mesh`);
-  });
-  session.chat.messages(Types.ChannelNumber.Primary).subscribe((messages) => {
-    console.log(messages.at(-1)?.text);
-  });
+  // Resolves once the radio has sent its config, nodes and channels.
+  const connected = await connect({ transport: "serial", port: picked.value });
+  if (connected.isErr()) return console.error(connected.error.kind);
+  const radio = connected.value;
 
-  // Wait for the handshake to finish before sending.
-  const stop = session.device.isConfigured.subscribe(async (configured) => {
-    if (!configured) return;
-    stop();
-    const sent = await session.chat.sendText({
-      text: "Hello mesh",
-      destination: "broadcast",
-      channel: Types.ChannelNumber.Primary,
-    });
-    if (sent.isErr()) console.error(sent.error);
-  });
+  console.log(`${radio.nodes.list.value.length} nodes in the mesh`);
+  const stopWatching = radio.chat
+    .messages(Types.ChannelNumber.Primary)
+    .subscribe((messages) => console.log(messages.at(-1)?.text));
 
-  await client.connect();
+  const sent = await radio.chat.sendText({
+    text: "Hello mesh",
+    destination: "broadcast",
+    channel: Types.ChannelNumber.Primary,
+  });
+  if (sent.isErr()) console.error(sent.error);
+
+  disconnectButton.onclick = () => {
+    stopWatching();
+    void radio.disconnect();
+  };
 });
 ```
 
-`createHttpClient(url, allowPrompt)` and `createBluetoothClient({ device })`
-open the other transports the same way. When you are done, call
-`session.disconnect()` and then `session.close()`.
+The other transports take what their browser API gives you:
+
+```ts
+await connect({ transport: "http", address: "192.168.1.20", tls: true });
+await connect({ transport: "bluetooth", device }); // from requestBluetoothDevice()
+```
+
+`connect` resolves with a `Result`: either a `MeshConnection` (the session's
+`device`, `nodes`, `channels`, `chat` and `config` clients, a `configEditor`
+holding the radio's settings, the `session` itself, and `disconnect()`), or a
+`ConnectError` whose `kind` says what went wrong (`"serial-busy"`,
+`"handshake-timeout"`, `"aborted"`, …). It gives up after
+`DEFAULT_CONNECT_TIMEOUT_MS` (60 s) unless you pass `timeoutMs`, and stops
+when the `signal` you pass aborts. `requestSerialPort` and
+`requestBluetoothDevice` return a `DevicePickerError` with kind `"cancelled"`
+when the user closes the picker.
 
 After the link drops, the SDK tries to reconnect 10 times before giving up.
 Each `create*Client` takes a `CreateClientOptions` as its last argument to
@@ -68,8 +81,19 @@ const client = await createSerialClient({ port }, undefined, {
 ```
 
 Each signal has `value`, `peek()` and `subscribe(listener)`; `subscribe`
-fires on changes only, not with the current value. Fallible calls return
+fires on changes only, not with the current value, so read `value` once
+when you start watching. Fallible calls return
 [`better-result`](https://github.com/dmmulroy/better-result) `Result`s.
+
+### Without `connect`
+
+`connect` is a shortcut over the lower-level pieces, which stay available
+when you need more control: `createSerialClient({ port })`,
+`createHttpClient(url, allowPrompt)` and `createBluetoothClient({ device })`
+open a client, `new MeshSession(client)` decodes what it sends,
+`client.connect()` starts the link, and `session.device.isConfigured` turns
+true when the handshake finishes. Call `session.disconnect()` and then
+`session.close()` when you are done.
 
 ## Logging
 
