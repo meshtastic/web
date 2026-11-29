@@ -3,7 +3,7 @@ import type { AdminAccessRefusal } from "@components/Nodes/useAdminAccessCheck.t
 import type { NodeInfoWithStatus } from "@core/hooks/useNodesAsProto.ts";
 import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { useRemoteAdminList } from "./useRemoteAdminList.ts";
+import { useRemoteAdminList } from "./useRemoteAdminList.tsx";
 
 const LOCAL_KEY = new Uint8Array(32).fill(7);
 const GARAGE = 0x2222;
@@ -110,6 +110,7 @@ describe("useRemoteAdminList", () => {
     expect(env.toast).toHaveBeenCalledWith({
       title: expect.stringContaining("Kitchen"),
       description: "a2V5",
+      action: expect.anything(),
     });
   });
 });

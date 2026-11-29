@@ -99,12 +99,13 @@ vi.mock("@pages/Connections/useConnections.ts", () => ({
 }));
 
 vi.mock("@core/hooks/useNodesAsProto.ts", () => ({
+  useLocalNodeAsProto: () => ({ num: 0x1111 }),
   useNodesAsProto: () => [
     { num: 0x1111, user: { longName: "EAO1 base", shortName: "EAO1" } },
   ],
 }));
 
-vi.mock("./useRemoteAdminList.ts", () => ({
+vi.mock("./useRemoteAdminList.tsx", () => ({
   useRemoteAdminList: (options: unknown) => {
     env.remoteAdminOptions = options;
     return env.remoteAdmin;
@@ -178,6 +179,13 @@ describe("useDeviceMenu", () => {
       managingNodeNum: 0x2222,
     });
     expect(result.current.remoteAdmin).toBe(env.remoteAdmin);
+  });
+
+  it("reconnects the current radio once it has dropped", () => {
+    env.summary = { ...env.summary, state: "offline", connected: false };
+    const { result } = renderHook(() => useDeviceMenu());
+    act(() => result.current.selectDevice(1));
+    expect(env.connect).toHaveBeenCalledWith(7, { allowPrompt: true });
   });
 
   it("connects directly to another radio, even one it can manage", () => {

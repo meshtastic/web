@@ -82,13 +82,17 @@ export function useRemoteTarget(node: number | undefined): RemoteTarget {
   });
 }
 
+/** `/settings` or one of its sections, not just any path that starts so. */
+const isSettingsPath = (pathname: string): boolean =>
+  pathname === "/settings" || pathname.startsWith("/settings/");
+
 /**
  * The node whose settings are open remotely right now, for chrome outside
  * the settings page (the rail) as well as inside it.
  */
 export function useRemotelyManagedNodeNum(): number | undefined {
   const onSettings = useRouterState({
-    select: (state) => state.location.pathname.startsWith("/settings"),
+    select: (state) => isSettingsPath(state.location.pathname),
   });
   const node = useRemoteNodeParam();
   const target = useRemoteTarget(onSettings ? node : undefined);

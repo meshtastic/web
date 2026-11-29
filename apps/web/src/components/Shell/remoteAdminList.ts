@@ -1,3 +1,4 @@
+import { canCheckAdminAccess } from "@core/nodes/adminAccess.ts";
 import type { NodeNames } from "@core/utils/nodeIdentity.ts";
 import {
   type RemotelyManagedNode,
@@ -22,8 +23,8 @@ export interface RemoteAdminEntry extends RemotelyManagedNode {
 export interface HeardNode {
   readonly num: number;
   readonly names?: NodeNames;
-  /** Its public key is known, so it can be asked about admin access. */
-  readonly hasPublicKey: boolean;
+  /** Known once it's heard with one; needed to ask about admin access. */
+  readonly publicKey?: Uint8Array;
 }
 
 export interface RemoteAdminListInput {
@@ -34,17 +35,16 @@ export interface RemoteAdminListInput {
   readonly heardNodes: readonly HeardNode[];
   /** The connected radio's own node number. */
   readonly myNodeNum: number | undefined;
-  /** The connected radio has a key pair, so it can check anything at all. */
-  readonly canCheck: boolean;
+  /** The connected radio's public key; without one it can't check. */
+  readonly localPublicKey: Uint8Array | undefined;
   readonly managingNodeNum: number | undefined;
   readonly fallbackName: (idSuffix: string) => string;
 }
 
 /**
  * The device menu's "Remotely managed" list: confirmed nodes first, then
- * radios worth checking. A radio is worth checking when it isn't the
- * connected one, isn't confirmed already, and is heard on the mesh with a
- * known public key. Each node appears once.
+ * radios worth checking: not confirmed already, heard on the mesh, and
+ * checkable by `canCheckAdminAccess`. Each node appears once.
  */
 export function remoteAdminEntries(
   input: RemoteAdminListInput,
@@ -52,11 +52,15 @@ export function remoteAdminEntries(
   const heard = new Map(input.heardNodes.map((node) => [node.num, node]));
   const confirmed = new Set(input.confirmed);
 
+  // Same rule as the node details action, applied to radios not yet checked.
   const isWorthChecking = (nodeNum: number): boolean => {
-    if (!input.canCheck) return false;
-    if (nodeNum === 0 || nodeNum === input.myNodeNum) return false;
-    if (confirmed.has(nodeNum)) return false;
-    return heard.get(nodeNum)?.hasPublicKey === true;
+    if (nodeNum === 0 || confirmed.has(nodeNum)) return false;
+    const node = heard.get(nodeNum);
+    if (!node) return false;
+    return canCheckAdminAccess(
+      { isSelf: nodeNum === input.myNodeNum, publicKey: node.publicKey },
+      input.localPublicKey,
+    );
   };
 
   const toEntry =

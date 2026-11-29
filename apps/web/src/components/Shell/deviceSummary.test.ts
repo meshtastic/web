@@ -360,6 +360,17 @@ describe("shownDevice", () => {
       }),
     ).toEqual({ name: "Garage", initials: "GR", via: "Base" });
   });
+
+  it("shows the radio while it isn't connected, so its state shows", () => {
+    expect(
+      shownDevice({
+        ...radio,
+        state: "connecting",
+        connected: false,
+        managingRemotely: { nodeNum: 0x2222, name: "Garage", initials: "GR" },
+      }),
+    ).toEqual({ name: "Base", initials: "BS" });
+  });
 });
 
 describe("remotelyManagedNode", () => {

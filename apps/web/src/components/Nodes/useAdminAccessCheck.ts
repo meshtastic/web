@@ -38,25 +38,35 @@ export function useAdminAccessCheck(
   const { toast } = useToast();
   const { config, setAdminAccess } = useLocalDevice();
   const localPublicKey = config.security?.publicKey;
+  // Checks are this radio's: keyed by its key, so switching radios mid-check
+  // neither shows nor blocks the other radio's check.
+  const keyText = useMemo(
+    () =>
+      localPublicKey && localPublicKey.length > 0
+        ? base64Encode(localPublicKey)
+        : undefined,
+    [localPublicKey],
+  );
   const inFlight = useSyncExternalStore(
     checksInFlight.subscribe,
     checksInFlight.get,
   );
 
   const isChecking = useCallback(
-    (nodeNum: number) => inFlight.has(nodeNum),
-    [inFlight],
+    (nodeNum: number) =>
+      keyText !== undefined && inFlight.has(checkKey(keyText, nodeNum)),
+    [inFlight, keyText],
   );
 
   const check = useCallback(
     (nodeNum: number, name: string) => {
       if (!connection) return;
-      if (!localPublicKey || localPublicKey.length === 0) return;
+      if (keyText === undefined) return;
+      const key = checkKey(keyText, nodeNum);
       // The shared set, not this render's copy: a double click is one check.
-      if (checksInFlight.get().has(nodeNum)) return;
+      if (checksInFlight.get().has(key)) return;
 
-      checksInFlight.set(nodeNum, true);
-      const keyText = base64Encode(localPublicKey);
+      checksInFlight.set(key, true);
       const report = (outcome: AdminAccess) => {
         switch (outcome) {
           case "authorized":
@@ -78,40 +88,47 @@ export function useAdminAccessCheck(
             setAdminAccess(num, authorized, keyText),
         },
         nodeNum,
-      ).then((result) => {
-        checksInFlight.set(nodeNum, false);
-        if (Result.isError(result)) {
-          toast({ title: t("toast.adminAccessFailed", { name }) });
-          return;
-        }
-        report(result.value);
-      });
+      )
+        .then((result) => {
+          if (Result.isError(result)) {
+            toast({ title: t("toast.adminAccessFailed", { name }) });
+            return;
+          }
+          report(result.value);
+        })
+        .catch(() => toast({ title: t("toast.adminAccessFailed", { name }) }))
+        // Whatever happened, the node mustn't stay "Checking…".
+        .finally(() => checksInFlight.set(key, false));
     },
-    [connection, localPublicKey, setAdminAccess, onRefused, toast, t],
+    [connection, keyText, setAdminAccess, onRefused, toast, t],
   );
 
   return useMemo(() => ({ isChecking, check }), [isChecking, check]);
 }
 
+/** One radio's check of one node. */
+const checkKey = (localKeyText: string, nodeNum: number): string =>
+  `${localKeyText}:${nodeNum}`;
+
 /**
- * Checks in flight anywhere in the app. Shared, so a check outlives the
- * menu or panel that started it: reopening shows it still running, and the
- * same node isn't asked twice at once.
+ * Checks in flight anywhere in the app, by `checkKey`. Shared, so a check
+ * outlives the menu or panel that started it: reopening shows it still
+ * running, and the same node isn't asked twice at once.
  */
 const checksInFlight = (() => {
-  let nodes: ReadonlySet<number> = new Set();
+  let keys: ReadonlySet<string> = new Set();
   const listeners = new Set<() => void>();
   return {
-    get: (): ReadonlySet<number> => nodes,
-    set: (nodeNum: number, present: boolean): void => {
-      if (nodes.has(nodeNum) === present) return;
-      const next = new Set(nodes);
+    get: (): ReadonlySet<string> => keys,
+    set: (key: string, present: boolean): void => {
+      if (keys.has(key) === present) return;
+      const next = new Set(keys);
       if (present) {
-        next.add(nodeNum);
+        next.add(key);
       } else {
-        next.delete(nodeNum);
+        next.delete(key);
       }
-      nodes = next;
+      keys = next;
       for (const listener of listeners) listener();
     },
     subscribe: (listener: () => void): (() => void) => {

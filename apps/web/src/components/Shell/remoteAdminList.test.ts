@@ -7,17 +7,18 @@ import {
 const LOCAL = 0x1111;
 const GARAGE = 0x2222;
 const KITCHEN = 0x3333;
+const KEY = new Uint8Array([1, 2, 3]);
 
 const list = (input: Partial<RemoteAdminListInput>) =>
   remoteAdminEntries({
     confirmed: [],
     directRadios: [],
     heardNodes: [
-      { num: GARAGE, names: { longName: "Garage" }, hasPublicKey: true },
-      { num: KITCHEN, names: { longName: "Kitchen" }, hasPublicKey: true },
+      { num: GARAGE, names: { longName: "Garage" }, publicKey: KEY },
+      { num: KITCHEN, names: { longName: "Kitchen" }, publicKey: KEY },
     ],
     myNodeNum: LOCAL,
-    canCheck: true,
+    localPublicKey: KEY,
     managingNodeNum: undefined,
     fallbackName: (suffix) => `Meshtastic ${suffix}`,
     ...input,
@@ -66,7 +67,7 @@ describe("remoteAdminEntries", () => {
     expect(
       summarize({
         directRadios: [GARAGE],
-        heardNodes: [{ num: GARAGE, hasPublicKey: false }],
+        heardNodes: [{ num: GARAGE }],
       }),
     ).toEqual([]);
   });
@@ -80,7 +81,7 @@ describe("remoteAdminEntries", () => {
       summarize({
         confirmed: [GARAGE],
         directRadios: [KITCHEN],
-        canCheck: false,
+        localPublicKey: new Uint8Array(),
       }),
     ).toEqual([{ name: "Garage", access: "confirmed", managing: false }]);
   });

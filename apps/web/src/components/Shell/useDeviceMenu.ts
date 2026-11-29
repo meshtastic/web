@@ -1,4 +1,7 @@
-import { useNodesAsProto } from "@core/hooks/useNodesAsProto.ts";
+import {
+  useLocalNodeAsProto,
+  useNodesAsProto,
+} from "@core/hooks/useNodesAsProto.ts";
 import { useActiveClient } from "@core/kmp/hooks";
 import { useAppStore, useDeviceStore, useLocalDevice } from "@core/stores";
 import { useConnections } from "@pages/Connections/useConnections.ts";
@@ -15,7 +18,7 @@ import { useDeviceSummary } from "./useDeviceSummary.ts";
 import {
   type RemoteAdminList,
   useRemoteAdminList,
-} from "./useRemoteAdminList.ts";
+} from "./useRemoteAdminList.tsx";
 
 export interface DeviceMenuController {
   summary: DeviceSummary;
@@ -43,6 +46,8 @@ export function useDeviceMenu(): DeviceMenuController {
   const openConnections = useAppStore((s) => s.openConnections);
   const selectedDeviceId = useAppStore((s) => s.selectedDeviceId);
   const nodes = useNodesAsProto();
+  // From the live session, like `useRemoteTarget`, not a stored record.
+  const localNode = useLocalNodeAsProto();
 
   const knownRadios = useMemo(
     () =>
@@ -87,21 +92,19 @@ export function useDeviceMenu(): DeviceMenuController {
   const remoteAdmin = useRemoteAdminList({
     nodes,
     directRadios,
-    myNodeNum: knownRadios.find((radio) => radio.id === selectedDeviceId)
-      ?.myNodeNum,
+    myNodeNum: localNode?.num,
     managingNodeNum,
   });
 
   // Runs straight from the click, so a Bluetooth or USB picker can open.
   const selectDevice = useCallback(
     (deviceId: number) => {
-      if (deviceId === selectedDeviceId) {
-        // Already connected: just leave another node's settings, if open.
-        if (managingNodeNum !== undefined) {
-          void navigate({ to: "/settings", search: { node: undefined } });
-        }
+      if (deviceId === selectedDeviceId && managingNodeNum !== undefined) {
+        void navigate({ to: "/settings", search: { node: undefined } });
         return;
       }
+      // The current radio reconnects only once it has dropped.
+      if (deviceId === selectedDeviceId && summary.connected) return;
       const connectionId = knownRadios.find(
         (radio) => radio.id === deviceId,
       )?.connectionId;
@@ -115,6 +118,7 @@ export function useDeviceMenu(): DeviceMenuController {
     [
       selectedDeviceId,
       managingNodeNum,
+      summary.connected,
       knownRadios,
       navigate,
       openConnections,

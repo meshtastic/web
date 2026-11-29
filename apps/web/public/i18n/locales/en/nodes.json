@@ -140,13 +140,13 @@
     "keyVerificationFailed": "Could not start key verification",
     "adminAccessGranted": "You can manage {{name}} remotely",
     "adminAccessUnreachable": "Could not reach {{name}}. Try again or move closer.",
-    "adminAccessFailed": "Could not check admin access on {{name}}. Try again later.",
-    "adminAccessRefused": "{{name}} doesn't accept this radio's key. Add it as an admin key on {{name}} to manage it remotely."
+    "adminAccessFailed": "Could not check admin access on {{name}}. Try again later."
   },
   "adminAccess": {
     "refusedTitle": "{{name}} doesn’t list this radio’s key",
     "refusedDescription": "To manage {{name}} from here, add this radio’s public key as an admin key on {{name}}, in Settings → Security → Remote admin. Then check again.",
-    "localPublicKey": "This radio’s public key"
+    "localPublicKey": "This radio’s public key",
+    "copyKey": "Copy key"
   },
   "avatar": {
     "adminAccess": "You can manage this node remotely"

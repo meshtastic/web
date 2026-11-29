@@ -236,8 +236,11 @@ describe("DeviceMenu", () => {
     const checking = within(panel).getByRole("button", {
       name: "Checking admin access on Shed",
     });
-    expect(checking).toBeDisabled();
+    // Still focusable, so keyboard focus stays in the menu; just inert.
+    expect(checking).toHaveAttribute("aria-disabled", "true");
     expect(checking).toHaveAttribute("aria-busy", "true");
+    await user.click(checking);
+    expect(state.checkAccess).toHaveBeenCalledOnce();
   });
 
   it("starts a new connection", async () => {

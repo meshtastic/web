@@ -99,19 +99,24 @@ export interface ShownDevice {
   readonly via?: string;
 }
 
-/** The remotely managed node in the radio's place, else the radio. */
+/**
+ * The remotely managed node in the radio's place, else the radio. Only
+ * while the radio is connected: connecting, reconnecting or an error is
+ * about the radio, and the shell shows that instead.
+ */
 export const shownDevice = ({
   name,
   initials,
+  connected,
   managingRemotely,
-}: DeviceSummary): ShownDevice =>
-  managingRemotely
-    ? {
-        name: managingRemotely.name,
-        initials: managingRemotely.initials,
-        via: name,
-      }
-    : { name, initials };
+}: DeviceSummary): ShownDevice => {
+  if (!managingRemotely || !connected) return { name, initials };
+  return {
+    name: managingRemotely.name,
+    initials: managingRemotely.initials,
+    via: name,
+  };
+};
 
 export interface DeviceMetricsInput {
   readonly batteryLevel?: number | null;

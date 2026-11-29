@@ -9,6 +9,7 @@ const env = vi.hoisted(() => ({
   sendAdmin: vi.fn(),
   setAdminAccess: vi.fn(),
   toast: vi.fn(),
+  localKey: new Uint8Array([1, 2, 3]),
 }));
 
 vi.mock("@core/kmp/hooks", () => ({
@@ -21,7 +22,7 @@ vi.mock("@core/hooks/useToast.ts", () => ({
 
 vi.mock("@core/stores", () => ({
   useLocalDevice: () => ({
-    config: { security: { publicKey: new Uint8Array([1, 2, 3]) } },
+    config: { security: { publicKey: env.localKey } },
     setAdminAccess: env.setAdminAccess,
   }),
 }));
@@ -40,6 +41,7 @@ const pendingSend = () => {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  env.localKey = new Uint8Array([1, 2, 3]);
 });
 
 describe("useAdminAccessCheck", () => {
@@ -68,6 +70,29 @@ describe("useAdminAccessCheck", () => {
       result.current.check(NODE, "IB North");
     });
     expect(env.sendAdmin).toHaveBeenCalledOnce();
+    await act(async () => send.answer());
+  });
+
+  it("stops checking even when remembering the answer throws", async () => {
+    const send = pendingSend();
+    env.setAdminAccess.mockImplementation(() => {
+      throw new Error("store");
+    });
+    const { result } = renderHook(() => useAdminAccessCheck(vi.fn()));
+    act(() => result.current.check(NODE, "IB North"));
+    await act(async () => send.answer());
+    expect(result.current.isChecking(NODE)).toBe(false);
+    expect(env.toast).toHaveBeenCalledOnce();
+  });
+
+  it("keeps one radio's check from showing on another", async () => {
+    const send = pendingSend();
+    const { result, rerender } = renderHook(() => useAdminAccessCheck(vi.fn()));
+    act(() => result.current.check(NODE, "IB North"));
+
+    env.localKey = new Uint8Array([4, 5, 6]);
+    rerender();
+    expect(result.current.isChecking(NODE)).toBe(false);
     await act(async () => send.answer());
   });
 });

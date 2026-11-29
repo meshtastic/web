@@ -20,7 +20,7 @@ import {
   presenceForState,
 } from "./deviceSummary.ts";
 import { useDeviceMenu } from "./useDeviceMenu.ts";
-import type { RemoteAdminListItem } from "./useRemoteAdminList.ts";
+import type { RemoteAdminListItem } from "./useRemoteAdminList.tsx";
 import {
   deviceMenuActionLabels,
   stateLabelKeys,
@@ -70,10 +70,11 @@ const DeviceRow = ({
     aria-current={current || undefined}
     aria-label={current ? undefined : label}
     aria-busy={busy || undefined}
-    disabled={busy}
-    onClick={onClick}
+    // Not `disabled`: that would drop keyboard focus out of the menu.
+    aria-disabled={busy || undefined}
+    onClick={busy ? undefined : onClick}
     className={cn(
-      "flex w-full cursor-pointer items-center gap-2.5 rounded-control p-2 text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus disabled:cursor-progress",
+      "flex w-full cursor-pointer items-center gap-2.5 rounded-control p-2 text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus aria-disabled:cursor-progress",
       current ? "bg-selected" : "hover:bg-raised",
     )}
   >

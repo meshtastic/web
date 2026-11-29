@@ -2,6 +2,8 @@ import {
   type AdminAccessRefusal,
   useAdminAccessCheck,
 } from "@components/Nodes/useAdminAccessCheck.ts";
+import { ToastAction } from "@components/UI/Toast.tsx";
+import { useCopyToClipboard } from "@core/hooks/useCopyToClipboard.ts";
 import type { NodeInfoWithStatus } from "@core/hooks/useNodesAsProto.ts";
 import { useToast } from "@core/hooks/useToast.ts";
 import { rememberedAdminAccess } from "@core/nodes/adminAccess.ts";
@@ -54,14 +56,23 @@ export function useRemoteAdminList({
   const local = useLocalDevice();
 
   // The menu has no room for the explanation dialog; a toast says it,
-  // with the key to add on the node.
+  // with the key to add on the node and a way to copy it.
+  const { copy } = useCopyToClipboard();
   const onRefused = useCallback(
     ({ name, localPublicKey }: AdminAccessRefusal) =>
       toast({
-        title: t("nodes:toast.adminAccessRefused", { name }),
+        title: t("nodes:adminAccess.refusedTitle", { name }),
         description: localPublicKey,
+        action: (
+          <ToastAction
+            altText={t("nodes:adminAccess.copyKey")}
+            onClick={() => void copy(localPublicKey)}
+          >
+            {t("nodes:adminAccess.copyKey")}
+          </ToastAction>
+        ),
       }),
-    [toast, t],
+    [toast, t, copy],
   );
   const { check, isChecking } = useAdminAccessCheck(onRefused);
 
@@ -74,10 +85,12 @@ export function useRemoteAdminList({
         heardNodes: nodes.map((node): HeardNode => ({
           num: node.num,
           names: node.user,
-          hasPublicKey: (node.user?.publicKey?.length ?? 0) > 0,
+          publicKey: node.user?.publicKey?.length
+            ? node.user.publicKey
+            : undefined,
         })),
         myNodeNum,
-        canCheck: (localPublicKey?.length ?? 0) > 0,
+        localPublicKey,
         managingNodeNum,
         fallbackName: (last4) => t("common:fallbackName", { last4 }),
       }),
