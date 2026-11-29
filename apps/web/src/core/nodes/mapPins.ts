@@ -127,12 +127,67 @@ export function derivePins<T extends PinSource>(
 /** Zoom from which pins carry the node name next to the avatar. */
 export const PIN_LABEL_MIN_ZOOM = 10;
 
+export const PIN_LABEL_MODES = [
+  "auto",
+  "short",
+  "full",
+  "both",
+  "dot",
+] as const;
+
+export type PinLabelMode = (typeof PIN_LABEL_MODES)[number];
+
+export const DEFAULT_PIN_LABEL_MODE: PinLabelMode = "auto";
+
+export const MAP_PIN_LABEL_MODE_STORAGE_KEY = "meshtastic:mapPinLabelMode:v1";
+
+export const isPinLabelMode = (value: unknown): value is PinLabelMode =>
+  typeof value === "string" &&
+  (PIN_LABEL_MODES as readonly string[]).includes(value);
+
+/** Parses a stored pin label mode; unknown or missing values fall back to `auto`. */
+export const parsePinLabelMode = (raw: string | null): PinLabelMode =>
+  isPinLabelMode(raw) ? raw : DEFAULT_PIN_LABEL_MODE;
+
 /**
  * Names on every pin clutter a zoomed-out map; show them once zoomed in,
  * and always for the selected node and this device.
  */
 export const showPinLabel = (pin: MapPin, zoomedIn: boolean): boolean =>
   pin.isSelected || pin.isSelf || zoomedIn;
+
+export interface PinPresentation {
+  readonly showShortName: boolean;
+  readonly showFullName: boolean;
+}
+
+/**
+ * Which text elements a pin draws for the chosen label mode.
+ * `auto` shows the short-name avatar and reveals the full name once zoomed in
+ * (or for the selected node and this device); the explicit modes are applied
+ * strictly to every pin.
+ */
+export const pinPresentation = (
+  pin: MapPin,
+  zoomedIn: boolean,
+  mode: PinLabelMode = DEFAULT_PIN_LABEL_MODE,
+): PinPresentation => {
+  switch (mode) {
+    case "auto":
+      return {
+        showShortName: true,
+        showFullName: showPinLabel(pin, zoomedIn),
+      };
+    case "short":
+      return { showShortName: true, showFullName: false };
+    case "full":
+      return { showShortName: false, showFullName: true };
+    case "both":
+      return { showShortName: true, showFullName: true };
+    case "dot":
+      return { showShortName: false, showFullName: false };
+  }
+};
 
 /** Whether the zoom is past the label threshold; a boolean so pins only re-render when it flips. */
 export const pinLabelsAtZoom = (zoom: number): boolean =>
