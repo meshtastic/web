@@ -1,0 +1,21 @@
+{
+  "name": "bluetooth-nodes",
+  "private": true,
+  "description": "Connect to a Meshtastic radio over Web Bluetooth and list the nodes it hears.",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@meshtastic/web-sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/w3c-web-serial": "^1.0.9",
+    "@types/web-bluetooth": "^0.0.22",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  }
+}

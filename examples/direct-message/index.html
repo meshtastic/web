@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meshtastic: direct messages</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 40rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      #conversation {
+        list-style: none;
+        padding: 0;
+      }
+      #conversation li {
+        padding: 0.25rem 0;
+        border-bottom: 1px solid #ddd;
+      }
+      .state {
+        color: #666;
+        margin-left: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Direct messages</h1>
+
+    <button id="connect">Connect over USB</button>
+    <button id="disconnect" hidden>Disconnect</button>
+    <p id="status"></p>
+
+    <form id="send-form">
+      <label>
+        To
+        <select id="peer" required></select>
+      </label>
+      <input id="text" placeholder="Message" maxlength="200" required />
+      <button id="send" disabled>Send</button>
+    </form>
+
+    <h2>Conversation</h2>
+    <ul id="conversation"></ul>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

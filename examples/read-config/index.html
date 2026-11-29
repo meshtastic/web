@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meshtastic: read a radio's config</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 40rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      dt {
+        font-weight: 600;
+      }
+      dd {
+        margin: 0 0 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Read a radio's config</h1>
+
+    <form id="connect-form">
+      <label>
+        Connect over
+        <select id="transport">
+          <option value="serial">USB (Web Serial)</option>
+          <option value="bluetooth">Bluetooth (Web Bluetooth)</option>
+          <option value="http">Wi-Fi (HTTP)</option>
+        </select>
+      </label>
+      <label id="address-field" hidden>
+        Radio address
+        <input id="address" placeholder="192.168.1.20" />
+      </label>
+      <button id="connect">Connect</button>
+      <button id="disconnect" type="button" hidden>Disconnect</button>
+    </form>
+    <p id="status"></p>
+
+    <dl id="config"></dl>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

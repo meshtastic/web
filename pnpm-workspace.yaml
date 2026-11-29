@@ -6,4 +6,4 @@ minimumReleaseAge: 0 # Disabled (temporarily?); pnpm 12 also enforces this again
 packages:
   - "packages/*"
   - "apps/*"
-
+  - "examples/*"

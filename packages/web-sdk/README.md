@@ -85,6 +85,9 @@ fires on changes only, not with the current value, so read `value` once
 when you start watching. Fallible calls return
 [`better-result`](https://github.com/dmmulroy/better-result) `Result`s.
 
+For runnable apps built this way (HTTP, Web Serial chat, Web Bluetooth node
+list, reading config, direct messages), see [`examples/`](../../examples).
+
 ### Without `connect`
 
 `connect` is a shortcut over the lower-level pieces, which stay available

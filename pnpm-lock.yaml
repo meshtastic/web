@@ -436,6 +436,101 @@ importers:
         specifier: ^5.1.1
         version: 5.1.1(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(happy-dom@21.0.4)(jsdom@30.1.3(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.6)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
 
+  examples/bluetooth-nodes:
+    dependencies:
+      '@meshtastic/web-sdk':
+        specifier: workspace:*
+        version: link:../../packages/web-sdk
+    devDependencies:
+      '@types/w3c-web-serial':
+        specifier: ^1.0.9
+        version: 1.0.9
+      '@types/web-bluetooth':
+        specifier: ^0.0.22
+        version: 0.0.22
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vite:
+        specifier: ^8.3.8
+        version: 8.3.8(@types/node@26.6.6)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)
+
+  examples/connect-http:
+    dependencies:
+      '@meshtastic/web-sdk':
+        specifier: workspace:*
+        version: link:../../packages/web-sdk
+    devDependencies:
+      '@types/w3c-web-serial':
+        specifier: ^1.0.9
+        version: 1.0.9
+      '@types/web-bluetooth':
+        specifier: ^0.0.22
+        version: 0.0.22
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vite:
+        specifier: ^8.3.8
+        version: 8.3.8(@types/node@26.6.6)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)
+
+  examples/direct-message:
+    dependencies:
+      '@meshtastic/web-sdk':
+        specifier: workspace:*
+        version: link:../../packages/web-sdk
+    devDependencies:
+      '@types/w3c-web-serial':
+        specifier: ^1.0.9
+        version: 1.0.9
+      '@types/web-bluetooth':
+        specifier: ^0.0.22
+        version: 0.0.22
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vite:
+        specifier: ^8.3.8
+        version: 8.3.8(@types/node@26.6.6)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)
+
+  examples/read-config:
+    dependencies:
+      '@meshtastic/web-sdk':
+        specifier: workspace:*
+        version: link:../../packages/web-sdk
+    devDependencies:
+      '@types/w3c-web-serial':
+        specifier: ^1.0.9
+        version: 1.0.9
+      '@types/web-bluetooth':
+        specifier: ^0.0.22
+        version: 0.0.22
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vite:
+        specifier: ^8.3.8
+        version: 8.3.8(@types/node@26.6.6)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)
+
+  examples/serial-chat:
+    dependencies:
+      '@meshtastic/web-sdk':
+        specifier: workspace:*
+        version: link:../../packages/web-sdk
+    devDependencies:
+      '@types/w3c-web-serial':
+        specifier: ^1.0.9
+        version: 1.0.9
+      '@types/web-bluetooth':
+        specifier: ^0.0.22
+        version: 0.0.22
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vite:
+        specifier: ^8.3.8
+        version: 8.3.8(@types/node@26.6.6)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)
+
   packages/protobufs:
     dependencies:
       '@bufbuild/protobuf':
