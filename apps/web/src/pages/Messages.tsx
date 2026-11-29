@@ -178,7 +178,12 @@ export const MessagesPage = () => {
       {...(selectedId ? { selectedId } : {})}
     />
   );
-  const sidebarFooter = isMobile ? undefined : <DeviceCard />;
+  // Centres the card on the rail's command menu button.
+  const sidebarFooter = isMobile ? undefined : (
+    <div className="pb-4">
+      <DeviceCard />
+    </div>
+  );
 
   if (conversation) {
     return (

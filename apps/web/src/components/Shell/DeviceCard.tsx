@@ -46,7 +46,7 @@ export const DeviceCard = () => {
         <button
           type="button"
           aria-label={deviceButtonLabel(summary, t)}
-          className="flex w-full cursor-pointer items-center gap-2.5 rounded-card border border-subtle bg-app p-2.5 text-left transition-colors hover:bg-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          className="flex min-h-16 w-full cursor-pointer items-center gap-2.5 rounded-card border border-subtle bg-app p-2.5 text-left transition-colors hover:bg-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
           <NodeAvatar
             initials={shown.initials}
