@@ -7,7 +7,3 @@ packages:
   - "packages/*"
   - "apps/*"
 
-# Resolve every @meshtastic/protobufs dependency to the workspace package so
-# the whole repo shares one copy of the generated types.
-overrides:
-  "@meshtastic/protobufs": "workspace:*"

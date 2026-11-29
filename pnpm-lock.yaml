@@ -171,9 +171,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-overrides:
-  '@meshtastic/protobufs': workspace:*
-
 importers:
 
   .:
@@ -182,8 +179,8 @@ importers:
         specifier: ^2.17.0
         version: 2.17.0
       '@meshtastic/protobufs':
-        specifier: workspace:*
-        version: link:packages/protobufs
+        specifier: ^2.8.3
+        version: 2.8.3
       ste-simple-events:
         specifier: ^4.0.0
         version: 4.0.0
@@ -228,8 +225,8 @@ importers:
         specifier: ^2.17.0
         version: 2.17.0
       '@meshtastic/protobufs':
-        specifier: workspace:*
-        version: link:../../packages/protobufs
+        specifier: ^2.8.3
+        version: 2.8.3
       '@meshtastic/sdk-kmp':
         specifier: workspace:*
         version: link:../../packages/sdk-kmp
@@ -542,8 +539,8 @@ importers:
         specifier: ^2.17.0
         version: 2.17.0
       '@meshtastic/protobufs':
-        specifier: workspace:*
-        version: link:../protobufs
+        specifier: ^2.8.3
+        version: 2.8.3
       '@meshtastic/sdk-kmp':
         specifier: workspace:*
         version: link:../sdk-kmp
@@ -1259,6 +1256,9 @@ packages:
 
   '@maplibre/vt-pbf@4.3.3':
     resolution: {integrity: sha512-dEe5XUd64RQbxNxy2OzIkJnwNDWjVmSXjCd0A7zLirm7QJ/WWbmtDFIkfsiM4yt1cplqzG6oSivRYeWx1SM1yg==}
+
+  '@meshtastic/protobufs@2.8.3':
+    resolution: {integrity: sha512-znPrYNK5uG5Xe73GnBgo8vgYZTkBxM8Qlh6kEXIUtLMfNu+VQNvskyIkGM/pR/i6f1lxjYt8JloHUuix8gT8uQ==}
 
   '@napi-rs/wasm-runtime@1.2.6':
     resolution: {integrity: sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==}
@@ -6737,6 +6737,10 @@ snapshots:
       '@mapbox/point-geometry': 1.1.0
       '@types/geojson': 7946.0.16
       pbf: 5.1.2
+
+  '@meshtastic/protobufs@2.8.3':
+    dependencies:
+      '@bufbuild/protobuf': 2.17.0
 
   '@napi-rs/wasm-runtime@1.2.6(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)':
     dependencies:
