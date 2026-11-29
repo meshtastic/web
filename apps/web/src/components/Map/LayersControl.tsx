@@ -60,55 +60,57 @@ export const LayersControl = ({
       >
         {t("layers.title")}
       </h2>
-      {MAP_LAYER_KEYS.map((key) => (
-        <div key={key} className="flex flex-col gap-1.5">
-          <label className="flex min-h-6 cursor-pointer items-center gap-2 text-help">
-            <input
-              type="checkbox"
-              checked={visibility[key]}
-              onChange={() => onToggle(key)}
-              className="size-4 cursor-pointer accent-accent"
-            />
-            {t(`layers.${key}`)}
-          </label>
-          {key === "nodeMarkers" &&
-          visibility.nodeMarkers &&
-          onPinLabelModeChange ? (
-            <div className="ml-6 flex flex-col gap-1">
-              <label
-                id={pinLabelHeadingId}
-                htmlFor={pinLabelId}
-                className="text-meta text-muted"
-              >
-                {t("layers.pinLabels")}
-              </label>
-              <Select
-                value={pinLabelMode}
-                onValueChange={(value) => {
-                  if (isPinLabelMode(value)) {
-                    onPinLabelModeChange(value);
-                  }
-                }}
-              >
-                <SelectTrigger
-                  id={pinLabelId}
-                  aria-labelledby={pinLabelHeadingId}
-                  className="h-8 w-full px-2.5 text-help"
+      {MAP_LAYER_KEYS.map((key) => {
+        const isNodeMarkersVisible =
+          key === "nodeMarkers" && visibility.nodeMarkers;
+        return (
+          <div key={key} className="flex flex-col gap-1.5">
+            <label className="flex min-h-6 cursor-pointer items-center gap-2 text-help">
+              <input
+                type="checkbox"
+                checked={visibility[key]}
+                onChange={() => onToggle(key)}
+                className="size-4 cursor-pointer accent-accent"
+              />
+              {t(`layers.${key}`)}
+            </label>
+            {isNodeMarkersVisible && onPinLabelModeChange ? (
+              <div className="ml-6 flex flex-col gap-1">
+                <label
+                  id={pinLabelHeadingId}
+                  htmlFor={pinLabelId}
+                  className="text-meta text-muted"
                 >
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {PIN_LABEL_MODES.map((mode) => (
-                    <SelectItem key={mode} value={mode} className="text-help">
-                      {t(`layers.pinLabelModes.${mode}`)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          ) : null}
-        </div>
-      ))}
+                  {t("layers.pinLabels")}
+                </label>
+                <Select
+                  value={pinLabelMode}
+                  onValueChange={(value) => {
+                    if (isPinLabelMode(value)) {
+                      onPinLabelModeChange(value);
+                    }
+                  }}
+                >
+                  <SelectTrigger
+                    id={pinLabelId}
+                    aria-labelledby={pinLabelHeadingId}
+                    className="h-8 w-full px-2.5 text-help"
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {PIN_LABEL_MODES.map((mode) => (
+                      <SelectItem key={mode} value={mode} className="text-help">
+                        {t(`layers.pinLabelModes.${mode}`)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            ) : null}
+          </div>
+        );
+      })}
       {visibility.heatmap ? (
         <Segmented
           aria-label={t("layers.heatmapMode")}

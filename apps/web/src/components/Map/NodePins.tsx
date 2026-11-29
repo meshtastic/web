@@ -75,6 +75,7 @@ const Pin = memo(function Pin({
   onSelect,
 }: PinProps) {
   const isDotOnly = !showShortName && !showFullName;
+  const isFullNameOnly = !showShortName && showFullName;
   const dotColor =
     !showShortName && !isSelf ? nodeAvatarColors(num).background : undefined;
 
@@ -114,9 +115,7 @@ const Pin = memo(function Pin({
             "gap-1.5 rounded-avatar p-[3px] [--avatar-r:13px]",
             showFullName && "pr-2.5",
           ],
-          !showShortName &&
-            showFullName &&
-            "min-h-7 gap-1.5 rounded-full py-1 pr-2.5 pl-2",
+          isFullNameOnly && "min-h-7 gap-1.5 rounded-full py-1 pr-2.5 pl-2",
           isDotOnly && "size-6 justify-center rounded-full p-[3px]",
           dimmed && "opacity-40",
           toneRing[tone],
