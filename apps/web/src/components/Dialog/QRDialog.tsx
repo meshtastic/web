@@ -75,7 +75,7 @@ export const QRDialog = ({ open, onOpenChange, loraConfig }: QRDialogProps) => {
           <DialogTitle>{t("qr.title")}</DialogTitle>
           <DialogDescription>{t("qr.description")}</DialogDescription>
         </DialogHeader>
-        <div className="grid gap-4 py-4">
+        <div className="@container grid gap-4 py-4">
           <div className="flex flex-col items-center gap-2">
             <Segmented
               aria-label={t("qr.linkMode")}
@@ -91,7 +91,7 @@ export const QRDialog = ({ open, onOpenChange, loraConfig }: QRDialogProps) => {
               {mode === "add" ? t("qr.addHint") : t("qr.replaceHint")}
             </p>
           </div>
-          <div className="flex gap-3 px-4 py-5 sm:p-6">
+          <div className="flex flex-col-reverse items-center gap-3 px-4 py-5 @min-[440px]:flex-row @min-[440px]:items-stretch sm:p-6">
             <div className="flex w-40 flex-col gap-2">
               {allChannels.map((channel) => (
                 <div className="flex justify-between" key={channel.index}>
