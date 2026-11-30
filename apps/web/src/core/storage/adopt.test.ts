@@ -8,7 +8,7 @@ import {
 } from "./adopt.ts";
 import { SqlocalMessageRepository } from "./messages.ts";
 import { createMemoryStorage } from "./memoryDb.ts";
-import { MessageState } from "./types.ts";
+import { MessageState } from "@meshtastic/web-sdk";
 
 const RADIO = 0x0a0b0c0d;
 const CHANNEL_0 = { kind: "channel", channel: 0 } as const;

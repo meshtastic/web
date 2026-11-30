@@ -1,5 +1,5 @@
 import type { ConnectionStatus } from "@core/stores/deviceStore/types.ts";
-import type { ConnectionProgress } from "@core/kmp/session.ts";
+import type { ConnectionProgress } from "@meshtastic/web-sdk";
 
 export type SyncRowId = "connection" | "settings" | "channels" | "nodes";
 

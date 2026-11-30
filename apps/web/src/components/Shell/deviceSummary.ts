@@ -6,10 +6,10 @@ import type {
 import { formatVoltageValue } from "@core/nodes/format.ts";
 import {
   initialsFor,
-  type NodeNames,
   nodeDisplayName,
   nodeIdSuffix,
-} from "@core/utils/nodeIdentity.ts";
+  type NodeNames,
+} from "@meshtastic/web-sdk";
 
 /**
  * What the shell shows about the connected radio (rail avatar, device card,

@@ -1,5 +1,5 @@
 import { create } from "@bufbuild/protobuf";
-import { constantSignal } from "@core/kmp/signals.ts";
+import { constantSignal } from "@meshtastic/web-sdk";
 import { Protobuf } from "@core/protobuf.ts";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";

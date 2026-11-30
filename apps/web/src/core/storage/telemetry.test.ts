@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import type { SqlocalDb } from "./db.ts";
 import { createMemoryDb } from "./memoryDb.ts";
 import { SqlocalTelemetryRepository } from "./telemetry.ts";
-import type { TelemetryReading } from "./types.ts";
+import type { TelemetryReading } from "@meshtastic/web-sdk";
 
 function reading(nodeNum: number, ms: number, battery = 80): TelemetryReading {
   return {

@@ -1,7 +1,10 @@
 import { testEmojiPrefs } from "@app/tests/emojiPrefs.ts";
 import { buildTimeline } from "@core/messaging/messageListView.ts";
-import type { ThreadMessage } from "@core/messaging/thread.ts";
-import { type Message, MessageState } from "@core/storage/types.ts";
+import {
+  type Message,
+  MessageState,
+  type ThreadMessage,
+} from "@meshtastic/web-sdk";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";

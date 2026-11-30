@@ -1,5 +1,9 @@
-import { sendAdmin } from "@core/kmp/admin.ts";
-import { adminFailed, adminOk, FakeKmpClient } from "@core/kmp/fakeClient.ts";
+import { sendAdmin } from "@meshtastic/web-sdk";
+import {
+  adminFailed,
+  adminOk,
+  FakeKmpClient,
+} from "@meshtastic/web-sdk/testing";
 import { Protobuf } from "@core/protobuf.ts";
 import { fromBinary } from "@bufbuild/protobuf";
 import { Result } from "better-result";

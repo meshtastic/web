@@ -4,7 +4,7 @@ import {
   initialsFor,
   nodeDisplayName,
   nodeIdSuffix,
-} from "@core/utils/nodeIdentity.ts";
+} from "@meshtastic/web-sdk";
 import { formatRelativeTime } from "@core/utils/timeFormat.ts";
 import { type NavDestination, navPaths } from "@core/navigation/navItems.ts";
 import { chordKeysFor } from "./chords.ts";

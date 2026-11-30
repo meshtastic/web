@@ -30,7 +30,7 @@
   },
   "dependencies": {
     "@bufbuild/protobuf": "^2.17.0",
-    "@meshtastic/protobufs": "workspace:*",
+    "@meshtastic/protobufs": "^2.8.3",
     "ste-simple-events": "^4.0.0",
     "tslog": "^5.5.0"
   },

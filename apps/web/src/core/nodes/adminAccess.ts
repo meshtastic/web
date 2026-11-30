@@ -1,4 +1,4 @@
-import { AdminError, type AdminVariant } from "@core/kmp/admin.ts";
+import { AdminError, type AdminVariant } from "@meshtastic/web-sdk";
 import { base64Encode } from "@bufbuild/protobuf/wire";
 import type { AdminResultJs } from "@meshtastic/sdk-kmp";
 import { Result } from "better-result";

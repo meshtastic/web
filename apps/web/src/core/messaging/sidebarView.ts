@@ -1,8 +1,9 @@
 import {
   type ConversationFilter,
   filterConversations,
-} from "./conversationList.ts";
-import { type SidebarConversation, sidebarAccessors } from "./conversations.ts";
+  sidebarAccessors,
+  type SidebarConversation,
+} from "@meshtastic/web-sdk/messaging";
 
 /**
  * The sidebar's filter chips. The narrow layout lists channels and DMs in

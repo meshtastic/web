@@ -1,7 +1,4 @@
-import type {
-  ModuleConfig,
-  ModuleConfigSection,
-} from "@core/kmp/configEditor.ts";
+import type { ModuleConfig, ModuleConfigSection } from "@meshtastic/web-sdk";
 
 /**
  * On/off for the Module configuration list, from the module's own config.

@@ -1,5 +1,4 @@
-import type { ReadonlySignal } from "@core/kmp/signals.ts";
-import type { TelemetryReading } from "@core/storage/types.ts";
+import type { ReadonlySignal, TelemetryReading } from "@meshtastic/web-sdk";
 import { useMemo } from "react";
 import { useActiveClient, useSignal } from "@core/kmp/hooks";
 

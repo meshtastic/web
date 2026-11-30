@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meshtastic: chat over Web Serial</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 40rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      #messages {
+        list-style: none;
+        padding: 0;
+      }
+      #messages li {
+        padding: 0.25rem 0;
+        border-bottom: 1px solid #ddd;
+      }
+      .sender {
+        font-weight: 600;
+        margin-right: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Chat over Web Serial</h1>
+
+    <button id="connect">Connect over USB</button>
+    <button id="disconnect" hidden>Disconnect</button>
+    <p id="status">Plug a radio in over USB, then connect.</p>
+
+    <h2>Channels</h2>
+    <ul id="channels"></ul>
+
+    <h2>Primary channel</h2>
+    <ul id="messages"></ul>
+    <form id="send-form">
+      <input id="text" placeholder="Say something" maxlength="200" required />
+      <button id="send" disabled>Send</button>
+    </form>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -7,7 +7,7 @@ import {
 } from "@components/UI/Dialog.tsx";
 import { NodeAvatar } from "@components/UI/NodeAvatar.tsx";
 import { SearchField } from "@components/UI/SearchField.tsx";
-import { matchesSearch } from "@core/messaging/conversationList.ts";
+import { matchesSearch } from "@meshtastic/web-sdk/messaging";
 import { useDeferredValue, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 

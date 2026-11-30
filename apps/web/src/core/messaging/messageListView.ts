@@ -1,5 +1,6 @@
 import { Protobuf } from "@core/protobuf.ts";
-import type { Message } from "@core/storage/types.ts";
+import type { Message, ThreadMessage } from "@meshtastic/web-sdk";
+import { shownRelayNode } from "@meshtastic/web-sdk/messaging";
 import {
   type LoRaSignalSettings,
   rssiQuality,
@@ -8,8 +9,6 @@ import {
 } from "@core/utils/signalQuality.ts";
 import { type DayGroup, groupByDay } from "@core/utils/timeFormat.ts";
 import type { DeliveryLine } from "./deliveryView.ts";
-import { shownRelayNode } from "./relayNode.ts";
-import type { ThreadMessage } from "./thread.ts";
 import type { TracerouteView } from "./tracerouteView.ts";
 
 /**

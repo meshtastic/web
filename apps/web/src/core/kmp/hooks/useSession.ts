@@ -1,10 +1,17 @@
-import type { Channel } from "@core/kmp/channels.ts";
-import type { SendTextError, SendTextInput } from "@core/kmp/chat.ts";
-import type { NodeError } from "@core/kmp/nodes.ts";
-import type { ConnectionProgress } from "@core/kmp/session.ts";
-import { constantSignal, type ReadonlySignal } from "@core/kmp/signals.ts";
-import type { Protobuf, Types } from "@core/protobuf.ts";
-import type { ConversationKey, Message, Node } from "@core/storage/types.ts";
+import {
+  type Channel,
+  type ConnectionProgress,
+  constantSignal,
+  type ConversationKey,
+  type Message,
+  type Node,
+  type NodeError,
+  type ReadonlySignal,
+  type SendTextError,
+  type SendTextInput,
+  type Types,
+} from "@meshtastic/web-sdk";
+import type { Protobuf } from "@core/protobuf.ts";
 import type { Result } from "better-result";
 import { useCallback, useMemo } from "react";
 import { useActiveClient } from "./registry.tsx";

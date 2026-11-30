@@ -1,9 +1,8 @@
-import { Types } from "@core/protobuf.ts";
+import { type ConversationKey, Types } from "@meshtastic/web-sdk";
 import { beforeEach, describe, expect, it } from "vitest";
 import type { SqlocalDb } from "./db.ts";
 import { SqlocalDraftRepository } from "./drafts.ts";
 import { createMemoryDb } from "./memoryDb.ts";
-import type { ConversationKey } from "./types.ts";
 
 describe("SqlocalDraftRepository", () => {
   let db: SqlocalDb;

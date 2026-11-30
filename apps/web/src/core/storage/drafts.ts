@@ -7,7 +7,7 @@ import {
   conversationKeyString,
   type DraftRepository,
   parseConversationKey,
-} from "./types.ts";
+} from "@meshtastic/web-sdk";
 
 /** The `device_id` rows are stored and read under (see `StorageScope`). */
 export type SqlocalDraftRepositoryOptions = ScopeOptions;

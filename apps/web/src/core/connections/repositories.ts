@@ -1,4 +1,4 @@
-import type { SessionOptions } from "@core/kmp/session.ts";
+import type { SessionOptions } from "@meshtastic/web-sdk";
 import { getSdkStorage, resetSdkStorage } from "@core/kmp/browserStorage.ts";
 import type { SdkStorage } from "@meshtastic/sdk-kmp";
 import { createLogger } from "@core/log.ts";

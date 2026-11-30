@@ -1,5 +1,4 @@
-import type { MeshRegistry } from "@core/kmp/registry.ts";
-import type { MeshSession } from "@core/kmp/session.ts";
+import type { MeshRegistry, MeshSession } from "@meshtastic/web-sdk";
 import { createContext, type ReactNode, useContext } from "react";
 import { useSignal } from "./useSignal.ts";
 

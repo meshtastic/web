@@ -6,7 +6,7 @@ import {
   formatNodeId,
   initialsFor,
   nodeDisplayName,
-} from "@core/utils/nodeIdentity.ts";
+} from "@meshtastic/web-sdk";
 import { base64Encode } from "@bufbuild/protobuf/wire";
 
 /** Shown in place of a hidden private key; fixed length, so it leaks nothing. */

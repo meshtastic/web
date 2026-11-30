@@ -1,5 +1,5 @@
-import { AdminError } from "@core/kmp/admin.ts";
-import { adminOk } from "@core/kmp/fakeClient.ts";
+import { AdminError } from "@meshtastic/web-sdk";
+import { adminOk } from "@meshtastic/web-sdk/testing";
 import { makeRow } from "@core/nodes/testNodes.ts";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { Result } from "better-result";

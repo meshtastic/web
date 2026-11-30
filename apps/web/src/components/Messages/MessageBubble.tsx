@@ -4,14 +4,14 @@ import type { DeliveryLine } from "@core/messaging/deliveryView.ts";
 import {
   type MentionName,
   NO_MENTION_NAMES,
-} from "@core/messaging/mentions.ts";
+  type ThreadMessage,
+} from "@meshtastic/web-sdk";
 import {
   type IncomingMeta,
   type MessageActionsAvailability,
   showsSignal,
   signalTone,
 } from "@core/messaging/messageListView.ts";
-import type { ThreadMessage } from "@core/messaging/thread.ts";
 import { cn } from "@core/utils/cn.ts";
 import {
   CableIcon,

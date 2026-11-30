@@ -1,4 +1,4 @@
-import { toReadonly } from "@core/kmp/signals.ts";
+import { toReadonly } from "@meshtastic/web-sdk";
 import { Protobuf } from "@core/protobuf.ts";
 import { signal } from "@preact/signals-core";
 import { act, renderHook, waitFor } from "@testing-library/react";

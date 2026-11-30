@@ -1,12 +1,12 @@
 import { channelLabel } from "@core/channels/channelLabel.ts";
 import { isChannelMuted } from "@core/channels/mute.ts";
-import type { Channel } from "@core/kmp/channels.ts";
-import type { SidebarConversation } from "@core/messaging/conversations.ts";
 import {
+  type Channel,
   type MentionName,
   mentionsToText,
   NO_MENTION_NAMES,
-} from "@core/messaging/mentions.ts";
+} from "@meshtastic/web-sdk";
+import type { SidebarConversation } from "@meshtastic/web-sdk/messaging";
 import { previewAuthor } from "@core/messaging/sidebarView.ts";
 import { formatListTimestamp } from "@core/utils/timeFormat.ts";
 import { useCallback, useMemo, useState } from "react";

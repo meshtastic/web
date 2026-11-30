@@ -1,8 +1,8 @@
 import { create, toBinary } from "@bufbuild/protobuf";
 import { RemoteSectionBoundary } from "@components/Settings/RemoteSectionBoundary.tsx";
 import { useWaitForConfig } from "@core/hooks/useWaitForConfig.ts";
-import { AdminError } from "@core/kmp/admin.ts";
-import { adminOk } from "@core/kmp/fakeClient.ts";
+import { AdminError } from "@meshtastic/web-sdk";
+import { adminOk } from "@meshtastic/web-sdk/testing";
 import { Protobuf } from "@core/protobuf.ts";
 import {
   RemoteSettingsContext,

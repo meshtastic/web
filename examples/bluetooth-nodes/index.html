@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meshtastic: nodes over Web Bluetooth</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 48rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 0.25rem 0.5rem;
+        border-bottom: 1px solid #ddd;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Nodes over Web Bluetooth</h1>
+
+    <button id="connect">Connect over Bluetooth</button>
+    <button id="disconnect" hidden>Disconnect</button>
+    <p id="status">Turn on your radio's Bluetooth, then connect.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Node id</th>
+          <th>Last heard</th>
+          <th>SNR</th>
+          <th>Battery</th>
+        </tr>
+      </thead>
+      <tbody id="nodes"></tbody>
+    </table>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

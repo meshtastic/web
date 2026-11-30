@@ -1,9 +1,10 @@
 import { create } from "@bufbuild/protobuf";
 import { pruneAtStartup } from "@core/connections/status.ts";
-import { meshRegistry } from "@core/kmp/registry.ts";
+import { Types } from "@meshtastic/web-sdk";
+import { meshRegistry } from "@core/meshRegistry.ts";
 import { evictOldestEntries } from "@core/stores/utils/evictOldestEntries.ts";
 import { createStorage } from "@core/stores/utils/indexDB.ts";
-import { Protobuf, Types } from "@core/protobuf.ts";
+import { Protobuf } from "@core/protobuf.ts";
 import { enableMapSet, produce, type Draft } from "immer";
 import { create as createStore, type StateCreator } from "zustand";
 import {

@@ -1,5 +1,5 @@
 import { create } from "@bufbuild/protobuf";
-import type { ConfigEditor } from "@core/kmp/configEditor.ts";
+import type { ConfigEditor } from "@meshtastic/web-sdk";
 import { Protobuf } from "@core/protobuf.ts";
 import { STAGED_FIXED_POSITION } from "@core/utils/stagedAdminKeys.ts";
 import {

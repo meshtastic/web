@@ -1,5 +1,5 @@
 import { NodeAvatar } from "@components/UI/NodeAvatar.tsx";
-import type { MentionCandidate } from "@core/messaging/mentions.ts";
+import type { MentionCandidate } from "@meshtastic/web-sdk/messaging";
 import { cn } from "@core/utils/cn.ts";
 
 // A listbox the text field controls (WAI-ARIA combobox pattern): a native

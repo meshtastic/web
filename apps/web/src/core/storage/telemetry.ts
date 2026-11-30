@@ -10,7 +10,7 @@ import {
   type TelemetryReading,
   type TelemetryRepository,
   type TelemetryRetentionPolicy,
-} from "./types.ts";
+} from "@meshtastic/web-sdk";
 
 /** The `device_id` rows are stored and read under (see `StorageScope`). */
 export type SqlocalTelemetryRepositoryOptions = ScopeOptions;

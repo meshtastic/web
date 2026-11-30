@@ -1,5 +1,9 @@
 import { Protobuf } from "@core/protobuf.ts";
-import { type Message, MessageState } from "@core/storage/types.ts";
+import {
+  type Message,
+  MessageState,
+  type ThreadMessage,
+} from "@meshtastic/web-sdk";
 import { describe, expect, it } from "vitest";
 import {
   actionsFor,
@@ -11,7 +15,6 @@ import {
   showsSignal,
   SENDER_RUN_WINDOW_MS,
 } from "./messageListView.ts";
-import type { ThreadMessage } from "./thread.ts";
 import type { TracerouteView } from "./tracerouteView.ts";
 
 const ME = 1;

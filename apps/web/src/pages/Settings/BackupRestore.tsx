@@ -25,7 +25,7 @@ import { importTarget, stageImportPlan } from "@core/utils/profileImport.ts";
 import { Protobuf } from "@core/protobuf.ts";
 import { useActiveClient } from "@core/kmp/hooks";
 import { useConfigEditor, useSignal } from "@core/kmp/hooks";
-import { constantSignal } from "@core/kmp/signals.ts";
+import { constantSignal } from "@meshtastic/web-sdk";
 import { Result } from "better-result";
 import { DownloadIcon, UploadIcon } from "lucide-react";
 import { type ChangeEvent, useMemo, useRef, useState } from "react";

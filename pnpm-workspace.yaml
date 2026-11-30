@@ -6,8 +6,4 @@ minimumReleaseAge: 0 # Disabled (temporarily?); pnpm 12 also enforces this again
 packages:
   - "packages/*"
   - "apps/*"
-
-# Resolve every @meshtastic/protobufs dependency to the workspace package so
-# the whole repo shares one copy of the generated types.
-overrides:
-  "@meshtastic/protobufs": "workspace:*"
+  - "examples/*"

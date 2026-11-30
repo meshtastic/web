@@ -1,7 +1,6 @@
 import { create } from "@bufbuild/protobuf";
 import { MeshRegistryProvider } from "@core/kmp/hooks";
-import { MeshRegistry } from "@core/kmp/registry.ts";
-import { constantSignal } from "@core/kmp/signals.ts";
+import { constantSignal, MeshRegistry } from "@meshtastic/web-sdk";
 import { COMMIT_DISCONNECTED_MESSAGE } from "@core/onboarding/saves.ts";
 import { Protobuf } from "@core/protobuf.ts";
 import { useDeviceStore } from "@core/stores";

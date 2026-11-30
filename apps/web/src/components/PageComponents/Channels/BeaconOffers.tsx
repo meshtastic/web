@@ -3,10 +3,9 @@ import {
   type JoinableBeaconOffer,
   useBeaconOffers,
 } from "@core/hooks/useBeaconOffers.ts";
-import type { Node } from "@core/storage/types.ts";
+import { formatNodeId, type Node, nodeDisplayName } from "@meshtastic/web-sdk";
 import { Protobuf } from "@core/protobuf.ts";
 import { useNodes } from "@core/kmp/hooks";
-import { formatNodeId, nodeDisplayName } from "@core/utils/nodeIdentity.ts";
 import { RadioTowerIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 

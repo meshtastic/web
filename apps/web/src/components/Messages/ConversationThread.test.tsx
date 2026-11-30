@@ -1,6 +1,9 @@
-import { SendTextError } from "@core/kmp/chat.ts";
-import type { ThreadMessage } from "@core/messaging/thread.ts";
-import { type Message, MessageState } from "@core/storage/types.ts";
+import {
+  type Message,
+  MessageState,
+  SendTextError,
+  type ThreadMessage,
+} from "@meshtastic/web-sdk";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Result } from "better-result";
