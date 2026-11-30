@@ -1,4 +1,4 @@
-import type { TelemetryKind, TelemetryReading } from "@core/storage/types.ts";
+import type { TelemetryKind, TelemetryReading } from "@meshtastic/web-sdk";
 
 /**
  * Pure helpers that turn SDK telemetry readings into display rows for the

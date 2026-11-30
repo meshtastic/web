@@ -1,5 +1,4 @@
-import type { ReactionChip } from "@core/messaging/reactions.ts";
-import { MessageState } from "@core/storage/types.ts";
+import { MessageState, type ReactionChip } from "@meshtastic/web-sdk";
 import { cn } from "@core/utils/cn.ts";
 import { RotateCwIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";

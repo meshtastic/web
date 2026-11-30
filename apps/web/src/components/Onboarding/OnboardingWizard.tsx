@@ -3,13 +3,12 @@ import { Callout } from "@components/UI/Callout.tsx";
 import { StepDots } from "@components/UI/StepDots.tsx";
 import { useLocalNetworkAccess } from "@core/hooks/useLocalNetworkAccess.ts";
 import { useMyNodeAsProto } from "@core/hooks/useNodesAsProto.ts";
-import type { RadioConfig } from "@core/kmp/configEditor.ts";
+import { constantSignal, type RadioConfig } from "@meshtastic/web-sdk";
 import {
   useConfigEditor,
   useConnectionProgress,
   useSignal,
 } from "@core/kmp/hooks";
-import { constantSignal } from "@core/kmp/signals.ts";
 import {
   detectBrowserEnvironment,
   detectBrowserFeatures,

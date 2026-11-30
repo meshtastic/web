@@ -1,9 +1,12 @@
-import { type Message, MessageState } from "@core/storage/types.ts";
+import {
+  type DeliveryState,
+  type Message,
+  MessageState,
+} from "@meshtastic/web-sdk";
 import {
   type MessageStatusPresentation,
   messageStatus,
 } from "@core/utils/messageStatus.ts";
-import type { DeliveryState } from "./deliveryState.ts";
 import { LegacyMessageState } from "./legacyStatusState.ts";
 
 /**

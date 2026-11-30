@@ -19,7 +19,7 @@ import {
   settingRowDescribedBy,
 } from "@components/UI/SettingRow.tsx";
 import { isChannelMuted } from "@core/channels/mute.ts";
-import type { ConfigEditor } from "@core/kmp/configEditor.ts";
+import type { ConfigEditor } from "@meshtastic/web-sdk";
 import { Protobuf } from "@core/protobuf.ts";
 import { MASKED_KEY } from "@core/settings/securityKeys.ts";
 import { useEffect, useState } from "react";

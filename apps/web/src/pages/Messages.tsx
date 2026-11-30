@@ -20,7 +20,7 @@ import { formatLastHeard } from "@core/nodes/format.ts";
 import {
   type ConversationKey,
   conversationKeyString,
-} from "@core/storage/types.ts";
+} from "@meshtastic/web-sdk";
 import { useAppStore } from "@core/stores";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import { PencilLineIcon } from "lucide-react";

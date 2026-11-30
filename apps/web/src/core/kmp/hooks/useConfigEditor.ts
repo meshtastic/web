@@ -1,5 +1,4 @@
-import type { ConfigEditor } from "@core/kmp/configEditor.ts";
-import { editorFor } from "@core/kmp/configEditorIo.ts";
+import { type ConfigEditor, editorFor } from "@meshtastic/web-sdk";
 import { useRemoteSettings } from "@core/settings/remoteContext.ts";
 import { useActiveClient } from "./registry.tsx";
 

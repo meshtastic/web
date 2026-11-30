@@ -1,5 +1,5 @@
 import { useDevice } from "@core/stores";
-import { firmwareAtLeast } from "@core/utils/firmware.ts";
+import { firmwareAtLeast } from "@meshtastic/web-sdk";
 import type { Protobuf } from "@core/protobuf.ts";
 import { useActiveClient, useSignal } from "@core/kmp/hooks";
 import { useRemoteSettings } from "@core/settings/remoteContext.ts";

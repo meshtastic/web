@@ -1,5 +1,5 @@
 import { MeshRegistryProvider } from "@core/kmp/hooks";
-import { MeshRegistry } from "@core/kmp/registry.ts";
+import { MeshRegistry } from "@meshtastic/web-sdk";
 import { WELCOME_DISMISSED_KEY } from "@core/onboarding/welcome.ts";
 import { useDeviceStore } from "@core/stores";
 import type {

@@ -1,7 +1,7 @@
 import { create, toBinary } from "@bufbuild/protobuf";
-import { type FakeKmpClient, state } from "@core/kmp/fakeClient.ts";
-import { meshRegistry } from "@core/kmp/registry.ts";
-import type { MeshSession } from "@core/kmp/session.ts";
+import { type FakeKmpClient, state } from "@meshtastic/web-sdk/testing";
+import { type MeshSession } from "@meshtastic/web-sdk";
+import { meshRegistry } from "@core/meshRegistry.ts";
 import { Protobuf } from "@core/protobuf.ts";
 import { useDeviceStore } from "@core/stores";
 import type { SqlocalDb } from "@core/storage/db.ts";
@@ -33,14 +33,18 @@ vi.mock("@core/kmp/browserStorage.ts", () => ({
   resetSdkStorage: () => {},
 }));
 
-vi.mock("@core/kmp/client.ts", async () => {
-  const { FakeKmpClient } = await import("@core/kmp/fakeClient.ts");
+vi.mock("@meshtastic/web-sdk", async (importOriginal) => {
+  const { FakeKmpClient } = await import("@meshtastic/web-sdk/testing");
   const make = async () => {
     const client = new FakeKmpClient();
     kmp.clients.push(client);
     return client;
   };
-  return { createHttpClient: make, createSerialClient: make };
+  return {
+    ...(await importOriginal<typeof import("@meshtastic/web-sdk")>()),
+    createHttpClient: make,
+    createSerialClient: make,
+  };
 });
 
 const RADIO = 0x0a0b0c0d;

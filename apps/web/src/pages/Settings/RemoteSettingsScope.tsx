@@ -2,10 +2,13 @@ import { create } from "@bufbuild/protobuf";
 import { base64Encode } from "@bufbuild/protobuf/wire";
 import { Spinner } from "@components/UI/Spinner.tsx";
 import { useNodeAsProto } from "@core/hooks/useNodesAsProto.ts";
-import { editSettings } from "@core/kmp/admin.ts";
-import type { ModuleConfig, RadioConfig } from "@core/kmp/configEditor.ts";
+import {
+  constantSignal,
+  editSettings,
+  type ModuleConfig,
+  type RadioConfig,
+} from "@meshtastic/web-sdk";
 import { useActiveClient, useSignal } from "@core/kmp/hooks";
-import { constantSignal } from "@core/kmp/signals.ts";
 import { rememberedAdminAccess } from "@core/nodes/adminAccess.ts";
 import { Protobuf } from "@core/protobuf.ts";
 import {

@@ -23,9 +23,8 @@ import { Spinner } from "@components/UI/Spinner.tsx";
 import { useIsMobile } from "@core/hooks/useIsMobile.ts";
 import { useToast } from "@core/hooks/useToast.ts";
 import { cn } from "@core/utils/cn.ts";
-import { ManagedModeNotAloneError } from "@core/kmp/configEditor.ts";
+import { constantSignal, ManagedModeNotAloneError } from "@meshtastic/web-sdk";
 import { useConfigEditor, useSignal } from "@core/kmp/hooks";
-import { constantSignal } from "@core/kmp/signals.ts";
 import { useDeviceCapabilities } from "@core/hooks/useDeviceCapabilities.ts";
 import {
   dirtyDeviceTabs,

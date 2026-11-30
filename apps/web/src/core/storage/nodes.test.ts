@@ -5,7 +5,7 @@ import type { SqlocalDb } from "./db.ts";
 import { adoptionStatements } from "./adopt.ts";
 import { createMemoryDb, createMemoryStorage } from "./memoryDb.ts";
 import { SqlocalNodesRepository } from "./nodes.ts";
-import type { Node } from "./types.ts";
+import type { Node } from "@meshtastic/web-sdk";
 
 function node(num: number, partial: Partial<Node> = {}): Node {
   return {

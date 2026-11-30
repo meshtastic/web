@@ -1,6 +1,6 @@
 import type { SdkStorage } from "@meshtastic/sdk-kmp";
 import workerUrl from "./sqliteWorker.ts?worker&url";
-import { loadKmp } from "./client.ts";
+import { loadKmp } from "@meshtastic/web-sdk";
 
 const STORAGE_BASE_DIR = "meshtastic";
 const STORAGE_TIMEOUT_MS = 5000;

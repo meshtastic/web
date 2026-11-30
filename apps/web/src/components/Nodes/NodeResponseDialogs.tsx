@@ -1,7 +1,8 @@
 import { LocationResponseDialog } from "@components/Dialog/LocationResponseDialog.tsx";
 import { TracerouteResponseDialog } from "@components/Dialog/TracerouteResponseDialog.tsx";
 import { useActiveClient } from "@core/kmp/hooks";
-import type { Protobuf, Types } from "@core/protobuf.ts";
+import type { Protobuf } from "@core/protobuf.ts";
+import type { Types } from "@meshtastic/web-sdk";
 import { useDevice } from "@core/stores";
 import { useEffect, useState } from "react";
 

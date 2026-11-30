@@ -1,6 +1,6 @@
 import { MessageState, MessageType } from "@core/messaging/messageEnums.ts";
 import type { Message } from "@core/stores/messageStore/types.ts";
-import type { Types } from "@core/protobuf.ts";
+import type { Types } from "@meshtastic/web-sdk";
 
 class PacketToMessageDTO {
   channel: Types.ChannelNumber;

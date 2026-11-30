@@ -26,25 +26,23 @@ import {
   createBluetoothClient,
   createHttpClient,
   createSerialClient,
+  editorFor,
+  MeshSession,
   type MeshtasticClient,
-  type SerialTarget,
-  type SdkStorage,
-} from "@core/kmp/client.ts";
-import { editorFor } from "@core/kmp/configEditorIo.ts";
-import {
-  connectFailure,
+  MIN_FIRMWARE_VERSION,
   reconnectAttempt,
+  type SdkStorage,
+  type SerialTarget,
   toConnectionStatus,
-} from "@core/kmp/connectionState.ts";
+} from "@meshtastic/web-sdk";
+import { meshRegistry } from "@core/meshRegistry.ts";
+import { connectFailure } from "@core/connections/connectFailure.ts";
 import { resetSdkStorage } from "@core/kmp/browserStorage.ts";
-import { meshRegistry } from "@core/kmp/registry.ts";
-import { MeshSession } from "@core/kmp/session.ts";
 import { createLogger } from "@core/log.ts";
 import { closeStorageDb } from "@core/sdkStorage.ts";
 import { useAppStore, useDeviceStore } from "@core/stores";
 import { subscribeAll } from "@core/subscriptions.ts";
 import { diagnosticsTracer, endSpan } from "@core/diagnostics/tracing.ts";
-import { MIN_FIRMWARE_VERSION } from "@core/utils/firmware.ts";
 import { randId } from "@core/utils/randId.ts";
 import { Result } from "better-result";
 import { t } from "i18next";

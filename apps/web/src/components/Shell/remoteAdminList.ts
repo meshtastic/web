@@ -1,5 +1,5 @@
 import { canCheckAdminAccess } from "@core/nodes/adminAccess.ts";
-import type { NodeNames } from "@core/utils/nodeIdentity.ts";
+import type { NodeNames } from "@meshtastic/web-sdk";
 import {
   type RemotelyManagedNode,
   remotelyManagedNode,

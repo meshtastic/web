@@ -1,6 +1,6 @@
 import { DialogWrapper } from "@components/Dialog/DialogWrapper.tsx";
 import { deliveryStatus } from "@core/messaging/deliveryView.ts";
-import type { Message } from "@core/storage/types.ts";
+import type { Message } from "@meshtastic/web-sdk";
 import { cn } from "@core/utils/cn.ts";
 import { useTranslation } from "react-i18next";
 

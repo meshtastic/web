@@ -1,7 +1,7 @@
 import type { Connection } from "@app/core/stores/deviceStore/types";
 import { create, toBinary } from "@bufbuild/protobuf";
-import { FakeKmpClient } from "@core/kmp/fakeClient.ts";
-import { meshRegistry } from "@core/kmp/registry.ts";
+import { FakeKmpClient } from "@meshtastic/web-sdk/testing";
+import { meshRegistry } from "@core/meshRegistry.ts";
 import { Protobuf } from "@core/protobuf.ts";
 import type { StorageScope } from "@core/storage/scope.ts";
 import { useDeviceStore } from "@core/stores";
@@ -34,9 +34,12 @@ vi.mock("@core/kmp/browserStorage.ts", () => ({
   resetSdkStorage: () => {},
 }));
 
-vi.mock("@core/kmp/client.ts", async () => {
-  const { FakeKmpClient } = await import("@core/kmp/fakeClient.ts");
-  return { createSerialClient: async () => new FakeKmpClient() };
+vi.mock("@meshtastic/web-sdk", async (importOriginal) => {
+  const { FakeKmpClient } = await import("@meshtastic/web-sdk/testing");
+  return {
+    ...(await importOriginal<typeof import("@meshtastic/web-sdk")>()),
+    createSerialClient: async () => new FakeKmpClient(),
+  };
 });
 
 // The sqlocal repositories, replaced by empty ones that record the scopes

@@ -1,16 +1,16 @@
-import { Types } from "@core/protobuf.ts";
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import { MultiTabCoordinator } from "./coordinator.ts";
-import type { SqlocalDb } from "./db.ts";
-import { createMemoryDb } from "./memoryDb.ts";
-import { SqlocalMessageRepository } from "./messages.ts";
 import {
   type ConversationKey,
   conversationKeyString,
   type Message,
   MessageState,
   type Reaction,
-} from "./types.ts";
+  Types,
+} from "@meshtastic/web-sdk";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { MultiTabCoordinator } from "./coordinator.ts";
+import type { SqlocalDb } from "./db.ts";
+import { createMemoryDb } from "./memoryDb.ts";
+import { SqlocalMessageRepository } from "./messages.ts";
 
 const PRIMARY: ConversationKey = {
   kind: "channel",

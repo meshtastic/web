@@ -1,14 +1,17 @@
 import { createMemoryDb } from "@core/storage/memoryDb.ts";
-import type { ConversationKey } from "@core/storage/types.ts";
+import {
+  BROADCAST_NUM,
+  ChatClient,
+  type ChatTransport,
+  type ConversationKey,
+  MessageFilterClient,
+  type Types,
+} from "@meshtastic/web-sdk";
 import { SqlocalMessageFilterRepository } from "@core/storage/messageFilter.ts";
 import { SqlocalMessageRepository } from "@core/storage/messages.ts";
-import type { Types } from "@core/protobuf.ts";
 import type { SendHandleJs } from "@meshtastic/sdk-kmp";
 import { Result } from "better-result";
 import { describe, expect, it, vi } from "vitest";
-import { ChatClient, type ChatTransport } from "./chat.ts";
-import { MessageFilterClient } from "./messageFilter.ts";
-import { BROADCAST_NUM } from "./packets.ts";
 
 const ME = 1;
 const PEER = 2;

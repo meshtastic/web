@@ -1,5 +1,5 @@
 import { MeshRegistryProvider } from "@core/kmp/hooks";
-import { MeshRegistry } from "@core/kmp/registry.ts";
+import { MeshRegistry } from "@meshtastic/web-sdk";
 import { useAppStore, useDeviceStore } from "@core/stores";
 import {
   createMemoryHistory,

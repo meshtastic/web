@@ -5,7 +5,7 @@ import {
   installBluetooth as installFakeBluetooth,
   installSerial as installFakeSerial,
   uninstallBrowserDevices,
-} from "@app/tests/fakeBrowserDevices.ts";
+} from "@meshtastic/web-sdk/testing/browser-devices";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   type BluetoothConnection,

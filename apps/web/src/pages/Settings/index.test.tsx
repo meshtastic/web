@@ -1,5 +1,4 @@
-import { ManagedModeNotAloneError } from "@core/kmp/configEditor.ts";
-import { constantSignal } from "@core/kmp/signals.ts";
+import { constantSignal, ManagedModeNotAloneError } from "@meshtastic/web-sdk";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import ConfigPage from "./index.tsx";

@@ -2,10 +2,15 @@ import { create, toBinary } from "@bufbuild/protobuf";
 import { Protobuf } from "@core/protobuf.ts";
 import { createMemoryDb } from "@core/storage/memoryDb.ts";
 import { SqlocalNodesRepository } from "@core/storage/nodes.ts";
-import type { Node, NodesRepository } from "@core/storage/types.ts";
+import {
+  type Node,
+  NODE_LOAD_TIMEOUT_MS,
+  type NodesAdmin,
+  NodesClient,
+  type NodesRepository,
+} from "@meshtastic/web-sdk";
 import { Result } from "better-result";
 import { describe, expect, it, vi } from "vitest";
-import { NODE_LOAD_TIMEOUT_MS, type NodesAdmin, NodesClient } from "./nodes.ts";
 
 const admin: NodesAdmin = {
   sendAdmin: () => Promise.resolve(Result.ok(undefined)),

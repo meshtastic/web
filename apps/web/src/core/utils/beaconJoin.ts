@@ -1,6 +1,6 @@
 import { create, toBinary } from "@bufbuild/protobuf";
 import { channelSetToUrl } from "@core/utils/channelUrl.ts";
-import type { Channel, MeshBeaconOffer } from "@core/kmp/channels.ts";
+import type { Channel, MeshBeaconOffer } from "@meshtastic/web-sdk";
 import {
   type BeaconJoinOption,
   beaconJoinChannelSet,

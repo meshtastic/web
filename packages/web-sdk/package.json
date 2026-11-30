@@ -1,0 +1,77 @@
+{
+  "name": "@meshtastic/web-sdk",
+  "version": "0.1.0",
+  "description": "Framework-agnostic Meshtastic client for the browser: sessions, chat, nodes, channels and config editing over Web Serial, Web Bluetooth and HTTP.",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/meshtastic/web.git",
+    "directory": "packages/web-sdk"
+  },
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./messaging": "./src/messaging/index.ts",
+    "./testing": "./src/testing/index.ts",
+    "./testing/browser-devices": "./src/testing/fakeBrowserDevices.ts"
+  },
+  "publishConfig": {
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./messaging": {
+        "types": "./dist/messaging/index.d.ts",
+        "default": "./dist/messaging/index.js"
+      },
+      "./testing": {
+        "types": "./dist/testing/index.d.ts",
+        "default": "./dist/testing/index.js"
+      },
+      "./testing/browser-devices": {
+        "types": "./dist/testing/fakeBrowserDevices.d.ts",
+        "default": "./dist/testing/fakeBrowserDevices.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prepack": "cp ../../LICENSE ./LICENSE && pnpm run build",
+    "clean": "rm -rf dist LICENSE",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest"
+  },
+  "dependencies": {
+    "@bufbuild/protobuf": "^2.17.0",
+    "@meshtastic/protobufs": "^2.8.3",
+    "@meshtastic/sdk-kmp": "workspace:*",
+    "@preact/signals-core": "^1.14.5",
+    "@types/w3c-web-serial": "^1.0.9",
+    "@types/web-bluetooth": "^0.0.22",
+    "better-result": "^3.0.1"
+  },
+  "devDependencies": {
+    "happy-dom": "^21.0.4",
+    "tsdown": "^0.23.7",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.1"
+  },
+  "peerDependencies": {
+    "vitest": ">=5"
+  },
+  "peerDependenciesMeta": {
+    "vitest": {
+      "optional": true
+    }
+  }
+}

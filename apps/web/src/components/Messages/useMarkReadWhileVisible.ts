@@ -1,10 +1,10 @@
 import { useDocumentVisible } from "@core/hooks/useDocumentVisible.ts";
-import type { ChatUnread } from "@core/kmp/chat.ts";
 import {
+  type ChatUnread,
   type ConversationKey,
   conversationKeyString,
   parseConversationKey,
-} from "@core/storage/types.ts";
+} from "@meshtastic/web-sdk";
 import { useEffect } from "react";
 
 /**

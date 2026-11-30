@@ -2,16 +2,17 @@ import { ConfirmDialog } from "@components/UI/ConfirmDialog.tsx";
 import { useToast } from "@core/hooks/useToast.ts";
 import { useDraft, useMessagingActions, useThread } from "@core/kmp/hooks";
 import {
+  type ConversationKey,
   type MentionName,
   mentionsToText,
+  type Message,
   NO_MENTION_NAMES,
-} from "@core/messaging/mentions.ts";
+  type ThreadMessage,
+  type Types,
+} from "@meshtastic/web-sdk";
+import { excerpt, shownRelayNode } from "@meshtastic/web-sdk/messaging";
 import { buildTimeline, messageKey } from "@core/messaging/messageListView.ts";
-import { shownRelayNode } from "@core/messaging/relayNode.ts";
-import { excerpt, type ThreadMessage } from "@core/messaging/thread.ts";
 import type { TracerouteView } from "@core/messaging/tracerouteView.ts";
-import type { Types } from "@core/protobuf.ts";
-import type { ConversationKey, Message } from "@core/storage/types.ts";
 import type { LoRaSignalSettings } from "@core/utils/signalQuality.ts";
 import { formatClockTime, formatDayLabel } from "@core/utils/timeFormat.ts";
 import { Result } from "better-result";

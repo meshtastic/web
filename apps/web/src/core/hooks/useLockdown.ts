@@ -1,4 +1,4 @@
-import type { MeshSession } from "@core/kmp/session.ts";
+import type { MeshSession } from "@meshtastic/web-sdk";
 import type { Protobuf } from "@core/protobuf.ts";
 import { useActiveClient, useSignal } from "@core/kmp/hooks";
 

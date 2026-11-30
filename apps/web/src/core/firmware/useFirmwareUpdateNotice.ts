@@ -1,9 +1,8 @@
 import { useLocalNodeAsProto } from "@core/hooks/useNodesAsProto.ts";
 import { useActiveClient, useSignal } from "@core/kmp/hooks";
-import { constantSignal } from "@core/kmp/signals.ts";
+import { constantSignal, formatNodeId } from "@meshtastic/web-sdk";
 import { Protobuf } from "@core/protobuf.ts";
 import { firmwareFlasherUrl } from "@core/settings/registry.ts";
-import { formatNodeId } from "@core/utils/nodeIdentity.ts";
 import { Result } from "better-result";
 import { useEffect, useMemo, useState } from "react";
 import type { FirmwareUpdateNotice } from "./updateCheck.ts";

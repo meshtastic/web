@@ -1,4 +1,4 @@
-import { type Message, MessageState } from "@core/storage/types.ts";
+import { type Message, MessageState } from "@meshtastic/web-sdk";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
