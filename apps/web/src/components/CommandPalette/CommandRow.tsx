@@ -1,9 +1,8 @@
 import { CommandItem, CommandShortcut } from "@components/UI/Command.tsx";
-import { Kbd } from "@components/UI/Kbd.tsx";
+import { KeySequence } from "./KeySequence.tsx";
 import { NodeAvatar } from "@components/UI/NodeAvatar.tsx";
 import type { Command } from "@core/commandMenu/types.ts";
 import { cn } from "@core/utils/cn.ts";
-import { useTranslation } from "react-i18next";
 import { commandIcons } from "./commandIcons.ts";
 
 const tile =
@@ -55,27 +54,6 @@ export interface CommandRowProps {
   onSelect: (command: Command) => void;
 }
 
-/** "G then M": two keys pressed one after the other. */
-const KeySequence = ({ keys }: { keys: readonly [string, string] }) => {
-  const { t } = useTranslation("commandPalette");
-  const [first, second] = keys;
-  return (
-    <CommandShortcut className="flex items-center gap-1 max-md:hidden">
-      <span aria-hidden="true" className="flex items-center gap-1">
-        <Kbd>{first}</Kbd>
-        {t("keys.then")}
-        <Kbd>{second}</Kbd>
-      </span>
-      <span className="sr-only">
-        {t("primitives.shortcut", {
-          ns: "ui",
-          keys: t("keys.sequence", { first, second }),
-        })}
-      </span>
-    </CommandShortcut>
-  );
-};
-
 /** One result: icon tile, label, secondary text, shortcut. */
 export const CommandRow = ({ command, onSelect }: CommandRowProps) => (
   <CommandItem
@@ -93,7 +71,9 @@ export const CommandRow = ({ command, onSelect }: CommandRowProps) => (
       ) : null}
     </span>
     {command.kind === "navigate" && command.shortcut ? (
-      <KeySequence keys={command.shortcut} />
+      <CommandShortcut className="max-md:hidden">
+        <KeySequence keys={command.shortcut} />
+      </CommandShortcut>
     ) : null}
   </CommandItem>
 );

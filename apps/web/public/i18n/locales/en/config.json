@@ -726,6 +726,7 @@
     "shortcutsCard": "Keyboard shortcuts",
     "commandMenu": "Command menu",
     "commandMenuHelp": "{{keys}} opens the command menu from anywhere.",
+    "goTo": "Go to {{page}}",
     "show": "Show",
     "openLink": "Open",
     "walkthroughCard": "Getting started",

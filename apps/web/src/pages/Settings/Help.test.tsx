@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { CHORD_LEADER, goChords } from "@core/commandMenu/chords.ts";
 import { Help } from "./Help.tsx";
 
 const navigate = vi.fn();
@@ -24,6 +25,20 @@ vi.mock("@tanstack/react-router", async (importOriginal) => ({
 }));
 
 describe("Help", () => {
+  it("lists every go-to keyboard shortcut, taken from the shortcuts", () => {
+    render(<Help onFormInit={vi.fn()} />);
+    const letters = Object.keys(goChords);
+    expect(screen.getAllByText(/^Go to /)).toHaveLength(letters.length);
+    for (const letter of letters) {
+      expect(
+        screen.getByText(
+          `Keyboard shortcut: ${CHORD_LEADER.toUpperCase()} then ${letter.toUpperCase()}`,
+        ),
+      ).toBeInTheDocument();
+    }
+    expect(screen.getByText("Go to Messages")).toBeInTheDocument();
+  });
+
   it("replays the welcome walkthrough", async () => {
     const user = userEvent.setup();
     render(<Help onFormInit={vi.fn()} />);
