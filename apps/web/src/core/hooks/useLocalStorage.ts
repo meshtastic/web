@@ -47,6 +47,12 @@ export default function useLocalStorage<T>(
     }
   });
 
+  // The value in memory, for an updater when storage can't be read.
+  const latestRef = useRef(storedValue);
+  useEffect(() => {
+    latestRef.current = storedValue;
+  }, [storedValue]);
+
   const setValue: Dispatch<SetStateAction<T>> = useCallback(
     (value) => {
       if (IS_SERVER) {
@@ -56,23 +62,29 @@ export default function useLocalStorage<T>(
         return;
       }
 
-      setStoredValue((prev) => {
-        const newValue =
-          typeof value === "function" ? (value as (prev: T) => T)(prev) : value;
-        // Inside the updater, so a throw here (storage full, disabled)
-        // would surface during React's render: keep it to a warning and
-        // still update the in-memory value.
-        try {
-          window.localStorage.setItem(key, serializerRef.current(newValue));
-        } catch (err) {
-          console.warn(`Error setting localStorage key “${key}”:`, err);
-          return newValue;
-        }
-        window.dispatchEvent(
-          new CustomEvent("local-storage", { detail: { key } }),
-        );
-        return newValue;
-      });
+      // Storage holds the current value for every instance on this key, so
+      // an updater sees what another instance last set. The write and the
+      // sync event stay out of React's state updater: that runs during
+      // render, where notifying other instances is an error.
+      let prev: T;
+      try {
+        const item = window.localStorage.getItem(key);
+        prev = item ? deserializerRef.current(item) : latestRef.current;
+      } catch {
+        prev = latestRef.current;
+      }
+      const newValue =
+        typeof value === "function" ? (value as (prev: T) => T)(prev) : value;
+      setStoredValue(newValue);
+      try {
+        window.localStorage.setItem(key, serializerRef.current(newValue));
+      } catch (err) {
+        console.warn(`Error setting localStorage key “${key}”:`, err);
+        return;
+      }
+      window.dispatchEvent(
+        new CustomEvent("local-storage", { detail: { key } }),
+      );
     },
     [key],
   );
