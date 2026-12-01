@@ -306,3 +306,15 @@ describe("MessageList swipe to reply", () => {
     expect(handlers.reply).not.toHaveBeenCalled();
   });
 });
+
+describe("MessageList reply button", () => {
+  it("is always shown under a message and starts a reply", () => {
+    const handlers = setup([thread(1)]);
+    fireEvent.click(screen.getByRole("button", { name: "Reply to Node 7" }));
+    expect(handlers.reply).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: expect.objectContaining({ id: 1 }),
+      }),
+    );
+  });
+});

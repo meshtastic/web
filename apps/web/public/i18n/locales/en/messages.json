@@ -179,6 +179,7 @@
     "moreReactions": "More reactions",
     "pickReaction": "Pick a reaction",
     "reply": "Reply",
+    "replyTo": "Reply to {{name}}",
     "moreActions": "More actions",
     "copyText": "Copy text",
     "deliveryDetails": "Delivery details",
