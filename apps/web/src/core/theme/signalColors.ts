@@ -6,13 +6,16 @@ import {
 } from "@core/theme/tokens.ts";
 import type { SignalQuality } from "@core/utils/signalQuality.ts";
 
-/** The token each signal quality is drawn in (map SNR lines). */
+/**
+ * The token each signal quality is drawn in (map SNR lines), the same as
+ * the message list's SNR and RSSI: the Android app's status colours.
+ */
 export const signalLineToken: Readonly<Record<SignalQuality, ColorTokenName>> =
   {
-    good: "accent",
-    fair: "warning-dirty",
-    bad: "danger-strong",
-    none: "danger-strong",
+    good: "signal-good",
+    fair: "signal-fair",
+    bad: "signal-bad",
+    none: "signal-none",
   };
 
 /**

@@ -2,7 +2,6 @@ import type { ReactionChip } from "@core/messaging/reactions.ts";
 import { MessageState } from "@core/storage/types.ts";
 import { cn } from "@core/utils/cn.ts";
 import { RotateCwIcon } from "lucide-react";
-import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 export interface ReactionChipsProps {
@@ -13,8 +12,6 @@ export interface ReactionChipsProps {
   onToggle?: (emoji: string) => void;
   /** Sends my failed reaction again by its packet id. */
   onRetry?: (packetId: number) => void;
-  /** After the chips, as on Android: the button to add another reaction. */
-  addButton?: ReactNode;
 }
 
 /**
@@ -27,7 +24,6 @@ export const ReactionChips = ({
   align,
   onToggle,
   onRetry,
-  addButton,
 }: ReactionChipsProps) => {
   const { t } = useTranslation("messages");
   if (chips.length === 0) {
@@ -90,7 +86,6 @@ export const ReactionChips = ({
           </li>
         );
       })}
-      {addButton ? <li className="flex items-center">{addButton}</li> : null}
     </ul>
   );
 };

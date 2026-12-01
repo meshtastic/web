@@ -32,3 +32,19 @@ export const parseLastConversations = (value: unknown): LastConversations => {
     ),
   );
 };
+
+/**
+ * Where Messages should open for this radio: its last conversation while
+ * the setting is on, else undefined (the chat list). Shared by the rail
+ * and the `g c` shortcut.
+ */
+export const reopenedConversation = (
+  state: {
+    readonly reopenLastConversation: boolean;
+    readonly lastConversations: LastConversations;
+  },
+  myNodeNum: number | undefined,
+): LastConversation | undefined =>
+  state.reopenLastConversation && myNodeNum !== undefined
+    ? state.lastConversations[myNodeNum]
+    : undefined;

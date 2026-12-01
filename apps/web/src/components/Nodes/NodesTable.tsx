@@ -56,26 +56,47 @@ interface Column {
   readonly width: string;
 }
 
-/** Sortable columns after "Node", in drawing order. */
+/**
+ * Sortable columns after "Node", in drawing order. Columns show by the
+ * table's own width (a container query), so Node always keeps at least
+ * 200px: Hops, Last heard and the actions take 416px, and each optional
+ * column appears once there's room for it too.
+ */
 const COLUMNS: readonly Column[] = [
-  { key: "role", visibility: "hidden 2xl:table-cell", width: "w-32" },
-  { key: "hardware", visibility: "hidden 2xl:table-cell", width: "w-44" },
+  {
+    key: "role",
+    visibility: "hidden @min-[66rem]:table-cell",
+    width: "w-32",
+  },
+  {
+    key: "hardware",
+    visibility: "hidden @min-[77rem]:table-cell",
+    width: "w-44",
+  },
   { key: "hops", width: "w-36" },
-  { key: "snr", align: "end", width: "w-24" },
+  {
+    key: "snr",
+    visibility: "hidden @min-[45rem]:table-cell",
+    align: "end",
+    width: "w-24",
+  },
   {
     key: "battery",
-    visibility: "hidden xl:table-cell",
+    visibility: "hidden @min-[58rem]:table-cell",
     align: "end",
     width: "w-28",
   },
   {
     key: "distance",
-    visibility: "hidden lg:table-cell",
+    visibility: "hidden @min-[51rem]:table-cell",
     align: "end",
-    width: "w-22",
+    width: "w-24",
   },
   { key: "lastHeard", width: "w-40" },
 ];
+
+const visibilityOf = (key: Column["key"]) =>
+  COLUMNS.find((column) => column.key === key)?.visibility;
 
 /** Row height (56px) plus the 2px border spacing between rows. */
 export const NODE_ROW_PITCH = 58;
@@ -255,41 +276,54 @@ export const NodesTableRow = memo(function NodesTableRow({
         </span>
       </th>
       <td
-        className={cn(cellPad, "hidden truncate text-secondary 2xl:table-cell")}
+        className={cn(cellPad, visibilityOf("role"), "truncate text-secondary")}
         title={row.role}
       >
         {row.role ?? labels.notAvailable}
       </td>
       <td
-        className={cn(cellPad, "hidden truncate text-secondary 2xl:table-cell")}
+        className={cn(
+          cellPad,
+          visibilityOf("hardware"),
+          "truncate text-secondary",
+        )}
         title={row.hardware}
       >
         {row.hardware ?? labels.notAvailable}
       </td>
-      <td className={cn(cellPad, "truncate text-secondary")}>
+      <td
+        className={cn(cellPad, "truncate text-secondary")}
+        title={labels.hops(row)}
+      >
         {labels.hops(row)}
       </td>
       <td
         className={cn(
           cellPad,
+          visibilityOf("snr"),
           "truncate text-right text-secondary tabular-nums",
         )}
+        title={labels.snr(row)}
       >
         {labels.snr(row)}
       </td>
       <td
         className={cn(
           cellPad,
-          "hidden truncate text-right text-secondary tabular-nums xl:table-cell",
+          visibilityOf("battery"),
+          "truncate text-right text-secondary tabular-nums",
         )}
+        title={labels.battery(row)}
       >
         {labels.battery(row)}
       </td>
       <td
         className={cn(
           cellPad,
-          "hidden truncate text-right text-secondary tabular-nums lg:table-cell",
+          visibilityOf("distance"),
+          "truncate text-right text-secondary tabular-nums",
         )}
+        title={labels.distance(row)}
       >
         {labels.distance(row)}
       </td>
@@ -389,7 +423,7 @@ export const NodesTable = ({
     <div
       ref={scrollRef}
       onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)}
-      className={cn("min-h-0 overflow-auto", className)}
+      className={cn("@container min-h-0 overflow-auto", className)}
     >
       <LiveLabels.Provider value={labels}>
         <TrustTooltipProvider>

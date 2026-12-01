@@ -108,6 +108,10 @@ export interface MessageBubbleProps {
   mentionsMe?: boolean;
 }
 
+/** The bubble following a swipe-to-reply drag, then springing back. */
+const SWIPE_MOTION =
+  "[translate:var(--swipe,0)_0] transition-[translate] duration-200 ease-out in-data-swiping:transition-none motion-reduce:transition-none";
+
 const transportIcons = {
   mqtt: CloudIcon,
   udp: NetworkIcon,
@@ -222,8 +226,9 @@ export const MessageBubble = memo(function MessageBubble({
   const { message, outgoing } = thread;
   const ids = bubbleIds(key);
   const longPress = useLongPress(() => handlers.setActive(key));
+  const swipeEnabled = touch && available.reply;
   const swipe = useSwipeToReply(
-    touch && available.reply ? () => handlers.reply(thread) : undefined,
+    swipeEnabled ? () => handlers.reply(thread) : undefined,
   );
   const press = longPress.handlers;
   const rowProps = {
@@ -239,13 +244,13 @@ export const MessageBubble = memo(function MessageBubble({
       press.onPointerMove(event);
       swipe.onPointerMove(event);
     },
-    onPointerUp: (event: PointerEvent<HTMLElement>) => {
+    onPointerUp: () => {
       press.onPointerUp();
-      swipe.onPointerUp(event);
+      swipe.onPointerUp();
     },
-    onPointerCancel: (event: PointerEvent<HTMLElement>) => {
+    onPointerCancel: () => {
       press.onPointerCancel();
-      swipe.onPointerCancel(event);
+      swipe.onPointerCancel();
     },
     onClickCapture: (event: MouseEvent<HTMLElement>) => {
       press.onClickCapture(event);
@@ -341,9 +346,24 @@ export const MessageBubble = memo(function MessageBubble({
         available.react ? (emoji) => handlers.react(thread, emoji) : undefined
       }
       onRetry={available.react ? handlers.retryReaction : undefined}
-      addButton={reacted ? pick : undefined}
     />
   );
+
+  // The chips, then the smiley, as on Android. One row whatever the chips
+  // do, so the smiley keeps its DOM node (and focus) when the first
+  // reaction arrives; `relative` keeps the focus-only smiley in the list.
+  const reactionsRow =
+    reacted || pick ? (
+      <div
+        className={cn(
+          "relative flex flex-wrap items-center gap-1",
+          outgoing && "justify-end",
+        )}
+      >
+        {chips}
+        {pick}
+      </div>
+    ) : null;
 
   const quote = replyQuote ? (
     <ReplyQuote quote={replyQuote} onJump={handlers.jumpTo} />
@@ -373,13 +393,17 @@ export const MessageBubble = memo(function MessageBubble({
         className,
       )}
     >
-      <div data-swipe-target="" className="relative min-w-0 touch-pan-y">
-        <ReplyIcon
-          aria-hidden="true"
-          className="absolute start-3 top-1/2 size-5 -translate-y-1/2 text-muted [opacity:var(--swipe-progress,0)]"
-        />
-        {bubble}
-      </div>
+      {swipeEnabled ? (
+        <div data-swipe-target="" className="relative min-w-0 touch-pan-y">
+          <ReplyIcon
+            aria-hidden="true"
+            className="absolute start-3 top-1/2 size-5 -translate-y-1/2 text-muted [opacity:var(--swipe-progress,0)]"
+          />
+          {bubble}
+        </div>
+      ) : (
+        <div className="min-w-0">{bubble}</div>
+      )}
       {replyButton}
     </div>
   );
@@ -415,7 +439,7 @@ export const MessageBubble = memo(function MessageBubble({
               data-message-bubble=""
               className={cn(
                 "relative flex max-w-full flex-col gap-1 rounded-bubble rounded-br-tail px-3.5 py-2.5",
-                "[translate:var(--swipe,0)_0] transition-[translate] duration-200 ease-out in-data-swiping:transition-none motion-reduce:transition-none",
+                swipeEnabled && SWIPE_MOTION,
                 failed
                   ? "bg-bubble-failed text-on-bubble-failed"
                   : pending
@@ -430,9 +454,8 @@ export const MessageBubble = memo(function MessageBubble({
               {srTime}
             </div>,
           )}
-          {chips}
+          {reactionsRow}
           <div className="relative flex flex-wrap items-center justify-end gap-x-1.5 gap-y-1 text-meta text-muted">
-            {reacted ? null : pick}
             {delivery ? (
               <DeliveryStatus
                 line={delivery}
@@ -478,7 +501,7 @@ export const MessageBubble = memo(function MessageBubble({
             data-message-bubble=""
             className={cn(
               "relative flex max-w-full flex-col gap-[3px] rounded-bubble rounded-bl-tail px-3.5 py-2.5",
-              "[translate:var(--swipe,0)_0] transition-[translate] duration-200 ease-out in-data-swiping:transition-none motion-reduce:transition-none",
+              swipeEnabled && SWIPE_MOTION,
               mentionsMe
                 ? "border border-accent-tint bg-accent-tint text-on-accent-tint"
                 : "bg-raised",
@@ -507,11 +530,7 @@ export const MessageBubble = memo(function MessageBubble({
           </div>,
           "self-start",
         )}
-        {chips}
-        {reacted || !pick ? null : (
-          // Holds the focus-only smiley; `relative` keeps it in the list.
-          <div className="relative flex">{pick}</div>
-        )}
+        {reactionsRow}
         {slot}
       </div>
     </div>

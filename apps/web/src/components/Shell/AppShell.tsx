@@ -1,4 +1,5 @@
 import { useIsMobile } from "@core/hooks/useIsMobile.ts";
+import { reopenedConversation } from "@core/navigation/lastConversation.ts";
 import { useNodesAsProto } from "@core/hooks/useNodesAsProto.ts";
 import { useMeshDevice } from "@core/kmp/hooks";
 import { useAppStore } from "@core/stores";
@@ -32,9 +33,7 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
   const setCommandPaletteOpen = useAppStore((s) => s.setCommandPaletteOpen);
   const { myNodeNum } = useMeshDevice();
   const lastConversation = useAppStore((s) =>
-    s.reopenLastConversation && myNodeNum !== undefined
-      ? s.lastConversations[myNodeNum]
-      : undefined,
+    reopenedConversation(s, myNodeNum),
   );
 
   return (

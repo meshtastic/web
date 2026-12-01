@@ -694,7 +694,10 @@ export const MessageList = ({
                   }
                 />
               )}
-              <ol className="m-0 flex list-none flex-col gap-[inherit] p-0">
+              <ol
+                data-message-items=""
+                className="m-0 flex list-none flex-col gap-[inherit] p-0"
+              >
                 {group.items.map((entry) => {
                   if (entry.kind === "traceroute") {
                     return (

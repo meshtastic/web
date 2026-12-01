@@ -602,7 +602,7 @@ body {
  *   containing block is the list's (unscrolled) frame, so it flips at the
  *   visible edge, not the scrolled content's.
  * - Without anchor positioning (Chrome < 128, Safari < 26, Firefox < 147)
- *   it sits absolutely on the bubble's corner instead.
+ *   it sits beside the message's column instead, without flipping.
  */
 @layer components {
   .message-actions {
@@ -631,16 +631,19 @@ body {
    * Touch: while a message's tray is open, the rest of the chat steps back,
    * as in WhatsApp and iMessage. A tap outside the message closes the tray.
    */
-  [data-touch] li {
+  [data-touch] [data-message-items] > li {
     transition: opacity 150ms;
   }
 
-  [data-touch]:has(.message-actions[data-pinned]) li:not([data-bar-target]) {
+  /* Only the list's items: a message's own chips stay as they are. */
+  [data-touch]:has(.message-actions[data-pinned])
+    [data-message-items]
+    > li:not([data-bar-target]) {
     opacity: 0.3;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    [data-touch] li {
+    [data-touch] [data-message-items] > li {
       transition: none;
     }
   }
@@ -660,16 +663,14 @@ body {
     .message-actions[data-side="end"] {
       left: calc(anchor(right) + 0.5rem);
       position-try-fallbacks:
-        --message-actions-below-end,
-        --message-actions-below-end-near,
+        --message-actions-below-end, --message-actions-below-end-near,
         --message-actions-inside-end;
     }
 
     .message-actions[data-side="start"] {
       right: calc(anchor(left) + 0.5rem);
       position-try-fallbacks:
-        --message-actions-below-start,
-        --message-actions-below-start-near,
+        --message-actions-below-start, --message-actions-below-start-near,
         --message-actions-inside-start;
     }
 
@@ -704,21 +705,22 @@ body {
       position: relative;
     }
 
-    /* On a bubble narrower than the bar, run into the row's open side. */
+    /*
+     * Beside the message on the row's open side, level with the bubble's
+     * top (the column starts at the bubble), clear of the sender and time.
+     * Without anchor positioning it can't flip, so beside a very wide
+     * message the list clips its far end.
+     */
     .message-actions {
-      top: -1.5rem;
-      justify-content: safe flex-end;
+      top: 0;
     }
 
     .message-actions[data-side="end"] {
-      left: 0;
-      right: -0.75rem;
+      left: calc(100% + 0.5rem);
     }
 
     .message-actions[data-side="start"] {
-      left: -0.75rem;
-      right: 0;
-      flex-direction: row-reverse;
+      right: calc(100% + 0.5rem);
     }
 
     [data-touch] [data-bar-target] {
@@ -876,4 +878,3 @@ img {
   top: anchor(top);
   left: 0.5rem;
 }
-

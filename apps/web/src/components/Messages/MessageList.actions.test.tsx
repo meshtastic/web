@@ -27,6 +27,11 @@ const thread = (id: number, from = PEER): ThreadMessage => {
   return { message, outgoing: from === ME, reactions: [] };
 };
 
+/** Re-renders the list from the last `setup` with new entries. */
+let rerenderList: (
+  entries: ReturnType<typeof buildTimeline>,
+) => void = () => {};
+
 const setup = (threads: readonly ThreadMessage[], touch = false) => {
   const handlers: MessageListHandlers = {
     react: vi.fn(),
@@ -36,10 +41,10 @@ const setup = (threads: readonly ThreadMessage[], touch = false) => {
     retry: vi.fn(),
     retryReaction: vi.fn(),
   };
-  render(
+  const list = (entries: ReturnType<typeof buildTimeline>) => (
     <MessageList
       label="Messages"
-      entries={buildTimeline(threads, [])}
+      entries={entries}
       variant="channel"
       connected
       sender={(nodeNum) => ({
@@ -56,8 +61,10 @@ const setup = (threads: readonly ThreadMessage[], touch = false) => {
       emoji={testEmojiPrefs()}
       touch={touch}
       locale="en"
-    />,
+    />
   );
+  const { rerender } = render(list(buildTimeline(threads, [])));
+  rerenderList = (entries) => rerender(list(entries));
   return handlers;
 };
 
@@ -214,12 +221,23 @@ describe("MessageList smiley button and signal, as on Android", () => {
       reactions: [{ emoji: "👍", count: 1, mine: false, fromNodes: [9] }],
     };
     setup([reacted]);
-    expect(
-      within(screen.getByRole("list", { name: "Reactions" })).getByRole(
-        "button",
-        { name: "React or reply to Node 7" },
-      ),
-    ).toBeInTheDocument();
+    const chips = screen.getByRole("list", { name: "Reactions" });
+    expect(chips.nextElementSibling).toBe(smiley());
+  });
+
+  it("keeps focus on the smiley when the first reaction arrives", () => {
+    const entries = (threads: readonly ThreadMessage[]) =>
+      buildTimeline(threads, []);
+    setup([thread(1)]);
+    smiley().focus();
+    const focused = document.activeElement;
+    const reacted: ThreadMessage = {
+      ...thread(1),
+      reactions: [{ emoji: "👍", count: 1, mine: false, fromNodes: [9] }],
+    };
+    rerenderList(entries([reacted]));
+    expect(document.activeElement).toBe(focused);
+    expect(focused).toBe(smiley());
   });
 
   it("stays out of the reactions without any, hidden until focused", () => {
