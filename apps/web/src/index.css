@@ -158,6 +158,12 @@
 
   --mt-accent: #67ea94;
   --mt-accent-hover: #a7f3c4;
+
+  /* Link quality (SNR, RSSI), the Android app's status colours. */
+  --mt-signal-good: #3fb86d;
+  --mt-signal-fair: #e8a33e;
+  --mt-signal-bad: #e07000;
+  --mt-signal-none: #e05252;
   --mt-on-accent: #052e16;
   --mt-accent-tint: #13301f;
   --mt-accent-tint-border: #2f6b47;
@@ -230,6 +236,11 @@
 
   --mt-accent: #11743a;
   --mt-accent-hover: #0b5a2c;
+
+  --mt-signal-good: #3fb86d;
+  --mt-signal-fair: #e8a33e;
+  --mt-signal-bad: #ff8800;
+  --mt-signal-none: #e05252;
   --mt-on-accent: #ffffff;
   --mt-accent-tint: #dcf5e5;
   --mt-accent-tint-border: #86d0a2;
@@ -298,6 +309,10 @@
   /* Any colour utility (bg-, text-, border-, ring-, outline-, fill-, ...). */
   --color-accent: var(--mt-accent);
   --color-accent-foreground: var(--mt-on-accent);
+  --color-signal-good: var(--mt-signal-good);
+  --color-signal-fair: var(--mt-signal-fair);
+  --color-signal-bad: var(--mt-signal-bad);
+  --color-signal-none: var(--mt-signal-none);
   --color-online: var(--mt-online);
   --color-offline: var(--mt-offline);
   --color-focus: var(--mt-focus);

@@ -308,6 +308,13 @@ describe("MessageList swipe to reply", () => {
 });
 
 describe("MessageList reply button", () => {
+  it("is left off my own messages", () => {
+    setup([thread(1, ME)]);
+    expect(
+      screen.queryByRole("button", { name: "Reply" }),
+    ).not.toBeInTheDocument();
+  });
+
   it("is always shown under a message and starts a reply", () => {
     const handlers = setup([thread(1)]);
     fireEvent.click(screen.getByRole("button", { name: "Reply to Node 7" }));

@@ -113,15 +113,16 @@ const transportIcons = {
   api: CableIcon,
 } as const;
 
+/**
+ * A received message's mesh diagnostics, inside the bubble under the text
+ * as on Android: signature, transport, then the signal or hop count.
+ */
 const IncomingMetaLine = ({
   meta,
   locale,
-  leadingSeparator,
 }: {
   meta: IncomingMeta;
   locale: string;
-  /** Something precedes the line in the same row. */
-  leadingSeparator: boolean;
 }) => {
   const { t } = useTranslation("messages");
   // One reading, as on Android: the signal when heard directly (nothing if
@@ -159,21 +160,13 @@ const IncomingMetaLine = ({
     : undefined;
   return (
     <>
-      {parts.map((part, i) => (
-        <span key={part.text} className="whitespace-nowrap">
-          {i > 0 || leadingSeparator ? (
-            <span aria-hidden="true">· </span>
-          ) : null}
-          <span className={part.tone}>{part.text}</span>
-        </span>
-      ))}
       {meta.signed ? (
         <IndicatorIcon
           icon={ShieldCheckIcon}
           size={14}
           label={t("signature.signed.label")}
           tooltip={t("signature.signed.tooltip")}
-          className="text-accent"
+          className="text-signal-good"
         />
       ) : null}
       {TransportIcon && meta.transport ? (
@@ -185,6 +178,11 @@ const IncomingMetaLine = ({
           className="text-muted"
         />
       ) : null}
+      {parts.map((part) => (
+        <span key={part.text} className={cn("whitespace-nowrap", part.tone)}>
+          {part.text}
+        </span>
+      ))}
     </>
   );
 };
@@ -294,20 +292,25 @@ export const MessageBubble = memo(function MessageBubble({
 
   // Always shown, so a reply is one click or tap away on any device; the
   // bar, long-press and swipe offer it too. Placed by `bubbleRow`.
-  const replyButton = available.reply ? (
-    <button
-      type="button"
-      aria-label={
-        !outgoing && sender
-          ? t("bubble.replyTo", { name: sender.name })
-          : t("bubble.reply")
-      }
-      onClick={() => handlers.reply(thread)}
-      className="relative flex size-[26px] shrink-0 cursor-pointer items-center justify-center rounded-md text-muted pointer-coarse:touch-target pointer-coarse:size-9 hover:bg-raised hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-    >
-      <ReplyIcon aria-hidden="true" className="size-4 pointer-coarse:size-5" />
-    </button>
-  ) : null;
+  // Received messages only, as in WhatsApp.
+  const replyButton =
+    available.reply && !outgoing ? (
+      <button
+        type="button"
+        aria-label={
+          !outgoing && sender
+            ? t("bubble.replyTo", { name: sender.name })
+            : t("bubble.reply")
+        }
+        onClick={() => handlers.reply(thread)}
+        className="relative flex size-[26px] shrink-0 cursor-pointer items-center justify-center rounded-md text-muted pointer-coarse:touch-target pointer-coarse:size-9 hover:bg-raised hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      >
+        <ReplyIcon
+          aria-hidden="true"
+          className="size-4 pointer-coarse:size-5"
+        />
+      </button>
+    ) : null;
 
   // The visible time lives in the run's header; every bubble keeps the
   // full date for screen readers.
@@ -487,25 +490,24 @@ export const MessageBubble = memo(function MessageBubble({
             {quote}
             {text}
             {srTime}
+            {meta || thread.filtered ? (
+              <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 pt-1 text-meta text-muted">
+                {meta ? <IncomingMetaLine meta={meta} locale={locale} /> : null}
+                {thread.filtered ? (
+                  <span className="font-semibold text-secondary">
+                    {t("filter.filteredLabel")}
+                  </span>
+                ) : null}
+              </div>
+            ) : null}
           </div>,
           "self-start",
         )}
         {chips}
-        <div className="relative flex flex-wrap items-center gap-x-1.5 gap-y-1 text-meta text-muted">
-          {thread.filtered ? (
-            <span className="font-semibold text-secondary">
-              {t("filter.filteredLabel")}
-            </span>
-          ) : null}
-          {meta ? (
-            <IncomingMetaLine
-              meta={meta}
-              locale={locale}
-              leadingSeparator={thread.filtered === true}
-            />
-          ) : null}
-          {reacted ? null : pick}
-        </div>
+        {reacted || !pick ? null : (
+          // Holds the focus-only smiley; `relative` keeps it in the list.
+          <div className="relative flex">{pick}</div>
+        )}
         {slot}
       </div>
     </div>
