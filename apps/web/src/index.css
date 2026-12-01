@@ -606,6 +606,24 @@ body {
     }
   }
 
+  /*
+   * Touch: while a message's tray is open, the rest of the chat steps back,
+   * as in WhatsApp and iMessage. A tap outside the message closes the tray.
+   */
+  [data-touch] li {
+    transition: opacity 150ms;
+  }
+
+  [data-touch]:has(.message-actions[data-pinned]) li:not([data-bar-target]) {
+    opacity: 0.3;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-touch] li {
+      transition: none;
+    }
+  }
+
   @supports (anchor-name: --a) and (position-try-fallbacks: flip-block) {
     [data-bar-target] [data-message-bubble] {
       anchor-name: --message-actions;
