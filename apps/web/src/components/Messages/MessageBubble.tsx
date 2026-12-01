@@ -244,9 +244,12 @@ export const MessageBubble = memo(function MessageBubble({
         // detail 0: activated from the keyboard, so focus the bar.
         handlers.setActive(active ? undefined : key, event.detail === 0)
       }
-      className="relative flex size-[26px] shrink-0 cursor-pointer items-center justify-center rounded-md text-muted pointer-coarse:touch-target hover:bg-raised hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      className="relative flex size-[26px] shrink-0 cursor-pointer items-center justify-center rounded-md text-muted pointer-coarse:touch-target pointer-coarse:size-9 hover:bg-raised hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
     >
-      <SmileIcon aria-hidden="true" className="size-[15px]" />
+      <SmileIcon
+        aria-hidden="true"
+        className="size-[15px] pointer-coarse:size-5"
+      />
     </button>
   ) : null;
 
