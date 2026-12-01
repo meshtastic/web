@@ -453,6 +453,11 @@
 
 html {
   overflow: hidden;
+  /*
+   * No double-tap zoom on touch screens: a double tap is a tap, not a
+   * zoom. Pinch zoom still works.
+   */
+  touch-action: manipulation;
 }
 
 html,
