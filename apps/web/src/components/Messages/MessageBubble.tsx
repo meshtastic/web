@@ -116,24 +116,25 @@ const IncomingMetaLine = ({
   leadingSeparator: boolean;
 }) => {
   const { t } = useTranslation("messages");
-  // One reading, as on Android: the signal when heard directly, else hops.
-  const parts: { text: string; tone?: string }[] = showsSignal(meta)
-    ? []
-    : [
-        {
-          text:
-            meta.hops === undefined
-              ? t("thread.hopsUnknown")
-              : meta.hops === 0
-                ? t("thread.direct")
+  // One reading, as on Android: the signal when heard directly (nothing if
+  // the radio didn't measure it), else hops.
+  const heardDirectly = meta.hops === 0 && !meta.viaMqtt;
+  const parts: { text: string; tone?: string }[] =
+    showsSignal(meta) || heardDirectly
+      ? []
+      : [
+          {
+            text:
+              meta.hops === undefined
+                ? t("thread.hopsUnknown")
                 : t("thread.hops", { count: meta.hops }),
-        },
-      ];
+          },
+        ];
   if (meta.snr !== undefined) {
     parts.push({
       text: t("thread.snr", {
         value: new Intl.NumberFormat(locale, {
-          maximumFractionDigits: 1,
+          maximumFractionDigits: 2,
         }).format(meta.snr),
       }),
       ...(meta.snrQuality ? { tone: signalTone(meta.snrQuality) } : {}),
@@ -233,6 +234,8 @@ export const MessageBubble = memo(function MessageBubble({
     !outgoing && sender
       ? t("bubble.reactOrReplyTo", { name: sender.name })
       : t("bubble.reactOrReply");
+  // With reactions, the button follows the chips, as on Android.
+  const reacted = thread.reactions.length > 0;
   const pick = canAct ? (
     <button
       id={ids.pick}
@@ -244,12 +247,16 @@ export const MessageBubble = memo(function MessageBubble({
         // detail 0: activated from the keyboard, so focus the bar.
         handlers.setActive(active ? undefined : key, event.detail === 0)
       }
-      className="relative -my-1 -mr-1.5 flex size-[26px] shrink-0 cursor-pointer items-center justify-center rounded-md text-current opacity-70 pointer-coarse:touch-target pointer-coarse:size-9 hover:bg-current/10 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      className={cn(
+        "relative flex shrink-0 cursor-pointer items-center justify-center text-muted pointer-coarse:touch-target hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+        reacted
+          ? "size-8 rounded-full border border-subtle bg-raised/30 hover:bg-raised"
+          : // Long-press or hover opens the bar, as on Android; the button
+            // stays for keyboards and screen readers, shown on focus.
+            "size-[26px] rounded-md not-focus-visible:sr-only hover:bg-raised",
+      )}
     >
-      <SmileIcon
-        aria-hidden="true"
-        className="size-[15px] pointer-coarse:size-5"
-      />
+      <SmileIcon aria-hidden="true" className="size-4" />
     </button>
   ) : null;
 
@@ -278,6 +285,7 @@ export const MessageBubble = memo(function MessageBubble({
         available.react ? (emoji) => handlers.react(thread, emoji) : undefined
       }
       onRetry={available.react ? handlers.retryReaction : undefined}
+      addButton={reacted ? pick : undefined}
     />
   );
 
@@ -293,15 +301,6 @@ export const MessageBubble = memo(function MessageBubble({
       {...(myNodeNum === undefined ? {} : { myNodeNum })}
       outgoing={outgoing}
     />
-  );
-
-  // The button sits in the bubble's bottom-right corner: on the last line
-  // when there's room, otherwise wrapped below it.
-  const body = (
-    <div className="flex flex-wrap items-end justify-end gap-x-2">
-      <div className="min-w-0 grow">{text}</div>
-      {pick}
-    </div>
   );
 
   // `contents`: takes no room in the column; the bar positions itself.
@@ -340,12 +339,13 @@ export const MessageBubble = memo(function MessageBubble({
           >
             <span className="sr-only">{t("bubble.fromYou")}: </span>
             {quote}
-            {body}
+            {text}
             {srTime}
           </div>
           {chips}
-          {delivery ? (
-            <div className="flex flex-wrap items-center justify-end gap-x-1.5 gap-y-1 text-meta text-muted">
+          <div className="flex flex-wrap items-center justify-end gap-x-1.5 gap-y-1 text-meta text-muted">
+            {reacted ? null : pick}
+            {delivery ? (
               <DeliveryStatus
                 line={delivery}
                 onShowDetails={() => handlers.deliveryDetails(thread)}
@@ -353,8 +353,8 @@ export const MessageBubble = memo(function MessageBubble({
                   available.retry ? () => handlers.retry(thread) : undefined
                 }
               />
-            </div>
-          ) : null}
+            ) : null}
+          </div>
           {slot}
         </div>
       </div>
@@ -402,26 +402,25 @@ export const MessageBubble = memo(function MessageBubble({
             <span className="sr-only">{t("mentions.mentionsYou")}. </span>
           ) : null}
           {quote}
-          {body}
+          {text}
           {srTime}
         </div>
         {chips}
-        {thread.filtered || meta ? (
-          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-meta text-muted">
-            {thread.filtered ? (
-              <span className="font-semibold text-secondary">
-                {t("filter.filteredLabel")}
-              </span>
-            ) : null}
-            {meta ? (
-              <IncomingMetaLine
-                meta={meta}
-                locale={locale}
-                leadingSeparator={thread.filtered === true}
-              />
-            ) : null}
-          </div>
-        ) : null}
+        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-meta text-muted">
+          {thread.filtered ? (
+            <span className="font-semibold text-secondary">
+              {t("filter.filteredLabel")}
+            </span>
+          ) : null}
+          {meta ? (
+            <IncomingMetaLine
+              meta={meta}
+              locale={locale}
+              leadingSeparator={thread.filtered === true}
+            />
+          ) : null}
+          {reacted ? null : pick}
+        </div>
         {slot}
       </div>
     </div>

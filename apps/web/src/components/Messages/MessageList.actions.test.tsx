@@ -202,3 +202,56 @@ describe("MessageList actions bar", () => {
     await act(() => Promise.resolve());
   });
 });
+
+describe("MessageList smiley button and signal, as on Android", () => {
+  const smiley = () =>
+    screen.getByRole("button", { name: "React or reply to Node 7" });
+
+  it("follows the reaction chips when the message has reactions", () => {
+    const reacted: ThreadMessage = {
+      ...thread(1),
+      reactions: [{ emoji: "👍", count: 1, mine: false, fromNodes: [9] }],
+    };
+    setup([reacted]);
+    expect(
+      within(screen.getByRole("list", { name: "Reactions" })).getByRole(
+        "button",
+        { name: "React or reply to Node 7" },
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("stays out of the reactions without any, hidden until focused", () => {
+    setup([thread(1)]);
+    expect(
+      screen.queryByRole("list", { name: "Reactions" }),
+    ).not.toBeInTheDocument();
+    expect(smiley()).toHaveClass("not-focus-visible:sr-only");
+  });
+
+  it("shows SNR and RSSI, not 'Direct', for a message heard directly", () => {
+    const direct = thread(1);
+    setup([
+      {
+        ...direct,
+        message: { ...direct.message, hopsAway: 0, snr: -15.25, rssi: -95 },
+      },
+    ]);
+    expect(screen.getByText("SNR -15.25 dB")).toBeInTheDocument();
+    expect(screen.getByText("RSSI -95 dBm")).toBeInTheDocument();
+    expect(screen.queryByText("Direct")).not.toBeInTheDocument();
+  });
+
+  it("shows no reading for a direct message the radio didn't measure", () => {
+    const direct = thread(1);
+    setup([{ ...direct, message: { ...direct.message, hopsAway: 0 } }]);
+    expect(screen.queryByText("Direct")).not.toBeInTheDocument();
+    expect(screen.queryByText(/hops?$/)).not.toBeInTheDocument();
+  });
+
+  it("counts hops for a message that was relayed", () => {
+    const relayed = thread(1);
+    setup([{ ...relayed, message: { ...relayed.message, hopsAway: 2 } }]);
+    expect(screen.getByText("2 hops")).toBeInTheDocument();
+  });
+});

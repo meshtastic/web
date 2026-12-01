@@ -160,7 +160,6 @@
     "you": "You",
     "hops_one": "{{count}} hop",
     "hops_other": "{{count}} hops",
-    "direct": "Direct",
     "snr": "SNR {{value}} dB",
     "rssi": "RSSI {{value}} dBm",
     "sendFailed": "Message not sent",
