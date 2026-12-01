@@ -1,3 +1,4 @@
+import { defaultMapLayerSettings } from "@core/nodes/mapLayers.ts";
 import type { RasterSource } from "@core/stores/appStore/types.ts";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -256,7 +257,7 @@ describe("AppStore – node list sorts", () => {
   it("migrates a version 0 store: raster sources kept, sorts defaulted", async () => {
     seed({ rasterSources: [makeRaster({ title: "old" })] }, 0);
     const { useAppStore, CURRENT_STORE_VERSION } = await hydratedStore(true);
-    expect(CURRENT_STORE_VERSION).toBe(2);
+    expect(CURRENT_STORE_VERSION).toBe(3);
     const state = useAppStore.getState();
     expect(state.rasterSources.map((raster) => raster.title)).toEqual(["old"]);
     expect(state.nodeListSorts.nodes.key).toBe("lastHeard");
@@ -306,6 +307,9 @@ describe("migrateAppData", () => {
       },
       emojiFrequency: [],
       skinToneIndex: 0,
+      mapLayers: defaultMapLayerSettings,
+      lastConversations: {},
+      reopenLastConversation: true,
       rasterSources: [makeRaster({ title: "ok" })],
     });
     expect(migrateAppData(null, 0)).toEqual({});
@@ -391,5 +395,68 @@ describe("AppStore – emoji memory", () => {
     const { useAppStore } = await hydratedStore(false);
     useAppStore.getState().setSkinToneIndex(7);
     expect(useAppStore.getState().skinToneIndex).toBe(0);
+  });
+});
+
+describe("AppStore – map layers", () => {
+  it("keeps the map's layers across reloads, even with persistApp off", async () => {
+    const visibility = { ...defaultMapLayerSettings.visibility, heatmap: true };
+    {
+      const { useAppStore } = await hydratedStore(false);
+      useAppStore.getState().setMapLayers({ visibility, heatmapMode: "snr" });
+    }
+    {
+      const { useAppStore } = await hydratedStore(false);
+      expect(useAppStore.getState().mapLayers).toEqual({
+        visibility,
+        heatmapMode: "snr",
+      });
+    }
+  });
+
+  it("keeps each radio's last conversation across reloads", async () => {
+    {
+      const { useAppStore } = await hydratedStore(false);
+      useAppStore
+        .getState()
+        .setLastConversation(1234, { type: "broadcast", chatId: 2 });
+    }
+    {
+      const { useAppStore } = await hydratedStore(false);
+      expect(useAppStore.getState().lastConversations).toEqual({
+        1234: { type: "broadcast", chatId: 2 },
+      });
+    }
+  });
+
+  it("stops recording and forgets conversations when reopening is off", async () => {
+    const { useAppStore } = await hydratedStore(false);
+    const state = useAppStore.getState();
+    state.setLastConversation(1234, { type: "broadcast", chatId: 2 });
+    state.setReopenLastConversation(false);
+    expect(useAppStore.getState().lastConversations).toEqual({});
+    useAppStore
+      .getState()
+      .setLastConversation(1234, { type: "direct", chatId: 5 });
+    expect(useAppStore.getState().lastConversations).toEqual({});
+    expect(useAppStore.getState().reopenLastConversation).toBe(false);
+  });
+
+  it("falls back to the default for each malformed layer setting", async () => {
+    const { migrateAppData } = await freshStore(false);
+    expect(
+      migrateAppData(
+        {
+          mapLayers: {
+            visibility: { heatmap: true, waypoints: "no" },
+            heatmapMode: "x",
+          },
+        },
+        2,
+      ).mapLayers,
+    ).toEqual({
+      visibility: { ...defaultMapLayerSettings.visibility, heatmap: true },
+      heatmapMode: "density",
+    });
   });
 });

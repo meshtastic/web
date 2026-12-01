@@ -1,5 +1,6 @@
 import { useIsMobile } from "@core/hooks/useIsMobile.ts";
 import { useNodesAsProto } from "@core/hooks/useNodesAsProto.ts";
+import { useMeshDevice } from "@core/kmp/hooks";
 import { useAppStore } from "@core/stores";
 import {
   cookieConsentEnabled,
@@ -29,6 +30,12 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
   const nodeCount = remoteNodeCount(useNodesAsProto().length);
   const device = useDeviceSummary();
   const setCommandPaletteOpen = useAppStore((s) => s.setCommandPaletteOpen);
+  const { myNodeNum } = useMeshDevice();
+  const lastConversation = useAppStore((s) =>
+    s.reopenLastConversation && myNodeNum !== undefined
+      ? s.lastConversations[myNodeNum]
+      : undefined,
+  );
 
   return (
     // Landscape phones: keep content clear of the notch and rounded corners.
@@ -39,6 +46,7 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
           unreadCount={unreadCount}
           nodeCount={nodeCount}
           device={device}
+          lastConversation={lastConversation}
           onOpenCommandMenu={() => setCommandPaletteOpen(true)}
           onOpenCookieConsent={
             cookieConsentEnabled ? openCookieConsent : undefined

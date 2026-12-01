@@ -1,5 +1,6 @@
 import { DialogManager } from "@components/Dialog/DialogManager.tsx";
 import type { TabBarStaticData } from "@components/Shell/navItems.ts";
+import { meshRegistry } from "@core/kmp/registry.ts";
 import { useAppStore } from "@core/stores";
 import MapPage from "@pages/Map/index.tsx";
 import MessagesPage from "@pages/Messages.tsx";
@@ -53,6 +54,16 @@ const conversationParamsSchema = z.object({
   chatId: z.coerce.number().int().min(0).max(4294967294), // max is 0xffffffff - 1
 });
 
+/** Records the conversation as the connected radio's last one. */
+const rememberConversation = (
+  params: z.infer<typeof conversationParamsSchema>,
+) => {
+  const myNodeNum = meshRegistry.active.peek()?.device.myNodeNum.peek();
+  if (myNodeNum !== undefined) {
+    useAppStore.getState().setLastConversation(myNodeNum, params);
+  }
+};
+
 export const messagesWithParamsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/messages/$type/$chatId",
@@ -67,6 +78,8 @@ export const messagesWithParamsRoute = createRoute({
     }
     return parsed.data;
   },
+  // The rail's Messages button returns here from other pages.
+  onEnter: (match) => rememberConversation(match.params),
 });
 
 const mapRoute = createRoute({

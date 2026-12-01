@@ -398,9 +398,9 @@ export const Composer = ({
         // The composer is the bottom edge on phones: clear the home indicator.
         touch
           ? "bg-surface px-2 pt-2 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
-          : // Bottom gap matches the device card's, so the input box
-            // lines up with it across the sidebar.
-            "px-5 pt-3 pb-2",
+          : // Height and bottom gap match the device card's, so the input
+            // box lines up with it and the rail's command menu button.
+            "px-5 pt-3 pb-6",
         "relative",
       )}
     >
@@ -425,7 +425,7 @@ export const Composer = ({
         className={cn(
           "flex items-center gap-2",
           !touch &&
-            "rounded-panel border border-input bg-app py-1.5 pr-1.5 pl-3 focus-within:border-accent",
+            "min-h-16 rounded-panel border border-input bg-app py-1.5 pr-1.5 pl-3 focus-within:border-accent",
         )}
       >
         <div

@@ -11,9 +11,16 @@ vi.mock("@tanstack/react-router", () => ({
   Link: ({
     to,
     children,
+    params,
     ...props
-  }: ComponentPropsWithoutRef<"a"> & { to: string }) => (
-    <a href={to} {...props}>
+  }: ComponentPropsWithoutRef<"a"> & {
+    to: string;
+    params?: Record<string, string | number>;
+  }) => (
+    <a
+      href={to.replace(/\$(\w+)/g, (_, key: string) => String(params?.[key]))}
+      {...props}
+    >
       {children}
     </a>
   ),
@@ -90,6 +97,23 @@ describe("AppRail", () => {
     expect(
       within(nav).getByRole("button", { name: "Command menu" }),
     ).toBeInTheDocument();
+  });
+
+  it("reopens the radio's last conversation from Messages", () => {
+    render(
+      <AppRail
+        pathname="/nodes"
+        unreadCount={0}
+        nodeCount={243}
+        device={summary}
+        lastConversation={{ type: "broadcast", chatId: 2 }}
+        onOpenCommandMenu={vi.fn()}
+      />,
+    );
+    expect(screen.getByRole("link", { name: "Messages" })).toHaveAttribute(
+      "href",
+      "/messages/broadcast/2",
+    );
   });
 
   it("marks only the active destination as the current page", () => {

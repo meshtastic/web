@@ -56,8 +56,21 @@ vi.mock("./railUnread.ts", () => ({
 
 vi.mock("@core/stores", () => ({
   useAppStore: (
-    select: (state: { setCommandPaletteOpen: () => void }) => unknown,
-  ) => select({ setCommandPaletteOpen: env.setCommandPaletteOpen }),
+    select: (state: {
+      setCommandPaletteOpen: () => void;
+      lastConversations: Record<number, never>;
+      reopenLastConversation: boolean;
+    }) => unknown,
+  ) =>
+    select({
+      setCommandPaletteOpen: env.setCommandPaletteOpen,
+      lastConversations: {},
+      reopenLastConversation: true,
+    }),
+}));
+
+vi.mock("@core/kmp/hooks", () => ({
+  useMeshDevice: () => ({ myNodeNum: undefined }),
 }));
 
 vi.mock("./useDeviceSummary.ts", () => ({

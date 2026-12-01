@@ -178,7 +178,8 @@ export const MessagesPage = () => {
       {...(selectedId ? { selectedId } : {})}
     />
   );
-  // Centres the card on the rail's command menu button.
+  // Centres the card on the rail's command menu button; the composer
+  // matches it.
   const sidebarFooter = isMobile ? undefined : (
     <div className="pb-4">
       <DeviceCard />

@@ -7,6 +7,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@components/UI/Tooltip.tsx";
+import type { LastConversation } from "@core/navigation/lastConversation.ts";
 import { Link } from "@tanstack/react-router";
 import { CommandIcon, CookieIcon } from "lucide-react";
 import type { ReactElement } from "react";
@@ -45,6 +46,8 @@ export interface AppRailProps {
   /** Nodes heard, excluding the connected radio. */
   nodeCount: number;
   device: DeviceSummary;
+  /** The radio's last conversation, which Messages reopens. */
+  lastConversation?: LastConversation;
   onOpenCommandMenu: () => void;
   /** Shown only when the cookie consent banner is part of the build. */
   onOpenCookieConsent?: () => void;
@@ -56,6 +59,7 @@ export const AppRail = ({
   unreadCount,
   nodeCount,
   device,
+  lastConversation,
   onOpenCommandMenu,
   onOpenCookieConsent,
 }: AppRailProps) => {
@@ -84,7 +88,15 @@ export const AppRail = ({
     return (
       <RailTooltip key={destination} label={tooltipFor(destination)}>
         <Link
-          to={navPaths[destination]}
+          {...(destination === "messages" && lastConversation
+            ? {
+                to: "/messages/$type/$chatId",
+                params: {
+                  type: lastConversation.type,
+                  chatId: lastConversation.chatId,
+                },
+              }
+            : { to: navPaths[destination] })}
           aria-label={accessibleNameFor(destination)}
           aria-current={current ? "page" : undefined}
           className={iconButtonVariants({ variant: "rail", size: "rail" })}
