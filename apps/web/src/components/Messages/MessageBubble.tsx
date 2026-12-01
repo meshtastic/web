@@ -244,7 +244,7 @@ export const MessageBubble = memo(function MessageBubble({
         // detail 0: activated from the keyboard, so focus the bar.
         handlers.setActive(active ? undefined : key, event.detail === 0)
       }
-      className="relative flex size-[26px] shrink-0 cursor-pointer items-center justify-center rounded-md text-muted pointer-coarse:touch-target pointer-coarse:size-9 hover:bg-raised hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      className="relative -my-1 -mr-1.5 flex size-[26px] shrink-0 cursor-pointer items-center justify-center rounded-md text-current opacity-70 pointer-coarse:touch-target pointer-coarse:size-9 hover:bg-current/10 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
     >
       <SmileIcon
         aria-hidden="true"
@@ -295,6 +295,15 @@ export const MessageBubble = memo(function MessageBubble({
     />
   );
 
+  // The button sits in the bubble's bottom-right corner: on the last line
+  // when there's room, otherwise wrapped below it.
+  const body = (
+    <div className="flex flex-wrap items-end justify-end gap-x-2">
+      <div className="min-w-0 grow">{text}</div>
+      {pick}
+    </div>
+  );
+
   // `contents`: takes no room in the column; the bar positions itself.
   const slot = <div data-bar-slot="" className="contents" />;
 
@@ -331,13 +340,12 @@ export const MessageBubble = memo(function MessageBubble({
           >
             <span className="sr-only">{t("bubble.fromYou")}: </span>
             {quote}
-            {text}
+            {body}
             {srTime}
           </div>
           {chips}
-          <div className="flex flex-wrap items-center justify-end gap-x-1.5 gap-y-1 text-meta text-muted">
-            {pick}
-            {delivery ? (
+          {delivery ? (
+            <div className="flex flex-wrap items-center justify-end gap-x-1.5 gap-y-1 text-meta text-muted">
               <DeliveryStatus
                 line={delivery}
                 onShowDetails={() => handlers.deliveryDetails(thread)}
@@ -345,8 +353,8 @@ export const MessageBubble = memo(function MessageBubble({
                   available.retry ? () => handlers.retry(thread) : undefined
                 }
               />
-            ) : null}
-          </div>
+            </div>
+          ) : null}
           {slot}
         </div>
       </div>
@@ -394,25 +402,26 @@ export const MessageBubble = memo(function MessageBubble({
             <span className="sr-only">{t("mentions.mentionsYou")}. </span>
           ) : null}
           {quote}
-          {text}
+          {body}
           {srTime}
         </div>
         {chips}
-        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-meta text-muted">
-          {thread.filtered ? (
-            <span className="font-semibold text-secondary">
-              {t("filter.filteredLabel")}
-            </span>
-          ) : null}
-          {meta ? (
-            <IncomingMetaLine
-              meta={meta}
-              locale={locale}
-              leadingSeparator={thread.filtered === true}
-            />
-          ) : null}
-          {pick}
-        </div>
+        {thread.filtered || meta ? (
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-meta text-muted">
+            {thread.filtered ? (
+              <span className="font-semibold text-secondary">
+                {t("filter.filteredLabel")}
+              </span>
+            ) : null}
+            {meta ? (
+              <IncomingMetaLine
+                meta={meta}
+                locale={locale}
+                leadingSeparator={thread.filtered === true}
+              />
+            ) : null}
+          </div>
+        ) : null}
         {slot}
       </div>
     </div>
