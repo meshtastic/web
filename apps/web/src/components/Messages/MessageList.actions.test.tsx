@@ -7,6 +7,7 @@ import { describe, expect, it, vi } from "vitest";
 import { testEmojiPrefs } from "@app/tests/emojiPrefs.ts";
 import { MessageList, type MessageListHandlers } from "./MessageList.tsx";
 import { LONG_PRESS_MS } from "./useLongPress.ts";
+import { SWIPE_REPLY_PX } from "./useSwipeToReply.ts";
 
 const ME = 1;
 const PEER = 7;
@@ -26,7 +27,7 @@ const thread = (id: number, from = PEER): ThreadMessage => {
   return { message, outgoing: from === ME, reactions: [] };
 };
 
-const setup = (threads: readonly ThreadMessage[]) => {
+const setup = (threads: readonly ThreadMessage[], touch = false) => {
   const handlers: MessageListHandlers = {
     react: vi.fn(),
     reply: vi.fn(),
@@ -53,7 +54,7 @@ const setup = (threads: readonly ThreadMessage[]) => {
       loadOlder={() => Promise.resolve(0)}
       handlers={handlers}
       emoji={testEmojiPrefs()}
-      touch={false}
+      touch={touch}
       locale="en"
     />,
   );
@@ -253,5 +254,55 @@ describe("MessageList smiley button and signal, as on Android", () => {
     const relayed = thread(1);
     setup([{ ...relayed, message: { ...relayed.message, hopsAway: 2 } }]);
     expect(screen.getByText("2 hops")).toBeInTheDocument();
+  });
+});
+
+describe("MessageList swipe to reply", () => {
+  const swipe = (
+    target: HTMLElement,
+    to: { x: number; y: number },
+    pointerType = "touch",
+  ) => {
+    const at = (x: number, y: number) => ({
+      pointerType,
+      pointerId: 1,
+      clientX: x,
+      clientY: y,
+    });
+    fireEvent.pointerDown(target, at(20, 20));
+    fireEvent.pointerMove(target, at(20 + to.x / 2, 20 + to.y / 2));
+    fireEvent.pointerMove(target, at(20 + to.x, 20 + to.y));
+    fireEvent.pointerUp(target, at(20 + to.x, 20 + to.y));
+  };
+
+  it("replies when a message is swiped past the threshold", () => {
+    const handlers = setup([thread(1)], true);
+    swipe(row("7:1"), { x: SWIPE_REPLY_PX + 10, y: 0 });
+    expect(handlers.reply).toHaveBeenCalledTimes(1);
+    expect(handlers.reply).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: expect.objectContaining({ id: 1 }),
+      }),
+    );
+  });
+
+  it("springs back without replying on a short swipe", () => {
+    const handlers = setup([thread(1)], true);
+    swipe(row("7:1"), { x: SWIPE_REPLY_PX - 20, y: 0 });
+    expect(handlers.reply).not.toHaveBeenCalled();
+    const target = row("7:1").querySelector<HTMLElement>("[data-swipe-target]");
+    expect(target?.style.getPropertyValue("--swipe")).toBe("");
+  });
+
+  it("leaves a vertical drag to the list's scroll", () => {
+    const handlers = setup([thread(1)], true);
+    swipe(row("7:1"), { x: 30, y: SWIPE_REPLY_PX + 40 });
+    expect(handlers.reply).not.toHaveBeenCalled();
+  });
+
+  it("ignores a mouse drag", () => {
+    const handlers = setup([thread(1)], true);
+    swipe(row("7:1"), { x: SWIPE_REPLY_PX + 10, y: 0 }, "mouse");
+    expect(handlers.reply).not.toHaveBeenCalled();
   });
 });

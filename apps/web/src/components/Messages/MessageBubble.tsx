@@ -17,16 +17,24 @@ import {
   CableIcon,
   CloudIcon,
   NetworkIcon,
+  ReplyIcon,
   ShieldCheckIcon,
   SmileIcon,
 } from "lucide-react";
-import { memo, useMemo } from "react";
+import {
+  type MouseEvent,
+  type PointerEvent,
+  memo,
+  type ReactNode,
+  useMemo,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { DeliveryStatus } from "./DeliveryStatus.tsx";
 import { MessageText } from "./MessageText.tsx";
 import { ReactionChips } from "./ReactionChips.tsx";
 import { ReplyQuote, type ReplyQuoteView } from "./ReplyQuote.tsx";
 import { useLongPress } from "./useLongPress.ts";
+import { useSwipeToReply } from "./useSwipeToReply.ts";
 
 export interface BubbleSender {
   readonly nodeNum: number;
@@ -212,11 +220,35 @@ export const MessageBubble = memo(function MessageBubble({
   const { message, outgoing } = thread;
   const ids = bubbleIds(key);
   const longPress = useLongPress(() => handlers.setActive(key));
+  const swipe = useSwipeToReply(
+    touch && available.reply ? () => handlers.reply(thread) : undefined,
+  );
+  const press = longPress.handlers;
   const rowProps = {
     id: ids.row,
     // Focus target when jumping here from a reply quote.
     tabIndex: -1,
-    ...longPress.handlers,
+    ...press,
+    onPointerDown: (event: PointerEvent<HTMLElement>) => {
+      press.onPointerDown(event);
+      swipe.onPointerDown(event);
+    },
+    onPointerMove: (event: PointerEvent<HTMLElement>) => {
+      press.onPointerMove(event);
+      swipe.onPointerMove(event);
+    },
+    onPointerUp: (event: PointerEvent<HTMLElement>) => {
+      press.onPointerUp();
+      swipe.onPointerUp(event);
+    },
+    onPointerCancel: (event: PointerEvent<HTMLElement>) => {
+      press.onPointerCancel();
+      swipe.onPointerCancel(event);
+    },
+    onClickCapture: (event: MouseEvent<HTMLElement>) => {
+      press.onClickCapture(event);
+      swipe.onClickCapture(event);
+    },
   };
   const pressClass =
     longPress.pressing && "select-none [-webkit-touch-callout:none]";
@@ -303,6 +335,22 @@ export const MessageBubble = memo(function MessageBubble({
     />
   );
 
+  // Swipe to reply (touch): the bubble follows the finger over a reply
+  // arrow that fades in behind it. Horizontal drags only (`pan-y` leaves
+  // vertical ones to the list).
+  const swipeable = (bubble: ReactNode, className?: string) => (
+    <div
+      data-swipe-target=""
+      className={cn("relative max-w-full touch-pan-y", className)}
+    >
+      <ReplyIcon
+        aria-hidden="true"
+        className="absolute start-3 top-1/2 size-5 -translate-y-1/2 text-muted [opacity:var(--swipe-progress,0)]"
+      />
+      {bubble}
+    </div>
+  );
+
   // `contents`: takes no room in the column; the bar positions itself.
   // The bubble and the row under it are `relative` so their screen-reader
   // text (absolute) is placed in the scrolled list. Placed against the
@@ -329,23 +377,26 @@ export const MessageBubble = memo(function MessageBubble({
           </div>
         ) : null}
         <div data-bubble-column="" className={cn(columnClass, "items-end")}>
-          <div
-            data-message-bubble=""
-            className={cn(
-              "relative flex max-w-full flex-col gap-1 rounded-bubble rounded-br-tail px-3.5 py-2.5",
-              failed
-                ? "bg-bubble-failed text-on-bubble-failed"
-                : pending
-                  ? "bg-bubble-pending text-on-bubble-pending"
-                  : "bg-bubble-sent text-on-bubble-sent",
-              highlighted && "ring-2 ring-accent",
-            )}
-          >
-            <span className="sr-only">{t("bubble.fromYou")}: </span>
-            {quote}
-            {text}
-            {srTime}
-          </div>
+          {swipeable(
+            <div
+              data-message-bubble=""
+              className={cn(
+                "relative flex max-w-full flex-col gap-1 rounded-bubble rounded-br-tail px-3.5 py-2.5",
+                "[translate:var(--swipe,0)_0] transition-[translate] duration-200 ease-out in-data-swiping:transition-none motion-reduce:transition-none",
+                failed
+                  ? "bg-bubble-failed text-on-bubble-failed"
+                  : pending
+                    ? "bg-bubble-pending text-on-bubble-pending"
+                    : "bg-bubble-sent text-on-bubble-sent",
+                highlighted && "ring-2 ring-accent",
+              )}
+            >
+              <span className="sr-only">{t("bubble.fromYou")}: </span>
+              {quote}
+              {text}
+              {srTime}
+            </div>,
+          )}
           {chips}
           <div className="relative flex flex-wrap items-center justify-end gap-x-1.5 gap-y-1 text-meta text-muted">
             {reacted ? null : pick}
@@ -389,26 +440,30 @@ export const MessageBubble = memo(function MessageBubble({
         </div>
       ) : null}
       <div data-bubble-column="" className={columnClass}>
-        <div
-          data-message-bubble=""
-          className={cn(
-            "relative flex max-w-full flex-col gap-[3px] self-start rounded-bubble rounded-bl-tail px-3.5 py-2.5",
-            mentionsMe
-              ? "border border-accent-tint bg-accent-tint text-on-accent-tint"
-              : "bg-raised",
-            // Shown only because the user revealed filtered messages.
-            thread.filtered && "border border-dashed border-control",
-            highlighted && "ring-2 ring-accent",
-          )}
-        >
-          {sender ? <span className="sr-only">{sender.name}: </span> : null}
-          {mentionsMe ? (
-            <span className="sr-only">{t("mentions.mentionsYou")}. </span>
-          ) : null}
-          {quote}
-          {text}
-          {srTime}
-        </div>
+        {swipeable(
+          <div
+            data-message-bubble=""
+            className={cn(
+              "relative flex max-w-full flex-col gap-[3px] rounded-bubble rounded-bl-tail px-3.5 py-2.5",
+              "[translate:var(--swipe,0)_0] transition-[translate] duration-200 ease-out in-data-swiping:transition-none motion-reduce:transition-none",
+              mentionsMe
+                ? "border border-accent-tint bg-accent-tint text-on-accent-tint"
+                : "bg-raised",
+              // Shown only because the user revealed filtered messages.
+              thread.filtered && "border border-dashed border-control",
+              highlighted && "ring-2 ring-accent",
+            )}
+          >
+            {sender ? <span className="sr-only">{sender.name}: </span> : null}
+            {mentionsMe ? (
+              <span className="sr-only">{t("mentions.mentionsYou")}. </span>
+            ) : null}
+            {quote}
+            {text}
+            {srTime}
+          </div>,
+          "self-start",
+        )}
         {chips}
         <div className="relative flex flex-wrap items-center gap-x-1.5 gap-y-1 text-meta text-muted">
           {thread.filtered ? (
