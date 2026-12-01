@@ -4,7 +4,8 @@ import { useDeviceStore } from "@core/stores";
 import { cn } from "@core/utils/cn.ts";
 import { useConnections } from "@app/pages/Connections/useConnections";
 import { useLockdown } from "@core/hooks/useLockdown.ts";
-import { useConnectionProgress } from "@core/kmp/hooks";
+import { useConnectionProgress, useSignal } from "@core/kmp/hooks";
+import { restartingFromSave } from "@core/settings/saveProgress.ts";
 import { Bluetooth, Cable, CheckCircle2, Globe, Loader2 } from "lucide-react";
 import type { ComponentType, ReactElement } from "react";
 import { useEffect, useRef, useState } from "react";
@@ -41,6 +42,8 @@ export const ConnectingOverlay = (): ReactElement | null => {
   const { t } = useTranslation("connections");
   // A locked radio waits for its passphrase; LockdownGate asks for it.
   const { isLocked } = useLockdown();
+  // The settings page shows a save's restart in its own save bar.
+  const savingRestart = useSignal(restartingFromSave);
 
   const active = savedConnections.find(
     (c) => c.status === "connecting" || c.status === "configuring",
@@ -67,7 +70,7 @@ export const ConnectingOverlay = (): ReactElement | null => {
     if (showCancel) cancelRef.current?.focus();
   }, [showCancel]);
 
-  if (!active || isLocked) return null;
+  if (!active || isLocked || savingRestart) return null;
 
   const Icon = TRANSPORT_ICON[active.type];
   const counters =
