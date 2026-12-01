@@ -17,6 +17,7 @@ import {
   CableIcon,
   CloudIcon,
   NetworkIcon,
+  RabbitIcon,
   ReplyIcon,
   ShieldCheckIcon,
   SmileIcon,
@@ -128,17 +129,8 @@ const IncomingMetaLine = ({
   // One reading, as on Android: the signal when heard directly (nothing if
   // the radio didn't measure it), else hops.
   const heardDirectly = meta.hops === 0 && !meta.viaMqtt;
-  const parts: { text: string; tone?: string }[] =
-    showsSignal(meta) || heardDirectly
-      ? []
-      : [
-          {
-            text:
-              meta.hops === undefined
-                ? t("thread.hopsUnknown")
-                : t("thread.hops", { count: meta.hops }),
-          },
-        ];
+  const showsHops = !showsSignal(meta) && !heardDirectly;
+  const parts: { text: string; tone?: string }[] = [];
   if (meta.snr !== undefined) {
     parts.push({
       text: t("thread.snr", {
@@ -177,6 +169,18 @@ const IncomingMetaLine = ({
           tooltip={t(`diagnostics.transport.${meta.transport}.tooltip`)}
           className="text-muted"
         />
+      ) : null}
+      {showsHops ? (
+        // Android's rabbit and the count; the full phrase for screen readers.
+        <span className="inline-flex items-center gap-0.5 whitespace-nowrap">
+          <RabbitIcon aria-hidden="true" className="size-3.5" />
+          <span aria-hidden="true">{meta.hops ?? "?"}</span>
+          <span className="sr-only">
+            {meta.hops === undefined
+              ? t("thread.hopsUnknown")
+              : t("thread.hops", { count: meta.hops })}
+          </span>
+        </span>
       ) : null}
       {parts.map((part) => (
         <span key={part.text} className={cn("whitespace-nowrap", part.tone)}>
