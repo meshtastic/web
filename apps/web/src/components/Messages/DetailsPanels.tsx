@@ -106,7 +106,7 @@ const HeardSortMenu = ({ sort, onSortChange }: HeardSortMenuProps) => {
       <DropdownMenuTrigger
         aria-label={t("channelDetails.sortCurrent", { sort: summary })}
         title={summary}
-        className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted pointer-coarse:touch-target hover:bg-raised hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus data-[state=open]:bg-raised data-[state=open]:text-primary"
+        className="relative inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted pointer-coarse:touch-target hover:bg-raised hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus data-[state=open]:bg-raised data-[state=open]:text-primary"
       >
         {/* An icon like the search button beside it; the sort is in the
             accessible name and the tooltip. */}
