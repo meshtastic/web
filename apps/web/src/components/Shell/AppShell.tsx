@@ -39,7 +39,8 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
 
   return (
     // Landscape phones: keep content clear of the notch and rounded corners.
-    <div className="flex h-full min-h-0 w-full min-w-0 bg-app pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
+    // Clipped, so nothing that overflows can make the page itself scroll.
+    <div className="flex h-full min-h-0 w-full min-w-0 overflow-clip bg-app pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
       {isMobile ? null : (
         <AppRail
           pathname={pathname}

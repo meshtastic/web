@@ -304,6 +304,10 @@ export const MessageBubble = memo(function MessageBubble({
   );
 
   // `contents`: takes no room in the column; the bar positions itself.
+  // The bubble and the row under it are `relative` so their screen-reader
+  // text (absolute) is placed in the scrolled list. Placed against the
+  // list's frame instead, it lands where it would sit unscrolled, far below
+  // the window, and the page can then scroll.
   const slot = <div data-bar-slot="" className="contents" />;
 
   const columnClass = cn(
@@ -328,7 +332,7 @@ export const MessageBubble = memo(function MessageBubble({
           <div
             data-message-bubble=""
             className={cn(
-              "flex max-w-full flex-col gap-1 rounded-bubble rounded-br-tail px-3.5 py-2.5",
+              "relative flex max-w-full flex-col gap-1 rounded-bubble rounded-br-tail px-3.5 py-2.5",
               failed
                 ? "bg-bubble-failed text-on-bubble-failed"
                 : pending
@@ -343,7 +347,7 @@ export const MessageBubble = memo(function MessageBubble({
             {srTime}
           </div>
           {chips}
-          <div className="flex flex-wrap items-center justify-end gap-x-1.5 gap-y-1 text-meta text-muted">
+          <div className="relative flex flex-wrap items-center justify-end gap-x-1.5 gap-y-1 text-meta text-muted">
             {reacted ? null : pick}
             {delivery ? (
               <DeliveryStatus
@@ -388,7 +392,7 @@ export const MessageBubble = memo(function MessageBubble({
         <div
           data-message-bubble=""
           className={cn(
-            "flex max-w-full flex-col gap-[3px] self-start rounded-bubble rounded-bl-tail px-3.5 py-2.5",
+            "relative flex max-w-full flex-col gap-[3px] self-start rounded-bubble rounded-bl-tail px-3.5 py-2.5",
             mentionsMe
               ? "border border-accent-tint bg-accent-tint text-on-accent-tint"
               : "bg-raised",
@@ -406,7 +410,7 @@ export const MessageBubble = memo(function MessageBubble({
           {srTime}
         </div>
         {chips}
-        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-meta text-muted">
+        <div className="relative flex flex-wrap items-center gap-x-1.5 gap-y-1 text-meta text-muted">
           {thread.filtered ? (
             <span className="font-semibold text-secondary">
               {t("filter.filteredLabel")}
