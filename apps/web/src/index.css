@@ -573,12 +573,13 @@ body {
  * CSS shows it and places it:
  * - shown while its message is hovered (real hover only, so a tap on a
  *   phone doesn't leave it up), holds keyboard focus, or while pinned;
- * - anchored to the bubble's top corner with CSS anchor positioning,
- *   overlapping the bubble so the pointer can move onto it; it shifts to
- *   the other corner when it would leave the list, and flips below the
- *   bubble at the top of the list. On touch it spans the row, above the
- *   bubble. The bar's containing block is the list's (unscrolled) frame,
- *   so it flips at the visible edge, not the scrolled content's.
+ * - placed with CSS anchor positioning beside the bubble, on the row's
+ *   open side, so it covers neither the sender, the time nor the text;
+ *   below the bubble when a wide message leaves no room, and level with
+ *   its top, inside the list, when neither fits (the @position-try rules).
+ *   On touch it spans the row, above the bubble. The bar's containing block
+ *   is the list's (unscrolled) frame, so it flips at the visible edge, not
+ *   the scrolled content's.
  * - Without anchor positioning (Chrome < 128, Safari < 26, Firefox < 147)
  *   it sits absolutely on the bubble's corner instead.
  */
@@ -613,23 +614,28 @@ body {
     .message-actions {
       position-anchor: --message-actions;
       position-visibility: anchors-visible;
-      bottom: calc(anchor(top) - 0.75rem);
-      position-try-fallbacks:
-        flip-inline,
-        flip-block,
-        flip-block flip-inline;
+      top: anchor(top);
     }
 
     .message-actions[data-side="end"] {
-      right: calc(anchor(right) - 0.75rem);
+      left: calc(anchor(right) + 0.5rem);
+      position-try-fallbacks:
+        --message-actions-below-end,
+        --message-actions-below-end-near,
+        --message-actions-inside-end;
     }
 
     .message-actions[data-side="start"] {
-      left: calc(anchor(left) - 0.75rem);
+      right: calc(anchor(left) + 0.5rem);
+      position-try-fallbacks:
+        --message-actions-below-start,
+        --message-actions-below-start-near,
+        --message-actions-inside-start;
     }
 
     /* Touch: the row's width (the list's side padding), just above. */
     [data-touch] .message-actions {
+      top: auto;
       left: 0.75rem;
       right: 0.75rem;
       bottom: calc(anchor(top) + 0.25rem);
@@ -776,3 +782,46 @@ img {
 [data-cky-tag="revisit-consent"] {
   display: none !important;
 }
+
+/* The message actions bar's fallbacks (see .message-actions). */
+/* Below the bubble, lined up with its far edge, clear of the sender and
+   time; with the near edge when a bubble narrower than the bar would push it
+   off the list. */
+@position-try --message-actions-below-end {
+  inset: auto;
+  top: calc(anchor(bottom) + 0.25rem);
+  right: anchor(right);
+}
+
+@position-try --message-actions-below-end-near {
+  inset: auto;
+  top: calc(anchor(bottom) + 0.25rem);
+  left: anchor(left);
+}
+
+/* Level with the bubble's top, pulled inside the list: over the text,
+   never the sender or time. */
+@position-try --message-actions-inside-end {
+  inset: auto;
+  top: anchor(top);
+  right: 0.5rem;
+}
+
+@position-try --message-actions-below-start {
+  inset: auto;
+  top: calc(anchor(bottom) + 0.25rem);
+  left: anchor(left);
+}
+
+@position-try --message-actions-below-start-near {
+  inset: auto;
+  top: calc(anchor(bottom) + 0.25rem);
+  right: anchor(right);
+}
+
+@position-try --message-actions-inside-start {
+  inset: auto;
+  top: anchor(top);
+  left: 0.5rem;
+}
+
