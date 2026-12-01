@@ -1,6 +1,6 @@
-import { NodeAvatar } from "@components/UI/NodeAvatar.tsx";
 import type { ChatTab } from "@core/navigation/chatTabs.ts";
 import { cn } from "@core/utils/cn.ts";
+import { nodeAvatarColors } from "@core/utils/nodeIdentity.ts";
 import { Link } from "@tanstack/react-router";
 import { XIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -30,24 +30,30 @@ export interface ChatTabsProps {
  * Open conversations as a strip of tabs above the conversation, scrolling
  * sideways when they don't fit. Each is a link (the open one marked
  * current); every tab but Primary has a close button, and a middle click
- * closes it too.
+ * closes it too. The strip is inset, with dividers between tabs; the open
+ * tab takes the conversation's background and joins it.
  */
 export const ChatTabs = ({ tabs, activeKey, onClose }: ChatTabsProps) => {
   const { t } = useTranslation("messages");
   return (
     <nav
       aria-label={t("tabs.label")}
-      className="shrink-0 border-b border-subtle"
+      className="shrink-0 border-b border-subtle bg-inset"
     >
-      <ul className="m-0 flex list-none gap-1 overflow-x-auto px-2 py-1.5 [scrollbar-width:thin]">
+      <ul className="m-0 flex list-none overflow-x-auto px-2 pt-1.5 [scrollbar-width:thin]">
         {tabs.map((view) => {
           const active = view.key === activeKey;
           return (
             <li
               key={view.key}
+              data-active={active || undefined}
               className={cn(
-                "flex shrink-0 items-center rounded-control",
-                active ? "bg-raised" : "hover:bg-raised/60",
+                "relative -mb-px flex shrink-0 items-center rounded-t-lg border border-b-0",
+                // A divider before each tab, but not either side of the open one.
+                "not-first:before:absolute not-first:before:inset-y-2 not-first:before:-left-px not-first:before:w-px not-first:before:bg-border data-active:before:hidden [[data-active]+&]:before:hidden",
+                active
+                  ? "border-subtle bg-app"
+                  : "border-transparent hover:bg-raised/60",
               )}
             >
               <Link
@@ -61,20 +67,28 @@ export const ChatTabs = ({ tabs, activeKey, onClose }: ChatTabsProps) => {
                   }
                 }}
                 className={cn(
-                  "relative flex h-8 max-w-48 items-center gap-2 rounded-control py-1 ps-1.5 text-meta font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus pointer-coarse:touch-target",
+                  "relative flex h-9 max-w-48 items-center gap-2 rounded-t-lg py-1 ps-3 text-meta font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus pointer-coarse:touch-target",
                   view.pinned ? "pe-2.5" : "pe-1",
                   active ? "text-primary" : "text-secondary",
                 )}
               >
-                <NodeAvatar
-                  initials={view.kind === "channel" ? "#" : view.initials}
-                  tone={
-                    view.kind === "channel"
-                      ? { kind: "channel" }
-                      : { kind: "node", nodeNum: view.nodeNum ?? 0 }
-                  }
-                  size="xs"
-                />
+                {view.kind === "channel" ? (
+                  <span
+                    aria-hidden="true"
+                    className="w-2.5 text-center font-semibold text-accent"
+                  >
+                    #
+                  </span>
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    className="size-2.5 shrink-0 rounded-full"
+                    style={{
+                      background: nodeAvatarColors(view.nodeNum ?? 0)
+                        .background,
+                    }}
+                  />
+                )}
                 <span className="truncate">{view.title}</span>
                 {view.unread > 0 ? (
                   <span
