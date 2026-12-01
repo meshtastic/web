@@ -16,6 +16,13 @@ import {
   parseMapLayerSettings,
 } from "@core/nodes/mapLayers.ts";
 import {
+  type ChatTab,
+  type ChatTabsByRadio,
+  closeChatTab,
+  openChatTab,
+  parseChatTabsByRadio,
+} from "@core/navigation/chatTabs.ts";
+import {
   type LastConversation,
   type LastConversations,
   parseLastConversations,
@@ -40,8 +47,8 @@ const IDB_KEY_NAME = "meshtastic-app-store";
  * 0: rasterSources only.
  * 1: adds nodeListSorts, the sort each node list keeps.
  * 2: adds emojiFrequency and skinToneIndex, the emoji picker's memory.
- * 3: adds mapLayers, the map's layer choices, lastConversations and
- *    reopenLastConversation.
+ * 3: adds mapLayers, the map's layer choices, lastConversations,
+ *    reopenLastConversation and chatTabs.
  */
 export const CURRENT_STORE_VERSION = 3;
 
@@ -60,6 +67,12 @@ export type AppData = {
   lastConversations: LastConversations;
   /** Messages reopens the last conversation; off clears and stops recording. */
   reopenLastConversation: boolean;
+  /**
+   * Each radio's open conversation tabs after Primary, by its node number.
+   * Saved only while `reopenLastConversation` is on; otherwise they last
+   * until the page closes.
+   */
+  chatTabs: ChatTabsByRadio;
 };
 
 export interface AppState extends AppData {
@@ -92,6 +105,9 @@ export interface AppState extends AppData {
     conversation: LastConversation,
   ) => void;
   setReopenLastConversation: (reopen: boolean) => void;
+  /** Opens a conversation as a tab on this radio, or marks it used. */
+  openConversationTab: (myNodeNum: number, tab: ChatTab) => void;
+  closeConversationTab: (myNodeNum: number, tab: ChatTab) => void;
 }
 
 export const deviceStoreInitializer: StateCreator<AppState> = (set, _get) => ({
@@ -103,6 +119,7 @@ export const deviceStoreInitializer: StateCreator<AppState> = (set, _get) => ({
   mapLayers: defaultMapLayerSettings,
   lastConversations: {},
   reopenLastConversation: true,
+  chatTabs: {},
   commandPaletteOpen: false,
   connectionsDrawer: { open: false, view: "list" },
   nodeNumToBeRemoved: 0,
@@ -193,6 +210,26 @@ export const deviceStoreInitializer: StateCreator<AppState> = (set, _get) => ({
         : { reopenLastConversation: false, lastConversations: {} },
     );
   },
+  openConversationTab: (myNodeNum, tab) => {
+    set((state) => ({
+      chatTabs: {
+        ...state.chatTabs,
+        [myNodeNum]: openChatTab(
+          state.chatTabs[myNodeNum] ?? [],
+          tab,
+          Date.now(),
+        ),
+      },
+    }));
+  },
+  closeConversationTab: (myNodeNum, tab) => {
+    set((state) => ({
+      chatTabs: {
+        ...state.chatTabs,
+        [myNodeNum]: closeChatTab(state.chatTabs[myNodeNum] ?? [], tab),
+      },
+    }));
+  },
 });
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -236,6 +273,7 @@ export const migrateAppData = (
     mapLayers: parseMapLayerSettings(persisted.mapLayers),
     lastConversations: parseLastConversations(persisted.lastConversations),
     reopenLastConversation: persisted.reopenLastConversation !== false,
+    chatTabs: parseChatTabsByRadio(persisted.chatTabs),
     ...(Array.isArray(persisted.rasterSources)
       ? { rasterSources: parseRasterSources(persisted.rasterSources, []) }
       : {}),
@@ -262,6 +300,7 @@ const mergeAppData =
       mapLayers: parseMapLayerSettings(persisted.mapLayers),
       lastConversations: parseLastConversations(persisted.lastConversations),
       reopenLastConversation: persisted.reopenLastConversation !== false,
+      chatTabs: parseChatTabsByRadio(persisted.chatTabs),
       ...(withRasterSources
         ? {
             rasterSources: parseRasterSources(
@@ -292,6 +331,7 @@ const persistOptions: PersistOptions<AppState, Partial<AppData>> = {
     mapLayers: s.mapLayers,
     lastConversations: s.lastConversations,
     reopenLastConversation: s.reopenLastConversation,
+    chatTabs: s.reopenLastConversation ? s.chatTabs : {},
   }),
   migrate: migrateAppData,
   merge: mergeAppData(persistApps),

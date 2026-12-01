@@ -51,6 +51,8 @@ export interface ConversationScreenProps {
   /** Wide layout's conversation sidebar; none on narrow screens. */
   sidebar?: ReactNode;
   sidebarFooter?: ReactNode;
+  /** Open conversations as tabs, under the header. */
+  tabs?: ReactNode;
   touch: boolean;
 }
 
@@ -66,6 +68,7 @@ export const ConversationScreen = ({
   directory,
   sidebar,
   sidebarFooter,
+  tabs,
   touch,
 }: ConversationScreenProps) => {
   const { t, i18n } = useTranslation("messages");
@@ -339,6 +342,7 @@ export const ConversationScreen = ({
       sidebar={sidebar}
       sidebarLabel={t("sidebar.title")}
       sidebarFooter={sidebarFooter}
+      subheader={tabs}
       details={details}
       detailsLabel={isDm ? t("header.nodeDetails") : t("header.channelDetails")}
       contentClassName="bg-chat"

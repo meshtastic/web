@@ -310,6 +310,7 @@ describe("migrateAppData", () => {
       mapLayers: defaultMapLayerSettings,
       lastConversations: {},
       reopenLastConversation: true,
+      chatTabs: {},
       rasterSources: [makeRaster({ title: "ok" })],
     });
     expect(migrateAppData(null, 0)).toEqual({});
@@ -440,6 +441,37 @@ describe("AppStore – map layers", () => {
       .setLastConversation(1234, { type: "direct", chatId: 5 });
     expect(useAppStore.getState().lastConversations).toEqual({});
     expect(useAppStore.getState().reopenLastConversation).toBe(false);
+  });
+
+  it("keeps each radio's chat tabs across reloads", async () => {
+    {
+      const { useAppStore } = await hydratedStore(false);
+      // Stored settings carry over between tests: saving needs this on.
+      useAppStore.getState().setReopenLastConversation(true);
+      useAppStore
+        .getState()
+        .openConversationTab(1234, { type: "direct", chatId: 5 });
+    }
+    {
+      const { useAppStore } = await hydratedStore(false);
+      expect(useAppStore.getState().chatTabs[1234]).toEqual([
+        { type: "direct", chatId: 5, usedAt: expect.any(Number) },
+      ]);
+    }
+  });
+
+  it("keeps chat tabs only for the session when reopening is off", async () => {
+    {
+      const { useAppStore } = await hydratedStore(false);
+      const state = useAppStore.getState();
+      state.setReopenLastConversation(false);
+      state.openConversationTab(1234, { type: "direct", chatId: 5 });
+      expect(useAppStore.getState().chatTabs[1234]).toHaveLength(1);
+    }
+    {
+      const { useAppStore } = await hydratedStore(false);
+      expect(useAppStore.getState().chatTabs).toEqual({});
+    }
   });
 
   it("falls back to the default for each malformed layer setting", async () => {

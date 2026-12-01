@@ -327,5 +327,12 @@
     "suggestions": "Mention a node",
     "mentionsYou": "Mentions you",
     "sidebarMention": "Mentions you"
+  },
+  "tabs": {
+    "label": "Open conversations",
+    "close": "Close {{name}}",
+    "unread_one": "{{count}} unread message",
+    "unread_other": "{{count}} unread messages",
+    "primary": "Primary"
   }
 }

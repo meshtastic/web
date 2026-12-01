@@ -1,3 +1,7 @@
+import {
+  ChatTabs as ChatTabStrip,
+  type ChatTabView,
+} from "@components/Messages/ChatTabs.tsx";
 import { ChatsEmptyState } from "@components/Messages/ChatsEmptyState.tsx";
 import { ConversationScreen } from "@components/Messages/ConversationScreen.tsx";
 import { ConversationSidebar } from "@components/Messages/ConversationSidebar.tsx";
@@ -16,6 +20,14 @@ import {
   type SidebarFilter,
   sidebarSections,
 } from "@core/messaging/sidebarView.ts";
+import {
+  type ChatTab,
+  type ChatTabs,
+  isPrimaryTab,
+  isSameTab,
+  PRIMARY_TAB,
+  tabAfterClosing,
+} from "@core/navigation/chatTabs.ts";
 import { formatLastHeard } from "@core/nodes/format.ts";
 import {
   type ConversationKey,
@@ -42,6 +54,10 @@ const conversationFromParams = (params: {
 
 const RECENT_NODES = 6;
 
+const NO_TABS: ChatTabs = [];
+
+const tabKey = (tab: ChatTab) => `${tab.type}:${tab.chatId}`;
+
 /**
  * Messages: the conversation sidebar beside either the open conversation
  * or the Chats empty state. On narrow screens the list and a conversation
@@ -63,6 +79,8 @@ export const MessagesPage = () => {
   // return to it: on opening one, switching in the sidebar, or once a
   // radio that connected after the page loaded reports its node number.
   const setLastConversation = useAppStore((s) => s.setLastConversation);
+  const openConversationTab = useAppStore((s) => s.openConversationTab);
+  const closeConversationTab = useAppStore((s) => s.closeConversationTab);
   const { myNodeNum } = directory;
   const openType = params.type;
   const openChatId = params.chatId;
@@ -73,8 +91,18 @@ export const MessagesPage = () => {
       openChatId !== undefined
     ) {
       setLastConversation(myNodeNum, { type: openType, chatId: openChatId });
+      openConversationTab(myNodeNum, { type: openType, chatId: openChatId });
     }
-  }, [myNodeNum, openType, openChatId, setLastConversation]);
+  }, [
+    myNodeNum,
+    openType,
+    openChatId,
+    setLastConversation,
+    openConversationTab,
+  ]);
+  const storedTabs = useAppStore((s) =>
+    myNodeNum === undefined ? NO_TABS : (s.chatTabs[myNodeNum] ?? NO_TABS),
+  );
   const channels = useChannels();
   const summaries = useConversationSummaries();
   const setCommandPaletteOpen = useAppStore((s) => s.setCommandPaletteOpen);
@@ -121,6 +149,91 @@ export const MessagesPage = () => {
     );
     return { channels: ch.map(toView), direct: direct.map(toView) };
   }, [summaries, filter, title, toView]);
+
+  // Tabs: Primary first, then the stored ones still around (a deleted
+  // channel or forgotten node drops out). A DM with no messages yet has no
+  // conversation row, so it's drawn from the directory.
+  const tabViews = useMemo((): readonly ChatTabView[] => {
+    const { channels: ch, direct } = sidebarSections(summaries, "all", title, {
+      keepChannelOrder: true,
+    });
+    const rows = new Map(
+      [...ch, ...direct].map(toView).map((row) => [tabKey(row.route), row]),
+    );
+    return [PRIMARY_TAB, ...storedTabs].flatMap((tab): ChatTabView[] => {
+      const key = tabKey(tab);
+      const pinned = isPrimaryTab(tab);
+      const row = rows.get(key);
+      if (row) {
+        return [
+          {
+            key,
+            tab: { type: tab.type, chatId: tab.chatId },
+            title: row.title,
+            kind: row.kind,
+            initials: row.initials,
+            ...(row.nodeNum === undefined ? {} : { nodeNum: row.nodeNum }),
+            unread: row.unread,
+            muted: row.muted,
+            pinned,
+          },
+        ];
+      }
+      const node = tab.type === "direct" ? byNum.get(tab.chatId) : undefined;
+      if (node) {
+        return [
+          {
+            key,
+            tab: { type: tab.type, chatId: tab.chatId },
+            title: node.name,
+            kind: "dm",
+            initials: node.initials,
+            nodeNum: node.num,
+            unread: 0,
+            muted: false,
+            pinned: false,
+          },
+        ];
+      }
+      return pinned
+        ? [
+            {
+              key,
+              tab: PRIMARY_TAB,
+              title: t("tabs.primary"),
+              kind: "channel",
+              initials: "#",
+              unread: 0,
+              muted: false,
+              pinned,
+            },
+          ]
+        : [];
+    });
+  }, [summaries, title, toView, storedTabs, byNum, t]);
+
+  const closeTab = useCallback(
+    (tab: ChatTab) => {
+      if (myNodeNum === undefined) {
+        return;
+      }
+      if (
+        openType !== undefined &&
+        openChatId !== undefined &&
+        isSameTab(tab, { type: openType, chatId: openChatId })
+      ) {
+        void navigate({
+          to: "/messages/$type/$chatId",
+          params: tabAfterClosing(
+            tabViews.map((view) => view.tab),
+            tab,
+          ),
+        });
+      }
+      closeConversationTab(myNodeNum, tab);
+    },
+    [myNodeNum, openType, openChatId, tabViews, navigate, closeConversationTab],
+  );
 
   const mobileRows = useMemo(
     () => mixedRows(summaries, filter, title).map(toView),
@@ -211,6 +324,21 @@ export const MessagesPage = () => {
           directory={directory}
           sidebar={sidebar}
           sidebarFooter={sidebarFooter}
+          {...(myNodeNum === undefined
+            ? {}
+            : {
+                tabs: (
+                  <ChatTabStrip
+                    tabs={tabViews}
+                    activeKey={
+                      openType !== undefined && openChatId !== undefined
+                        ? tabKey({ type: openType, chatId: openChatId })
+                        : undefined
+                    }
+                    onClose={closeTab}
+                  />
+                ),
+              })}
           touch={isMobile}
         />
         {newDmDialog}

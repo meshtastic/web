@@ -49,6 +49,8 @@ export interface ShellPageProps {
   trailing?: ReactNode;
   actions?: ActionItem[];
   children: ReactNode;
+  /** Under the header, above the content: e.g. a conversation's tabs. */
+  subheader?: ReactNode;
   /** Route-specific sidebar content (~300px column, drawer on mobile). */
   sidebar?: ReactNode;
   /** Accessible name of the sidebar and its mobile drawer trigger. */
@@ -158,6 +160,7 @@ export const ShellPage = ({
   trailing,
   actions,
   children,
+  subheader,
   sidebar,
   sidebarLabel,
   sidebarFooter,
@@ -343,6 +346,7 @@ export const ShellPage = ({
               </div>
             </div>
           </header>
+          {subheader}
 
           <main
             ref={mainRef}
