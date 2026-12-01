@@ -67,7 +67,7 @@ export const ChatTabs = ({ tabs, activeKey, onClose }: ChatTabsProps) => {
                   }
                 }}
                 className={cn(
-                  "relative flex h-9 max-w-48 items-center gap-2 rounded-t-lg py-1 ps-3 text-meta font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus pointer-coarse:touch-target",
+                  "relative flex h-10 max-w-56 items-center gap-2 rounded-t-lg py-1 ps-3 text-body font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus pointer-coarse:touch-target",
                   view.pinned ? "pe-2.5" : "pe-1",
                   active ? "text-primary" : "text-secondary",
                 )}
@@ -75,14 +75,14 @@ export const ChatTabs = ({ tabs, activeKey, onClose }: ChatTabsProps) => {
                 {view.kind === "channel" ? (
                   <span
                     aria-hidden="true"
-                    className="w-2.5 text-center font-semibold text-accent"
+                    className="w-3 text-center font-semibold text-accent"
                   >
                     #
                   </span>
                 ) : (
                   <span
                     aria-hidden="true"
-                    className="size-2.5 shrink-0 rounded-full"
+                    className="size-3 shrink-0 rounded-full"
                     style={{
                       background: nodeAvatarColors(view.nodeNum ?? 0)
                         .background,
@@ -93,10 +93,10 @@ export const ChatTabs = ({ tabs, activeKey, onClose }: ChatTabsProps) => {
                 {view.unread > 0 ? (
                   <span
                     className={cn(
-                      "min-w-5 rounded-full px-1.5 text-center text-[11px] leading-5 tabular-nums",
+                      "flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-meta font-bold tabular-nums",
                       view.muted
-                        ? "bg-inset text-muted"
-                        : "bg-accent text-accent-foreground",
+                        ? "bg-raised text-muted"
+                        : "bg-accent text-on-accent",
                     )}
                   >
                     <span aria-hidden="true">{view.unread}</span>
