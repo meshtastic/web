@@ -715,8 +715,9 @@ export const MessageList = ({
                   return (
                     <li
                       key={entry.key}
-                      // The bar's message: its bubble is the CSS anchor
-                      // (on touch, the whole item, so the bar clears the sender).
+                      // The bar's message: its bubble and reply button are
+                      // the CSS anchor (on touch, the whole item, so the bar
+                      // clears the sender).
                       data-bar-target={
                         target?.key === entry.key ? "" : undefined
                       }

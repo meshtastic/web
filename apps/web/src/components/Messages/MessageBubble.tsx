@@ -293,7 +293,7 @@ export const MessageBubble = memo(function MessageBubble({
   ) : null;
 
   // Always shown, so a reply is one click or tap away on any device; the
-  // bar, long-press and swipe offer it too.
+  // bar, long-press and swipe offer it too. Placed by `bubbleRow`.
   const replyButton = available.reply ? (
     <button
       type="button"
@@ -352,19 +352,28 @@ export const MessageBubble = memo(function MessageBubble({
     />
   );
 
-  // Swipe to reply (touch): the bubble follows the finger over a reply
-  // arrow that fades in behind it. Horizontal drags only (`pan-y` leaves
-  // vertical ones to the list).
-  const swipeable = (bubble: ReactNode, className?: string) => (
+  // The bubble with the reply button beside it on the open side,
+  // centred, as in WhatsApp; the actions bar anchors to the pair, so it
+  // sits beyond the button. Swipe to reply (touch): the bubble follows the
+  // finger over a reply arrow that fades in behind it. Horizontal drags
+  // only (`pan-y` leaves vertical ones to the list).
+  const bubbleRow = (bubble: ReactNode, className?: string) => (
     <div
-      data-swipe-target=""
-      className={cn("relative max-w-full touch-pan-y", className)}
+      data-bubble-row=""
+      className={cn(
+        "flex max-w-full items-center gap-1.5",
+        outgoing && "flex-row-reverse",
+        className,
+      )}
     >
-      <ReplyIcon
-        aria-hidden="true"
-        className="absolute start-3 top-1/2 size-5 -translate-y-1/2 text-muted [opacity:var(--swipe-progress,0)]"
-      />
-      {bubble}
+      <div data-swipe-target="" className="relative min-w-0 touch-pan-y">
+        <ReplyIcon
+          aria-hidden="true"
+          className="absolute start-3 top-1/2 size-5 -translate-y-1/2 text-muted [opacity:var(--swipe-progress,0)]"
+        />
+        {bubble}
+      </div>
+      {replyButton}
     </div>
   );
 
@@ -394,7 +403,7 @@ export const MessageBubble = memo(function MessageBubble({
           </div>
         ) : null}
         <div data-bubble-column="" className={cn(columnClass, "items-end")}>
-          {swipeable(
+          {bubbleRow(
             <div
               data-message-bubble=""
               className={cn(
@@ -416,7 +425,6 @@ export const MessageBubble = memo(function MessageBubble({
           )}
           {chips}
           <div className="relative flex flex-wrap items-center justify-end gap-x-1.5 gap-y-1 text-meta text-muted">
-            {replyButton}
             {reacted ? null : pick}
             {delivery ? (
               <DeliveryStatus
@@ -458,7 +466,7 @@ export const MessageBubble = memo(function MessageBubble({
         </div>
       ) : null}
       <div data-bubble-column="" className={columnClass}>
-        {swipeable(
+        {bubbleRow(
           <div
             data-message-bubble=""
             className={cn(
@@ -496,7 +504,6 @@ export const MessageBubble = memo(function MessageBubble({
               leadingSeparator={thread.filtered === true}
             />
           ) : null}
-          {replyButton}
           {reacted ? null : pick}
         </div>
         {slot}

@@ -578,8 +578,9 @@ body {
  * CSS shows it and places it:
  * - shown while its message is hovered (real hover only, so a tap on a
  *   phone doesn't leave it up), holds keyboard focus, or while pinned;
- * - placed with CSS anchor positioning beside the bubble, on the row's
- *   open side, so it covers neither the sender, the time nor the text;
+ * - placed with CSS anchor positioning beside the bubble and its reply
+ *   button, on the row's open side, so it covers neither the sender, the
+ *   time nor the text;
  *   below the bubble when a wide message leaves no room, and level with
  *   its top, inside the list, when neither fits (the @position-try rules).
  *   On touch it spans the row, above the whole message. The bar's
@@ -630,7 +631,8 @@ body {
   }
 
   @supports (anchor-name: --a) and (position-try-fallbacks: flip-block) {
-    [data-bar-target] [data-message-bubble] {
+    /* The bubble and its reply button, so the bar clears the button. */
+    [data-bar-target] [data-bubble-row] {
       anchor-name: --message-actions;
     }
 
@@ -665,7 +667,7 @@ body {
       anchor-name: --message-actions;
     }
 
-    [data-touch] [data-bar-target] [data-message-bubble] {
+    [data-touch] [data-bar-target] [data-bubble-row] {
       anchor-name: none;
     }
 
