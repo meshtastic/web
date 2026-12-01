@@ -45,3 +45,43 @@ export const toggleLayer = (
 
 export const countVisibleLayers = (state: VisibilityState): number =>
   MAP_LAYER_KEYS.filter((key) => state[key]).length;
+
+/** What the heatmap shades: where nodes are, or how well they're heard. */
+export type MapHeatmapMode = "density" | "snr";
+
+/** The map's layer choices, kept between visits. */
+export interface MapLayerSettings {
+  readonly visibility: VisibilityState;
+  readonly heatmapMode: MapHeatmapMode;
+}
+
+export const defaultMapLayerSettings: MapLayerSettings = {
+  visibility: defaultVisibilityState,
+  heatmapMode: "density",
+};
+
+/** Stored layer choices; a missing or malformed value keeps its default. */
+export const parseMapLayerSettings = (value: unknown): MapLayerSettings => {
+  if (typeof value !== "object" || value === null) {
+    return defaultMapLayerSettings;
+  }
+  const { visibility, heatmapMode } = value as Record<string, unknown>;
+  const stored =
+    typeof visibility === "object" && visibility !== null
+      ? (visibility as Record<string, unknown>)
+      : {};
+  return {
+    visibility: Object.fromEntries(
+      MAP_LAYER_KEYS.map((key) => [
+        key,
+        typeof stored[key] === "boolean"
+          ? stored[key]
+          : defaultVisibilityState[key],
+      ]),
+    ) as VisibilityState,
+    heatmapMode:
+      heatmapMode === "density" || heatmapMode === "snr"
+        ? heatmapMode
+        : defaultMapLayerSettings.heatmapMode,
+  };
+};

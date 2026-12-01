@@ -1,3 +1,4 @@
+import type { MapHeatmapMode } from "@core/nodes/mapLayers.ts";
 import { hasPos, toLngLat } from "@core/utils/geo";
 import type { Protobuf } from "@core/protobuf.ts";
 import type { Feature, FeatureCollection } from "geojson";
@@ -5,7 +6,7 @@ import type { HeatmapLayerSpecification } from "maplibre-gl";
 import { useMemo } from "react";
 import { Layer, Source } from "react-map-gl/maplibre";
 
-export type HeatmapMode = "density" | "snr";
+export type HeatmapMode = MapHeatmapMode;
 
 export interface HeatmapLayerProps {
   id: string;
