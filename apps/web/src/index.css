@@ -577,9 +577,9 @@ body {
  *   open side, so it covers neither the sender, the time nor the text;
  *   below the bubble when a wide message leaves no room, and level with
  *   its top, inside the list, when neither fits (the @position-try rules).
- *   On touch it spans the row, above the bubble. The bar's containing block
- *   is the list's (unscrolled) frame, so it flips at the visible edge, not
- *   the scrolled content's.
+ *   On touch it spans the row, above the whole message. The bar's
+ *   containing block is the list's (unscrolled) frame, so it flips at the
+ *   visible edge, not the scrolled content's.
  * - Without anchor positioning (Chrome < 128, Safari < 26, Firefox < 147)
  *   it sits absolutely on the bubble's corner instead.
  */
@@ -633,7 +633,19 @@ body {
         --message-actions-inside-start;
     }
 
-    /* Touch: the row's width (the list's side padding), just above. */
+    /*
+     * Touch: like WhatsApp and iMessage's tray, above the whole message
+     * (sender and time included), the row's width; below it when there's no
+     * room above.
+     */
+    [data-touch] [data-bar-target] {
+      anchor-name: --message-actions;
+    }
+
+    [data-touch] [data-bar-target] [data-message-bubble] {
+      anchor-name: none;
+    }
+
     [data-touch] .message-actions {
       top: auto;
       left: 0.75rem;
