@@ -103,7 +103,7 @@
     "tailwind-merge": "^3.7.1",
     "tailwindcss": "^4.3.5",
     "tailwindcss-animate": "^1.0.7",
-    "tar": "^7.5.23",
+    "tar": "^8.0.2",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   }
