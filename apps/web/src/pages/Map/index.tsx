@@ -55,8 +55,12 @@ import {
   type VisibilityState,
 } from "@core/nodes/mapLayers.ts";
 import {
+  DEFAULT_PIN_LABEL_MODE,
   derivePins,
+  MAP_PIN_LABEL_MODE_STORAGE_KEY,
   nodeAtLngLat,
+  parsePinLabelMode,
+  type PinLabelMode,
   pinLabelsAtZoom,
 } from "@core/nodes/mapPins.ts";
 import {
@@ -108,6 +112,17 @@ const readSavedView = () => {
   } catch (error) {
     log.warn("failed to read saved map view", { error: String(error) });
     return undefined;
+  }
+};
+
+const readSavedPinLabelMode = (): PinLabelMode => {
+  try {
+    return parsePinLabelMode(
+      globalThis.localStorage?.getItem(MAP_PIN_LABEL_MODE_STORAGE_KEY) ?? null,
+    );
+  } catch (error) {
+    log.warn("failed to read saved pin label mode", { error: String(error) });
+    return DEFAULT_PIN_LABEL_MODE;
   }
 };
 
@@ -232,6 +247,9 @@ const MapPage = () => {
   const [popupState, setPopupState] = useState<PopupState | undefined>();
   const [visibility, setVisibility] = useState<VisibilityState>(
     () => defaultVisibilityState,
+  );
+  const [pinLabelMode, setPinLabelMode] = useState<PinLabelMode>(
+    readSavedPinLabelMode,
   );
   const [heatmapMode, setHeatmapMode] = useState<HeatmapMode>("density");
   const [snrHover, setSnrHover] = useState<SNRTooltipProps>();
@@ -454,6 +472,15 @@ const MapPage = () => {
   const toggle = (key: MapLayerKey) =>
     setVisibility((current) => toggleLayer(current, key));
 
+  const handlePinLabelModeChange = useCallback((mode: PinLabelMode) => {
+    setPinLabelMode(mode);
+    try {
+      globalThis.localStorage?.setItem(MAP_PIN_LABEL_MODE_STORAGE_KEY, mode);
+    } catch (error) {
+      log.warn("failed to persist pin label mode", { error: String(error) });
+    }
+  }, []);
+
   const map = mapRef?.getMap();
   const controls = (
     <MapControls
@@ -467,6 +494,8 @@ const MapPage = () => {
     <LayersControl
       visibility={visibility}
       onToggle={toggle}
+      pinLabelMode={pinLabelMode}
+      onPinLabelModeChange={handlePinLabelModeChange}
       heatmapMode={heatmapMode}
       onHeatmapModeChange={setHeatmapMode}
     />
@@ -658,6 +687,7 @@ const MapPage = () => {
             stacks={pinModel.stacks}
             rowsByNum={rowsByNum}
             zoomedIn={zoomedIn}
+            labelMode={pinLabelMode}
             matchingNums={matchingNums}
             onSelect={selectNode}
             onExpandStack={setExpandedCluster}

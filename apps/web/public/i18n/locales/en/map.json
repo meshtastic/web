@@ -36,6 +36,14 @@
     "title": "Layers",
     "open": "Map layers",
     "nodeMarkers": "Nodes",
+    "pinLabels": "Labels",
+    "pinLabelModes": {
+      "auto": "Auto (by zoom)",
+      "short": "Short name",
+      "full": "Full name",
+      "both": "Short + full",
+      "dot": "Dot only"
+    },
     "directNeighbors": "Direct links",
     "remoteNeighbors": "Neighbor links",
     "waypoints": "Waypoints",
