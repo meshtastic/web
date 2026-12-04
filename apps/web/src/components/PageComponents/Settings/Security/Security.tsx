@@ -7,6 +7,7 @@ import {
 } from "@app/validation/config/security.ts";
 import { ManagedModeDialog } from "@components/Dialog/ManagedModeDialog.tsx";
 import { createZodResolver } from "@components/Form/createZodResolver.ts";
+import { useRebaseFormDefaults } from "@components/Form/useRebaseFormDefaults.ts";
 import {
   DynamicForm,
   type DynamicFormFormInit,
@@ -100,9 +101,10 @@ export const Security = ({ onFormInit }: SecurityConfigProps) => {
   const remoteKey = remote ? config.security?.privateKey : undefined;
   const locked = remote !== undefined && remoteKey?.length !== 32;
 
+  const defaultValues = toFormShape(config.security);
   const formMethods = useForm<RawSecurity>({
     mode: "onChange",
-    defaultValues: toFormShape(config.security),
+    defaultValues,
     resolver: createZodResolver(
       locked ? RemoteRawSecuritySchema : RawSecuritySchema,
     ),
@@ -110,6 +112,7 @@ export const Security = ({ onFormInit }: SecurityConfigProps) => {
     resetOptions: { keepDefaultValues: true },
     values: toFormShape(effective),
   });
+  useRebaseFormDefaults(formMethods, defaultValues);
   const { setValue, trigger, handleSubmit, formState, getFieldState, control } =
     formMethods;
   const [privateKey, publicKey, adminKeys] = useWatch({

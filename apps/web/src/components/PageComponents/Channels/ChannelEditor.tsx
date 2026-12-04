@@ -4,6 +4,7 @@ import {
   ChannelFormSchema,
 } from "@app/validation/channel.ts";
 import { createZodResolver } from "@components/Form/createZodResolver.ts";
+import { useRebaseFormDefaults } from "@components/Form/useRebaseFormDefaults.ts";
 import { SettingsCard } from "@components/Settings/SettingsCard.tsx";
 import {
   READ_ONLY_INLINE_CLASS,
@@ -112,13 +113,15 @@ export const ChannelEditor = ({
   onInvalidChange,
 }: ChannelEditorProps) => {
   const { t } = useTranslation("channels");
+  const defaultValues = toForm(index, device);
   const form = useForm<ChannelForm>({
     mode: "onChange",
-    defaultValues: toForm(index, device),
+    defaultValues,
     values: toForm(index, working),
     resetOptions: { keepDefaultValues: true },
     resolver: createZodResolver(ChannelFormSchema),
   });
+  useRebaseFormDefaults(form, defaultValues);
   const { control, getValues, setValue, getFieldState, formState } = form;
   const values = useWatch({ control });
 

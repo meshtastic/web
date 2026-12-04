@@ -6,6 +6,7 @@ import {
   toPowerFormValues,
 } from "@app/validation/config/power.ts";
 import { createZodResolver } from "@components/Form/createZodResolver.ts";
+import { useRebaseFormDefaults } from "@components/Form/useRebaseFormDefaults.ts";
 import {
   DynamicForm,
   type DynamicFormFormInit,
@@ -44,14 +45,16 @@ export const Power = ({ onFormInit }: PowerConfigProps) => {
 
   // The form is created here, not in DynamicForm, so the ADC ratio field can
   // follow the override switch.
+  const defaultValues = toPowerFormValues(config.power);
   const formMethods = useForm<PowerValidation>({
     mode: "onChange",
-    defaultValues: toPowerFormValues(config.power),
+    defaultValues,
     resolver: createZodResolver(PowerValidationSchema),
     shouldFocusError: false,
     resetOptions: { keepDefaultValues: true },
     values: toPowerFormValues(effective),
   });
+  useRebaseFormDefaults(formMethods, defaultValues);
   const { control, getValues, setValue } = formMethods;
   const adcOverrideEnabled = useWatch({ control, name: "adcOverrideEnabled" });
 

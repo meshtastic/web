@@ -13,6 +13,8 @@ interface TestEnv {
   dirtyRadio: readonly string[];
   editorDirty: boolean;
   enablesManaged: boolean;
+  /** The radio link's handshake phase, as useConnectionProgress gives it. */
+  phase: "idle" | "configuring" | "configured";
   commit: ReturnType<typeof vi.fn>;
   reset: ReturnType<typeof vi.fn>;
   sendAdmin: ReturnType<typeof vi.fn>;
@@ -29,6 +31,7 @@ const env = vi.hoisted((): TestEnv => ({
   dirtyRadio: [],
   editorDirty: false,
   enablesManaged: false,
+  phase: "configured",
   commit: vi.fn(),
   reset: vi.fn(),
   sendAdmin: vi.fn(),
@@ -89,6 +92,8 @@ vi.mock("@core/stores", () => {
     useDevice: device,
     useLocalDevice: device,
     useAppStore: () => vi.fn(),
+    useDeviceStore: <T,>(select: (state: { savedConnections: [] }) => T) =>
+      select({ savedConnections: [] }),
   };
 });
 
@@ -113,6 +118,7 @@ vi.mock("@core/kmp/hooks", () => ({
     reset: env.reset,
   }),
   useSignal: <T,>(signal: { value: T }) => signal.value,
+  useConnectionProgress: () => ({ phase: env.phase }),
   useActiveClient: () => client,
 }));
 
@@ -208,6 +214,7 @@ describe("Settings page", () => {
     env.pathname = "/settings/lora";
     env.search = {};
     env.enablesManaged = false;
+    env.phase = "configured";
     env.mobile = false;
     env.dirtyRadio = [];
     env.editorDirty = false;
@@ -257,7 +264,7 @@ describe("Settings page", () => {
       env.editorDirty = false;
       return { status: "ok" };
     });
-    render(<ConfigPage />);
+    const { rerender } = render(<ConfigPage />);
 
     expect(
       screen.getByRole("img", { name: "Unsaved changes" }),
@@ -271,18 +278,38 @@ describe("Settings page", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
     await waitFor(() => expect(env.commit).toHaveBeenCalled());
-    await waitFor(() =>
-      expect(env.toast).toHaveBeenCalledWith(
-        expect.objectContaining({
-          description:
-            "EAO1 is restarting and will reconnect in a few seconds.",
-        }),
-      ),
-    );
-    // The bar is gone; focus moves to the section title, not the body.
+    // The bar follows the save through the restart, step by step.
+    const saving = await screen.findByRole("region", {
+      name: "Saving changes",
+    });
+    expect(saving).toHaveTextContent("EAO1 is restarting to apply them…");
+    expect(
+      screen.getByRole("progressbar", { name: "Step 2 of 4" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Save changes" }),
+    ).not.toBeInTheDocument();
+    // Save gave way to the progress; focus is on the section title.
     expect(
       screen.getByRole("heading", { level: 2, name: "LoRa" }),
     ).toHaveFocus();
+
+    env.phase = "idle";
+    rerender(<ConfigPage />);
+    expect(saving).toHaveTextContent("Reconnecting to EAO1…");
+    env.phase = "configuring";
+    rerender(<ConfigPage />);
+    expect(saving).toHaveTextContent("Loading settings from EAO1…");
+    expect(
+      screen.getByRole("progressbar", { name: "Step 4 of 4" }),
+    ).toBeInTheDocument();
+    env.phase = "configured";
+    rerender(<ConfigPage />);
+    expect(screen.getByRole("region", { name: "Saved" })).toHaveTextContent(
+      "EAO1 is back with your changes.",
+    );
+    // No separate toast: the bar said it all.
+    expect(env.toast).not.toHaveBeenCalled();
   });
 
   it("says managed mode is on instead of promising a restart", async () => {
@@ -293,16 +320,16 @@ describe("Settings page", () => {
       env.editorDirty = false;
       return { status: "ok" };
     });
-    render(<ConfigPage />);
+    const { rerender } = render(<ConfigPage />);
 
     fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
-    await waitFor(() =>
-      expect(env.toast).toHaveBeenCalledWith(
-        expect.objectContaining({
-          description:
-            "Managed mode is on. EAO1 now only accepts changes from its admin radios.",
-        }),
-      ),
+    await screen.findByRole("region", { name: "Saving changes" });
+    env.phase = "idle";
+    rerender(<ConfigPage />);
+    env.phase = "configured";
+    rerender(<ConfigPage />);
+    expect(screen.getByRole("region", { name: "Saved" })).toHaveTextContent(
+      "Managed mode is on. EAO1 now only accepts changes from its admin radios.",
     );
   });
 
@@ -316,11 +343,17 @@ describe("Settings page", () => {
     render(<ConfigPage />);
 
     fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
-    await waitFor(() =>
-      expect(env.toast).toHaveBeenCalledWith(
-        expect.objectContaining({ title: "Save managed mode on its own" }),
-      ),
+    // The bar comes back with why, and Save to try again.
+    const bar = await screen.findByRole("region", {
+      name: "You have unsaved changes",
+    });
+    expect(bar).toHaveTextContent(
+      "Once managed mode is on, EAO1 ignores changes from this app.",
     );
+    expect(
+      screen.getByRole("button", { name: "Save changes" }),
+    ).toBeInTheDocument();
+    expect(env.toast).not.toHaveBeenCalled();
   });
 
   it("Reset discards the staged edits and keeps focus on the page", () => {
