@@ -15,13 +15,34 @@ export const toLngLat = (position?: {
   (position?.latitudeI ?? 0) / INT_DEG,
 ];
 
+const MAX_LAT_I = 90 * INT_DEG;
+const MAX_LNG_I = 180 * INT_DEG;
+
+/**
+ * True when the position can be drawn on the map: both coordinates are set,
+ * not the 0,0 "no fix" placeholder, and within WGS84 range. A corrupt or
+ * misreported fix (e.g. latitudeI outside +-90 deg) would otherwise make
+ * MapLibre throw "Invalid LngLat" and crash the whole map page.
+ */
 export const hasPos = (position?: {
   latitudeI?: number;
   longitudeI?: number;
-}) =>
-  Number.isFinite(position?.latitudeI) &&
-  Number.isFinite(position?.longitudeI) &&
-  !(position?.latitudeI === 0 && position?.longitudeI === 0);
+}): boolean => {
+  const lat = position?.latitudeI;
+  const lng = position?.longitudeI;
+  if (
+    typeof lat !== "number" ||
+    typeof lng !== "number" ||
+    !Number.isFinite(lat) ||
+    !Number.isFinite(lng)
+  ) {
+    return false;
+  }
+  if (lat === 0 && lng === 0) {
+    return false;
+  }
+  return Math.abs(lat) <= MAX_LAT_I && Math.abs(lng) <= MAX_LNG_I;
+};
 
 export const boundsFromLngLat = (coords: LngLat[]): Bounds | undefined => {
   if (coords.length === 0) {
