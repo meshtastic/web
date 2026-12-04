@@ -621,12 +621,6 @@ body {
     display: flex;
   }
 
-  @media (hover: hover) {
-    [data-bar-target]:hover .message-actions {
-      display: flex;
-    }
-  }
-
   /*
    * Touch: while a message's tray is open, the rest of the chat steps back,
    * as in WhatsApp and iMessage. A tap outside the message closes the tray.
@@ -657,21 +651,23 @@ body {
     .message-actions {
       position-anchor: --message-actions;
       position-visibility: anchors-visible;
-      top: anchor(top);
+      top: calc(anchor(bottom) + 0.25rem);
     }
 
+    /* Below the bubble, aligned with its near edge so the bar sits under
+       the message without overlapping it. If below has no room, flip above;
+       if the bar is wider than the bubble's side allows, pin to the list
+       edge. */
     .message-actions[data-side="end"] {
-      left: calc(anchor(right) + 0.5rem);
+      left: anchor(left);
       position-try-fallbacks:
-        --message-actions-below-end, --message-actions-below-end-near,
-        --message-actions-inside-end;
+        --message-actions-above-end, --message-actions-inside-end;
     }
 
     .message-actions[data-side="start"] {
-      right: calc(anchor(left) + 0.5rem);
+      right: anchor(right);
       position-try-fallbacks:
-        --message-actions-below-start, --message-actions-below-start-near,
-        --message-actions-inside-start;
+        --message-actions-above-start, --message-actions-inside-start;
     }
 
     /*
@@ -838,43 +834,30 @@ img {
 }
 
 /* The message actions bar's fallbacks (see .message-actions). */
-/* Below the bubble, lined up with its far edge, clear of the sender and
-   time; with the near edge when a bubble narrower than the bar would push it
-   off the list. */
-@position-try --message-actions-below-end {
+/* Above the bubble, lined up with the near edge; used when there's no room
+   below (bar at the bottom of the list). */
+@position-try --message-actions-above-end {
   inset: auto;
-  top: calc(anchor(bottom) + 0.25rem);
-  right: anchor(right);
-}
-
-@position-try --message-actions-below-end-near {
-  inset: auto;
-  top: calc(anchor(bottom) + 0.25rem);
+  bottom: calc(anchor(top) + 0.25rem);
   left: anchor(left);
 }
 
-/* Level with the bubble's top, pulled inside the list: over the text,
-   never the sender or time. */
+@position-try --message-actions-above-start {
+  inset: auto;
+  bottom: calc(anchor(top) + 0.25rem);
+  right: anchor(right);
+}
+
+/* Narrow bubbles: pin the bar to the list edge below the bubble so it
+   stays off the message. */
 @position-try --message-actions-inside-end {
   inset: auto;
-  top: anchor(top);
-  right: 0.5rem;
-}
-
-@position-try --message-actions-below-start {
-  inset: auto;
   top: calc(anchor(bottom) + 0.25rem);
-  left: anchor(left);
-}
-
-@position-try --message-actions-below-start-near {
-  inset: auto;
-  top: calc(anchor(bottom) + 0.25rem);
-  right: anchor(right);
+  left: 0.5rem;
 }
 
 @position-try --message-actions-inside-start {
   inset: auto;
-  top: anchor(top);
-  left: 0.5rem;
+  top: calc(anchor(bottom) + 0.25rem);
+  right: 0.5rem;
 }

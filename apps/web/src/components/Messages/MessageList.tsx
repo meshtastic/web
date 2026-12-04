@@ -664,12 +664,8 @@ export const MessageList = ({
         <div
           ref={content}
           // One listener for every message: points the actions bar at the
-          // one under the pointer (touch uses long-press) or focus.
-          onPointerOver={(event) => {
-            if (event.pointerType !== "touch") {
-              retarget(event.target, "pointer");
-            }
-          }}
+          // focused one, so Tab reaches it. Hover alone does not open the
+          // bar; it opens when the smiley is clicked or on a long-press.
           onFocus={(event) => retarget(event.target, "focus")}
           className={cn(
             "flex flex-1 flex-col",

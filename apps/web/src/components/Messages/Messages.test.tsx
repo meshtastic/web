@@ -119,7 +119,7 @@ describe("MessageBubble", () => {
     expect(screen.queryByText("Direct")).toBeNull();
   });
 
-  it("heads my run with the time only, delivery under the bubble", () => {
+  it("heads my run with the time only and shows delivery inside the bubble", () => {
     renderBubble(
       { message: message({ from: ME }), outgoing: true, reactions: [] },
       { delivery: { kind: "delivered", proven: false } },
@@ -129,7 +129,7 @@ describe("MessageBubble", () => {
     const bubble = document
       .getElementById("msg-1:10")
       ?.querySelector("[data-message-bubble]");
-    expect(bubble?.contains(screen.getByText("Delivered"))).toBe(false);
+    expect(bubble?.contains(screen.getByText("Delivered"))).toBe(true);
   });
 
   it.each([

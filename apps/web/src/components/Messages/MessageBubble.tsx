@@ -177,7 +177,7 @@ const IncomingMetaLine = ({
       {showsHops ? (
         // Android's rabbit and the count; the full phrase for screen readers.
         <span className="inline-flex items-center gap-0.5 whitespace-nowrap">
-          <RabbitIcon aria-hidden="true" className="size-3.5" />
+          <RabbitIcon aria-hidden="true" className="size-5" />
           <span aria-hidden="true">{meta.hops ?? "?"}</span>
           <span className="sr-only">
             {meta.hops === undefined
@@ -273,31 +273,36 @@ export const MessageBubble = memo(function MessageBubble({
     !outgoing && sender
       ? t("bubble.reactOrReplyTo", { name: sender.name })
       : t("bubble.reactOrReply");
-  // With reactions, the button follows the chips, as on Android.
+  // With reactions, the button follows the chips, as on Android. Without
+  // any, a small smiley sits in the bubble's footer so one tap opens the
+  // tray on every device.
   const reacted = thread.reactions.length > 0;
-  const pick = canAct ? (
-    <button
-      id={ids.pick}
-      type="button"
-      aria-label={pickLabel}
-      aria-expanded={active}
-      aria-controls={active ? ids.actions : undefined}
-      onClick={(event) =>
-        // detail 0: activated from the keyboard, so focus the bar.
-        handlers.setActive(active ? undefined : key, event.detail === 0)
-      }
-      className={cn(
-        "relative flex shrink-0 cursor-pointer items-center justify-center text-muted pointer-coarse:touch-target hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
-        reacted
-          ? "size-8 rounded-full border border-subtle bg-raised/30 hover:bg-raised"
-          : // Long-press or hover opens the bar, as on Android; the button
-            // stays for keyboards and screen readers, shown on focus.
-            "size-[26px] rounded-md not-focus-visible:sr-only hover:bg-raised",
-      )}
-    >
-      <SmileIcon aria-hidden="true" className="size-4" />
-    </button>
-  ) : null;
+  const pickButton = (shapeClass: string, iconClass: string) =>
+    canAct ? (
+      <button
+        id={ids.pick}
+        type="button"
+        aria-label={pickLabel}
+        aria-expanded={active}
+        aria-controls={active ? ids.actions : undefined}
+        onClick={(event) =>
+          // detail 0: activated from the keyboard, so focus the bar.
+          handlers.setActive(active ? undefined : key, event.detail === 0)
+        }
+        className={cn(
+          "relative flex shrink-0 cursor-pointer items-center justify-center text-muted pointer-coarse:touch-target hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+          shapeClass,
+        )}
+      >
+        <SmileIcon aria-hidden="true" className={iconClass} />
+      </button>
+    ) : null;
+  // Footer: inside the bubble, beside the delivery or signal line; tap
+  // opens the actions bar for the message.
+  const footerPick = pickButton(
+    "-my-1 size-8 rounded-md pointer-coarse:size-10 hover:bg-raised",
+    "size-5",
+  );
 
   // Always shown, so a reply is one click or tap away on any device; the
   // bar, long-press and swipe offer it too. Placed by `bubbleRow`.
@@ -312,12 +317,9 @@ export const MessageBubble = memo(function MessageBubble({
             : t("bubble.reply")
         }
         onClick={() => handlers.reply(thread)}
-        className="relative flex size-[26px] shrink-0 cursor-pointer items-center justify-center rounded-md text-muted pointer-coarse:touch-target pointer-coarse:size-9 hover:bg-raised hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        className="relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted pointer-coarse:touch-target pointer-coarse:size-10 hover:bg-raised hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
       >
-        <ReplyIcon
-          aria-hidden="true"
-          className="size-4 pointer-coarse:size-5"
-        />
+        <ReplyIcon aria-hidden="true" className="size-5" />
       </button>
     ) : null;
 
@@ -349,21 +351,17 @@ export const MessageBubble = memo(function MessageBubble({
     />
   );
 
-  // The chips, then the smiley, as on Android. One row whatever the chips
-  // do, so the smiley keeps its DOM node (and focus) when the first
-  // reaction arrives; `relative` keeps the focus-only smiley in the list.
-  const reactionsRow =
-    reacted || pick ? (
-      <div
-        className={cn(
-          "relative flex flex-wrap items-center gap-1",
-          outgoing && "justify-end",
-        )}
-      >
-        {chips}
-        {pick}
-      </div>
-    ) : null;
+  // The chips sit below the bubble; the smiley stays in the bubble footer.
+  const reactionsRow = reacted ? (
+    <div
+      className={cn(
+        "relative flex flex-wrap items-center gap-1",
+        outgoing && "justify-end",
+      )}
+    >
+      {chips}
+    </div>
+  ) : null;
 
   const quote = replyQuote ? (
     <ReplyQuote quote={replyQuote} onJump={handlers.jumpTo} />
@@ -452,20 +450,25 @@ export const MessageBubble = memo(function MessageBubble({
               {quote}
               {text}
               {srTime}
+              {delivery || footerPick ? (
+                <div className="flex flex-wrap items-center justify-end gap-x-1.5 gap-y-1 pt-1 text-meta text-muted">
+                  {delivery ? (
+                    <DeliveryStatus
+                      line={delivery}
+                      onShowDetails={() => handlers.deliveryDetails(thread)}
+                      onRetry={
+                        available.retry
+                          ? () => handlers.retry(thread)
+                          : undefined
+                      }
+                    />
+                  ) : null}
+                  {footerPick}
+                </div>
+              ) : null}
             </div>,
           )}
           {reactionsRow}
-          <div className="relative flex flex-wrap items-center justify-end gap-x-1.5 gap-y-1 text-meta text-muted">
-            {delivery ? (
-              <DeliveryStatus
-                line={delivery}
-                onShowDetails={() => handlers.deliveryDetails(thread)}
-                onRetry={
-                  available.retry ? () => handlers.retry(thread) : undefined
-                }
-              />
-            ) : null}
-          </div>
           {slot}
         </div>
       </div>
@@ -517,13 +520,16 @@ export const MessageBubble = memo(function MessageBubble({
             {quote}
             {text}
             {srTime}
-            {meta || thread.filtered ? (
+            {meta || thread.filtered || footerPick ? (
               <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 pt-1 text-meta text-muted">
                 {meta ? <IncomingMetaLine meta={meta} locale={locale} /> : null}
                 {thread.filtered ? (
                   <span className="font-semibold text-secondary">
                     {t("filter.filteredLabel")}
                   </span>
+                ) : null}
+                {footerPick ? (
+                  <span className="ms-auto">{footerPick}</span>
                 ) : null}
               </div>
             ) : null}
