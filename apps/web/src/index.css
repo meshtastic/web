@@ -158,6 +158,12 @@
 
   --mt-accent: #67ea94;
   --mt-accent-hover: #a7f3c4;
+
+  /* Link quality (SNR, RSSI), the Android app's status colours. */
+  --mt-signal-good: #3fb86d;
+  --mt-signal-fair: #e8a33e;
+  --mt-signal-bad: #e07000;
+  --mt-signal-none: #e05252;
   --mt-on-accent: #052e16;
   --mt-accent-tint: #13301f;
   --mt-accent-tint-border: #2f6b47;
@@ -230,6 +236,11 @@
 
   --mt-accent: #11743a;
   --mt-accent-hover: #0b5a2c;
+
+  --mt-signal-good: #3fb86d;
+  --mt-signal-fair: #e8a33e;
+  --mt-signal-bad: #ff8800;
+  --mt-signal-none: #e05252;
   --mt-on-accent: #ffffff;
   --mt-accent-tint: #dcf5e5;
   --mt-accent-tint-border: #86d0a2;
@@ -298,6 +309,10 @@
   /* Any colour utility (bg-, text-, border-, ring-, outline-, fill-, ...). */
   --color-accent: var(--mt-accent);
   --color-accent-foreground: var(--mt-on-accent);
+  --color-signal-good: var(--mt-signal-good);
+  --color-signal-fair: var(--mt-signal-fair);
+  --color-signal-bad: var(--mt-signal-bad);
+  --color-signal-none: var(--mt-signal-none);
   --color-online: var(--mt-online);
   --color-offline: var(--mt-offline);
   --color-focus: var(--mt-focus);
@@ -453,6 +468,11 @@
 
 html {
   overflow: hidden;
+  /*
+   * No double-tap zoom on touch screens: a double tap is a tap, not a
+   * zoom. Pinch zoom still works.
+   */
+  touch-action: manipulation;
 }
 
 html,
@@ -573,14 +593,16 @@ body {
  * CSS shows it and places it:
  * - shown while its message is hovered (real hover only, so a tap on a
  *   phone doesn't leave it up), holds keyboard focus, or while pinned;
- * - anchored to the bubble's top corner with CSS anchor positioning,
- *   overlapping the bubble so the pointer can move onto it; it shifts to
- *   the other corner when it would leave the list, and flips below the
- *   bubble at the top of the list. On touch it spans the row, above the
- *   bubble. The bar's containing block is the list's (unscrolled) frame,
- *   so it flips at the visible edge, not the scrolled content's.
+ * - placed with CSS anchor positioning beside the bubble and its reply
+ *   button, on the row's open side, so it covers neither the sender, the
+ *   time nor the text;
+ *   below the bubble when a wide message leaves no room, and level with
+ *   its top, inside the list, when neither fits (the @position-try rules).
+ *   On touch it spans the row, above the whole message. The bar's
+ *   containing block is the list's (unscrolled) frame, so it flips at the
+ *   visible edge, not the scrolled content's.
  * - Without anchor positioning (Chrome < 128, Safari < 26, Firefox < 147)
- *   it sits absolutely on the bubble's corner instead.
+ *   it sits beside the message's column instead, without flipping.
  */
 @layer components {
   .message-actions {
@@ -599,37 +621,70 @@ body {
     display: flex;
   }
 
-  @media (hover: hover) {
-    [data-bar-target]:hover .message-actions {
-      display: flex;
+  /*
+   * Touch: while a message's tray is open, the rest of the chat steps back,
+   * as in WhatsApp and iMessage. A tap outside the message closes the tray.
+   */
+  [data-touch] [data-message-items] > li {
+    transition: opacity 150ms;
+  }
+
+  /* Only the list's items: a message's own chips stay as they are. */
+  [data-touch]:has(.message-actions[data-pinned])
+    [data-message-items]
+    > li:not([data-bar-target]) {
+    opacity: 0.3;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-touch] [data-message-items] > li {
+      transition: none;
     }
   }
 
   @supports (anchor-name: --a) and (position-try-fallbacks: flip-block) {
-    [data-bar-target] [data-message-bubble] {
+    /* The bubble and its reply button, so the bar clears the button. */
+    [data-bar-target] [data-bubble-row] {
       anchor-name: --message-actions;
     }
 
     .message-actions {
       position-anchor: --message-actions;
       position-visibility: anchors-visible;
-      bottom: calc(anchor(top) - 0.75rem);
-      position-try-fallbacks:
-        flip-inline,
-        flip-block,
-        flip-block flip-inline;
+      top: calc(anchor(bottom) + 0.25rem);
     }
 
+    /* Below the bubble, aligned with its near edge so the bar sits under
+       the message without overlapping it. If below has no room, flip above;
+       if the bar is wider than the bubble's side allows, pin to the list
+       edge. */
     .message-actions[data-side="end"] {
-      right: calc(anchor(right) - 0.75rem);
+      left: anchor(left);
+      position-try-fallbacks:
+        --message-actions-above-end, --message-actions-inside-end;
     }
 
     .message-actions[data-side="start"] {
-      left: calc(anchor(left) - 0.75rem);
+      right: anchor(right);
+      position-try-fallbacks:
+        --message-actions-above-start, --message-actions-inside-start;
     }
 
-    /* Touch: the row's width (the list's side padding), just above. */
+    /*
+     * Touch: like WhatsApp and iMessage's tray, above the whole message
+     * (sender and time included), the row's width; below it when there's no
+     * room above.
+     */
+    [data-touch] [data-bar-target] {
+      anchor-name: --message-actions;
+    }
+
+    [data-touch] [data-bar-target] [data-bubble-row] {
+      anchor-name: none;
+    }
+
     [data-touch] .message-actions {
+      top: auto;
       left: 0.75rem;
       right: 0.75rem;
       bottom: calc(anchor(top) + 0.25rem);
@@ -646,21 +701,22 @@ body {
       position: relative;
     }
 
-    /* On a bubble narrower than the bar, run into the row's open side. */
+    /*
+     * Beside the message on the row's open side, level with the bubble's
+     * top (the column starts at the bubble), clear of the sender and time.
+     * Without anchor positioning it can't flip, so beside a very wide
+     * message the list clips its far end.
+     */
     .message-actions {
-      top: -1.5rem;
-      justify-content: safe flex-end;
+      top: 0;
     }
 
     .message-actions[data-side="end"] {
-      left: 0;
-      right: -0.75rem;
+      left: calc(100% + 0.5rem);
     }
 
     .message-actions[data-side="start"] {
-      left: -0.75rem;
-      right: 0;
-      flex-direction: row-reverse;
+      right: calc(100% + 0.5rem);
     }
 
     [data-touch] [data-bar-target] {
@@ -775,4 +831,33 @@ img {
  */
 [data-cky-tag="revisit-consent"] {
   display: none !important;
+}
+
+/* The message actions bar's fallbacks (see .message-actions). */
+/* Above the bubble, lined up with the near edge; used when there's no room
+   below (bar at the bottom of the list). */
+@position-try --message-actions-above-end {
+  inset: auto;
+  bottom: calc(anchor(top) + 0.25rem);
+  left: anchor(left);
+}
+
+@position-try --message-actions-above-start {
+  inset: auto;
+  bottom: calc(anchor(top) + 0.25rem);
+  right: anchor(right);
+}
+
+/* Narrow bubbles: pin the bar to the list edge below the bubble so it
+   stays off the message. */
+@position-try --message-actions-inside-end {
+  inset: auto;
+  top: calc(anchor(bottom) + 0.25rem);
+  left: 0.5rem;
+}
+
+@position-try --message-actions-inside-start {
+  inset: auto;
+  top: calc(anchor(bottom) + 0.25rem);
+  right: 0.5rem;
 }

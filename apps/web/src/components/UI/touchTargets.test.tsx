@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { Composer } from "@components/Messages/Composer.tsx";
 import { MessageActionsBar } from "@components/Messages/MessageActionsBar.tsx";
@@ -25,6 +25,27 @@ describe("touch targets", () => {
     );
     expect(css).toMatch(/@utility touch-target\s*\{/);
     expect(css).toContain("min(0px, calc((100% - 44px) / 2))");
+  });
+
+  it("keeps every hit area on its own control", () => {
+    // The utility's ::before is absolute: on a static element it would
+    // stretch to the nearest positioned ancestor, a whole panel.
+    const src = resolve(import.meta.dirname, "../..");
+    const files = readdirSync(src, {
+      recursive: true,
+      encoding: "utf8",
+    }).filter((file) => file.endsWith(".tsx") && !file.includes(".test."));
+    const unpositioned = files.flatMap((file) =>
+      [...readFileSync(resolve(src, file), "utf8").matchAll(/"[^"\n]*"/g)]
+        .map(([literal]) => literal)
+        .filter(
+          (literal) =>
+            literal.includes(TOUCH_TARGET) &&
+            !/\b(relative|absolute|fixed|sticky)\b/.test(literal),
+        )
+        .map((literal) => `${file}: ${literal}`),
+    );
+    expect(unpositioned).toEqual([]);
   });
 
   it("grows the hit area of small buttons, chips and switches", () => {

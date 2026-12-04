@@ -193,6 +193,20 @@ const navigationEntries = [
   labelKey: string;
 }>;
 
+/**
+ * The "go to" keyboard shortcuts, one per destination that has one, in
+ * the rail's order: what the command menu shows beside each page and the
+ * Help page lists. The keys come from the chords themselves.
+ */
+export const navigationShortcuts = (): ReadonlyArray<{
+  readonly labelKey: string;
+  readonly keys: readonly [string, string];
+}> =>
+  navigationEntries.flatMap((entry) => {
+    const keys = chordKeysFor(navPaths[entry.id]);
+    return keys ? [{ labelKey: entry.labelKey, keys }] : [];
+  });
+
 /** Top-level destinations (the rail / tab bar items). */
 export const navigationCommands = (t: Translate): Command[] =>
   navigationEntries.map((entry) => ({

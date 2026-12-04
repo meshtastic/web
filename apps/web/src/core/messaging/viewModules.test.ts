@@ -480,11 +480,11 @@ describe("announcer", () => {
 });
 
 describe("signalTone", () => {
-  it("maps ratings to status colours", async () => {
+  it("gives each rating its own colour, as on Android", async () => {
     const { signalTone } = await import("./messageListView.ts");
-    expect(signalTone("good")).toBe("text-accent");
-    expect(signalTone("fair")).toBe("text-warning");
-    expect(signalTone("bad")).toBe("text-danger");
-    expect(signalTone("none")).toBe("text-danger");
+    expect(signalTone("good")).toBe("text-signal-good");
+    expect(signalTone("fair")).toBe("text-signal-fair");
+    expect(signalTone("bad")).toBe("text-signal-bad");
+    expect(signalTone("none")).toBe("text-signal-none");
   });
 });

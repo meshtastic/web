@@ -21,6 +21,9 @@ import type {
 import useLocalStorage from "@core/hooks/useLocalStorage.ts";
 import { useToast } from "@core/hooks/useToast.ts";
 import { useActiveClient } from "@core/kmp/hooks";
+import { meshRegistry } from "@core/kmp/registry.ts";
+import { reopenedConversation } from "@core/navigation/lastConversation.ts";
+import { navPaths } from "@core/navigation/navItems.ts";
 import { useAppStore, useDevice, useDeviceStore } from "@core/stores";
 import { useConnections } from "@pages/Connections/useConnections.ts";
 import { type RouteIds, useNavigate } from "@tanstack/react-router";
@@ -89,7 +92,19 @@ export const CommandPalette = () => {
       chord = step.state;
       if (step.path) {
         event.preventDefault();
-        void navigate({ to: routePath(step.path) });
+        // `g c` reopens the radio's last conversation, as the rail does.
+        const reopen =
+          step.path === navPaths.messages
+            ? reopenedConversation(
+                useAppStore.getState(),
+                meshRegistry.active.peek()?.device.myNodeNum.peek(),
+              )
+            : undefined;
+        void navigate(
+          reopen
+            ? { to: "/messages/$type/$chatId", params: reopen }
+            : { to: routePath(step.path) },
+        );
       }
     };
     globalThis.addEventListener("keydown", onKeyDown);

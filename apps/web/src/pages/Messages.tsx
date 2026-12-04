@@ -24,7 +24,7 @@ import {
 import { useAppStore } from "@core/stores";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import { PencilLineIcon } from "lucide-react";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 /** The conversation the route names, or undefined. */
@@ -58,6 +58,23 @@ export const MessagesPage = () => {
     : undefined;
 
   const directory = useMessagingDirectory();
+
+  // Remember the open conversation for this radio, so the rail and `g c`
+  // return to it: on opening one, switching in the sidebar, or once a
+  // radio that connected after the page loaded reports its node number.
+  const setLastConversation = useAppStore((s) => s.setLastConversation);
+  const { myNodeNum } = directory;
+  const openType = params.type;
+  const openChatId = params.chatId;
+  useEffect(() => {
+    if (
+      myNodeNum !== undefined &&
+      openType !== undefined &&
+      openChatId !== undefined
+    ) {
+      setLastConversation(myNodeNum, { type: openType, chatId: openChatId });
+    }
+  }, [myNodeNum, openType, openChatId, setLastConversation]);
   const channels = useChannels();
   const summaries = useConversationSummaries();
   const setCommandPaletteOpen = useAppStore((s) => s.setCommandPaletteOpen);
@@ -178,7 +195,8 @@ export const MessagesPage = () => {
       {...(selectedId ? { selectedId } : {})}
     />
   );
-  // Centres the card on the rail's command menu button.
+  // Centres the card on the rail's command menu button; the composer
+  // matches it.
   const sidebarFooter = isMobile ? undefined : (
     <div className="pb-4">
       <DeviceCard />

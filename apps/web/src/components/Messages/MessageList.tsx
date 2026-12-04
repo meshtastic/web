@@ -664,12 +664,8 @@ export const MessageList = ({
         <div
           ref={content}
           // One listener for every message: points the actions bar at the
-          // one under the pointer (touch uses long-press) or focus.
-          onPointerOver={(event) => {
-            if (event.pointerType !== "touch") {
-              retarget(event.target, "pointer");
-            }
-          }}
+          // focused one, so Tab reaches it. Hover alone does not open the
+          // bar; it opens when the smiley is clicked or on a long-press.
           onFocus={(event) => retarget(event.target, "focus")}
           className={cn(
             "flex flex-1 flex-col",
@@ -694,7 +690,10 @@ export const MessageList = ({
                   }
                 />
               )}
-              <ol className="m-0 flex list-none flex-col gap-[inherit] p-0">
+              <ol
+                data-message-items=""
+                className="m-0 flex list-none flex-col gap-[inherit] p-0"
+              >
                 {group.items.map((entry) => {
                   if (entry.kind === "traceroute") {
                     return (
@@ -715,7 +714,9 @@ export const MessageList = ({
                   return (
                     <li
                       key={entry.key}
-                      // The bar's message: its bubble is the CSS anchor.
+                      // The bar's message: its bubble and reply button are
+                      // the CSS anchor (on touch, the whole item, so the bar
+                      // clears the sender).
                       data-bar-target={
                         target?.key === entry.key ? "" : undefined
                       }

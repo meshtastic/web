@@ -10,6 +10,16 @@ import {
   parseEmojiFrequency,
   recordEmojiUse,
 } from "@core/emoji/frequency.ts";
+import {
+  defaultMapLayerSettings,
+  type MapLayerSettings,
+  parseMapLayerSettings,
+} from "@core/nodes/mapLayers.ts";
+import {
+  type LastConversation,
+  type LastConversations,
+  parseLastConversations,
+} from "@core/navigation/lastConversation.ts";
 import { featureFlags } from "@core/services/featureFlags.ts";
 import { createStorage } from "@core/stores/utils/indexDB.ts";
 import { produce } from "immer";
@@ -30,8 +40,10 @@ const IDB_KEY_NAME = "meshtastic-app-store";
  * 0: rasterSources only.
  * 1: adds nodeListSorts, the sort each node list keeps.
  * 2: adds emojiFrequency and skinToneIndex, the emoji picker's memory.
+ * 3: adds mapLayers, the map's layer choices, lastConversations and
+ *    reopenLastConversation.
  */
-export const CURRENT_STORE_VERSION = 2;
+export const CURRENT_STORE_VERSION = 3;
 
 export type AppData = {
   // Persisted data
@@ -42,6 +54,12 @@ export type AppData = {
   emojiFrequency: EmojiFrequency;
   /** Preferred skin tone, 0 (default) to 5 (dark). */
   skinToneIndex: number;
+  /** The map's layers and heatmap mode; always persisted. */
+  mapLayers: MapLayerSettings;
+  /** Each radio's last open conversation, by its node number. */
+  lastConversations: LastConversations;
+  /** Messages reopens the last conversation; off clears and stops recording. */
+  reopenLastConversation: boolean;
 };
 
 export interface AppState extends AppData {
@@ -68,6 +86,12 @@ export interface AppState extends AppData {
   ) => void;
   recordEmojiUse: (emoji: string) => void;
   setSkinToneIndex: (index: number) => void;
+  setMapLayers: (settings: MapLayerSettings) => void;
+  setLastConversation: (
+    myNodeNum: number,
+    conversation: LastConversation,
+  ) => void;
+  setReopenLastConversation: (reopen: boolean) => void;
 }
 
 export const deviceStoreInitializer: StateCreator<AppState> = (set, _get) => ({
@@ -76,6 +100,9 @@ export const deviceStoreInitializer: StateCreator<AppState> = (set, _get) => ({
   nodeListSorts: DEFAULT_NODE_LIST_SORTS,
   emojiFrequency: [],
   skinToneIndex: 0,
+  mapLayers: defaultMapLayerSettings,
+  lastConversations: {},
+  reopenLastConversation: true,
   commandPaletteOpen: false,
   connectionsDrawer: { open: false, view: "list" },
   nodeNumToBeRemoved: 0,
@@ -144,6 +171,28 @@ export const deviceStoreInitializer: StateCreator<AppState> = (set, _get) => ({
   setSkinToneIndex: (index) => {
     set(() => ({ skinToneIndex: parseSkinToneIndex(index) }));
   },
+  setMapLayers: (settings) => {
+    set(() => ({ mapLayers: settings }));
+  },
+  setLastConversation: (myNodeNum, conversation) => {
+    set((state) =>
+      state.reopenLastConversation
+        ? {
+            lastConversations: {
+              ...state.lastConversations,
+              [myNodeNum]: conversation,
+            },
+          }
+        : {},
+    );
+  },
+  setReopenLastConversation: (reopen) => {
+    set(() =>
+      reopen
+        ? { reopenLastConversation: true }
+        : { reopenLastConversation: false, lastConversations: {} },
+    );
+  },
 });
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -184,6 +233,9 @@ export const migrateAppData = (
       version < 2 ? [] : parseEmojiFrequency(persisted.emojiFrequency),
     skinToneIndex:
       version < 2 ? 0 : parseSkinToneIndex(persisted.skinToneIndex),
+    mapLayers: parseMapLayerSettings(persisted.mapLayers),
+    lastConversations: parseLastConversations(persisted.lastConversations),
+    reopenLastConversation: persisted.reopenLastConversation !== false,
     ...(Array.isArray(persisted.rasterSources)
       ? { rasterSources: parseRasterSources(persisted.rasterSources, []) }
       : {}),
@@ -207,6 +259,9 @@ const mergeAppData =
       nodeListSorts: parseNodeListSorts(persisted.nodeListSorts),
       emojiFrequency: parseEmojiFrequency(persisted.emojiFrequency),
       skinToneIndex: parseSkinToneIndex(persisted.skinToneIndex),
+      mapLayers: parseMapLayerSettings(persisted.mapLayers),
+      lastConversations: parseLastConversations(persisted.lastConversations),
+      reopenLastConversation: persisted.reopenLastConversation !== false,
       ...(withRasterSources
         ? {
             rasterSources: parseRasterSources(
@@ -234,6 +289,9 @@ const persistOptions: PersistOptions<AppState, Partial<AppData>> = {
     nodeListSorts: s.nodeListSorts,
     emojiFrequency: s.emojiFrequency,
     skinToneIndex: s.skinToneIndex,
+    mapLayers: s.mapLayers,
+    lastConversations: s.lastConversations,
+    reopenLastConversation: s.reopenLastConversation,
   }),
   migrate: migrateAppData,
   merge: mergeAppData(persistApps),

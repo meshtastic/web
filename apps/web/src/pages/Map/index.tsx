@@ -48,12 +48,8 @@ import {
 import { useIsMobile } from "@core/hooks/useIsMobile.ts";
 import { useMapFitting } from "@core/hooks/useMapFitting.ts";
 import { createLogger } from "@core/log.ts";
-import {
-  defaultVisibilityState,
-  type MapLayerKey,
-  toggleLayer,
-  type VisibilityState,
-} from "@core/nodes/mapLayers.ts";
+import { type MapLayerKey, toggleLayer } from "@core/nodes/mapLayers.ts";
+import { useAppStore } from "@core/stores";
 import {
   derivePins,
   nodeAtLngLat,
@@ -230,10 +226,11 @@ const MapPage = () => {
   }
   const [expandedCluster, setExpandedCluster] = useState<string | undefined>();
   const [popupState, setPopupState] = useState<PopupState | undefined>();
-  const [visibility, setVisibility] = useState<VisibilityState>(
-    () => defaultVisibilityState,
-  );
-  const [heatmapMode, setHeatmapMode] = useState<HeatmapMode>("density");
+  const mapLayers = useAppStore((s) => s.mapLayers);
+  const setMapLayers = useAppStore((s) => s.setMapLayers);
+  const { visibility, heatmapMode } = mapLayers;
+  const setHeatmapMode = (mode: HeatmapMode) =>
+    setMapLayers({ ...mapLayers, heatmapMode: mode });
   const [snrHover, setSnrHover] = useState<SNRTooltipProps>();
   const [listOpen, setListOpen] = useState(false);
 
@@ -452,7 +449,7 @@ const MapPage = () => {
   );
 
   const toggle = (key: MapLayerKey) =>
-    setVisibility((current) => toggleLayer(current, key));
+    setMapLayers({ ...mapLayers, visibility: toggleLayer(visibility, key) });
 
   const map = mapRef?.getMap();
   const controls = (

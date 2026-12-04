@@ -2,6 +2,7 @@ import {
   SettingsGroup,
   SettingsSections,
 } from "@components/PageComponents/SettingsPages/SettingsSection.tsx";
+import { KeySequence } from "@components/CommandPalette/KeySequence.tsx";
 import { useCommandMenuShortcutLabel } from "@components/CommandPalette/useCommandMenuShortcutLabel.ts";
 import { ExternalLinkRow } from "@components/Settings/ExternalLinkRow.tsx";
 import { SettingRow } from "@components/UI/SettingRow.tsx";
@@ -9,6 +10,7 @@ import {
   useDownloadDiagnostics,
   useDownloadTraces,
 } from "@core/diagnostics/useDownloadDiagnostics.ts";
+import { navigationShortcuts } from "@core/commandMenu/sources.ts";
 import { useNodesAsProto } from "@core/hooks/useNodesAsProto.ts";
 import { DOCS_BASE } from "@core/settings/registry.ts";
 import { useAppStore } from "@core/stores";
@@ -75,6 +77,17 @@ export const Help = (_props: ConfigProps) => {
           actionLabel={t("helpSection.show")}
           onAction={() => setCommandPaletteOpen(true)}
         />
+        {navigationShortcuts().map(({ labelKey, keys: chord }) => (
+          <SettingRow
+            key={labelKey}
+            kind="custom"
+            label={t("helpSection.goTo", {
+              page: t(labelKey, { ns: "commandPalette" }),
+            })}
+          >
+            <KeySequence keys={chord} />
+          </SettingRow>
+        ))}
       </SettingsGroup>
       <SettingsGroup title={t("helpSection.troubleshootingCard")}>
         <SettingRow

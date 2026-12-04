@@ -1,5 +1,7 @@
 import { useIsMobile } from "@core/hooks/useIsMobile.ts";
+import { reopenedConversation } from "@core/navigation/lastConversation.ts";
 import { useNodesAsProto } from "@core/hooks/useNodesAsProto.ts";
+import { useMeshDevice } from "@core/kmp/hooks";
 import { useAppStore } from "@core/stores";
 import {
   cookieConsentEnabled,
@@ -29,16 +31,22 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
   const nodeCount = remoteNodeCount(useNodesAsProto().length);
   const device = useDeviceSummary();
   const setCommandPaletteOpen = useAppStore((s) => s.setCommandPaletteOpen);
+  const { myNodeNum } = useMeshDevice();
+  const lastConversation = useAppStore((s) =>
+    reopenedConversation(s, myNodeNum),
+  );
 
   return (
     // Landscape phones: keep content clear of the notch and rounded corners.
-    <div className="flex h-full min-h-0 w-full min-w-0 bg-app pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
+    // Clipped, so nothing that overflows can make the page itself scroll.
+    <div className="flex h-full min-h-0 w-full min-w-0 overflow-clip bg-app pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
       {isMobile ? null : (
         <AppRail
           pathname={pathname}
           unreadCount={unreadCount}
           nodeCount={nodeCount}
           device={device}
+          lastConversation={lastConversation}
           onOpenCommandMenu={() => setCommandPaletteOpen(true)}
           onOpenCookieConsent={
             cookieConsentEnabled ? openCookieConsent : undefined

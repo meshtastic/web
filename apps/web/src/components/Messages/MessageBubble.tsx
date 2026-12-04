@@ -17,16 +17,25 @@ import {
   CableIcon,
   CloudIcon,
   NetworkIcon,
+  RabbitIcon,
+  ReplyIcon,
   ShieldCheckIcon,
   SmileIcon,
 } from "lucide-react";
-import { memo, useMemo } from "react";
+import {
+  type MouseEvent,
+  type PointerEvent,
+  memo,
+  type ReactNode,
+  useMemo,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { DeliveryStatus } from "./DeliveryStatus.tsx";
 import { MessageText } from "./MessageText.tsx";
 import { ReactionChips } from "./ReactionChips.tsx";
 import { ReplyQuote, type ReplyQuoteView } from "./ReplyQuote.tsx";
 import { useLongPress } from "./useLongPress.ts";
+import { useSwipeToReply } from "./useSwipeToReply.ts";
 
 export interface BubbleSender {
   readonly nodeNum: number;
@@ -99,41 +108,38 @@ export interface MessageBubbleProps {
   mentionsMe?: boolean;
 }
 
+/** The bubble following a swipe-to-reply drag, then springing back. */
+const SWIPE_MOTION =
+  "[translate:var(--swipe,0)_0] transition-[translate] duration-200 ease-out in-data-swiping:transition-none motion-reduce:transition-none";
+
 const transportIcons = {
   mqtt: CloudIcon,
   udp: NetworkIcon,
   api: CableIcon,
 } as const;
 
+/**
+ * A received message's mesh diagnostics, inside the bubble under the text
+ * as on Android: signature, transport, then the signal or hop count.
+ */
 const IncomingMetaLine = ({
   meta,
   locale,
-  leadingSeparator,
 }: {
   meta: IncomingMeta;
   locale: string;
-  /** Something precedes the line in the same row. */
-  leadingSeparator: boolean;
 }) => {
   const { t } = useTranslation("messages");
-  // One reading, as on Android: the signal when heard directly, else hops.
-  const parts: { text: string; tone?: string }[] = showsSignal(meta)
-    ? []
-    : [
-        {
-          text:
-            meta.hops === undefined
-              ? t("thread.hopsUnknown")
-              : meta.hops === 0
-                ? t("thread.direct")
-                : t("thread.hops", { count: meta.hops }),
-        },
-      ];
+  // One reading, as on Android: the signal when heard directly (nothing if
+  // the radio didn't measure it), else hops.
+  const heardDirectly = meta.hops === 0 && !meta.viaMqtt;
+  const showsHops = !showsSignal(meta) && !heardDirectly;
+  const parts: { text: string; tone?: string }[] = [];
   if (meta.snr !== undefined) {
     parts.push({
       text: t("thread.snr", {
         value: new Intl.NumberFormat(locale, {
-          maximumFractionDigits: 1,
+          maximumFractionDigits: 2,
         }).format(meta.snr),
       }),
       ...(meta.snrQuality ? { tone: signalTone(meta.snrQuality) } : {}),
@@ -150,21 +156,13 @@ const IncomingMetaLine = ({
     : undefined;
   return (
     <>
-      {parts.map((part, i) => (
-        <span key={part.text} className="whitespace-nowrap">
-          {i > 0 || leadingSeparator ? (
-            <span aria-hidden="true">· </span>
-          ) : null}
-          <span className={part.tone}>{part.text}</span>
-        </span>
-      ))}
       {meta.signed ? (
         <IndicatorIcon
           icon={ShieldCheckIcon}
           size={14}
           label={t("signature.signed.label")}
           tooltip={t("signature.signed.tooltip")}
-          className="text-accent"
+          className="text-signal-good"
         />
       ) : null}
       {TransportIcon && meta.transport ? (
@@ -176,6 +174,23 @@ const IncomingMetaLine = ({
           className="text-muted"
         />
       ) : null}
+      {showsHops ? (
+        // Android's rabbit and the count; the full phrase for screen readers.
+        <span className="inline-flex items-center gap-0.5 whitespace-nowrap">
+          <RabbitIcon aria-hidden="true" className="size-5" />
+          <span aria-hidden="true">{meta.hops ?? "?"}</span>
+          <span className="sr-only">
+            {meta.hops === undefined
+              ? t("thread.hopsUnknown")
+              : t("thread.hops", { count: meta.hops })}
+          </span>
+        </span>
+      ) : null}
+      {parts.map((part) => (
+        <span key={part.text} className={cn("whitespace-nowrap", part.tone)}>
+          {part.text}
+        </span>
+      ))}
     </>
   );
 };
@@ -211,11 +226,36 @@ export const MessageBubble = memo(function MessageBubble({
   const { message, outgoing } = thread;
   const ids = bubbleIds(key);
   const longPress = useLongPress(() => handlers.setActive(key));
+  const swipeEnabled = touch && available.reply;
+  const swipe = useSwipeToReply(
+    swipeEnabled ? () => handlers.reply(thread) : undefined,
+  );
+  const press = longPress.handlers;
   const rowProps = {
     id: ids.row,
     // Focus target when jumping here from a reply quote.
     tabIndex: -1,
-    ...longPress.handlers,
+    ...press,
+    onPointerDown: (event: PointerEvent<HTMLElement>) => {
+      press.onPointerDown(event);
+      swipe.onPointerDown(event);
+    },
+    onPointerMove: (event: PointerEvent<HTMLElement>) => {
+      press.onPointerMove(event);
+      swipe.onPointerMove(event);
+    },
+    onPointerUp: () => {
+      press.onPointerUp();
+      swipe.onPointerUp();
+    },
+    onPointerCancel: () => {
+      press.onPointerCancel();
+      swipe.onPointerCancel();
+    },
+    onClickCapture: (event: MouseEvent<HTMLElement>) => {
+      press.onClickCapture(event);
+      swipe.onClickCapture(event);
+    },
   };
   const pressClass =
     longPress.pressing && "select-none [-webkit-touch-callout:none]";
@@ -233,22 +273,55 @@ export const MessageBubble = memo(function MessageBubble({
     !outgoing && sender
       ? t("bubble.reactOrReplyTo", { name: sender.name })
       : t("bubble.reactOrReply");
-  const pick = canAct ? (
-    <button
-      id={ids.pick}
-      type="button"
-      aria-label={pickLabel}
-      aria-expanded={active}
-      aria-controls={active ? ids.actions : undefined}
-      onClick={(event) =>
-        // detail 0: activated from the keyboard, so focus the bar.
-        handlers.setActive(active ? undefined : key, event.detail === 0)
-      }
-      className="relative flex size-[26px] shrink-0 cursor-pointer items-center justify-center rounded-md text-muted pointer-coarse:touch-target hover:bg-raised hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-    >
-      <SmileIcon aria-hidden="true" className="size-[15px]" />
-    </button>
-  ) : null;
+  // With reactions, the button follows the chips, as on Android. Without
+  // any, a small smiley sits in the bubble's footer so one tap opens the
+  // tray on every device.
+  const reacted = thread.reactions.length > 0;
+  const pickButton = (shapeClass: string, iconClass: string) =>
+    canAct ? (
+      <button
+        id={ids.pick}
+        type="button"
+        aria-label={pickLabel}
+        aria-expanded={active}
+        aria-controls={active ? ids.actions : undefined}
+        onClick={(event) =>
+          // detail 0: activated from the keyboard, so focus the bar.
+          handlers.setActive(active ? undefined : key, event.detail === 0)
+        }
+        className={cn(
+          "relative flex shrink-0 cursor-pointer items-center justify-center text-muted pointer-coarse:touch-target hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+          shapeClass,
+        )}
+      >
+        <SmileIcon aria-hidden="true" className={iconClass} />
+      </button>
+    ) : null;
+  // Footer: inside the bubble, beside the delivery or signal line; tap
+  // opens the actions bar for the message.
+  const footerPick = pickButton(
+    "-my-1 size-8 rounded-md pointer-coarse:size-10 hover:bg-raised",
+    "size-5",
+  );
+
+  // Always shown, so a reply is one click or tap away on any device; the
+  // bar, long-press and swipe offer it too. Placed by `bubbleRow`.
+  // Received messages only, as in WhatsApp.
+  const replyButton =
+    available.reply && !outgoing ? (
+      <button
+        type="button"
+        aria-label={
+          !outgoing && sender
+            ? t("bubble.replyTo", { name: sender.name })
+            : t("bubble.reply")
+        }
+        onClick={() => handlers.reply(thread)}
+        className="relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted pointer-coarse:touch-target pointer-coarse:size-10 hover:bg-raised hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      >
+        <ReplyIcon aria-hidden="true" className="size-5" />
+      </button>
+    ) : null;
 
   // The visible time lives in the run's header; every bubble keeps the
   // full date for screen readers.
@@ -278,6 +351,18 @@ export const MessageBubble = memo(function MessageBubble({
     />
   );
 
+  // The chips sit below the bubble; the smiley stays in the bubble footer.
+  const reactionsRow = reacted ? (
+    <div
+      className={cn(
+        "relative flex flex-wrap items-center gap-1",
+        outgoing && "justify-end",
+      )}
+    >
+      {chips}
+    </div>
+  ) : null;
+
   const quote = replyQuote ? (
     <ReplyQuote quote={replyQuote} onJump={handlers.jumpTo} />
   ) : null;
@@ -292,7 +377,40 @@ export const MessageBubble = memo(function MessageBubble({
     />
   );
 
+  // The bubble with the reply button beside it on the open side,
+  // centred, as in WhatsApp; the actions bar anchors to the pair, so it
+  // sits beyond the button. Swipe to reply (touch): the bubble follows the
+  // finger over a reply arrow that fades in behind it. Horizontal drags
+  // only (`pan-y` leaves vertical ones to the list).
+  const bubbleRow = (bubble: ReactNode, className?: string) => (
+    <div
+      data-bubble-row=""
+      className={cn(
+        "flex max-w-full items-center gap-1.5",
+        outgoing && "flex-row-reverse",
+        className,
+      )}
+    >
+      {swipeEnabled ? (
+        <div data-swipe-target="" className="relative min-w-0 touch-pan-y">
+          <ReplyIcon
+            aria-hidden="true"
+            className="absolute start-3 top-1/2 size-5 -translate-y-1/2 text-muted [opacity:var(--swipe-progress,0)]"
+          />
+          {bubble}
+        </div>
+      ) : (
+        <div className="min-w-0">{bubble}</div>
+      )}
+      {replyButton}
+    </div>
+  );
+
   // `contents`: takes no room in the column; the bar positions itself.
+  // The bubble and the row under it are `relative` so their screen-reader
+  // text (absolute) is placed in the scrolled list. Placed against the
+  // list's frame instead, it lands where it would sit unscrolled, far below
+  // the window, and the page can then scroll.
   const slot = <div data-bar-slot="" className="contents" />;
 
   const columnClass = cn(
@@ -314,36 +432,43 @@ export const MessageBubble = memo(function MessageBubble({
           </div>
         ) : null}
         <div data-bubble-column="" className={cn(columnClass, "items-end")}>
-          <div
-            data-message-bubble=""
-            className={cn(
-              "flex max-w-full flex-col gap-1 rounded-bubble rounded-br-tail px-3.5 py-2.5",
-              failed
-                ? "bg-bubble-failed text-on-bubble-failed"
-                : pending
-                  ? "bg-bubble-pending text-on-bubble-pending"
-                  : "bg-bubble-sent text-on-bubble-sent",
-              highlighted && "ring-2 ring-accent",
-            )}
-          >
-            <span className="sr-only">{t("bubble.fromYou")}: </span>
-            {quote}
-            {text}
-            {srTime}
-          </div>
-          {chips}
-          <div className="flex flex-wrap items-center justify-end gap-x-1.5 gap-y-1 text-meta text-muted">
-            {pick}
-            {delivery ? (
-              <DeliveryStatus
-                line={delivery}
-                onShowDetails={() => handlers.deliveryDetails(thread)}
-                onRetry={
-                  available.retry ? () => handlers.retry(thread) : undefined
-                }
-              />
-            ) : null}
-          </div>
+          {bubbleRow(
+            <div
+              data-message-bubble=""
+              className={cn(
+                "relative flex max-w-full flex-col gap-1 rounded-bubble rounded-br-tail px-3.5 py-2.5",
+                swipeEnabled && SWIPE_MOTION,
+                failed
+                  ? "bg-bubble-failed text-on-bubble-failed"
+                  : pending
+                    ? "bg-bubble-pending text-on-bubble-pending"
+                    : "bg-bubble-sent text-on-bubble-sent",
+                highlighted && "ring-2 ring-accent",
+              )}
+            >
+              <span className="sr-only">{t("bubble.fromYou")}: </span>
+              {quote}
+              {text}
+              {srTime}
+              {delivery || footerPick ? (
+                <div className="flex flex-wrap items-center justify-end gap-x-1.5 gap-y-1 pt-1 text-meta text-muted">
+                  {delivery ? (
+                    <DeliveryStatus
+                      line={delivery}
+                      onShowDetails={() => handlers.deliveryDetails(thread)}
+                      onRetry={
+                        available.retry
+                          ? () => handlers.retry(thread)
+                          : undefined
+                      }
+                    />
+                  ) : null}
+                  {footerPick}
+                </div>
+              ) : null}
+            </div>,
+          )}
+          {reactionsRow}
           {slot}
         </div>
       </div>
@@ -374,42 +499,44 @@ export const MessageBubble = memo(function MessageBubble({
         </div>
       ) : null}
       <div data-bubble-column="" className={columnClass}>
-        <div
-          data-message-bubble=""
-          className={cn(
-            "flex max-w-full flex-col gap-[3px] self-start rounded-bubble rounded-bl-tail px-3.5 py-2.5",
-            mentionsMe
-              ? "border border-accent-tint bg-accent-tint text-on-accent-tint"
-              : "bg-raised",
-            // Shown only because the user revealed filtered messages.
-            thread.filtered && "border border-dashed border-control",
-            highlighted && "ring-2 ring-accent",
-          )}
-        >
-          {sender ? <span className="sr-only">{sender.name}: </span> : null}
-          {mentionsMe ? (
-            <span className="sr-only">{t("mentions.mentionsYou")}. </span>
-          ) : null}
-          {quote}
-          {text}
-          {srTime}
-        </div>
-        {chips}
-        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-meta text-muted">
-          {thread.filtered ? (
-            <span className="font-semibold text-secondary">
-              {t("filter.filteredLabel")}
-            </span>
-          ) : null}
-          {meta ? (
-            <IncomingMetaLine
-              meta={meta}
-              locale={locale}
-              leadingSeparator={thread.filtered === true}
-            />
-          ) : null}
-          {pick}
-        </div>
+        {bubbleRow(
+          <div
+            data-message-bubble=""
+            className={cn(
+              "relative flex max-w-full flex-col gap-[3px] rounded-bubble rounded-bl-tail px-3.5 py-2.5",
+              swipeEnabled && SWIPE_MOTION,
+              mentionsMe
+                ? "border border-accent-tint bg-accent-tint text-on-accent-tint"
+                : "bg-raised",
+              // Shown only because the user revealed filtered messages.
+              thread.filtered && "border border-dashed border-control",
+              highlighted && "ring-2 ring-accent",
+            )}
+          >
+            {sender ? <span className="sr-only">{sender.name}: </span> : null}
+            {mentionsMe ? (
+              <span className="sr-only">{t("mentions.mentionsYou")}. </span>
+            ) : null}
+            {quote}
+            {text}
+            {srTime}
+            {meta || thread.filtered || footerPick ? (
+              <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 pt-1 text-meta text-muted">
+                {meta ? <IncomingMetaLine meta={meta} locale={locale} /> : null}
+                {thread.filtered ? (
+                  <span className="font-semibold text-secondary">
+                    {t("filter.filteredLabel")}
+                  </span>
+                ) : null}
+                {footerPick ? (
+                  <span className="ms-auto">{footerPick}</span>
+                ) : null}
+              </div>
+            ) : null}
+          </div>,
+          "self-start",
+        )}
+        {reactionsRow}
         {slot}
       </div>
     </div>

@@ -1,25 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { signalLineColor, signalLineToken } from "./signalColors.ts";
-import { colorTokens } from "./tokens.ts";
 
 describe("signalLineColor", () => {
-  it("resolves each quality to its theme token", () => {
-    expect(signalLineColor("good", "dark")).toBe(colorTokens.dark.accent);
-    expect(signalLineColor("good", "light")).toBe(colorTokens.light.accent);
-    expect(signalLineColor("fair", "dark")).toBe(
-      colorTokens.dark["warning-dirty"],
-    );
-    expect(signalLineColor("bad", "light")).toBe(
-      colorTokens.light["danger-strong"],
-    );
+  it("resolves each quality to the Android app's status colour", () => {
+    expect(signalLineColor("good", "dark")).toBe("#3fb86d");
+    expect(signalLineColor("fair", "light")).toBe("#e8a33e");
+    expect(signalLineColor("bad", "dark")).toBe("#e07000");
+    expect(signalLineColor("bad", "light")).toBe("#ff8800");
+    expect(signalLineColor("none", "dark")).toBe("#e05252");
   });
 
-  it("draws good, fair and bad links in distinct colours", () => {
-    const tokens = new Set([
-      signalLineToken.good,
-      signalLineToken.fair,
-      signalLineToken.bad,
-    ]);
-    expect(tokens.size).toBe(3);
+  it("draws every quality in a distinct colour", () => {
+    expect(new Set(Object.values(signalLineToken)).size).toBe(4);
   });
 });

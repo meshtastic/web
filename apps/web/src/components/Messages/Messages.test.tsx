@@ -94,9 +94,8 @@ describe("MessageBubble", () => {
     expect(screen.getByText("0c40")).toBeInTheDocument();
     const time = screen.getByText("9:21");
     expect(time).toHaveAttribute("title", expect.stringContaining("2026"));
-    // Hops and the smiley button sit under the bubble.
-    expect(bubble?.contains(screen.getByText("2 hops"))).toBe(false);
-    expect(row?.contains(screen.getByText("2 hops"))).toBe(true);
+    // Hops sit inside the bubble, under the text, as on Android.
+    expect(bubble?.contains(screen.getByText("2 hops"))).toBe(true);
   });
 
   it("leaves the header off later bubbles of a run, but still names the sender", () => {
@@ -120,7 +119,7 @@ describe("MessageBubble", () => {
     expect(screen.queryByText("Direct")).toBeNull();
   });
 
-  it("heads my run with the time only, delivery under the bubble", () => {
+  it("heads my run with the time only and shows delivery inside the bubble", () => {
     renderBubble(
       { message: message({ from: ME }), outgoing: true, reactions: [] },
       { delivery: { kind: "delivered", proven: false } },
@@ -130,7 +129,7 @@ describe("MessageBubble", () => {
     const bubble = document
       .getElementById("msg-1:10")
       ?.querySelector("[data-message-bubble]");
-    expect(bubble?.contains(screen.getByText("Delivered"))).toBe(false);
+    expect(bubble?.contains(screen.getByText("Delivered"))).toBe(true);
   });
 
   it.each([

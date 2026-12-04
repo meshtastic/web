@@ -203,11 +203,12 @@ export const showsSignal = (meta: IncomingMeta): boolean =>
 
 /** Text colour token for a signal rating. */
 export const signalTone = (quality: SignalQuality): string =>
-  quality === "good"
-    ? "text-accent"
-    : quality === "fair"
-      ? "text-warning"
-      : "text-danger";
+  ({
+    good: "text-signal-good",
+    fair: "text-signal-fair",
+    bad: "text-signal-bad",
+    none: "text-signal-none",
+  })[quality];
 
 /** Which entries of the actions bar a bubble offers. */
 export interface MessageActionsAvailability {

@@ -7,6 +7,7 @@ import {
 import ThemeSwitcher from "@components/ThemeSwitcher.tsx";
 import { Callout } from "@components/UI/Callout.tsx";
 import { SettingRow } from "@components/UI/SettingRow.tsx";
+import { useAppStore } from "@core/stores";
 import { BUILD_INFO, type BuildInfo } from "@core/utils/buildInfo.ts";
 import { useTranslation } from "react-i18next";
 import type { ConfigProps } from "./sectionProps.ts";
@@ -21,6 +22,10 @@ export const AppSettings = ({
 }: ConfigProps & { build?: BuildInfo }) => {
   const { t } = useTranslation("ui");
   const notAvailable = t("settingsPages.app.notAvailable");
+  const reopenLastConversation = useAppStore((s) => s.reopenLastConversation);
+  const setReopenLastConversation = useAppStore(
+    (s) => s.setReopenLastConversation,
+  );
 
   return (
     <SettingsSections>
@@ -43,6 +48,18 @@ export const AppSettings = ({
         >
           <LanguageSwitcher />
         </SettingsRow>
+      </SettingsGroup>
+      <SettingsGroup
+        title={t("settingsPages.app.navigation")}
+        description={t("settingsPages.app.navigationDescription")}
+      >
+        <SettingRow
+          kind="switch"
+          label={t("settingsPages.app.reopenLastConversation")}
+          help={t("settingsPages.app.reopenLastConversationDescription")}
+          checked={reopenLastConversation}
+          onCheckedChange={setReopenLastConversation}
+        />
       </SettingsGroup>
       <SettingsGroup
         title={t("settingsPages.app.build")}
