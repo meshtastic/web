@@ -12,7 +12,12 @@ import {
   SettingsNav,
 } from "@components/Settings/SettingsNav.tsx";
 import { SettingsPageHeader } from "@components/Settings/SettingsPageHeader.tsx";
-import { UnsavedChangesBar } from "@components/Settings/UnsavedChangesBar.tsx";
+import {
+  type SaveBarStatus,
+  SaveStatusIcon,
+  SaveStepBar,
+  UnsavedChangesBar,
+} from "@components/Settings/UnsavedChangesBar.tsx";
 import { DeviceCard } from "@components/Shell/DeviceCard.tsx";
 import { ShellPage } from "@components/Shell/ShellPage.tsx";
 import { useDeviceSummary } from "@components/Shell/useDeviceSummary.ts";
@@ -21,10 +26,14 @@ import { Callout } from "@components/UI/Callout.tsx";
 import { IconButton } from "@components/UI/IconButton.tsx";
 import { Spinner } from "@components/UI/Spinner.tsx";
 import { useIsMobile } from "@core/hooks/useIsMobile.ts";
-import { useToast } from "@core/hooks/useToast.ts";
+import { createLogger } from "@core/log.ts";
 import { cn } from "@core/utils/cn.ts";
 import { ManagedModeNotAloneError } from "@core/kmp/configEditor.ts";
-import { useConfigEditor, useSignal } from "@core/kmp/hooks";
+import {
+  useConfigEditor,
+  useConnectionProgress,
+  useSignal,
+} from "@core/kmp/hooks";
 import { constantSignal } from "@core/kmp/signals.ts";
 import { useDeviceCapabilities } from "@core/hooks/useDeviceCapabilities.ts";
 import {
@@ -33,7 +42,13 @@ import {
   sectionChangeCounts,
 } from "@core/settings/dirty.ts";
 import { useRemoteSettings } from "@core/settings/remoteContext.ts";
-import { useDevice } from "@core/stores";
+import { useDevice, useDeviceStore } from "@core/stores";
+import {
+  isSaving as isSaveUnderway,
+  SAVE_STEPS,
+  type SaveLink,
+} from "@core/settings/saveProgress.ts";
+import { useSaveProgress } from "./useSaveProgress.ts";
 import { summarizeSave } from "@core/settings/remoteSettings.ts";
 import {
   GROUP_LABEL_KEYS,
@@ -116,6 +131,8 @@ const NO_NUMBERS = constantSignal<readonly number[]>([]);
 const NO_STAGED = constantSignal<ReadonlyMap<string, unknown>>(new Map());
 const NO_FLAG = constantSignal(false);
 
+const log = createLogger("settings");
+
 /** Sidebar icon and page body of each section. */
 const SECTION_VIEWS = {
   user: { icon: UserIcon, component: User },
@@ -151,7 +168,6 @@ const REMOTE_SECTIONS = SETTINGS_SECTIONS.filter((section) =>
 
 const SettingsScreen = () => {
   const { t } = useTranslation("config");
-  const { toast } = useToast();
   const navigate = useNavigate();
   const isMobile = useIsMobile();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -172,7 +188,11 @@ const SettingsScreen = () => {
   const staged = useSignal(editor?.stagedAdminMessages ?? NO_STAGED);
 
   const [query, setQuery] = useState("");
-  const [isSaving, setIsSaving] = useState(false);
+  // Why the last save failed, or what's left after one; cleared on the next.
+  const [saveError, setSaveError] = useState<string>();
+  const [saveNotice, setSaveNotice] = useState<string>();
+  // What "Saved" says, fixed when the save starts.
+  const [savedDetail, setSavedDetail] = useState("");
   const titleRef = useRef<HTMLHeadingElement>(null);
   const [formState, setFormState] = useState({ isDirty: false, isValid: true });
   const [form, setForm] = useState<FormHandle | null>(null);
@@ -308,51 +328,68 @@ const SettingsScreen = () => {
       ? device.name
       : t("settingsLayout.thisRadio");
 
+  // The radio link, as the save follows it through the restart.
+  const connectionPhase = useConnectionProgress().phase;
+  const connectionFailed = useDeviceStore(
+    (s) =>
+      s.savedConnections.find((c) => c.id === localDevice.connectionId)
+        ?.status === "error",
+  );
+  const link: SaveLink =
+    connectionPhase === "configured"
+      ? "up"
+      : connectionPhase === "configuring"
+        ? "loading"
+        : connectionFailed
+          ? "failed"
+          : "down";
+  const [saveProgress, dispatchSave] = useSaveProgress(link);
+  const isSaving = isSaveUnderway(saveProgress);
+
+  const startSave = useCallback(
+    (detail: string) => {
+      setSaveError(undefined);
+      setSaveNotice(undefined);
+      setSavedDetail(detail);
+      dispatchSave({ type: "send" });
+      // Save and Reset give way to the progress; the bar's status is
+      // announced.
+      titleRef.current?.focus();
+    },
+    [dispatchSave],
+  );
+
   // Each changed section goes to the node on its own; say which made it.
   const handleRemoteSave = useCallback(async () => {
     if (!remote) return;
-    setIsSaving(true);
-    try {
-      const result = await remote.remote.save();
-      const summary = Result.isOk(result)
-        ? summarizeSave(result.value)
-        : { saved: 0, failed: 1, skipped: 0, reason: "unreachable" as const };
-      const name = remote.name;
-      if (summary.failed === 0) {
-        toast({
-          variant: "success",
-          title: t("settingsLayout.savedTitle"),
-          description: t("remoteSettings.savedDescription", { name }),
-        });
-        form?.markSaved();
-        titleRef.current?.focus();
-        return;
-      }
-      const reasonKey =
-        summary.reason === "unauthorized"
-          ? "remoteSettings.failedUnauthorized"
-          : summary.reason === "unreachable"
-            ? "remoteSettings.failedUnreachable"
-            : "remoteSettings.failedError";
-      toast({
-        variant: "destructive",
-        title:
-          summary.saved > 0
-            ? t("remoteSettings.partialTitle")
-            : t("remoteSettings.failedTitle", { name }),
-        description:
-          summary.saved > 0
-            ? t("remoteSettings.partialDescription", {
-                name,
-                saved: summary.saved,
-                total: summary.saved + summary.failed + summary.skipped,
-              })
-            : t(reasonKey, { name }),
-      });
-    } finally {
-      setIsSaving(false);
+    const name = remote.name;
+    startSave(t("remoteSettings.savedDescription", { name }));
+    const result = await remote.remote.save();
+    const summary = Result.isOk(result)
+      ? summarizeSave(result.value)
+      : { saved: 0, failed: 1, skipped: 0, reason: "unreachable" as const };
+    if (summary.failed === 0) {
+      dispatchSave({ type: "sent", restarts: false });
+      form?.markSaved();
+      return;
     }
-  }, [remote, toast, t, form]);
+    dispatchSave({ type: "notSent" });
+    const reasonKey =
+      summary.reason === "unauthorized"
+        ? "remoteSettings.failedUnauthorized"
+        : summary.reason === "unreachable"
+          ? "remoteSettings.failedUnreachable"
+          : "remoteSettings.failedError";
+    setSaveError(
+      summary.saved > 0
+        ? t("remoteSettings.partialDescription", {
+            name,
+            saved: summary.saved,
+            total: summary.saved + summary.failed + summary.skipped,
+          })
+        : t(reasonKey, { name }),
+    );
+  }, [remote, startSave, dispatchSave, t, form]);
 
   const handleSave = useCallback(async () => {
     if (remote) {
@@ -360,57 +397,53 @@ const SettingsScreen = () => {
       return;
     }
     if (!editor) return;
-    setIsSaving(true);
     const enablesManaged = editor.enablesManagedMode();
+    startSave(
+      t(
+        enablesManaged
+          ? "settingsLayout.savedManaged"
+          : "settingsLayout.savedBack",
+        { device: deviceName },
+      ),
+    );
     try {
       const result = await editor.commit();
       if (result.status === "error") {
         throw result.error;
       }
+      // Committing restarts the radio to apply the changes.
+      dispatchSave({ type: "sent", restarts: true });
       // Edits made while the save was in flight are still pending.
       if (editor.isDirty.value) {
-        toast({
-          title: t("toast.savePending.title", { ns: "ui" }),
-          description: t("toast.savePending.description", { ns: "ui" }),
-        });
+        setSaveNotice(t("toast.savePending.description", { ns: "ui" }));
         return;
       }
-      toast({
-        variant: "success",
-        title: t("settingsLayout.savedTitle"),
-        // Older firmware saves managed mode without restarting.
-        description: t(
-          enablesManaged
-            ? "settingsLayout.savedManaged"
-            : "settingsLayout.savedRestarting",
-          { device: deviceName },
-        ),
-      });
       form?.markSaved();
-      // The bar or Save button that had focus is going away.
-      titleRef.current?.focus();
     } catch (error) {
-      if (error instanceof ManagedModeNotAloneError) {
-        toast({
-          variant: "destructive",
-          title: t("settingsLayout.managedNotAloneTitle"),
-          description: t("settingsLayout.managedNotAloneDescription", {
-            device: deviceName,
-          }),
-        });
-        return;
-      }
-      toast({
-        variant: "destructive",
-        title: t("toast.configSaveError.title", { ns: "ui" }),
-        description: t("toast.configSaveError.description", { ns: "ui" }),
-      });
-    } finally {
-      setIsSaving(false);
+      log.warn("save failed", { error });
+      dispatchSave({ type: "notSent" });
+      setSaveError(
+        error instanceof ManagedModeNotAloneError
+          ? t("settingsLayout.managedNotAloneDescription", {
+              device: deviceName,
+            })
+          : t("toast.configSaveError.description", { ns: "ui" }),
+      );
     }
-  }, [remote, handleRemoteSave, editor, toast, t, deviceName, form]);
+  }, [
+    remote,
+    handleRemoteSave,
+    editor,
+    startSave,
+    dispatchSave,
+    t,
+    deviceName,
+    form,
+  ]);
 
   const handleReset = useCallback(() => {
+    setSaveError(undefined);
+    setSaveNotice(undefined);
     form?.reset();
     editor?.reset();
     titleRef.current?.focus();
@@ -539,10 +572,44 @@ const SettingsScreen = () => {
       };
 
   const title = subsection?.title ?? sectionLabel;
-  const note = remote
-    ? t("remoteSettings.restartNote", { name: remote.name })
-    : t("settingsLayout.restartNote", { device: deviceName });
-  const error = formState.isValid ? undefined : t("settingsLayout.fixErrors");
+  const note =
+    saveNotice ??
+    (remote
+      ? t("remoteSettings.restartNote", { name: remote.name })
+      : t("settingsLayout.restartNote", { device: deviceName }));
+  const error = formState.isValid ? saveError : t("settingsLayout.fixErrors");
+
+  // Once Save is pressed: each step of the save, then that it's done.
+  const { stage } = saveProgress;
+  const saveStatus: SaveBarStatus =
+    stage === "idle"
+      ? { kind: "pending" }
+      : stage === "saved"
+        ? { kind: "saved", detail: savedDetail }
+        : stage === "unreachable"
+          ? {
+              kind: "unreachable",
+              detail: t("settingsLayout.saveUnreachable", {
+                device: deviceName,
+              }),
+              onDismiss: () => dispatchSave({ type: "dismiss" }),
+            }
+          : {
+              kind: "saving",
+              label: t(`settingsLayout.saveStage.${stage}`, {
+                device: remote ? remote.name : deviceName,
+              }),
+              // A remote node is only sent to; this radio restarts too.
+              ...(remote
+                ? {}
+                : {
+                    step: {
+                      current: SAVE_STEPS.indexOf(stage) + 1,
+                      total: SAVE_STEPS.length,
+                    },
+                  }),
+            };
+  const showSaveBar = hasPending || stage !== "idle";
   const Body = SECTION_VIEWS[activeSection.id].component;
 
   // Mobile, as drawn: back and Save in the header, the note at the bottom.
@@ -625,27 +692,52 @@ const SettingsScreen = () => {
             )}
           </div>
         </div>
-        {hasPending && isMobile ? (
-          <div className="flex flex-col gap-2 rounded-card border border-warning-subtle bg-warning mx-3 mb-[max(1rem,env(safe-area-inset-bottom))] px-3.5 py-3 text-help text-warning">
-            <output>{error ?? note}</output>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="self-start"
-              disabled={isSaving}
-              onClick={handleReset}
+        {showSaveBar && isMobile ? (
+          saveStatus.kind === "pending" ? (
+            <div className="flex flex-col gap-2 rounded-card border border-warning-subtle bg-warning mx-3 mb-[max(1rem,env(safe-area-inset-bottom))] px-3.5 py-3 text-help text-warning">
+              <output>{error ?? note}</output>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="self-start"
+                onClick={handleReset}
+              >
+                {t("button.reset", { ns: "common" })}
+              </Button>
+            </div>
+          ) : (
+            <div
+              aria-busy={saveStatus.kind === "saving" || undefined}
+              className="flex flex-wrap items-center gap-x-2.5 gap-y-2 rounded-card border border-subtle bg-surface mx-3 mb-[max(1rem,env(safe-area-inset-bottom))] px-3.5 py-3 text-help"
             >
-              {t("button.reset", { ns: "common" })}
-            </Button>
-          </div>
+              <SaveStatusIcon kind={saveStatus.kind} />
+              <output className="min-w-0 flex-1">
+                {saveStatus.kind === "saving"
+                  ? saveStatus.label
+                  : saveStatus.detail}
+              </output>
+              {saveStatus.kind === "unreachable" ? (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={saveStatus.onDismiss}
+                >
+                  {t("button.dismiss", { ns: "common" })}
+                </Button>
+              ) : null}
+              {saveStatus.kind === "saving" && saveStatus.step ? (
+                <SaveStepBar step={saveStatus.step} className="basis-full" />
+              ) : null}
+            </div>
+          )
         ) : null}
-        {hasPending && !isMobile ? (
+        {showSaveBar && !isMobile ? (
           <div className="pointer-events-none absolute inset-x-0 bottom-6 flex justify-center px-3">
             <UnsavedChangesBar
               className="pointer-events-auto"
               note={note}
               error={error}
-              saving={isSaving}
+              status={saveStatus}
               saveDisabled={!formState.isValid}
               onReset={handleReset}
               onSave={() => void handleSave()}

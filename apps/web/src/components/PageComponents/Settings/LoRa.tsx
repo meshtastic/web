@@ -9,6 +9,7 @@ import {
   presetCodingRate,
 } from "@app/validation/config/lora.ts";
 import { createZodResolver } from "@components/Form/createZodResolver.ts";
+import { useRebaseFormDefaults } from "@components/Form/useRebaseFormDefaults.ts";
 import {
   DynamicForm,
   type DynamicFormFormInit,
@@ -79,14 +80,16 @@ export const LoRa = ({ onFormInit }: LoRaConfigProps) => {
 
   // The form is created here, not in DynamicForm, so the coding rate
   // override can follow Use Preset and the selected preset.
+  const defaultValues = toFormValues(config.lora);
   const formMethods = useForm<LoRaValidation>({
     mode: "onChange",
-    defaultValues: toFormValues(config.lora),
+    defaultValues,
     resolver: createZodResolver(validationSchema),
     shouldFocusError: false,
     resetOptions: { keepDefaultValues: true },
     values: toFormValues(effectiveLora),
   });
+  useRebaseFormDefaults(formMethods, defaultValues);
   const { control, getValues, setValue } = formMethods;
   const [usePreset, modemPreset] = useWatch({
     control,

@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { setRestartingFromSave } from "@core/settings/saveProgress.ts";
 import { ConnectingOverlay } from "./ConnectingOverlay.tsx";
 
 let savedConnections: Array<Record<string, unknown>> = [];
@@ -29,6 +30,16 @@ const connection = (overrides: Record<string, unknown> = {}) => ({
 });
 
 describe("ConnectingOverlay", () => {
+  it("stands aside while the settings page shows a save's restart", () => {
+    savedConnections = [connection({ lastConnectedAt: 1_700_000_000_000 })];
+    setRestartingFromSave(true);
+    const { rerender } = render(<ConnectingOverlay />);
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    act(() => setRestartingFromSave(false));
+    rerender(<ConnectingOverlay />);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
+
   it("says Connecting for a connection that has never connected", () => {
     savedConnections = [connection()];
     render(<ConnectingOverlay />);

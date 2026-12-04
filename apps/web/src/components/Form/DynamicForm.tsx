@@ -4,6 +4,7 @@ import {
   type FieldProps,
 } from "@components/Form/DynamicFormField.tsx";
 import { FieldWrapper } from "@components/Form/FormWrapper.tsx";
+import { useRebaseFormDefaults } from "@components/Form/useRebaseFormDefaults.ts";
 import { SettingsCard } from "@components/Settings/SettingsCard.tsx";
 import {
   READ_ONLY_INLINE_CLASS,
@@ -117,6 +118,11 @@ export function DynamicForm<T extends FieldValues>({
   });
 
   const methods = propMethods ?? internalMethods;
+  // A form passed in rebases its own defaults.
+  useRebaseFormDefaults(
+    internalMethods,
+    propMethods ? undefined : defaultValues,
+  );
 
   const { handleSubmit, control, getValues, formState, getFieldState } =
     methods;
