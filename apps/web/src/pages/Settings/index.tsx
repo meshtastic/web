@@ -26,6 +26,7 @@ import { Callout } from "@components/UI/Callout.tsx";
 import { IconButton } from "@components/UI/IconButton.tsx";
 import { Spinner } from "@components/UI/Spinner.tsx";
 import { useIsMobile } from "@core/hooks/useIsMobile.ts";
+import { createLogger } from "@core/log.ts";
 import { cn } from "@core/utils/cn.ts";
 import { ManagedModeNotAloneError } from "@core/kmp/configEditor.ts";
 import {
@@ -129,6 +130,8 @@ const NO_STRINGS = constantSignal<readonly string[]>([]);
 const NO_NUMBERS = constantSignal<readonly number[]>([]);
 const NO_STAGED = constantSignal<ReadonlyMap<string, unknown>>(new Map());
 const NO_FLAG = constantSignal(false);
+
+const log = createLogger("settings");
 
 /** Sidebar icon and page body of each section. */
 const SECTION_VIEWS = {
@@ -417,6 +420,7 @@ const SettingsScreen = () => {
       }
       form?.markSaved();
     } catch (error) {
+      log.warn("save failed", { error });
       dispatchSave({ type: "notSent" });
       setSaveError(
         error instanceof ManagedModeNotAloneError

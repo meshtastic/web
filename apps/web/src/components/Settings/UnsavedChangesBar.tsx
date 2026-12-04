@@ -78,10 +78,10 @@ export const UnsavedChangesBar = ({
     >
       <SaveStatusIcon kind={status.kind} />
       <span className="flex min-w-0 flex-1 flex-col gap-px">
-        <span className="font-semibold">{title}</span>
+        <span className="font-semibold text-header">{title}</span>
         <span
           className={cn(
-            "text-meta",
+            "text-body",
             status.kind === "pending" && error ? "text-danger" : "text-muted",
           )}
           aria-live="polite"
