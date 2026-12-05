@@ -10,7 +10,9 @@ auto-reconnect, node DB, admin); this package owns only the glue:
   `MeshtasticClient`, `ConnectionStateJs`). Only plain objects, `Promise`s,
   `Uint8Array`s and unsubscribe functions cross into TypeScript; protobuf
   messages cross as bytes and are decoded with `@meshtastic/protobufs`.
-  Sends return a `SendHandleJs` (the packet id now, the outcome later).
+  Sends return a `SendHandleJs` (the packet id now, the outcome later). Packet ids
+  and node numbers cross unsigned, the form `@meshtastic/protobufs` decodes them
+  in, so a sent packet's id equals the `request_id` of its routing ACK.
 - `Storage.kt` and `BoundedStorage.kt`: `createBrowserStorage`, the SDK's
   SQLDelight storage running SQLite in a web worker (one database per radio),
   which keeps the node DB, config bundle, channels and heartbeats across
