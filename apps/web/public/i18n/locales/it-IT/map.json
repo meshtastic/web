@@ -7,20 +7,9 @@
     "CooperativeGesturesHandler.MacHelpText": "Utilizza ⌘ + scorrimento per eseguire lo zoom della mappa",
     "CooperativeGesturesHandler.MobileHelpText": "Utilizza due dita per spostare la mappa"
   },
-  "layerTool": {
-    "nodeMarkers": "Mostra i nodi",
-    "directNeighbors": "Mostra connessioni dirette",
-    "remoteNeighbors": "Mostra connessioni remote",
-    "positionPrecision": "Mostra la precisione della posizione",
-    "traceroutes": "Mostra traceroute",
-    "waypoints": "Mostra waypoint"
-  },
-  "mapMenu": {
-    "locateAria": "Individua il mio nodo",
-    "layersAria": "Cambia stile mappa"
-  },
   "waypointDetail": {
     "edit": "Modifica",
+    "details": "Waypoint details",
     "description": "Descrizione:",
     "createdBy": "Modificato da:",
     "createdDate": "Data di creazione:",
@@ -32,7 +21,53 @@
     "latitude": "Latitudine:",
     "longitude": "Longitudine:"
   },
-  "myNode": {
-    "tooltip": "Questo dispositivo"
+  "page": {
+    "title": "Mappa",
+    "nodesWithPosition_one": "{{count}} node with position",
+    "nodesWithPosition_other": "{{count}} nodes with position",
+    "findLabel": "Find a node on the map",
+    "findPlaceholder": "Find a node",
+    "nodeListLabel": "Nodes on map",
+    "showNodes": "Nodi",
+    "noPositions": "No node has shared a position yet.",
+    "noMatches": "No nodes match."
+  },
+  "layers": {
+    "title": "Layers",
+    "open": "Map layers",
+    "nodeMarkers": "Nodi",
+    "directNeighbors": "Direct links",
+    "remoteNeighbors": "Neighbor links",
+    "waypoints": "Waypoints",
+    "positionPrecision": "Precision circles",
+    "heatmap": "Heatmap",
+    "heatmapMode": "Heatmap mode",
+    "density": "Density",
+    "snr": "SNR"
+  },
+  "controls": {
+    "label": "Map controls",
+    "center": "Center on my device",
+    "zoomIn": "Aumenta zoom",
+    "zoomOut": "Riduci zoom"
+  },
+  "selected": {
+    "close": "Chiudi",
+    "traceroute": "Traceroute",
+    "moreDetails": "Node details",
+    "altitude": "{{value}} m altitude"
+  },
+  "pins": {
+    "expandStack_one": "Show {{count}} more node here",
+    "expandStack_other": "Show {{count}} more nodes here"
+  },
+  "snrTooltip": {
+    "label": "SNR:",
+    "unit": "dB"
+  },
+  "loadError": {
+    "title": "The map couldn't load",
+    "description": "Its code failed to download. This can happen after an update or while offline. Reload to try again.",
+    "reload": "Ricarica"
   }
 }

@@ -1,59 +1,154 @@
 {
   "nodeDetail": {
-    "publicKeyEnabled": {
-      "label": "Public Key Enabled"
-    },
-    "noPublicKey": {
-      "label": "No Public Key"
-    },
-    "directMessage": {
-      "label": "Direct Message {{shortName}}"
-    },
     "favorite": {
       "label": "Kedvenc",
       "tooltip": "Add or remove this node from your favorites"
     },
-    "notFavorite": {
-      "label": "Not a Favorite"
-    },
     "error": {
       "label": "Hiba",
       "text": "An error occurred while fetching node details. Please try again later."
-    },
-    "status": {
-      "heard": "Heard",
-      "mqtt": "MQTT"
-    },
-    "elevation": {
-      "label": "Elevation"
-    },
-    "channelUtil": {
-      "label": "Channel Util"
-    },
-    "airtimeUtil": {
-      "label": "Airtime Util"
     }
   },
   "nodesTable": {
-    "headings": {
-      "longName": "Long Name",
-      "connection": "Kapcsolat",
-      "lastHeard": "Last Heard",
-      "encryption": "Encryption",
-      "model": "Model",
-      "macAddress": "MAC Address"
-    },
-    "connectionStatus": {
-      "direct": "Közvetlen",
-      "away": "away",
-      "viaMqtt": ", via MQTT"
+    "lastHeardStatus": {
+      "never": "Never"
     }
   },
-  "actions": {
-    "added": "Added",
-    "removed": "Removed",
-    "ignoreNode": "Ignore Node",
-    "unignoreNode": "Unignore Node",
-    "requestPosition": "Request Position"
+  "trust": {
+    "signed": {
+      "label": "Signed",
+      "tooltip": "This node signs its packets (XEdDSA), so your radio can verify they really come from it."
+    },
+    "unheard": {
+      "label": "Not heard on current LoRa settings",
+      "tooltip": "Last heard before this radio's LoRa settings changed. It may not be reachable on the current settings."
+    },
+    "muted": {
+      "label": "Muted",
+      "tooltip": "Notifications from this node are muted."
+    },
+    "statusMessage": {
+      "label": "Status message"
+    }
+  },
+  "page": {
+    "summary": "{{known}} known · {{recent}} heard in the last 2 h",
+    "searchLabel": "Search nodes",
+    "searchPlaceholder": "Search by name, short name or node ID",
+    "filtersLabel": "Filter nodes",
+    "sortLabel": "Sort nodes",
+    "sortBy": "Sort: {{column}}",
+    "favoritesFirst": "Favorites first",
+    "tableLabel": "Known nodes",
+    "noMatches": "No nodes match",
+    "noMatchesDescription": "Try another search or filter.",
+    "clearFilters": "Clear filters",
+    "noNodes": "No nodes yet",
+    "noNodesDescription": "Nodes show up here once your radio hears them.",
+    "selectPrompt": "Select a node to see its details and actions.",
+    "back": "Back to nodes",
+    "detailsShown": "Details for {{name}} shown in the side panel"
+  },
+  "quickFilter": {
+    "all": "Összes",
+    "favorites": "Favorites",
+    "recent": "Heard < 2 h",
+    "direct": "Közvetlen",
+    "hasPosition": "Has position"
+  },
+  "column": {
+    "node": "Csomópont",
+    "name": "Barátságos név",
+    "role": "Szerepkör",
+    "hardware": "Hardver",
+    "hops": "Ugrások",
+    "snr": "SNR",
+    "battery": "Akkumulátor",
+    "distance": "Távolság",
+    "remoteAdmin": "Remote admin",
+    "lastHeard": "Utoljára hallott",
+    "encryption": "Encryption",
+    "actions": "Műveletek"
+  },
+  "value": {
+    "direct": "Közvetlen",
+    "hops_one": "{{count}} hop",
+    "hops_other": "{{count}} hops",
+    "hopsUnknown": "Unknown hops",
+    "viaMqtt": "MQTT-n Keresztül",
+    "never": "Never",
+    "notAvailable": "—",
+    "pluggedIn": "Plugged in",
+    "db": "{{value}} dB",
+    "volts": "{{value}} V",
+    "thisRadio": "This radio",
+    "heardAgo": "heard {{time}}",
+    "neverHeard": "never heard",
+    "favorite": "Kedvenc",
+    "ignored": "Ignored",
+    "encrypted": "Public key known: direct messages are end-to-end encrypted",
+    "notEncrypted": "No public key: direct messages use the channel key",
+    "messageNode": "Message {{name}}"
+  },
+  "details": {
+    "label": "Node details",
+    "message": "Üzenet",
+    "showOnMap": "Show on map",
+    "signal": "Jel",
+    "quickActions": "Quick actions",
+    "traceroute": "Traceroute",
+    "requestPosition": "Pozíció kérése",
+    "addFavorite": "Hozzáadás a kedvencekhez",
+    "removeFavorite": "Eltávolítás a kedvencek közül",
+    "ignore": "Ignore node",
+    "unignore": "Stop ignoring node",
+    "verifyKey": "Verify key",
+    "checkAdminAccess": "Check admin access",
+    "checkAdminAccessAgain": "Check admin access again",
+    "checkingAdminAccess": "Checking…",
+    "remoteAdmin": "Remote admin",
+    "remove": "Remove node",
+    "allDetails": "Telemetry and raw data",
+    "about": "A programról",
+    "nodeId": "Csomópont-azonosító",
+    "nodeNumber": "Node number",
+    "mac": "MAC address",
+    "status": "Status",
+    "messageable": "Accepts direct messages",
+    "power": "Energia",
+    "voltage": "Feszültség",
+    "channelUtil": "Channel utilization",
+    "airUtil": "Air TX utilization",
+    "uptime": "Működési idő",
+    "position": "Pozíció",
+    "coordinates": "Coordinates",
+    "altitude": "Magasság",
+    "noPosition": "No position shared yet.",
+    "security": "Biztonság",
+    "publicKey": "Public key",
+    "noPublicKey": "No public key",
+    "keyVerified": "Verified manually",
+    "keyNotVerified": "Not verified",
+    "signed": "Signs its packets (XEdDSA)",
+    "unheard": "Not heard on the current LoRa settings",
+    "meters": "{{value}} m",
+    "error": "This node reported an error, such as a public key mismatch. Messages to it may fail."
+  },
+  "toast": {
+    "tracerouteFailed": "Traceroute failed",
+    "positionRequestFailed": "Position request failed",
+    "keyVerificationFailed": "Could not start key verification",
+    "adminAccessGranted": "You can manage {{name}} remotely",
+    "adminAccessUnreachable": "Could not reach {{name}}. Try again or move closer.",
+    "adminAccessFailed": "Could not check admin access on {{name}}. Try again later."
+  },
+  "adminAccess": {
+    "refusedTitle": "{{name}} doesn’t list this radio’s key",
+    "refusedDescription": "To manage {{name}} from here, add this radio’s public key as an admin key on {{name}}, in Settings → Security → Remote admin. Then check again.",
+    "localPublicKey": "This radio’s public key",
+    "copyKey": "Copy key"
+  },
+  "avatar": {
+    "adminAccess": "You can manage this node remotely"
   }
 }

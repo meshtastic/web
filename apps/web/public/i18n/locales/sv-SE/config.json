@@ -13,38 +13,60 @@
     "tabSecurity": "Säkerhet"
   },
   "sidebar": {
-    "label": "Konfiguration"
+    "label": "Konfiguration",
+    "configuration": "Konfiguration",
+    "backupRestore": "Säkerhetskopiering och återställning",
+    "advanced": "Advancerat",
+    "app": "App",
+    "information": "Information"
+  },
+  "navigation": {
+    "user": "Användare",
+    "lora": "LoRa",
+    "channels": "Kanaler",
+    "security": "Säkerhet",
+    "deviceConfiguration": "Konfiguration av enhet",
+    "moduleConfiguration": "Modul konfiguration",
+    "administration": "Administration",
+    "deviceProfile": "Import / export configuration",
+    "firmwareUpdate": "Firmware update",
+    "cleanNodeDb": "Clean node database",
+    "debugPanel": "Debug panel",
+    "appSettings": "App settings",
+    "messageFilter": "Message filter",
+    "about": "Om",
+    "help": "Help & documentation"
   },
   "device": {
-    "title": "Enhetsinställningar",
+    "title": "Enhet",
     "description": "Inställningar för enheten",
     "buttonPin": {
       "description": "Stift för knapp",
-      "label": "Knapp-stift"
+      "label": "GPIO för knapp"
     },
     "buzzerPin": {
       "description": "Stift för summer",
-      "label": "Summer-stift"
+      "label": "GPIO för summer"
     },
-    "disableTripleClick": {
-      "description": "Inaktivera trippeltryck",
-      "label": "Inaktivera trippeltryck"
+    "tripleClickAdHocPing": {
+      "label": "Triple Click Ad Hoc Ping",
+      "description": "Skicka en position på den primära kanalen när användarknappen är trippelklickad."
     },
     "doubleTapAsButtonPress": {
       "description": "Behandla dubbeltryck som knapptryck",
       "label": "Dubbeltryck som knapptryck"
     },
-    "ledHeartbeatDisabled": {
-      "description": "Inaktivera blinkande LED",
-      "label": "LED-puls inaktiverad"
+    "ledHeartbeat": {
+      "label": "LED pulsering",
+      "description": "Controls the blinking LED on the device. For most devices this controls one of up to 4 LEDs; the charger and GPS LEDs are not controllable."
     },
     "nodeInfoBroadcastInterval": {
       "description": "Hur ofta nod-info ska sändas",
       "label": "Sändningsintervall för nod-info"
     },
     "posixTimezone": {
-      "description": "POSIX-tidszonsträng för enheten",
-      "label": "POSIX-tidszon"
+      "description": "Tidszon för datum på enhetens skärm och logg.",
+      "label": "Time zone"
     },
     "rebroadcastMode": {
       "description": "Hur enheten hanterar återutsändning",
@@ -52,40 +74,63 @@
     },
     "role": {
       "description": "Vilken roll enheten har på nätet",
-      "label": "Roll"
+      "label": "Enhetens roll"
+    },
+    "options": {
+      "label": "Alternativ",
+      "description": "Device role, rebroadcast mode, and node-info broadcast cadence"
+    },
+    "hardware": {
+      "label": "Hårdvara",
+      "description": "Hardware-related toggles"
+    },
+    "timeZone": {
+      "label": "Tidszon",
+      "description": "POSIX time zone for dates on the device screen and log"
+    },
+    "gpio": {
+      "label": "GPIO",
+      "description": "GPIO pin overrides"
+    },
+    "useBrowserTimeZone": {
+      "label": "Use browser time zone"
     }
   },
   "bluetooth": {
-    "title": "Bluetooth-inställningar",
+    "title": "Bluetooth",
     "description": "Inställningar för Bluetooth-modulen",
     "note": "OBS! Vissa enheter (ESP32) kan inte använda både Bluetooth och WiFi samtidigt.",
     "enabled": {
       "description": "Aktivera eller inaktivera Bluetooth",
-      "label": "Aktiverad"
+      "label": "Bluetooth är aktiverad"
     },
     "pairingMode": {
       "description": "Metod för parkoppling",
       "label": "Parkopplingsläge"
     },
     "pin": {
-      "description": "Pinkod för parkoppling",
-      "label": "Pinkod"
+      "description": "PIN to use when pairing in fixed-PIN mode",
+      "label": "Fast PIN"
+    },
+    "bluetoothConfig": {
+      "label": "Bluetooth-inställningar",
+      "description": "Bluetooth configuration"
     }
   },
   "display": {
     "description": "Inställningar för enhetens display",
-    "title": "Displayinställningar",
+    "title": "Display",
     "headingBold": {
       "description": "Visa rubriktexten i fetstil",
       "label": "Fetstil för rubriktext"
     },
     "carouselDelay": {
       "description": "Tid mellan automatiskt byte av sida",
-      "label": "Karusellfördröjning"
+      "label": "Carousel interval"
     },
     "compassNorthTop": {
       "description": "Fixera norr till toppen av kompassen",
-      "label": "Kompassens norrläge"
+      "label": "Peka alltid mot norr"
     },
     "displayMode": {
       "description": "Variant på displaylayout",
@@ -93,7 +138,7 @@
     },
     "displayUnits": {
       "description": "Visa metriska eller Brittiska enheter",
-      "label": "Enheter"
+      "label": "Visa enheter"
     },
     "flipScreen": {
       "description": "Vänd displayen 180 grader",
@@ -109,42 +154,57 @@
     },
     "screenTimeout": {
       "description": "Stäng av skärmen efter denna tid",
-      "label": "Tidsgräns för display"
+      "label": "Håll skärmen tänd"
     },
     "twelveHourClock": {
-      "description": "Använd 12-timmarsformat",
-      "label": "12-timmars klocka"
+      "description": "Display time in 12h format",
+      "label": "Använd 12-timmarsformat"
     },
     "wakeOnTapOrMotion": {
       "description": "Väck enheten när rörelse upptäcks av enhetens accelerometer",
-      "label": "Vakna vid rörelse"
+      "label": "Wake screen on tap or motion"
+    },
+    "deviceDisplay": {
+      "label": "Enhetsskärm",
+      "description": "Display orientation and clock"
+    },
+    "advanced": {
+      "label": "Advancerat",
+      "description": "Advanced display settings"
+    },
+    "compassOrientation": {
+      "label": "Kompassriktning",
+      "description": "Compass orientation relative to the screen"
     }
   },
   "lora": {
-    "title": "Inställningar för nät",
-    "description": "Inställningar för LoRa-nätet",
+    "title": "LoRa",
+    "description": "LoRa radio configuration",
     "bandwidth": {
-      "description": "Kanalens bandbredd i MHz",
+      "description": "Channel bandwidth in kHz",
       "label": "Bandbredd"
     },
     "boostedRxGain": {
       "description": "Ökad RX-förstärkning",
-      "label": "Ökad RX-förstärkning"
+      "label": "RX förstärkt gain"
     },
     "codingRate": {
       "description": "Nämnaren för kodningshastighet",
       "label": "Kodningshastighet"
     },
-    "frequencyOffset": {
-      "description": "Frekvensförskjutning för att korrigera vid kalibreringsfel i kristallen",
-      "label": "Frekvensförskjutning"
+    "codingRateOverride": {
+      "label": "Coding Rate Override",
+      "description": "Adds error correction on top of the preset. A higher coding rate makes every packet longer on air and uses more of the duty cycle and channel utilization budget.",
+      "maxDescription": "This preset already uses the highest coding rate.",
+      "presetDefault": "Preset default ({{rate}})",
+      "fraction": "4/{{rate}}"
     },
     "frequencySlot": {
-      "description": "LoRa-kanalnummer för frekvens",
+      "description": "Your node's operating frequency is calculated based on the region, modem preset, and this field. When 0, the slot is automatically calculated based on the primary channel name and will change from the default public slot.",
       "label": "Frekvens-slot"
     },
     "hopLimit": {
-      "description": "Maximalt antal hopp",
+      "description": "Sätter det maximala antalet hopp, standard är 3. Ökat antal hopp ökar också trängseln och bör användas med försiktighet. 0 hopp sända meddelanden kommer inte att få ACKs.",
       "label": "Hoppgräns"
     },
     "ignoreMqtt": {
@@ -152,12 +212,14 @@
       "label": "Ignorera MQTT"
     },
     "modemPreset": {
-      "description": "Modem-förinställningar som enheten använder",
-      "label": "Modem-förinställningar"
+      "description": "Tillgängliga modemförinställningar, standard är Long Fast.",
+      "descriptionForRegion": "Presets allowed in the selected region. The region's default is marked.",
+      "defaultSuffix": "(default)",
+      "label": "Förval"
     },
     "okToMqtt": {
       "description": "När den är aktiverad anger denna konfiguration att användaren godkänner att paketet sänds till MQTT. Om avaktiverad uppmanas andra noder att inte vidarebefordra enhetens paket till MQTT",
-      "label": "OK till MQTT"
+      "label": "Ok till MQTT"
     },
     "overrideDutyCycle": {
       "description": "Ersätt gräns för driftsperiod",
@@ -165,10 +227,15 @@
     },
     "overrideFrequency": {
       "description": "Åsidosätt frekvens",
-      "label": "Åsidosätt frekvens"
+      "label": "Åsidosätt "
+    },
+    "paFanDisabled": {
+      "label": "PA Fan Disabled",
+      "description": "Turn off the power amplifier's cooling fan"
     },
     "region": {
-      "description": "Anger regionen för din nod",
+      "description": "Regionen där du kommer att använda din radio.",
+      "licensedOnlySuffix": "(licensed operators only)",
       "label": "Region"
     },
     "spreadingFactor": {
@@ -198,15 +265,23 @@
     "radioSettings": {
       "label": "Radioinställningar",
       "description": "Inställningar för LoRa-radio"
+    },
+    "optionsCard": {
+      "label": "Alternativ",
+      "description": "LoRa core options"
+    },
+    "advancedCard": {
+      "label": "Advancerat",
+      "description": "Advanced LoRa parameters"
     }
   },
   "network": {
-    "title": "Wifi-konfiguration",
-    "description": "Konfiguration av WiFi-radio",
+    "title": "Nätverk",
+    "description": "Network configuration",
     "note": "OBS! Vissa enheter (ESP32) kan inte använda både Bluetooth och WiFi samtidigt.",
     "addressMode": {
       "description": "Val för tilldelning av IP-adress",
-      "label": "Adress-läge"
+      "label": "Address mode"
     },
     "dns": {
       "description": "DNS-server",
@@ -214,7 +289,7 @@
     },
     "ethernetEnabled": {
       "description": "Aktivera eller inaktivera Ethernet-porten",
-      "label": "Aktiverad"
+      "label": "Ethernet är aktiverat"
     },
     "gateway": {
       "description": "Standard-gateway",
@@ -226,7 +301,7 @@
     },
     "psk": {
       "description": "Nätverkslösenord",
-      "label": "PSK"
+      "label": "Lösenord"
     },
     "ssid": {
       "description": "Nätverksnamn",
@@ -238,16 +313,17 @@
     },
     "wifiEnabled": {
       "description": "Aktivera eller inaktivera WiFi-radio",
-      "label": "Aktiverad"
+      "label": "WiFi är aktiverat"
     },
-    "meshViaUdp": {
-      "label": "Mesh via UDP"
+    "udpBroadcast": {
+      "label": "UDP broadcasting",
+      "description": "Aktivera UDP-sändning över det lokala nätverket."
     },
     "ntpServer": {
       "label": "NTP-server"
     },
     "rsyslogServer": {
-      "label": "Rsyslog-server"
+      "label": "rsyslog-server"
     },
     "ethernetConfigSettings": {
       "description": "Ethernet-portens konfiguration",
@@ -268,54 +344,78 @@
     "udpConfigSettings": {
       "description": "UDP över nät-konfiguration",
       "label": "UDP-konfiguration"
+    },
+    "wifiOptions": {
+      "label": "WiFi-alternativ",
+      "description": "WiFi configuration"
+    },
+    "ethernetOptionsCard": {
+      "label": "Ethernet-alternativ",
+      "description": "Ethernet configuration"
+    },
+    "advancedCard": {
+      "label": "Advancerat",
+      "description": "NTP, rsyslog, IPv4 mode and address overrides"
     }
   },
   "position": {
-    "title": "Platsinställningar",
-    "description": "Inställningar för platsmodulen",
+    "title": "Plats",
+    "description": "Position settings",
     "broadcastInterval": {
-      "description": "Hur ofta din plats skickas ut över nätet",
+      "description": "Längsta tid som kan förflyta utan att en nod sänder en position.",
       "label": "Sändningsintervall"
     },
     "enablePin": {
-      "description": "Stift för aktivering av GPS-modulen",
-      "label": "Stift för aktivering"
+      "description": "GPS enable GPIO pin override",
+      "label": "GPS EN GPIO"
     },
     "fixedPosition": {
       "description": "Rapportera inte den inhämtade GPS-positionen, utan en manuellt angiven sådan",
-      "label": "Fast plats"
+      "label": "Fast plats",
+      "latitude": {
+        "label": "Latitud",
+        "description": "Decimal degrees between -90 and 90 (e.g., 37.7749)"
+      },
+      "longitude": {
+        "label": "Longitud",
+        "description": "Decimal degrees between -180 and 180 (e.g., -122.4194)"
+      },
+      "altitude": {
+        "label": "Altitud",
+        "description": "Optional — enter the altitude in {{unit}} above sea level (e.g., 100). Leave blank if unknown or add extra height for antennas/masts."
+      }
     },
     "gpsMode": {
       "description": "Konfigurera om enhetens GPS är aktiverad, inaktiverad eller saknas",
       "label": "GPS-läge"
     },
     "gpsUpdateInterval": {
-      "description": "Hur ofta en GPS-position ska inhämtas",
-      "label": "Intervall för GPS-uppdatering"
+      "description": "How often should we try to get a GPS position (<10sec keeps GPS on).",
+      "label": "Intervall för hämtning av GPS-position"
     },
     "positionFlags": {
-      "description": "Valfria fält att inkludera vid sammansättning av positionsmeddelanden. Ju fler fält som väljs, desto större kommer meddelandet att bli. Längre meddelanden leder till högre sändningsutnyttnande och en högre risk för paketförlust.",
+      "description": "Optional fields to include when assembling position messages. The more fields are included, the larger the message will be — leading to longer airtime and a higher risk of packet loss.",
       "label": "Positionsflaggor"
     },
     "receivePin": {
-      "description": "RX-stift för GPS-modulen",
-      "label": "RX-stift"
+      "description": "GPS receive GPIO pin override",
+      "label": "GPIO för GPS-mottagning"
     },
     "smartPositionEnabled": {
       "description": "Sänd bara positionsuppdatering när det har skett en tillräckligt stor förändring av positionen",
-      "label": "Aktivera smart position"
+      "label": "Smart position"
     },
     "smartPositionMinDistance": {
-      "description": "Minsta avstånd (i meter) som enheten måste förflyttas innan en positionsuppdatering sänds",
-      "label": "Minimiavstånd för smart position"
+      "description": "Minsta förändring av position för att smart position ska sända (meter).",
+      "label": "Smart distans"
     },
     "smartPositionMinInterval": {
-      "description": "Minsta tidsintervall (i sekunder) som måste passera innan en positionsuppdatering skickas",
-      "label": "Minimiintervall för smart position"
+      "description": "Hur ofta position ska skickas om minsta angivna förflyttning skett.",
+      "label": "Smart intervall"
     },
     "transmitPin": {
-      "description": "TX-stift för GPS-modulen",
-      "label": "TX-stift"
+      "description": "GPS transmit GPIO pin override",
+      "label": "GPIO för GPS-sändning"
     },
     "intervalsSettings": {
       "description": "Hur ofta enheten skickar positionsuppdateringar",
@@ -334,16 +434,37 @@
       "unset": "Ej inställd",
       "vehicleHeading": "Rörelseriktning",
       "vehicleSpeed": "Rörelsehastighet"
+    },
+    "positionPacket": {
+      "label": "Positionspaket",
+      "description": "Position broadcast configuration"
+    },
+    "deviceGps": {
+      "label": "Enhetens GPS",
+      "description": "Device GPS configuration"
+    },
+    "advancedDeviceGps": {
+      "label": "Avancerad enhets-GPS",
+      "description": "GPIO pin overrides for the GPS hardware"
+    },
+    "useBrowserLocation": {
+      "label": "Use browser location",
+      "busy": "Reading location…",
+      "failed": "Could not read browser location"
     }
   },
   "power": {
     "adcMultiplierOverride": {
       "description": "Används för att justera batterispänningsavläsning",
-      "label": "ADC faktor"
+      "label": "ADC Override"
+    },
+    "adcOverrideEnabled": {
+      "label": "ADC multiplier override",
+      "description": "Override the battery voltage reading's ADC multiplier"
     },
     "ina219Address": {
       "description": "I2C-adress till INA219 batterimonitorn",
-      "label": "INA219-adress"
+      "label": "Batteriets INA_2XX I2C-adress"
     },
     "lightSleepDuration": {
       "description": "Hur länge enheten kommer att vara i lätt strömsparläge",
@@ -351,23 +472,23 @@
     },
     "minimumWakeTime": {
       "description": "Minsta tid enheten kommer att vara vaken efter att ha tagit emot ett paket",
-      "label": "Minsta vakna tid"
+      "label": "Minimum wake time"
     },
     "noConnectionBluetoothDisabled": {
       "description": "Om enheten inte har en aktiv Bluetooth-anslutning inaktiveras Bluetooth-radion efter så här lång tid",
-      "label": "Bluetooth inaktiverad vid frånkoppling"
+      "label": "Vänta in Bluetooth (sekunder)"
     },
     "powerSavingEnabled": {
       "description": "Välj om du strömmatar enheten från en lågströmkälla (sol) för att minimera strömförbrukningen så mycket som möjligt.",
-      "label": "Aktivera strömsparläge"
+      "label": "Power saving"
     },
     "shutdownOnBatteryDelay": {
       "description": "Automatisk avstängning av enheten efter att ha strömmatats från batteri så här lång tid, 0 för obestämd tid",
-      "label": "Fördröjd avstängning vid batteridrift"
+      "label": "Stäng av vid strömförlust"
     },
     "superDeepSleepDuration": {
       "description": "Hur länge enheten kommer att vara i djupt strömsparläge",
-      "label": "Tid för djupt strömsparläge"
+      "label": "Tid för djup strömsparläge"
     },
     "powerConfigSettings": {
       "description": "Inställningar för strömmodulen",
@@ -376,23 +497,22 @@
     "sleepSettings": {
       "description": "Strömsparlägesinställningar för strömmodulen",
       "label": "Inställningar för strömsparläge"
+    },
+    "powerConfig": {
+      "label": "Ströminställningar",
+      "description": "Power and sleep configuration"
     }
   },
   "security": {
     "description": "Inställningar för säkerhet",
-    "title": "Säkerhetsinställningar",
-    "button_backupKey": "Säkerhetskopiera nyckel",
-    "adminChannelEnabled": {
-      "description": "Tillåt inkommande styrning via den förlegade, osäkra, administrationskanalen",
-      "label": "Tillåt förlegad administration"
-    },
+    "title": "Säkerhet",
     "enableDebugLogApi": {
       "description": "Skriv felsökningsloggar över seriell kommunikation samt visa och exportera positions-rensade loggar över Bluetooth",
-      "label": "Aktivera API för felsökningslogg"
+      "label": "API för debugloggen igång"
     },
     "managed": {
       "description": "Om aktiverad, kan enhetens konfigurationsalternativ bara ändras på distans av en fjärradministratörsnod via administratörsmeddelanden. Aktivera inte detta alternativ om inte minst en lämplig fjärradministratörsnod har konfigurerats och den publika nyckeln matats in i något av fälten ovan.",
-      "label": "Fjärrhanterad"
+      "label": "Hanterat läge"
     },
     "privateKey": {
       "description": "Används för att skapa en delad nyckel med en fjärrnod",
@@ -412,7 +532,7 @@
     },
     "serialOutputEnabled": {
       "description": "Seriell kommunikation över Stream API",
-      "label": "Seriell kommunikation aktiverad"
+      "label": "Seriell konsol"
     },
     "tertiaryAdminKey": {
       "description": "Den tertiära publika nyckeln hos en fjärradministratörsnod auktoriserad att skicka administratörsmeddelanden till den här noden",
@@ -425,14 +545,67 @@
     "loggingSettings": {
       "description": "Inställningar för loggning",
       "label": "Loggningsinställningar"
+    },
+    "directMessageKey": {
+      "label": "Knapp för direktmeddelanden",
+      "description": "Public + private direct-message keys"
+    },
+    "adminKeysCard": {
+      "label": "Admin-nycklar",
+      "description": "Admin authentication keys"
+    },
+    "logsCard": {
+      "label": "Loggar",
+      "description": "Logging configuration"
+    },
+    "administration": {
+      "label": "Administration",
+      "description": "Managed mode and lockdown"
+    },
+    "packetSignaturesCard": {
+      "label": "Paket auktoritet",
+      "description": "How the device treats signed and unsigned packets it receives (firmware 2.8+)"
+    },
+    "packetSignaturePolicy": {
+      "label": "Skyddsnivå",
+      "compatible": "Kompatibel - Tillåt osignerad",
+      "compatibleDescription": "Accept unsigned traffic for maximum compatibility. A signature that can be checked and is wrong still drops the packet.",
+      "balanced": "Balanserad - Föredra autentiserad",
+      "balancedDescription": "Reject unsigned downgrade attempts from nodes known to sign.",
+      "strict": "Strikt - Kräv autentisering",
+      "strictDescription": "Only show and process cryptographically authenticated mesh packets. Older nodes and oversized packets may disappear.",
+      "unsupported": "This connected device does not support packet signature verification.",
+      "strictConfirm": {
+        "title": "Aktivera strikt autentisering?",
+        "description": "Strict ignores every remote mesh packet that is not cryptographically authenticated. Older firmware, licensed or ham nodes without PKI keys, and oversized packets may disappear. PKI-authenticated direct messages remain available.",
+        "confirm": "Aktivera strikt läge"
+      }
+    },
+    "lockdown": {
+      "label": "Lockdown mode",
+      "description": "Encrypts the radio's stored settings and withholds them from clients until they unlock it with a passphrase.",
+      "status": "Status",
+      "state": {
+        "off": "Av",
+        "unlocked": "Unlocked",
+        "locked": "Låst",
+        "needsProvision": "Not set up",
+        "unlockFailed": "Unlock failed"
+      },
+      "bootsRemaining": "Reboots remaining: {{count}}",
+      "expires": "Expires: {{date}}",
+      "lockNow": "Lock now",
+      "lockNowDescription": "Reboots the radio into the locked state. You'll need the passphrase to use it again.",
+      "disable": "Disable lockdown",
+      "disableDescription": "Turns lockdown off for good. Requires the passphrase."
     }
   },
   "user": {
-    "title": "Användarinställningar",
+    "title": "Användare",
     "description": "Konfigurera enhetens namn och identitetsinställningar",
     "longName": {
       "label": "Långt namn",
-      "description": "Ditt fullständiga visningsnamn (1-40 tecken)",
+      "description": "Your full display name, up to 24 bytes. Emoji and accented letters use more than one byte each.",
       "validation": {
         "min": "Långt namn måste vara minst 1 tecken",
         "max": "Långt namn får inte vara längre än 40 tecken"
@@ -440,19 +613,217 @@
     },
     "shortName": {
       "label": "Kort namn",
-      "description": "Ditt förkortade namn (2-4 tecken)",
+      "description": "Your abbreviated name, up to 4 bytes (2–4 letters; one emoji fills it)",
       "validation": {
         "min": "Kort namn måste ha minst 2 tecken",
-        "max": "Kort namn får inte vara längre än 4 tecken"
+        "max": "Short name must be at most 4 bytes. Emoji and accented letters use more than one byte each."
       }
     },
     "isUnmessageable": {
       "label": "Meddelanden läses ej",
-      "description": "Används för att identifiera oövervakade eller infrastrukturnoder så att meddelanden inte skickas till noder som inte kommer svara."
+      "description": "Inte bevakad eller infrastruktur"
     },
     "isLicensed": {
-      "label": "Licensierad radioamatör (HAM)",
-      "description": "Aktivera om du är en licensierad amatörradiooperatör. Att aktivera detta alternativ inaktiverar kryptering och är inte kompatibel med standard Meshtastic-nätverket."
+      "label": "Licensierad radioamatör (ham)",
+      "description": "Aktivering detta alternativ inaktiverar kryptering och är inte kompatibelt med standard Meshtastic-nätverk."
+    },
+    "userConfig": {
+      "label": "Användarinställningar",
+      "description": "Identity and licensing"
+    },
+    "nodeId": {
+      "label": "Nod-ID",
+      "description": "Read-only — assigned by the device"
+    },
+    "hardwareModel": {
+      "label": "Hårdvarumodell",
+      "description": "Read-only — reported by the device"
+    },
+    "statusMessage": {
+      "label": "Statusmeddelande",
+      "description": "A public status message that is broadcast to the mesh on change and every 12 hours. Up to 80 bytes."
     }
+  },
+  "sections": {
+    "userDescription": "Identity and licensing.",
+    "loraDescription": "Radio settings. Radios only hear each other when they use the same region and preset.",
+    "channelsDescription": "Up to 8 channels. Only radios with the same name and key can read a channel.",
+    "securityDescription": "Keys used for direct messages and remote administration.",
+    "deviceDescription": "How this radio behaves on the mesh.",
+    "moduleDescription": "Optional features. Each module has its own settings.",
+    "administrationDescription": "Restart or reset the connected radio.",
+    "backupDescription": "Save this radio’s settings to a file, or restore them.",
+    "firmwareDescription": "Firmware is installed with the Meshtastic Web Flasher.",
+    "cleanNodesDescription": "Remove old nodes so your node list and map stay useful.",
+    "debugDescription": "Live logs from the radio, for troubleshooting.",
+    "appDescription": "Preferences for this client. They stay in this browser and don’t change the radio.",
+    "messageFilterDescription": "Hide incoming messages that contain words you choose. Each radio keeps its own list, in this browser.",
+    "aboutDescription": "Versions and legal information.",
+    "helpDescription": "Guides, troubleshooting and community.",
+    "positionDescription": "GPS, fixed position and how often to share it.",
+    "powerDescription": "Power saving and shutdown on low battery.",
+    "networkDescription": "Wi-Fi and Ethernet, on radios that have them.",
+    "displayDescription": "Screen timeout, units and layout.",
+    "bluetoothDescription": "Pairing mode and PIN.",
+    "deviceRoleDescription": "Role, rebroadcasting and other device behaviour."
+  },
+  "settingsLayout": {
+    "search": "Search settings",
+    "noResults": "No settings match “{{query}}”.",
+    "learnMore": "Läs mer",
+    "learnMoreAbout": "Learn more about {{section}} (opens in a new tab)",
+    "thisRadio": "this radio",
+    "backToSettings": "Back to settings",
+    "backTo": "Back to {{section}}",
+    "open": "Open",
+    "otherDeviceSettings": "Other device settings",
+    "sameLayout": "Same layout inside each",
+    "modules": "Moduler",
+    "moduleOn": "On · Configure",
+    "moduleOff": "Off · Configure",
+    "moduleConfigure": "Configure",
+    "unsavedTitle": "You have unsaved changes",
+    "restartNote": "Saving restarts {{device}}. It reconnects on its own in a few seconds.",
+    "savingTitle": "Saving changes",
+    "saveStage": {
+      "sending": "Sending your changes to {{device}}…",
+      "restarting": "{{device}} is restarting to apply them…",
+      "reconnecting": "Reconnecting to {{device}}…",
+      "loading": "Loading settings from {{device}}…"
+    },
+    "savedTitle": "Sparat",
+    "savedBack": "{{device}} is back with your changes.",
+    "saveUnreachable": "Your changes are saved, but {{device}} hasn't reconnected yet. Check it in Connections.",
+    "savedManaged": "Managed mode is on. {{device}} now only accepts changes from its admin radios.",
+    "managedNotAloneTitle": "Save managed mode on its own",
+    "managedNotAloneDescription": "Once managed mode is on, {{device}} ignores changes from this app. Save or reset your other changes first, then turn on managed mode.",
+    "fixErrors": "Fix the highlighted fields before saving.",
+    "working": "Working…",
+    "opensInNewTab": "(opens in a new tab)"
+  },
+  "adminSection": {
+    "powerCard": "Ström",
+    "dangerZone": "Danger zone",
+    "dangerZoneDescription": "These can’t be undone. Each one asks you to confirm first."
+  },
+  "firmwareSection": {
+    "installedCard": "Installed",
+    "firmware": "Firmware",
+    "firmwareHelp": "Reported by the radio.",
+    "hardware": "Hårdvara",
+    "notReported": "Not reported yet",
+    "updateCard": "Uppdatera",
+    "openFlasher": "Open Web Flasher",
+    "openFlasherHelp": "Opens flasher.meshtastic.org in a new tab.",
+    "openFlasherHelpPreselect": "Opens flasher.meshtastic.org in a new tab and selects this radio's hardware when it can.",
+    "openFlasherAction": "Open flasher",
+    "guide": "Flashing guide",
+    "guideHelp": "Step-by-step instructions for each kind of hardware.",
+    "dfuHelp": "nRF52 radios can be put into DFU mode from Administration before flashing."
+  },
+  "helpSection": {
+    "resourcesCard": "Resources",
+    "docs": "Documentation",
+    "docsHelp": "Setup guides and every setting explained.",
+    "webClient": "Web client guide",
+    "webClientHelp": "How this app works, from connecting to messaging.",
+    "gettingStarted": "Getting started",
+    "gettingStartedHelp": "Set up a new radio and join your local mesh.",
+    "issues": "Report a problem",
+    "issuesHelp": "Open an issue for this app on GitHub.",
+    "shortcutsCard": "Keyboard shortcuts",
+    "commandMenu": "Command menu",
+    "commandMenuHelp": "{{keys}} opens the command menu from anywhere.",
+    "goTo": "Go to {{page}}",
+    "show": "Visa",
+    "openLink": "Open",
+    "walkthroughCard": "Getting started",
+    "walkthrough": "Replay the welcome walkthrough",
+    "walkthroughHelp": "Walk through connecting a radio, your name and channels again.",
+    "walkthroughAction": "Start",
+    "troubleshootingCard": "Felsökning",
+    "diagnostics": "Diagnostics",
+    "diagnosticsAction": "Ladda ner",
+    "traces": "Traces",
+    "tracesHelp": "Saves request timings to the radio as an OpenTelemetry (OTLP JSON) file, for tools like Jaeger or Grafana Tempo. Addresses are removed."
+  },
+  "appSection": {
+    "browserOnlyTitle": "Saved in this browser only",
+    "browserOnlyDescription": "Changes here apply straight away and don’t change the radio."
+  },
+  "aboutSection": {
+    "versionsCard": "Versions",
+    "webClient": "Web client",
+    "radioFirmware": "Radio firmware",
+    "hardware": "Hårdvara",
+    "legalCard": "Legal"
+  },
+  "securitySection": {
+    "keysCard": "Keys",
+    "keysCardDescription": "Used for direct messages and to prove messages came from this radio.",
+    "remoteAdminCard": "Remote admin",
+    "remoteAdminCardDescription": "Radios holding one of these keys can change this radio’s settings.",
+    "accessCard": "Access",
+    "accessCardDescription": "How apps can reach this radio and its logs.",
+    "publicKeyHelp": "Shared automatically so others can send you encrypted direct messages.",
+    "privateKeyHelp": "Never share this. If you regenerate it, others can’t send you direct messages until they hear your new key.",
+    "show": "Visa",
+    "hide": "Dölj",
+    "edit": "Ändra",
+    "done": "Klart",
+    "cancel": "Avbryt",
+    "adminKeyLabel": "Admin key {{number}}",
+    "adminKeyHelp": "Radios with this key can change this radio’s settings remotely.",
+    "newAdminKey": "New admin key",
+    "newAdminKeyHelp": "Paste the other radio’s public key (base64), choose one of your radios, or generate a new key pair.",
+    "addAdminKey": "Add admin key",
+    "addAdminKeyHelp": "Up to 3.",
+    "addKey": "+ Add key",
+    "removeAdminKey": "Remove admin key {{number}}",
+    "noAdminKeys": "No admin keys. Add one before turning on managed mode.",
+    "removeAdminKeyTitle": "Remove admin key {{number}}?",
+    "removeAdminKeyDescription": "The radio holding this key will no longer be able to change this radio’s settings.",
+    "removeLastManagedKey": "Managed mode is on and this is the last admin key. You can’t save until you add another key or turn managed mode off.",
+    "pickRadio": "Choose radio",
+    "pickRadioTitle": "Choose a radio to manage this one",
+    "pickRadioDescription": "Uses the selected radio’s public key. Once saved, that radio can change this node’s settings remotely, even when managed mode blocks changes from this app.",
+    "pickRadioSearch": "Search radios by name or ID",
+    "pickRadioEmpty": "No other radios with a public key yet.",
+    "keyVerified": "Verified",
+    "generateKey": "Generera"
+  },
+  "remoteSettings": {
+    "banner": "Managing {{name}} remotely",
+    "bannerHelp": "Changes go to {{name}} over the mesh, one section at a time.",
+    "exit": "Exit",
+    "exitLabel": "Exit remote settings for {{name}}",
+    "loading": "Loading from {{name}}…",
+    "loadingHelp": "Answers over the mesh can take up to 30 seconds.",
+    "unreachableTitle": "No answer from {{name}}",
+    "unreachableDescription": "Try again or move closer. If the answer arrives late, it still shows up here.",
+    "unauthorizedTitle": "{{name}} refused this radio",
+    "unauthorizedDescription": "This radio’s public key is no longer an admin key on {{name}}. Check admin access again from the node’s details.",
+    "errorTitle": "Couldn’t load this from {{name}}",
+    "errorDescription": "Try again in a moment.",
+    "retry": "Try again",
+    "unavailableTitle": "Can’t manage this node remotely",
+    "notSetUp": "This radio isn’t set up to manage {{name}}. Check admin access from the node’s details first.",
+    "noRadio": "Connect to a radio to manage {{name}} remotely.",
+    "waiting": "Reading this radio’s keys…",
+    "openLocal": "Open this radio’s settings",
+    "restartNote": "Saving sends each changed section to {{name}} separately. It may restart to apply them.",
+    "savedDescription": "{{name}} may restart to apply the changes.",
+    "partialTitle": "Not everything was saved",
+    "partialDescription": "{{saved}} of {{total}} changed sections saved to {{name}}. The rest are still here to save again.",
+    "failedTitle": "Couldn’t save to {{name}}",
+    "failedUnreachable": "No answer from {{name}}. Your changes are still here; try again or move closer.",
+    "failedUnauthorized": "{{name}} refused the change: this radio is no longer one of its admins.",
+    "failedError": "{{name}} didn’t accept the change. Your changes are still here.",
+    "privateKeyRemote": "Kept as {{name}} sent it. The private key can’t be changed remotely.",
+    "securityLocked": "{{name}}’s firmware doesn’t share its private key over remote admin, so its security settings can’t be changed remotely without replacing its identity."
+  },
+  "managedMode": {
+    "bannerTitle": "This radio is managed",
+    "bannerDescription": "It only accepts settings changes from its admin radios. Changes made here are ignored, so its settings are shown read-only."
   }
 }

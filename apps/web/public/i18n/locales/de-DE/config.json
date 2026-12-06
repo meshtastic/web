@@ -13,10 +13,32 @@
     "tabSecurity": "Sicherheit"
   },
   "sidebar": {
-    "label": "Einstellungen"
+    "label": "Einstellungen",
+    "configuration": "Einstellungen",
+    "backupRestore": "Sichern & Wiederherstellen",
+    "advanced": "Fortgeschritten",
+    "app": "Anwendung",
+    "information": "Information"
+  },
+  "navigation": {
+    "user": "Benutzer",
+    "lora": "LoRa",
+    "channels": "Kanäle",
+    "security": "Sicherheit",
+    "deviceConfiguration": "Geräteeinstellungen",
+    "moduleConfiguration": "Moduleinstellungen",
+    "administration": "Einstellung",
+    "deviceProfile": "Import / export configuration",
+    "firmwareUpdate": "Firmware update",
+    "cleanNodeDb": "Clean node database",
+    "debugPanel": "Debug panel",
+    "appSettings": "App settings",
+    "messageFilter": "Message filter",
+    "about": "Über",
+    "help": "Help & documentation"
   },
   "device": {
-    "title": "Geräteeinstellungen",
+    "title": "Gerät",
     "description": "Einstellungen für dieses Gerät",
     "buttonPin": {
       "description": "GPIO für Taste überschreiben",
@@ -26,25 +48,25 @@
       "description": "GPIO für Summer überschreiben",
       "label": "GPIO Summer"
     },
-    "disableTripleClick": {
-      "description": "Dreifachklick deaktivieren",
-      "label": "Dreifachklick deaktivieren"
+    "tripleClickAdHocPing": {
+      "label": "Dreifachklick für Ping",
+      "description": "Senden Sie den Standort auf dem primären Kanal, wenn dreimal auf die Benutzertaste gedrückt wird."
     },
     "doubleTapAsButtonPress": {
       "description": "Doppeltes Tippen als Taste verwenden",
-      "label": "Doppelklick als Tastendruck"
+      "label": "Doppelklick als Taste"
     },
-    "ledHeartbeatDisabled": {
-      "description": "Puls LED deaktivieren",
-      "label": "Herzschlag LED deaktivieren"
+    "ledHeartbeat": {
+      "label": "Puls LED",
+      "description": "Controls the blinking LED on the device. For most devices this controls one of up to 4 LEDs; the charger and GPS LEDs are not controllable."
     },
     "nodeInfoBroadcastInterval": {
       "description": "Häufigkeit der Übertragung von Knoteninformationen",
       "label": "Knoteninfo Übertragungsintervall"
     },
     "posixTimezone": {
-      "description": "Zeichenfolge der POSIX Zeitzone für dieses Gerät",
-      "label": "POSIX Zeitzone"
+      "description": "Zeitzone für Daten auf dem Gerätebildschirm und Log.",
+      "label": "Time zone"
     },
     "rebroadcastMode": {
       "description": "Wie Weiterleitungen behandelt werden",
@@ -52,29 +74,52 @@
     },
     "role": {
       "description": "In welcher Rolle das Gerät im Netz arbeitet",
-      "label": "Rolle"
+      "label": "Geräterolle"
+    },
+    "options": {
+      "label": "Optionen",
+      "description": "Device role, rebroadcast mode, and node-info broadcast cadence"
+    },
+    "hardware": {
+      "label": "Hardware",
+      "description": "Hardware-related toggles"
+    },
+    "timeZone": {
+      "label": "Zeitzone",
+      "description": "POSIX time zone for dates on the device screen and log"
+    },
+    "gpio": {
+      "label": "GPIO",
+      "description": "GPIO pin overrides"
+    },
+    "useBrowserTimeZone": {
+      "label": "Use browser time zone"
     }
   },
   "bluetooth": {
-    "title": "Bluetooth Einstellungen",
+    "title": "Bluetooth",
     "description": "Einstellungen für das Bluetooth Modul",
     "note": "Hinweis: Einige Geräte (ESP32) können nicht gleichzeitig Bluetooth und WLAN verwenden.",
     "enabled": {
       "description": "Bluetooth aktivieren oder deaktivieren",
-      "label": "Aktiviert"
+      "label": "Bluetooth aktiviert"
     },
     "pairingMode": {
       "description": "PIN Nummer Auswahlverhalten",
       "label": "Kopplungsmodus"
     },
     "pin": {
-      "description": "PIN Nummer zum Verbinden verwenden",
-      "label": "PIN Nummer"
+      "description": "PIN to use when pairing in fixed-PIN mode",
+      "label": "Feste PIN"
+    },
+    "bluetoothConfig": {
+      "label": "Bluetooth Einstellungen",
+      "description": "Bluetooth configuration"
     }
   },
   "display": {
     "description": "Einstellungen für die Geräteanzeige",
-    "title": "Anzeigeeinstellungen",
+    "title": "Anzeige",
     "headingBold": {
       "description": "Überschrifttext fett darstellen",
       "label": "Fette Überschrift"
@@ -85,7 +130,7 @@
     },
     "compassNorthTop": {
       "description": "Norden im Kompass immer oben anzeigen",
-      "label": "Kompass Norden oben"
+      "label": "Immer nach Norden zeigen"
     },
     "displayMode": {
       "description": "Variante des Anzeigelayout",
@@ -97,7 +142,7 @@
     },
     "flipScreen": {
       "description": "Anzeige um 180 Grad drehen",
-      "label": "Anzeige drehen"
+      "label": "Bildschirm spiegeln"
     },
     "gpsDisplayUnits": {
       "description": "Anzeigeformat der Koordinaten",
@@ -109,42 +154,57 @@
     },
     "screenTimeout": {
       "description": "Anzeige nach dieser Zeit automatisch ausschalten",
-      "label": "Anzeigeabschaltung"
+      "label": "Bildschirm eingeschaltet für"
     },
     "twelveHourClock": {
-      "description": "12-Stunden Format benutzen",
-      "label": "12-Stunden Uhr"
+      "description": "Display time in 12h format",
+      "label": "12h Uhrformat verwenden"
     },
     "wakeOnTapOrMotion": {
       "description": "Gerät durch Tippen oder Bewegung aufwecken",
-      "label": "Aufwachen durch Tippen oder Bewegung"
+      "label": "Bildschirm bei Tippen oder Bewegung aufwecken"
+    },
+    "deviceDisplay": {
+      "label": "Anzeige des Geräts",
+      "description": "Display orientation and clock"
+    },
+    "advanced": {
+      "label": "Fortgeschritten",
+      "description": "Advanced display settings"
+    },
+    "compassOrientation": {
+      "label": "Kompassausrichtung",
+      "description": "Compass orientation relative to the screen"
     }
   },
   "lora": {
-    "title": "Netzeinstellungen",
-    "description": "Einstellungen für das LoRa Netz",
+    "title": "LoRa",
+    "description": "LoRa radio configuration",
     "bandwidth": {
-      "description": "Kanalbandbreite in MHz",
+      "description": "Channel bandwidth in kHz",
       "label": "Bandbreite"
     },
     "boostedRxGain": {
       "description": "Erhöhte Empfangsverstärkung",
-      "label": "Erhöhte Empfangsverstärkung"
+      "label": "Empfangsverstärkung"
     },
     "codingRate": {
       "description": "Kodierrate",
       "label": "Fehlerkorrektur"
     },
-    "frequencyOffset": {
-      "description": "Frequenzversatz zur Kalibrierung von Oszillatorfehlern",
-      "label": "Frequenzversatz"
+    "codingRateOverride": {
+      "label": "Coding Rate Override",
+      "description": "Adds error correction on top of the preset. A higher coding rate makes every packet longer on air and uses more of the duty cycle and channel utilization budget.",
+      "maxDescription": "This preset already uses the highest coding rate.",
+      "presetDefault": "Preset default ({{rate}})",
+      "fraction": "4/{{rate}}"
     },
     "frequencySlot": {
-      "description": "LoRa Frequenzschlitz",
+      "description": "Your node's operating frequency is calculated based on the region, modem preset, and this field. When 0, the slot is automatically calculated based on the primary channel name and will change from the default public slot.",
       "label": "Frequenzschlitz"
     },
     "hopLimit": {
-      "description": "Maximale Sprungweite",
+      "description": "Legt die maximale Sprungweite fest. Der Standardwert ist 3. Eine Erhöhung der Sprungweite erhöht auch die Überlastung und sollte daher mit Vorsicht verwendet werden. Nachrichten mit Sprungweite 0 erhalten keine Bestätigung.",
       "label": "Sprungweite"
     },
     "ignoreMqtt": {
@@ -152,8 +212,10 @@
       "label": "MQTT ignorieren"
     },
     "modemPreset": {
-      "description": "Modem Voreinstellung die verwendet wird",
-      "label": "Modem Voreinstellungen"
+      "description": "Verfügbare Modemvoreinstellungen, Standard ist LongFast.",
+      "descriptionForRegion": "Presets allowed in the selected region. The region's default is marked.",
+      "defaultSuffix": "(default)",
+      "label": "Voreinstellungen"
     },
     "okToMqtt": {
       "description": "Wenn auf aktiviert, zeigt diese Einstellung an, dass der Benutzer das Weiterleiten von Nachrichten über MQTT akzeptiert. Wenn deaktiviert, werden entfernte Knoten aufgefordert, Nachrichten nicht über MQTT weiterzuleiten",
@@ -165,10 +227,15 @@
     },
     "overrideFrequency": {
       "description": "Sendefrequenz überschreiben (MHz)",
-      "label": "Sendefrequenz überschreiben"
+      "label": "Frequenz überschreiben"
+    },
+    "paFanDisabled": {
+      "label": "PA Fan deaktiviert",
+      "description": "Turn off the power amplifier's cooling fan"
     },
     "region": {
-      "description": "Legt die Region für Ihren Knoten fest",
+      "description": "Die Region, in der Sie das Funkgerät benutzen.",
+      "licensedOnlySuffix": "(licensed operators only)",
       "label": "Region"
     },
     "spreadingFactor": {
@@ -198,15 +265,23 @@
     "radioSettings": {
       "label": "Funkeinstellungen",
       "description": "Einstellungen für das LoRa Funkgerät"
+    },
+    "optionsCard": {
+      "label": "Optionen",
+      "description": "LoRa core options"
+    },
+    "advancedCard": {
+      "label": "Fortgeschritten",
+      "description": "Advanced LoRa parameters"
     }
   },
   "network": {
-    "title": "WLAN Einstellungen",
-    "description": "WLAN Funkeinstellungen",
+    "title": "Netzwerk",
+    "description": "Network configuration",
     "note": "Hinweis: Einige Geräte (ESP32) können nicht gleichzeitig Bluetooth und WLAN verwenden.",
     "addressMode": {
       "description": "Auswahl der IP Adressenzuweisung",
-      "label": "IP Adressenmodus"
+      "label": "Address mode"
     },
     "dns": {
       "description": "DNS Server",
@@ -214,7 +289,7 @@
     },
     "ethernetEnabled": {
       "description": "Aktivieren oder deaktivieren sie den Ethernet Anschluss",
-      "label": "Aktiviert"
+      "label": "Ethernet aktiviert"
     },
     "gateway": {
       "description": "Standard Gateway",
@@ -226,7 +301,7 @@
     },
     "psk": {
       "description": "Netzwerkpasswort",
-      "label": "PSK"
+      "label": "Passwort"
     },
     "ssid": {
       "description": "Netzwerkname",
@@ -238,16 +313,17 @@
     },
     "wifiEnabled": {
       "description": "Aktivieren oder deaktivieren Sie die WLAN Übertragung",
-      "label": "Aktiviert"
+      "label": "WiFi aktiviert"
     },
-    "meshViaUdp": {
-      "label": "Netz über UDP"
+    "udpBroadcast": {
+      "label": "UDP Übertragung",
+      "description": "Aktivieren Sie die Übertragung von Paketen per UDP über das lokale Netzwerk."
     },
     "ntpServer": {
       "label": "NTP Server"
     },
     "rsyslogServer": {
-      "label": "Rsyslog Server"
+      "label": "rsyslog Server"
     },
     "ethernetConfigSettings": {
       "description": "Einstellung des Ethernet Ports",
@@ -268,54 +344,78 @@
     "udpConfigSettings": {
       "description": "UDP über Netz Einstellung",
       "label": "UDP Konfiguration"
+    },
+    "wifiOptions": {
+      "label": "WiFi Optionen",
+      "description": "WiFi configuration"
+    },
+    "ethernetOptionsCard": {
+      "label": "Ethernet Einstellungen",
+      "description": "Ethernet configuration"
+    },
+    "advancedCard": {
+      "label": "Fortgeschritten",
+      "description": "NTP, rsyslog, IPv4 mode and address overrides"
     }
   },
   "position": {
-    "title": "Standorteinstellung",
-    "description": "Einstellungen für das Standortmodul",
+    "title": "Standort",
+    "description": "Position settings",
     "broadcastInterval": {
-      "description": "Wie oft Ihr Standort über das Netz gesendet wird",
+      "description": "Die maximale Verzögerung, ehe ein Knoten einen Standort erneut sendet.",
       "label": "Übertragungsintervall"
     },
     "enablePin": {
-      "description": "Überschreiben des GPIO der das GPS-Modul aktiviert",
-      "label": "GPIO GPS aktivieren"
+      "description": "GPS enable GPIO pin override",
+      "label": "GPIO GPS aktiv"
     },
     "fixedPosition": {
       "description": "GPS Standort nicht senden, sondern manuell angegeben",
-      "label": "Fester Standort"
+      "label": "Fester Standort",
+      "latitude": {
+        "label": "Breitengrad",
+        "description": "Decimal degrees between -90 and 90 (e.g., 37.7749)"
+      },
+      "longitude": {
+        "label": "Längengrad",
+        "description": "Decimal degrees between -180 and 180 (e.g., -122.4194)"
+      },
+      "altitude": {
+        "label": "Höhe",
+        "description": "Optional — enter the altitude in {{unit}} above sea level (e.g., 100). Leave blank if unknown or add extra height for antennas/masts."
+      }
     },
     "gpsMode": {
       "description": "Einstellung, ob GPS des Geräts aktiviert, deaktiviert oder nicht vorhanden ist",
       "label": "GPS Modus"
     },
     "gpsUpdateInterval": {
-      "description": "Wie oft ein GPS Standort ermittelt werden soll",
-      "label": "GPS Aktualisierungsintervall"
+      "description": "How often should we try to get a GPS position (<10sec keeps GPS on).",
+      "label": "GPS Abfrageintervall"
     },
     "positionFlags": {
-      "description": "Optionalen, die bei der Zusammenstellung von Standortnachrichten enthalten sein sollen. Je mehr Optionen ausgewählt werden, desto größer wird die Nachricht und die längere Übertragungszeit erhöht das Risiko für einen Nachrichtenverlust.",
+      "description": "Optional fields to include when assembling position messages. The more fields are included, the larger the message will be — leading to longer airtime and a higher risk of packet loss.",
       "label": "Standort Optionen"
     },
     "receivePin": {
-      "description": "GPIO Pin für serielles Empfangen (RX) des GPS-Moduls überschreiben",
-      "label": "GPIO Empfangen"
+      "description": "GPS receive GPIO pin override",
+      "label": "GPIO GPS Empfangen"
     },
     "smartPositionEnabled": {
       "description": "Standort nur verschicken, wenn eine sinnvolle Standortänderung stattgefunden hat",
-      "label": "Intelligenten Standort aktivieren"
+      "label": "Intelligente Position"
     },
     "smartPositionMinDistance": {
-      "description": "Mindestabstand (in Meter), die vor dem Senden einer Standortaktualisierung zurückgelegt werden muss",
-      "label": "Minimale Entfernung für intelligenten Standort"
+      "description": "Die minimale Entfernungsänderung in Metern, die für eine intelligente Standortübermittlung berücksichtigt werden muss.",
+      "label": "Intelligente Entfernung"
     },
     "smartPositionMinInterval": {
-      "description": "Minimales Intervall (in Sekunden), das vor dem Senden einer Standortaktualisierung vergangen sein muss",
-      "label": "Minimales Intervall für intelligenten Standort"
+      "description": "Am schnellsten werden Standortaktualisierungen gesendet, wenn die Mindestentfernung eingehalten wurde.",
+      "label": "Intelligentes Intervall"
     },
     "transmitPin": {
-      "description": "GPIO Pin für serielles Senden (TX) des GPS-Moduls überschreiben",
-      "label": "GPIO Senden"
+      "description": "GPS transmit GPIO pin override",
+      "label": "GPIO GPS Senden"
     },
     "intervalsSettings": {
       "description": "Wie oft Standortaktualisierungen gesendet werden",
@@ -334,16 +434,37 @@
       "unset": "Nicht konfiguriert",
       "vehicleHeading": "Fahrzeugsteuerkurs",
       "vehicleSpeed": "Fahrzeuggeschwindigkeit"
+    },
+    "positionPacket": {
+      "label": "Standortnachricht",
+      "description": "Position broadcast configuration"
+    },
+    "deviceGps": {
+      "label": "Geräte-GPS",
+      "description": "Device GPS configuration"
+    },
+    "advancedDeviceGps": {
+      "label": "Erweitertes GPS Gerät",
+      "description": "GPIO pin overrides for the GPS hardware"
+    },
+    "useBrowserLocation": {
+      "label": "Use browser location",
+      "busy": "Reading location…",
+      "failed": "Could not read browser location"
     }
   },
   "power": {
     "adcMultiplierOverride": {
       "description": "Zur Optimierung der Genauigkeit bei der Akkuspannungsmessung",
-      "label": "ADC Multiplikationsfaktor"
+      "label": "ADC Multiplikator Überschreibungsverhältnis"
+    },
+    "adcOverrideEnabled": {
+      "label": "ADC Multiplikationsfaktor",
+      "description": "Override the battery voltage reading's ADC multiplier"
     },
     "ina219Address": {
       "description": "Adresse des INA219 Stromsensors",
-      "label": "INA219 Adresse"
+      "label": "Akku INA_2XX I2C Adresse"
     },
     "lightSleepDuration": {
       "description": "Wie lange das Gerät im leichten Schlafmodus ist",
@@ -355,15 +476,15 @@
     },
     "noConnectionBluetoothDisabled": {
       "description": "Wenn das Gerät keine Bluetooth-Verbindung erhält, wird BLE nach dieser Zeit deaktiviert",
-      "label": "Keine Verbindung, Bluetooth deaktiviert"
+      "label": "Zeit für Warten auf Bluetooth"
     },
     "powerSavingEnabled": {
       "description": "Auswählen, wenn aus einer Stromquelle mit niedriger Kapazität (z.B. Solar) betrieben wird, um den Stromverbrauch so weit wie möglich zu minimieren.",
-      "label": "Energiesparmodus aktivieren"
+      "label": "Power saving"
     },
     "shutdownOnBatteryDelay": {
       "description": "Verzögerung bis zum Abschalten der Knoten sich im Akkubetrieb befindet. 0 für unbegrenzt",
-      "label": "Verzögerung Akkuabschaltung"
+      "label": "Herunterfahren bei Stromausfall"
     },
     "superDeepSleepDuration": {
       "description": "Wie lange das Gerät im supertiefen Schlafmodus ist",
@@ -376,23 +497,22 @@
     "sleepSettings": {
       "description": "Einstellungen Ruhezustand für das Energiemodul",
       "label": "Einstellung Ruhezustand"
+    },
+    "powerConfig": {
+      "label": "Energie Einstellungen",
+      "description": "Power and sleep configuration"
     }
   },
   "security": {
     "description": "Sicherheitseinstellungen",
-    "title": "Sicherheitseinstellungen",
-    "button_backupKey": "Schlüssel sichern",
-    "adminChannelEnabled": {
-      "description": "Erlaubt die Gerätesteuerung über den unsicheren, veralteten administrativen Kanal",
-      "label": "Veraltete Administrierung erlauben"
-    },
+    "title": "Sicherheit",
     "enableDebugLogApi": {
       "description": "Ausgabe von Fehlerprotokollen in Echtzeit über die serielle Schnittstelle, Anzeige und Export von Standort reduzierten Geräteprotokollen über Bluetooth",
-      "label": "Debug-Protokoll API aktivieren"
+      "label": "Debug-Protokoll-API aktiviert"
     },
     "managed": {
       "description": "Wenn aktiviert, können die Geräteeinstellungen nur von einem entfernten Administratorknoten über administrative Nachrichten geändert werden. Aktivieren Sie diese Option nur, wenn mindestens ein geeigneter Administratorknoten eingerichtet wurde, und dessen öffentlicher Schlüssel in einem der obigen Felder gespeichert wurde.\n",
-      "label": "Verwaltet"
+      "label": "Verwalteter Modus"
     },
     "privateKey": {
       "description": "Wird verwendet, um einen gemeinsamen Schlüssel mit einem entfernten Gerät zu erstellen",
@@ -412,7 +532,7 @@
     },
     "serialOutputEnabled": {
       "description": "Serielle Konsole über die Stream-API",
-      "label": "Serielle Ausgabe aktiviert"
+      "label": "Serielle Konsole"
     },
     "tertiaryAdminKey": {
       "description": "Dritter öffentlicher Schlüssel, der berechtigt ist, administrative Nachrichten an diesen Knoten zu senden",
@@ -425,14 +545,67 @@
     "loggingSettings": {
       "description": "Einstellungen für die Protokollierung",
       "label": "Protokolleinstellungen"
+    },
+    "directMessageKey": {
+      "label": "Schlüssel für direkte Nachrichten",
+      "description": "Public + private direct-message keys"
+    },
+    "adminKeysCard": {
+      "label": "Administrativer Schlüssel",
+      "description": "Admin authentication keys"
+    },
+    "logsCard": {
+      "label": "Protokolle",
+      "description": "Logging configuration"
+    },
+    "administration": {
+      "label": "Einstellung",
+      "description": "Managed mode and lockdown"
+    },
+    "packetSignaturesCard": {
+      "label": "Paket Authentizität",
+      "description": "How the device treats signed and unsigned packets it receives (firmware 2.8+)"
+    },
+    "packetSignaturePolicy": {
+      "label": "Schutzstufe",
+      "compatible": "Compatible — Accept unsigned",
+      "compatibleDescription": "Accept unsigned traffic for maximum compatibility. A signature that can be checked and is wrong still drops the packet.",
+      "balanced": "Balanced — Prefer authenticated",
+      "balancedDescription": "Reject unsigned downgrade attempts from nodes known to sign.",
+      "strict": "Strict — Require authentication",
+      "strictDescription": "Zeige und verarbeite nur kryptografisch authentisierte Mesh-Pakete. Ältere Knoten und übergroße Pakete könnten verschwinden.",
+      "unsupported": "Dieses verbundene Gerät unterstützt keine Überprüfung der Paketsignatur.",
+      "strictConfirm": {
+        "title": "Enable Strict authentication?",
+        "description": "Strict ignores every remote mesh packet that is not cryptographically authenticated. Older firmware, licensed or ham nodes without PKI keys, and oversized packets may disappear. PKI-authenticated direct messages remain available.",
+        "confirm": "Enable Strict"
+      }
+    },
+    "lockdown": {
+      "label": "Lockdown mode",
+      "description": "Encrypts the radio's stored settings and withholds them from clients until they unlock it with a passphrase.",
+      "status": "Status",
+      "state": {
+        "off": "Aus",
+        "unlocked": "Unlocked",
+        "locked": "Gesperrt",
+        "needsProvision": "Not set up",
+        "unlockFailed": "Unlock failed"
+      },
+      "bootsRemaining": "Reboots remaining: {{count}}",
+      "expires": "Expires: {{date}}",
+      "lockNow": "Lock now",
+      "lockNowDescription": "Reboots the radio into the locked state. You'll need the passphrase to use it again.",
+      "disable": "Disable lockdown",
+      "disableDescription": "Turns lockdown off for good. Requires the passphrase."
     }
   },
   "user": {
-    "title": "Benutzereinstellungen",
+    "title": "Benutzer",
     "description": "Konfigurieren Sie Ihren Gerätenamen und Identitätseinstellungen",
     "longName": {
       "label": "Langer Name",
-      "description": "Ihr vollständiger Anzeigename (1-40 Zeichen)",
+      "description": "Your full display name, up to 24 bytes. Emoji and accented letters use more than one byte each.",
       "validation": {
         "min": "Langer Name muss mindestens 1 Zeichen lang sein",
         "max": "Langer Name muss mindestens 40 Zeichen lang sein"
@@ -440,19 +613,217 @@
     },
     "shortName": {
       "label": "Kurzname",
-      "description": "Ihr abgekürzter Name (2-4 Zeichen)",
+      "description": "Your abbreviated name, up to 4 bytes (2–4 letters; one emoji fills it)",
       "validation": {
         "min": "Kurzname muss mindestens 2 Zeichen lang sein",
-        "max": "Kurzname muss mindestens 4 Zeichen lang sein"
+        "max": "Short name must be at most 4 bytes. Emoji and accented letters use more than one byte each."
       }
     },
     "isUnmessageable": {
       "label": "Nicht erreichbar",
-      "description": "Wird verwendet, um nicht überwachte Knoten oder Infrastrukturknoten zu identifizieren, sodass Nachrichten nicht an Knoten gesendet werden können, die niemals antworten."
+      "description": "Unbeaufsichtigt oder Infrastruktur"
     },
     "isLicensed": {
-      "label": "Amateurfunk lizenziert",
-      "description": "Aktivieren Sie diese Option, wenn Sie ein lizenzierter Amateurfunker sind. Durch Aktivieren dieser Option wird die Verschlüsselung deaktiviert und sie ist nicht mit dem standardmäßigen Meshtastic Netzwerk kompatibel."
+      "label": "Lizenzierter Amateurfunker",
+      "description": "Das Aktivieren dieser Option deaktiviert die Verschlüsselung und ist nicht mit dem Standardnetzwerk von Meshtastic kompatibel."
+    },
+    "userConfig": {
+      "label": "Benutzer Einstellungen",
+      "description": "Identity and licensing"
+    },
+    "nodeId": {
+      "label": "Knoten-ID",
+      "description": "Read-only — assigned by the device"
+    },
+    "hardwareModel": {
+      "label": "Geräte-Modell",
+      "description": "Read-only — reported by the device"
+    },
+    "statusMessage": {
+      "label": "Statusmeldung",
+      "description": "A public status message that is broadcast to the mesh on change and every 12 hours. Up to 80 bytes."
     }
+  },
+  "sections": {
+    "userDescription": "Identity and licensing.",
+    "loraDescription": "Radio settings. Radios only hear each other when they use the same region and preset.",
+    "channelsDescription": "Up to 8 channels. Only radios with the same name and key can read a channel.",
+    "securityDescription": "Keys used for direct messages and remote administration.",
+    "deviceDescription": "How this radio behaves on the mesh.",
+    "moduleDescription": "Optional features. Each module has its own settings.",
+    "administrationDescription": "Restart or reset the connected radio.",
+    "backupDescription": "Save this radio’s settings to a file, or restore them.",
+    "firmwareDescription": "Firmware is installed with the Meshtastic Web Flasher.",
+    "cleanNodesDescription": "Remove old nodes so your node list and map stay useful.",
+    "debugDescription": "Live logs from the radio, for troubleshooting.",
+    "appDescription": "Preferences for this client. They stay in this browser and don’t change the radio.",
+    "messageFilterDescription": "Hide incoming messages that contain words you choose. Each radio keeps its own list, in this browser.",
+    "aboutDescription": "Versions and legal information.",
+    "helpDescription": "Guides, troubleshooting and community.",
+    "positionDescription": "GPS, fixed position and how often to share it.",
+    "powerDescription": "Power saving and shutdown on low battery.",
+    "networkDescription": "Wi-Fi and Ethernet, on radios that have them.",
+    "displayDescription": "Screen timeout, units and layout.",
+    "bluetoothDescription": "Pairing mode and PIN.",
+    "deviceRoleDescription": "Role, rebroadcasting and other device behaviour."
+  },
+  "settingsLayout": {
+    "search": "Search settings",
+    "noResults": "No settings match “{{query}}”.",
+    "learnMore": "Mehr erfahren",
+    "learnMoreAbout": "Learn more about {{section}} (opens in a new tab)",
+    "thisRadio": "this radio",
+    "backToSettings": "Back to settings",
+    "backTo": "Back to {{section}}",
+    "open": "Open",
+    "otherDeviceSettings": "Other device settings",
+    "sameLayout": "Same layout inside each",
+    "modules": "Module",
+    "moduleOn": "On · Configure",
+    "moduleOff": "Off · Configure",
+    "moduleConfigure": "Konfigurieren",
+    "unsavedTitle": "You have unsaved changes",
+    "restartNote": "Saving restarts {{device}}. It reconnects on its own in a few seconds.",
+    "savingTitle": "Saving changes",
+    "saveStage": {
+      "sending": "Sending your changes to {{device}}…",
+      "restarting": "{{device}} is restarting to apply them…",
+      "reconnecting": "Reconnecting to {{device}}…",
+      "loading": "Loading settings from {{device}}…"
+    },
+    "savedTitle": "Gespeichert",
+    "savedBack": "{{device}} is back with your changes.",
+    "saveUnreachable": "Your changes are saved, but {{device}} hasn't reconnected yet. Check it in Connections.",
+    "savedManaged": "Managed mode is on. {{device}} now only accepts changes from its admin radios.",
+    "managedNotAloneTitle": "Save managed mode on its own",
+    "managedNotAloneDescription": "Once managed mode is on, {{device}} ignores changes from this app. Save or reset your other changes first, then turn on managed mode.",
+    "fixErrors": "Fix the highlighted fields before saving.",
+    "working": "Working…",
+    "opensInNewTab": "(opens in a new tab)"
+  },
+  "adminSection": {
+    "powerCard": "Leistung",
+    "dangerZone": "Danger zone",
+    "dangerZoneDescription": "These can’t be undone. Each one asks you to confirm first."
+  },
+  "firmwareSection": {
+    "installedCard": "Installed",
+    "firmware": "Firmware",
+    "firmwareHelp": "Reported by the radio.",
+    "hardware": "Hardware",
+    "notReported": "Not reported yet",
+    "updateCard": "Aktualisierung",
+    "openFlasher": "Open Web Flasher",
+    "openFlasherHelp": "Opens flasher.meshtastic.org in a new tab.",
+    "openFlasherHelpPreselect": "Opens flasher.meshtastic.org in a new tab and selects this radio's hardware when it can.",
+    "openFlasherAction": "Open flasher",
+    "guide": "Flashing guide",
+    "guideHelp": "Step-by-step instructions for each kind of hardware.",
+    "dfuHelp": "nRF52 radios can be put into DFU mode from Administration before flashing."
+  },
+  "helpSection": {
+    "resourcesCard": "Quellen",
+    "docs": "Documentation",
+    "docsHelp": "Setup guides and every setting explained.",
+    "webClient": "Web client guide",
+    "webClientHelp": "How this app works, from connecting to messaging.",
+    "gettingStarted": "Erste Schritte",
+    "gettingStartedHelp": "Set up a new radio and join your local mesh.",
+    "issues": "Report a problem",
+    "issuesHelp": "Open an issue for this app on GitHub.",
+    "shortcutsCard": "Keyboard shortcuts",
+    "commandMenu": "Command menu",
+    "commandMenuHelp": "{{keys}} opens the command menu from anywhere.",
+    "goTo": "Go to {{page}}",
+    "show": "Anzeigen",
+    "openLink": "Open",
+    "walkthroughCard": "Erste Schritte",
+    "walkthrough": "Replay the welcome walkthrough",
+    "walkthroughHelp": "Walk through connecting a radio, your name and channels again.",
+    "walkthroughAction": "Start",
+    "troubleshootingCard": "Fehlerbehebung",
+    "diagnostics": "Diagnostics",
+    "diagnosticsAction": "Herunterladen",
+    "traces": "Traces",
+    "tracesHelp": "Saves request timings to the radio as an OpenTelemetry (OTLP JSON) file, for tools like Jaeger or Grafana Tempo. Addresses are removed."
+  },
+  "appSection": {
+    "browserOnlyTitle": "Saved in this browser only",
+    "browserOnlyDescription": "Changes here apply straight away and don’t change the radio."
+  },
+  "aboutSection": {
+    "versionsCard": "Versionen",
+    "webClient": "Web client",
+    "radioFirmware": "Radio firmware",
+    "hardware": "Hardware",
+    "legalCard": "Rechtliches"
+  },
+  "securitySection": {
+    "keysCard": "Keys",
+    "keysCardDescription": "Used for direct messages and to prove messages came from this radio.",
+    "remoteAdminCard": "Remote admin",
+    "remoteAdminCardDescription": "Radios holding one of these keys can change this radio’s settings.",
+    "accessCard": "Access",
+    "accessCardDescription": "How apps can reach this radio and its logs.",
+    "publicKeyHelp": "Shared automatically so others can send you encrypted direct messages.",
+    "privateKeyHelp": "Never share this. If you regenerate it, others can’t send you direct messages until they hear your new key.",
+    "show": "Anzeigen",
+    "hide": "Ausblenden",
+    "edit": "Bearbeiten",
+    "done": "Fertig",
+    "cancel": "Abbrechen",
+    "adminKeyLabel": "Admin key {{number}}",
+    "adminKeyHelp": "Radios with this key can change this radio’s settings remotely.",
+    "newAdminKey": "New admin key",
+    "newAdminKeyHelp": "Paste the other radio’s public key (base64), choose one of your radios, or generate a new key pair.",
+    "addAdminKey": "Add admin key",
+    "addAdminKeyHelp": "Up to 3.",
+    "addKey": "+ Add key",
+    "removeAdminKey": "Remove admin key {{number}}",
+    "noAdminKeys": "No admin keys. Add one before turning on managed mode.",
+    "removeAdminKeyTitle": "Remove admin key {{number}}?",
+    "removeAdminKeyDescription": "The radio holding this key will no longer be able to change this radio’s settings.",
+    "removeLastManagedKey": "Managed mode is on and this is the last admin key. You can’t save until you add another key or turn managed mode off.",
+    "pickRadio": "Choose radio",
+    "pickRadioTitle": "Choose a radio to manage this one",
+    "pickRadioDescription": "Uses the selected radio’s public key. Once saved, that radio can change this node’s settings remotely, even when managed mode blocks changes from this app.",
+    "pickRadioSearch": "Search radios by name or ID",
+    "pickRadioEmpty": "No other radios with a public key yet.",
+    "keyVerified": "Verified",
+    "generateKey": "Erzeugen"
+  },
+  "remoteSettings": {
+    "banner": "Managing {{name}} remotely",
+    "bannerHelp": "Changes go to {{name}} over the mesh, one section at a time.",
+    "exit": "Exit",
+    "exitLabel": "Exit remote settings for {{name}}",
+    "loading": "Loading from {{name}}…",
+    "loadingHelp": "Answers over the mesh can take up to 30 seconds.",
+    "unreachableTitle": "No answer from {{name}}",
+    "unreachableDescription": "Try again or move closer. If the answer arrives late, it still shows up here.",
+    "unauthorizedTitle": "{{name}} refused this radio",
+    "unauthorizedDescription": "This radio’s public key is no longer an admin key on {{name}}. Check admin access again from the node’s details.",
+    "errorTitle": "Couldn’t load this from {{name}}",
+    "errorDescription": "Try again in a moment.",
+    "retry": "Erneut versuchen",
+    "unavailableTitle": "Can’t manage this node remotely",
+    "notSetUp": "This radio isn’t set up to manage {{name}}. Check admin access from the node’s details first.",
+    "noRadio": "Connect to a radio to manage {{name}} remotely.",
+    "waiting": "Reading this radio’s keys…",
+    "openLocal": "Open this radio’s settings",
+    "restartNote": "Saving sends each changed section to {{name}} separately. It may restart to apply them.",
+    "savedDescription": "{{name}} may restart to apply the changes.",
+    "partialTitle": "Not everything was saved",
+    "partialDescription": "{{saved}} of {{total}} changed sections saved to {{name}}. The rest are still here to save again.",
+    "failedTitle": "Couldn’t save to {{name}}",
+    "failedUnreachable": "No answer from {{name}}. Your changes are still here; try again or move closer.",
+    "failedUnauthorized": "{{name}} refused the change: this radio is no longer one of its admins.",
+    "failedError": "{{name}} didn’t accept the change. Your changes are still here.",
+    "privateKeyRemote": "Kept as {{name}} sent it. The private key can’t be changed remotely.",
+    "securityLocked": "{{name}}’s firmware doesn’t share its private key over remote admin, so its security settings can’t be changed remotely without replacing its identity."
+  },
+  "managedMode": {
+    "bannerTitle": "This radio is managed",
+    "bannerDescription": "It only accepts settings changes from its admin radios. Changes made here are ignored, so its settings are shown read-only."
   }
 }

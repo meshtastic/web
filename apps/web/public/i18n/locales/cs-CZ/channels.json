@@ -1,51 +1,66 @@
 {
   "page": {
-    "sectionLabel": "Kanály",
     "channelName": "Kanál: {{channelName}}",
     "broadcastLabel": "Primární",
-    "channelIndex": "K {{index}}",
-    "import": "Import",
-    "export": "Export"
+    "channelIndex": "K {{index}}"
   },
-  "validation": {
-    "pskInvalid": "Prosím zadejte platný {{bits}} bit PSK."
+  "header": {
+    "frequency": "Freq: {{frequency}} MHz",
+    "slot": "Slot: {{slot}}",
+    "slotAuto": "Slot: Auto"
   },
-  "settings": {
-    "label": "Nastavení kanálu",
-    "description": "Krypto, MQTT a další nastavení"
-  },
-  "role": {
-    "label": "Role",
-    "description": "Telemetrie zařízení je posílána přes PRIMÁRNÍ. Je povolena pouze jedna PRIMÁRNÍ",
-    "options": {
-      "primary": "PRIMÁRNÍ",
-      "disabled": "VYPNUTO",
-      "secondary": "SEKUNDÁRNÍ"
+  "legend": {
+    "primary": "Primární",
+    "secondary": "Sekundární",
+    "dialog": {
+      "title": "Možnosti kanálu",
+      "description": "What the primary and secondary channels do and what the channel icons mean.",
+      "primaryFeature": "Pravidelné vysílání pozice a telemetrie",
+      "secondaryNoTelemetry": "Žádné pravidelné telemetrické vysílání",
+      "secondaryPositionFeature": "Vypnutí odesílání polohy na primárním kanálu umožní pravidelné vysílání polohy na prvním sekundárním kanálu, kde je odesílání polohy povoleno. V opačném případě je nutné polohu vyžádat ručně.",
+      "manualPositionRequest": "Je vyžadován manuální požadavek na pozici",
+      "iconMeanings": "Význam ikon"
     }
   },
-  "psk": {
-    "label": "Sdílený klíč",
-    "description": "Podporované délky PSK: 256-bit, 128-bit, 8-bit, prázdné (0-bit)",
-    "generate": "Generovat"
+  "icons": {
+    "location": {
+      "label": "Sdílení polohy",
+      "description": "Pravidelné vysílání polohy"
+    },
+    "uplink": {
+      "label": "Odesílání MQTT dat povoleno",
+      "description": "Zprávy z mesh sítě budou odesílány do veřejného internetu prostřednictvím libovolného uzlu, který má nakonfigurovanou bránu."
+    },
+    "downlink": {
+      "label": "Příjem MQTT dat povolen",
+      "description": "Zprávy z veřejné internetové brány jsou předávány do místní mesh sítě. Kvůli politice nulového počtu skoků se provoz z výchozího MQTT serveru nebude šířit dál než do tohoto zařízení."
+    }
   },
-  "name": {
-    "label": "Jméno",
-    "description": "Jedinečný název kanálu <12 bytů, ponechte prázdné pro výchozí"
+  "security": {
+    "label": "Stav zabezpečení",
+    "secure": {
+      "label": "Bezpečný",
+      "description": "Zelený zámek znamená, že kanál je bezpečně šifrován buď pomocí AES klíče 128 nebo 256 bitů."
+    },
+    "insecureNoPrecise": {
+      "label": "Nezabezpečený kanál, nepřesný",
+      "description": "Žlutý otevřený zámek znamená, že kanál není bezpečně šifrován, nepoužívá se pro přesná lokalizační data a používá buď vůbec žádný klíč, nebo pouze 1bajtový známý klíč."
+    },
+    "insecurePreciseOnly": {
+      "label": "Nezabezpečený kanál, přesná poloha",
+      "description": "Červený otevřený zámek znamená, že kanál není bezpečně šifrován, používá se pro přesná lokalizační data a používá buď vůbec žádný klíč, nebo pouze 1bajtový známý klíč."
+    },
+    "insecurePreciseMqtt": {
+      "label": "Warning: Insecure, Precise Location & MQTT Uplink",
+      "description": "Červený otevřený zámek s varováním znamená, že kanál není bezpečně šifrován, používá se pro přesná lokalizační data, která jsou odesílána na internet přes MQTT, a používá buď vůbec žádný klíč, nebo pouze 1bajtový známý klíč."
+    }
   },
-  "uplinkEnabled": {
-    "label": "Odesílání povoleno",
-    "description": "Odesílat zprávy z místní sítě do MQTT"
-  },
-  "downlinkEnabled": {
-    "label": "Stahování povoleno",
-    "description": "Odesílat zprávy z MQTT do místní sítě"
+  "validation": {
+    "pskInvalid": "Prosím zadejte platný {{bits}} bit PSK.",
+    "pskAnyLength": "Use no key, the 1 byte default key, or a 128 or 256 bit key."
   },
   "positionPrecision": {
-    "label": "Poloha",
-    "description": "Přesnost umístění, které chcete sdílet s kanálem. Může být vypnuto.",
     "options": {
-      "none": "Nesdílet polohu",
-      "precise": "Přesná poloha",
       "metric_km23": "Okruh 23 kilometrů",
       "metric_km12": "Okruh 12 kilometrů",
       "metric_km5_8": "Okruh 5,8 kilometrů",
@@ -67,5 +82,93 @@
       "imperial_ft300": "Okruh 300 stop",
       "imperial_ft150": "Okruh 150 stop"
     }
+  },
+  "beaconOffers": {
+    "title": "Mesh Beacon offers",
+    "from": "Invitation from {{sender}}",
+    "defaultChannel": "Default channel",
+    "addHint": "Joining adds this channel. The radio stays on its current settings.",
+    "switchHint": "Joining replaces your primary channel and LoRa settings. The radio retunes and reboots.",
+    "join": "Join",
+    "switch": "Přepnout",
+    "dismiss": "Zavřít"
+  },
+  "slots": {
+    "listLabel": "Channel slots",
+    "empty": "Empty",
+    "summary": "{{role}} · {{key}}",
+    "role": {
+      "primary": "Primární",
+      "secondary": "Sekundární",
+      "disabled": "Disabled"
+    },
+    "keyKind": {
+      "default": "Default key",
+      "aes128": "AES-128",
+      "aes256": "AES-256",
+      "none": "No encryption",
+      "custom": "Custom key"
+    },
+    "sharesPosition": "Shares position",
+    "unsaved": "Unsaved changes"
+  },
+  "editor": {
+    "title": "Slot {{index}} · {{name}}",
+    "disabledHelp": "This slot is off. Make it secondary to add a channel here.",
+    "name": {
+      "label": "Přezdívka",
+      "help": "Up to 11 bytes. Leave blank for the default name."
+    },
+    "role": {
+      "label": "Role",
+      "help": "Slot 0 is the primary channel. Others are secondary or off."
+    },
+    "encryption": {
+      "label": "Encryption",
+      "help": "Default key is public: anyone with the app can read it."
+    },
+    "key": {
+      "label": "Key",
+      "help": "Share it only through the channel link or QR code.",
+      "show": "Zobrazit",
+      "hide": "Skrýt",
+      "generate": "Generate new",
+      "edit": "Upravit",
+      "done": "Hotovo"
+    },
+    "precision": {
+      "label": "Share position",
+      "help": "How precisely your location is shared on this channel.",
+      "off": "Vypnuto",
+      "precise": "Precise"
+    },
+    "mute": {
+      "label": "Ztlumit notifikace",
+      "help": "Silences notifications for this channel on this device and in apps that honour it."
+    },
+    "mqttCard": "MQTT for this channel",
+    "uplink": {
+      "label": "Uplink",
+      "help": "Send this channel’s messages to the MQTT server."
+    },
+    "downlink": {
+      "label": "Downlink",
+      "help": "Bring messages from the MQTT server into this channel."
+    },
+    "discardTitle": "Discard invalid changes?",
+    "discardDescription": "Slot {{index}} has changes that can’t be saved yet. Switching slots throws them away.",
+    "discardConfirm": "Discard and switch"
+  },
+  "share": {
+    "title": "Share this channel",
+    "qrLabel": "QR code for {{name}}",
+    "linkLabel": "Channel link",
+    "replaceHint": "A Replace link: it replaces the channels on the receiver's radio and applies your LoRa settings.",
+    "addHint": "An Add link: it adds this channel and keeps the receiver's channels and LoRa settings.",
+    "download": "Download QR",
+    "more": "More sharing options",
+    "import": "Import channels",
+    "notOnRadio": "Save this channel to the radio to share it.",
+    "waitingForLora": "Waiting for the radio's LoRa settings, which this link shares."
   }
 }

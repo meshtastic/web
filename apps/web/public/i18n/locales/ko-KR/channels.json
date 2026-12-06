@@ -1,51 +1,66 @@
 {
   "page": {
-    "sectionLabel": "채널",
     "channelName": "채널 {{channelName}}",
     "broadcastLabel": "주 채널",
-    "channelIndex": "Ch {{index}}",
-    "import": "불러오기",
-    "export": "내보내기"
+    "channelIndex": "Ch {{index}}"
   },
-  "validation": {
-    "pskInvalid": "유효한 {{bits}} bit PSK를 입력해 주세요."
+  "header": {
+    "frequency": "Freq: {{frequency}} MHz",
+    "slot": "Slot: {{slot}}",
+    "slotAuto": "Slot: Auto"
   },
-  "settings": {
-    "label": "채널 설정",
-    "description": "암호화, MQTT 및 기타 설정"
-  },
-  "role": {
-    "label": "역할",
-    "description": "장치 텔레메트리 데이터는 주 채널을 통해 전송됩니다. 주 채널은 하나만 허용됩니다",
-    "options": {
-      "primary": "주 채널",
-      "disabled": "비활성화",
-      "secondary": "보조 채널"
+  "legend": {
+    "primary": "주 채널",
+    "secondary": "보조 채널",
+    "dialog": {
+      "title": "Channel Features",
+      "description": "What the primary and secondary channels do and what the channel icons mean.",
+      "primaryFeature": "위치 및 텔레메트리 주기적 전송",
+      "secondaryNoTelemetry": "주기적인 텔레메트리 전송 없음",
+      "secondaryPositionFeature": "Disabling position on the primary channel allows periodic position broadcasts on the first secondary channel with the position enabled, otherwise manual position request required.",
+      "manualPositionRequest": "수동 위치 요청 필요함",
+      "iconMeanings": "Icon Meanings"
     }
   },
-  "psk": {
-    "label": "사전 공유 키",
-    "description": "지원되는 PSK 길이: 256-bit, 128-bit, 8-bit, Empty (0-bit)",
-    "generate": "생성"
+  "icons": {
+    "location": {
+      "label": "Location Sharing",
+      "description": "Periodic position broadcast"
+    },
+    "uplink": {
+      "label": "MQTT Uplink Enabled",
+      "description": "Messages from the mesh will be sent to the public internet through any node's configured gateway."
+    },
+    "downlink": {
+      "label": "MQTT Downlink Enabled",
+      "description": "Messages from a public internet gateway are forwarded to the local mesh. Due to the zero-hop policy, traffic from the default MQTT server will not propagate further than this device."
+    }
   },
-  "name": {
-    "label": "이름",
-    "description": "채널의 고유 이름 12 바이트 미만, 기본 값을 사용하려면 빈칸으로 두세요"
+  "security": {
+    "label": "Security Status",
+    "secure": {
+      "label": "Secure",
+      "description": "A green lock means the channel is securely encrypted with either a 128 or 256 bit AES key."
+    },
+    "insecureNoPrecise": {
+      "label": "Insecure Channel, Not Precise",
+      "description": "A yellow open lock means the channel is not securely encrypted, is not used for precise location data, and uses either no key at all or a 1 byte known key."
+    },
+    "insecurePreciseOnly": {
+      "label": "Insecure Channel, Precise Location",
+      "description": "A red open lock means the channel is not securely encrypted, is used for precise location data, and uses either no key at all or a 1 byte known key."
+    },
+    "insecurePreciseMqtt": {
+      "label": "Warning: Insecure, Precise Location & MQTT Uplink",
+      "description": "A red open lock with a warning means the channel is not securely encrypted, is used for precise location data which is being uplinked to the internet via MQTT, and uses either no key at all or a 1 byte known key."
+    }
   },
-  "uplinkEnabled": {
-    "label": "업링크 활성화",
-    "description": "로컬 메쉬에서 MQTT로 메시지를 전송합니다"
-  },
-  "downlinkEnabled": {
-    "label": "다운링크 활성화",
-    "description": "MQTT를 통해 로컬 메쉬로 메시지를 전송합니다"
+  "validation": {
+    "pskInvalid": "유효한 {{bits}} bit PSK를 입력해 주세요.",
+    "pskAnyLength": "Use no key, the 1 byte default key, or a 128 or 256 bit key."
   },
   "positionPrecision": {
-    "label": "위치",
-    "description": "채널에 공유할 위치 정확도. 비활성화 할 수 있습니다.",
     "options": {
-      "none": "위치를 공유하지 않습니다",
-      "precise": "정확한 위치",
       "metric_km23": "23 km 이내",
       "metric_km12": "12 km 이내",
       "metric_km5_8": "5.8 km 이내",
@@ -67,5 +82,93 @@
       "imperial_ft300": "300 feet 이내",
       "imperial_ft150": "150 feet 이내"
     }
+  },
+  "beaconOffers": {
+    "title": "Mesh Beacon offers",
+    "from": "Invitation from {{sender}}",
+    "defaultChannel": "Default channel",
+    "addHint": "Joining adds this channel. The radio stays on its current settings.",
+    "switchHint": "Joining replaces your primary channel and LoRa settings. The radio retunes and reboots.",
+    "join": "Join",
+    "switch": "Switch",
+    "dismiss": "취소"
+  },
+  "slots": {
+    "listLabel": "Channel slots",
+    "empty": "Empty",
+    "summary": "{{role}} · {{key}}",
+    "role": {
+      "primary": "주 채널",
+      "secondary": "보조 채널",
+      "disabled": "Disabled"
+    },
+    "keyKind": {
+      "default": "Default key",
+      "aes128": "AES-128",
+      "aes256": "AES-256",
+      "none": "No encryption",
+      "custom": "Custom key"
+    },
+    "sharesPosition": "Shares position",
+    "unsaved": "변경 내용이 저장되지 않았습니다"
+  },
+  "editor": {
+    "title": "Slot {{index}} · {{name}}",
+    "disabledHelp": "This slot is off. Make it secondary to add a channel here.",
+    "name": {
+      "label": "식별 이름",
+      "help": "Up to 11 bytes. Leave blank for the default name."
+    },
+    "role": {
+      "label": "역할",
+      "help": "Slot 0 is the primary channel. Others are secondary or off."
+    },
+    "encryption": {
+      "label": "암호화",
+      "help": "Default key is public: anyone with the app can read it."
+    },
+    "key": {
+      "label": "Key",
+      "help": "Share it only through the channel link or QR code.",
+      "show": "Show",
+      "hide": "숨기기",
+      "generate": "Generate new",
+      "edit": "편집",
+      "done": "Done"
+    },
+    "precision": {
+      "label": "Share position",
+      "help": "How precisely your location is shared on this channel.",
+      "off": "Off",
+      "precise": "Precise"
+    },
+    "mute": {
+      "label": "알림 끄기",
+      "help": "Silences notifications for this channel on this device and in apps that honour it."
+    },
+    "mqttCard": "MQTT for this channel",
+    "uplink": {
+      "label": "Uplink",
+      "help": "Send this channel’s messages to the MQTT server."
+    },
+    "downlink": {
+      "label": "Downlink",
+      "help": "Bring messages from the MQTT server into this channel."
+    },
+    "discardTitle": "Discard invalid changes?",
+    "discardDescription": "Slot {{index}} has changes that can’t be saved yet. Switching slots throws them away.",
+    "discardConfirm": "Discard and switch"
+  },
+  "share": {
+    "title": "Share this channel",
+    "qrLabel": "QR code for {{name}}",
+    "linkLabel": "Channel link",
+    "replaceHint": "A Replace link: it replaces the channels on the receiver's radio and applies your LoRa settings.",
+    "addHint": "An Add link: it adds this channel and keeps the receiver's channels and LoRa settings.",
+    "download": "Download QR",
+    "more": "More sharing options",
+    "import": "Import channels",
+    "notOnRadio": "Save this channel to the radio to share it.",
+    "waitingForLora": "Waiting for the radio's LoRa settings, which this link shares."
   }
 }

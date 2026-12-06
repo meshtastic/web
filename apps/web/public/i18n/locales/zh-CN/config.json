@@ -13,38 +13,60 @@
     "tabSecurity": "安全"
   },
   "sidebar": {
-    "label": "配置"
+    "label": "配置",
+    "configuration": "Configuration",
+    "backupRestore": "备份与恢复",
+    "advanced": "高级",
+    "app": "App",
+    "information": "信息"
+  },
+  "navigation": {
+    "user": "用户",
+    "lora": "LoRa",
+    "channels": "频道",
+    "security": "安全",
+    "deviceConfiguration": "设备配置",
+    "moduleConfiguration": "模块设定",
+    "administration": "管理员",
+    "deviceProfile": "Import / export configuration",
+    "firmwareUpdate": "Firmware update",
+    "cleanNodeDb": "Clean node database",
+    "debugPanel": "Debug panel",
+    "appSettings": "App settings",
+    "messageFilter": "Message filter",
+    "about": "关于",
+    "help": "Help & documentation"
   },
   "device": {
-    "title": "设备设置",
+    "title": "设备",
     "description": "配置设备信息",
     "buttonPin": {
       "description": "按钮接口设置",
-      "label": "按钮接口"
+      "label": "按钮 GPIO"
     },
     "buzzerPin": {
       "description": "蜂鸣器接口设置",
-      "label": "蜂鸣器接口"
+      "label": "蜂鸣器 GPIO"
     },
-    "disableTripleClick": {
-      "description": "禁用按钮三连击",
-      "label": "禁用按钮三连击"
+    "tripleClickAdHocPing": {
+      "label": "快速按3下 向所有节点发送紧急广播",
+      "description": "当用户按钮被点击三次时，在主通道上发送定位。"
     },
     "doubleTapAsButtonPress": {
       "description": "双击按键按钮",
-      "label": "双击按键按钮"
+      "label": "双击作为按钮"
     },
-    "ledHeartbeatDisabled": {
-      "description": "禁用LED指示灯闪烁",
-      "label": "禁用LED呼吸闪烁"
+    "ledHeartbeat": {
+      "label": "LED 心跳",
+      "description": "Controls the blinking LED on the device. For most devices this controls one of up to 4 LEDs; the charger and GPS LEDs are not controllable."
     },
     "nodeInfoBroadcastInterval": {
       "description": "广播节点信息得频率",
       "label": "节点信息广播间隔"
     },
     "posixTimezone": {
-      "description": "设备的POSIX时区",
-      "label": "POSIX 时区"
+      "description": "设备屏幕和日志上的日期时区。",
+      "label": "Time zone"
     },
     "rebroadcastMode": {
       "description": "如何处理转播",
@@ -52,40 +74,63 @@
     },
     "role": {
       "description": "设备在MESH网络中的角色",
-      "label": "角色"
+      "label": "设备角色"
+    },
+    "options": {
+      "label": "选项",
+      "description": "Device role, rebroadcast mode, and node-info broadcast cadence"
+    },
+    "hardware": {
+      "label": "硬件",
+      "description": "Hardware-related toggles"
+    },
+    "timeZone": {
+      "label": "时区",
+      "description": "POSIX time zone for dates on the device screen and log"
+    },
+    "gpio": {
+      "label": "GPIO",
+      "description": "GPIO pin overrides"
+    },
+    "useBrowserTimeZone": {
+      "label": "Use browser time zone"
     }
   },
   "bluetooth": {
-    "title": "蓝牙设置",
+    "title": "蓝牙",
     "description": "蓝牙模块设置",
     "note": "注意：某些设备 (ESP32) 不能同时使用蓝牙和 WiFi。",
     "enabled": {
       "description": "启用或禁用蓝牙",
-      "label": "启用"
+      "label": "启用蓝牙"
     },
     "pairingMode": {
       "description": "蓝牙配对模式选择",
       "label": "配对模式"
     },
     "pin": {
-      "description": "设置蓝牙配对时使用的PIN",
-      "label": "PIN"
+      "description": "PIN to use when pairing in fixed-PIN mode",
+      "label": "固定PIN码"
+    },
+    "bluetoothConfig": {
+      "label": "蓝牙配置",
+      "description": "Bluetooth configuration"
     }
   },
   "display": {
     "description": "配置设备的显示信息",
-    "title": "显示设置",
+    "title": "显示",
     "headingBold": {
       "description": "加粗标题文本",
       "label": "加粗标题"
     },
     "carouselDelay": {
       "description": "屏幕显示的轮播速度",
-      "label": "屏幕轮播"
+      "label": "轮播间隔"
     },
     "compassNorthTop": {
       "description": "设置指南针朝北",
-      "label": "指南针朝北"
+      "label": "总是朝北"
     },
     "displayMode": {
       "description": "设置屏幕布局",
@@ -109,42 +154,57 @@
     },
     "screenTimeout": {
       "description": "多久时间后自动关闭显示屏幕",
-      "label": "屏幕超时时间"
+      "label": "开启屏幕"
     },
     "twelveHourClock": {
-      "description": "使用 12 小时制格式",
-      "label": "12 小时制时钟"
+      "description": "Display time in 12h format",
+      "label": "使用 12 小时制格式"
     },
     "wakeOnTapOrMotion": {
       "description": "点击或移动时唤醒屏幕",
       "label": "点击或移动时唤醒屏幕"
+    },
+    "deviceDisplay": {
+      "label": "设备显示",
+      "description": "Display orientation and clock"
+    },
+    "advanced": {
+      "label": "高级",
+      "description": "Advanced display settings"
+    },
+    "compassOrientation": {
+      "label": "罗盘方向",
+      "description": "Compass orientation relative to the screen"
     }
   },
   "lora": {
-    "title": "Mesh 设置",
-    "description": "LoRa mesh设置",
+    "title": "LoRa",
+    "description": "LoRa radio configuration",
     "bandwidth": {
-      "description": "频道带宽为 MHz",
+      "description": "Channel bandwidth in kHz",
       "label": "带宽"
     },
     "boostedRxGain": {
       "description": "增强接受增益",
-      "label": "增强接受增益"
+      "label": "RX 增益"
     },
     "codingRate": {
       "description": "编码率的分母值",
       "label": "编码率"
     },
-    "frequencyOffset": {
-      "description": "用于修正晶振校准误差的频值",
-      "label": "频率偏移(MHz"
+    "codingRateOverride": {
+      "label": "Coding Rate Override",
+      "description": "Adds error correction on top of the preset. A higher coding rate makes every packet longer on air and uses more of the duty cycle and channel utilization budget.",
+      "maxDescription": "This preset already uses the highest coding rate.",
+      "presetDefault": "Preset default ({{rate}})",
+      "fraction": "4/{{rate}}"
     },
     "frequencySlot": {
-      "description": "LoRa频道编号",
+      "description": "Your node's operating frequency is calculated based on the region, modem preset, and this field. When 0, the slot is automatically calculated based on the primary channel name and will change from the default public slot.",
       "label": "频率时隙"
     },
     "hopLimit": {
-      "description": "最大节点跳跃数",
+      "description": "设置节点的最大次数，默认值为 3。 增加频率也会增加拥塞，应该谨慎使用。0个节点广播消息不会得到ACK。",
       "label": "跳跃数限制"
     },
     "ignoreMqtt": {
@@ -152,8 +212,10 @@
       "label": "忽略 MQTT"
     },
     "modemPreset": {
-      "description": "设置要使用的调制解调器预设模式",
-      "label": "调制解调器预设"
+      "description": "可用的调制解调器预置，默认为 “Long Fast”。",
+      "descriptionForRegion": "Presets allowed in the selected region. The region's default is marked.",
+      "defaultSuffix": "(default)",
+      "label": "预设"
     },
     "okToMqtt": {
       "description": "设置为 true 时，此配置表示用户允许将数据包上传到 MQTT。设置为 false 时，则节点不会将数据包转发到 MQTT。",
@@ -165,10 +227,15 @@
     },
     "overrideFrequency": {
       "description": "覆盖无线电频率",
-      "label": "覆盖无线电频率"
+      "label": "频率覆盖"
+    },
+    "paFanDisabled": {
+      "label": "PA风扇已禁用",
+      "description": "Turn off the power amplifier's cooling fan"
     },
     "region": {
-      "description": "为您的节点设置区域",
+      "description": "无线电配置许可区域",
+      "licensedOnlySuffix": "(licensed operators only)",
       "label": "区域"
     },
     "spreadingFactor": {
@@ -198,15 +265,23 @@
     "radioSettings": {
       "label": "无线电设置",
       "description": "Lora无线电设置"
+    },
+    "optionsCard": {
+      "label": "选项",
+      "description": "LoRa core options"
+    },
+    "advancedCard": {
+      "label": "高级",
+      "description": "Advanced LoRa parameters"
     }
   },
   "network": {
-    "title": "WIFI配置",
-    "description": "WIFI设备配置",
+    "title": "网络",
+    "description": "Network configuration",
     "note": "注意：某些设备 (ESP32) 不能同时使用蓝牙和 WiFi。",
     "addressMode": {
       "description": "IP地址分配模式",
-      "label": "IP地址模式"
+      "label": "Address mode"
     },
     "dns": {
       "description": "DNS服务器",
@@ -214,7 +289,7 @@
     },
     "ethernetEnabled": {
       "description": "启用或禁用以太网端口",
-      "label": "启用"
+      "label": "启用以太网"
     },
     "gateway": {
       "description": "默认网关",
@@ -226,7 +301,7 @@
     },
     "psk": {
       "description": "网络密码",
-      "label": "共享密钥/PSK"
+      "label": "密码"
     },
     "ssid": {
       "description": "网络名称",
@@ -238,16 +313,17 @@
     },
     "wifiEnabled": {
       "description": "启用或禁用 WiFi 广播",
-      "label": "启用"
+      "label": "启用 WiFi"
     },
-    "meshViaUdp": {
-      "label": "mesh UDP广播"
+    "udpBroadcast": {
+      "label": "UDP 广播",
+      "description": "在本地网络上启用通过 UDP广播数据包。"
     },
     "ntpServer": {
-      "label": "NTP 服务器地址"
+      "label": "NTP 服务器"
     },
     "rsyslogServer": {
-      "label": "Rsyslog 服务器"
+      "label": "rsyslog 服务器"
     },
     "ethernetConfigSettings": {
       "description": "导出配置",
@@ -268,54 +344,78 @@
     "udpConfigSettings": {
       "description": "MESH网络的UDP广播",
       "label": "UDP 设置"
+    },
+    "wifiOptions": {
+      "label": "WiFi设置",
+      "description": "WiFi configuration"
+    },
+    "ethernetOptionsCard": {
+      "label": "以太网选项",
+      "description": "Ethernet configuration"
+    },
+    "advancedCard": {
+      "label": "高级",
+      "description": "NTP, rsyslog, IPv4 mode and address overrides"
     }
   },
   "position": {
-    "title": "位置设置",
-    "description": "模块的定位设置",
+    "title": "定位",
+    "description": "Position settings",
     "broadcastInterval": {
-      "description": "在mesh网络中发送位置的时间间隔",
+      "description": "无节点广播位置的最大间隔。",
       "label": "广播间隔"
     },
     "enablePin": {
-      "description": "GPS模块引脚设置",
-      "label": "启用 Pin"
+      "description": "GPS enable GPIO pin override",
+      "label": "GPS 使能 GPIO"
     },
     "fixedPosition": {
       "description": "不要报告GPS位置，但是手动指定一个位置",
-      "label": "固定位置"
+      "label": "固定位置",
+      "latitude": {
+        "label": "纬度",
+        "description": "Decimal degrees between -90 and 90 (e.g., 37.7749)"
+      },
+      "longitude": {
+        "label": "经度",
+        "description": "Decimal degrees between -180 and 180 (e.g., -122.4194)"
+      },
+      "altitude": {
+        "label": "海拔高度",
+        "description": "Optional — enter the altitude in {{unit}} above sea level (e.g., 100). Leave blank if unknown or add extra height for antennas/masts."
+      }
     },
     "gpsMode": {
       "description": "配置设备GPS是否启用、禁用或不存在",
       "label": "GPS模式"
     },
     "gpsUpdateInterval": {
-      "description": "多久获取一次GPS定位",
-      "label": "GPS更新间隔"
+      "description": "How often should we try to get a GPS position (<10sec keeps GPS on).",
+      "label": "GPS 轮询间隔"
     },
     "positionFlags": {
-      "description": "选择发送位置信息的包含的内容，选择的项越多，发送的数据包越大，会导致发送的时间延长和更高的丢包风险.",
+      "description": "Optional fields to include when assembling position messages. The more fields are included, the larger the message will be — leading to longer airtime and a higher risk of packet loss.",
       "label": "位置信息数据包"
     },
     "receivePin": {
-      "description": "指定外置GPS数据接收引脚 RX",
-      "label": "外置GPS的RX引脚"
+      "description": "GPS receive GPIO pin override",
+      "label": "GPS 接收GPIO"
     },
     "smartPositionEnabled": {
       "description": "仅当位置发生变化时发送新的位置信息",
-      "label": "启用智能位置发送"
+      "label": "智能位置"
     },
     "smartPositionMinDistance": {
-      "description": "发送位置更新前改变的最小距离（米）",
-      "label": "智能位置最小距离"
+      "description": "智能位置广播考虑的最小距离变化以米为单位。",
+      "label": "自动距离大小"
     },
     "smartPositionMinInterval": {
-      "description": "发送位置更新前的最小间隔时间(以秒计)",
-      "label": "智能位置最小距离"
+      "description": "如果达到最小距离，位置更新将会发送最快的。",
+      "label": "自动时间间隔"
     },
     "transmitPin": {
-      "description": "指定外置GPS数据接收引脚 TX",
-      "label": "发送引脚"
+      "description": "GPS transmit GPIO pin override",
+      "label": "GPS 输出 GPIO"
     },
     "intervalsSettings": {
       "description": "多久时间发送一次位置更新",
@@ -334,16 +434,37 @@
       "unset": "未设置",
       "vehicleHeading": "运动方向",
       "vehicleSpeed": "运动速度"
+    },
+    "positionPacket": {
+      "label": "位置数据包",
+      "description": "Position broadcast configuration"
+    },
+    "deviceGps": {
+      "label": "设备 GPS",
+      "description": "Device GPS configuration"
+    },
+    "advancedDeviceGps": {
+      "label": "高级设备 GPS",
+      "description": "GPIO pin overrides for the GPS hardware"
+    },
+    "useBrowserLocation": {
+      "label": "Use browser location",
+      "busy": "Reading location…",
+      "failed": "Could not read browser location"
     }
   },
   "power": {
     "adcMultiplierOverride": {
       "description": "用于调整电池电压读数",
-      "label": "ADC 倍数修改"
+      "label": "ADC乘数修正比率"
+    },
+    "adcOverrideEnabled": {
+      "label": "ADC 倍数覆盖",
+      "description": "Override the battery voltage reading's ADC multiplier"
     },
     "ina219Address": {
       "description": "INA219 电池监测器的地址",
-      "label": "INA219 地址"
+      "label": "电池INA_2XX I2C 地址"
     },
     "lightSleepDuration": {
       "description": "设备将处于轻度睡眠状态多长时间",
@@ -355,15 +476,15 @@
     },
     "noConnectionBluetoothDisabled": {
       "description": "如果设备在此时间后仍未使用蓝牙连接，BLE 蓝牙模块将被关闭。",
-      "label": "关闭无连接蓝牙"
+      "label": "等待蓝牙持续时间 "
     },
     "powerSavingEnabled": {
       "description": "如果使用低电流电源（例如太阳能），请选择此选项，以尽可能降低功耗。",
-      "label": "启用节能模式"
+      "label": "Power saving"
     },
     "shutdownOnBatteryDelay": {
       "description": "电池供电时，节点在达到此时间后自动关闭；0 表示无限期关闭",
-      "label": "电池延迟关闭(秒"
+      "label": "断电时关机"
     },
     "superDeepSleepDuration": {
       "description": "设备将处于轻度睡眠状态多长时间",
@@ -376,23 +497,22 @@
     "sleepSettings": {
       "description": "电源模块睡眠设置",
       "label": "睡眠设置"
+    },
+    "powerConfig": {
+      "label": "电源配置",
+      "description": "Power and sleep configuration"
     }
   },
   "security": {
     "description": "安全配置设置",
-    "title": "安全设置",
-    "button_backupKey": "备份密钥",
-    "adminChannelEnabled": {
-      "description": "允许传入设备通过不安全的旧版管理通道进行控制",
-      "label": "允许旧版管理"
-    },
+    "title": "安全",
     "enableDebugLogApi": {
       "description": "通过串口输出实时调试日志，通过蓝牙查看和导出位置信息和已隐藏的设备日志",
-      "label": "启用调试日志 API"
+      "label": "启用调试日志 API "
     },
     "managed": {
       "description": "启用此选项后，设备配置选项只能通过远程管理节点以管理员消息的形式进行远程更改。除非已设置至少一个合适的远程管理节点，并且公钥已存储在上述字段之一中，否则请勿启用此选项。",
-      "label": "管理"
+      "label": "管理模式"
     },
     "privateKey": {
       "description": "用于与远程设备连接创建的共享密钥",
@@ -412,7 +532,7 @@
     },
     "serialOutputEnabled": {
       "description": "通过 Stream API 进行串行控制台",
-      "label": "串口输出启用"
+      "label": "串口控制"
     },
     "tertiaryAdminKey": {
       "description": "授权向该节点发送管理信息的三级管理员公钥",
@@ -425,14 +545,67 @@
     "loggingSettings": {
       "description": "日志设置",
       "label": "日志设置"
+    },
+    "directMessageKey": {
+      "label": "私信密钥",
+      "description": "Public + private direct-message keys"
+    },
+    "adminKeysCard": {
+      "label": "管理密钥",
+      "description": "Admin authentication keys"
+    },
+    "logsCard": {
+      "label": "日志",
+      "description": "Logging configuration"
+    },
+    "administration": {
+      "label": "管理员",
+      "description": "Managed mode and lockdown"
+    },
+    "packetSignaturesCard": {
+      "label": "数据包身份验证",
+      "description": "How the device treats signed and unsigned packets it receives (firmware 2.8+)"
+    },
+    "packetSignaturePolicy": {
+      "label": "安全等级",
+      "compatible": "兼容模式 —接受未签名消息",
+      "compatibleDescription": "Accept unsigned traffic for maximum compatibility. A signature that can be checked and is wrong still drops the packet.",
+      "balanced": "平衡模式 —优先验证身份",
+      "balancedDescription": "Reject unsigned downgrade attempts from nodes known to sign.",
+      "strict": "严格模式 —强制要求身份验证",
+      "strictDescription": "仅显示和处理经过加密身份验证的网状网络数据包。旧版节点和超大尺寸的数据包可能会因此消失。",
+      "unsupported": "当前连接的设备不支持数据包签名验证功能。",
+      "strictConfirm": {
+        "title": "是否启用严格身份验证？",
+        "description": "严格模式会忽略每一个未经加密身份验证的远程网状网络数据包。使用旧版固件的设备、没有 PKI 密钥的授权或业余无线电HAM节点，以及超大的数据包可能会因此从网络中消失无法接收不过，经过 PKI 身份验证的直接消息私聊依然可用。",
+        "confirm": "启用严格模式"
+      }
+    },
+    "lockdown": {
+      "label": "锁定模式",
+      "description": "Encrypts the radio's stored settings and withholds them from clients until they unlock it with a passphrase.",
+      "status": "状态",
+      "state": {
+        "off": "关闭",
+        "unlocked": "Unlocked",
+        "locked": "锁定",
+        "needsProvision": "Not set up",
+        "unlockFailed": "Unlock failed"
+      },
+      "bootsRemaining": "Reboots remaining: {{count}}",
+      "expires": "Expires: {{date}}",
+      "lockNow": "Lock now",
+      "lockNowDescription": "Reboots the radio into the locked state. You'll need the passphrase to use it again.",
+      "disable": "禁用锁定",
+      "disableDescription": "Turns lockdown off for good. Requires the passphrase."
     }
   },
   "user": {
-    "title": "用户设置",
+    "title": "用户",
     "description": "配置您的设备名称和身份设置",
     "longName": {
       "label": "长名称",
-      "description": "您的完整显示名称 (1-40 个字符)",
+      "description": "Your full display name, up to 24 bytes. Emoji and accented letters use more than one byte each.",
       "validation": {
         "min": "长名称必须至少 1 个字符",
         "max": "长名字不能超过 40 个字符"
@@ -440,19 +613,217 @@
     },
     "shortName": {
       "label": "短名称",
-      "description": "您的短名称 (2-4个字符)",
+      "description": "Your abbreviated name, up to 4 bytes (2–4 letters; one emoji fills it)",
       "validation": {
         "min": "短名称必须至少 2 个字符",
-        "max": "短名称必须至少 4 个字符"
+        "max": "Short name must be at most 4 bytes. Emoji and accented letters use more than one byte each."
       }
     },
     "isUnmessageable": {
       "label": "无法发送消息",
-      "description": "用于标识无人值守节点或基础设施节点，从而对永远不会响应的节点禁用消息功能。"
+      "description": "不受监测或基础设施"
     },
     "isLicensed": {
-      "label": "业余无线电模式（HAM）",
-      "description": "如果您是已许可的业余无线电操作员，请启用此选项可禁用加密且与默认的Meshtastic 网络不兼容。"
+      "label": "业余无线电模式（Ham）",
+      "description": "启用此选项将禁用加密并且不兼容默认的Meshtastic网络。"
+    },
+    "userConfig": {
+      "label": "用户配置",
+      "description": "Identity and licensing"
+    },
+    "nodeId": {
+      "label": "节点ID",
+      "description": "Read-only — assigned by the device"
+    },
+    "hardwareModel": {
+      "label": "硬件型号",
+      "description": "Read-only — reported by the device"
+    },
+    "statusMessage": {
+      "label": "状态消息",
+      "description": "A public status message that is broadcast to the mesh on change and every 12 hours. Up to 80 bytes."
     }
+  },
+  "sections": {
+    "userDescription": "Identity and licensing.",
+    "loraDescription": "Radio settings. Radios only hear each other when they use the same region and preset.",
+    "channelsDescription": "Up to 8 channels. Only radios with the same name and key can read a channel.",
+    "securityDescription": "Keys used for direct messages and remote administration.",
+    "deviceDescription": "How this radio behaves on the mesh.",
+    "moduleDescription": "Optional features. Each module has its own settings.",
+    "administrationDescription": "Restart or reset the connected radio.",
+    "backupDescription": "Save this radio’s settings to a file, or restore them.",
+    "firmwareDescription": "Firmware is installed with the Meshtastic Web Flasher.",
+    "cleanNodesDescription": "Remove old nodes so your node list and map stay useful.",
+    "debugDescription": "Live logs from the radio, for troubleshooting.",
+    "appDescription": "Preferences for this client. They stay in this browser and don’t change the radio.",
+    "messageFilterDescription": "Hide incoming messages that contain words you choose. Each radio keeps its own list, in this browser.",
+    "aboutDescription": "Versions and legal information.",
+    "helpDescription": "Guides, troubleshooting and community.",
+    "positionDescription": "GPS, fixed position and how often to share it.",
+    "powerDescription": "Power saving and shutdown on low battery.",
+    "networkDescription": "Wi-Fi and Ethernet, on radios that have them.",
+    "displayDescription": "Screen timeout, units and layout.",
+    "bluetoothDescription": "Pairing mode and PIN.",
+    "deviceRoleDescription": "Role, rebroadcasting and other device behaviour."
+  },
+  "settingsLayout": {
+    "search": "Search settings",
+    "noResults": "No settings match “{{query}}”.",
+    "learnMore": "更多信息",
+    "learnMoreAbout": "Learn more about {{section}} (opens in a new tab)",
+    "thisRadio": "this radio",
+    "backToSettings": "Back to settings",
+    "backTo": "Back to {{section}}",
+    "open": "Open",
+    "otherDeviceSettings": "Other device settings",
+    "sameLayout": "Same layout inside each",
+    "modules": "模块",
+    "moduleOn": "On · Configure",
+    "moduleOff": "Off · Configure",
+    "moduleConfigure": "Configure",
+    "unsavedTitle": "You have unsaved changes",
+    "restartNote": "Saving restarts {{device}}. It reconnects on its own in a few seconds.",
+    "savingTitle": "Saving changes",
+    "saveStage": {
+      "sending": "Sending your changes to {{device}}…",
+      "restarting": "{{device}} is restarting to apply them…",
+      "reconnecting": "Reconnecting to {{device}}…",
+      "loading": "Loading settings from {{device}}…"
+    },
+    "savedTitle": "保存",
+    "savedBack": "{{device}} is back with your changes.",
+    "saveUnreachable": "Your changes are saved, but {{device}} hasn't reconnected yet. Check it in Connections.",
+    "savedManaged": "Managed mode is on. {{device}} now only accepts changes from its admin radios.",
+    "managedNotAloneTitle": "Save managed mode on its own",
+    "managedNotAloneDescription": "Once managed mode is on, {{device}} ignores changes from this app. Save or reset your other changes first, then turn on managed mode.",
+    "fixErrors": "Fix the highlighted fields before saving.",
+    "working": "Working…",
+    "opensInNewTab": "(opens in a new tab)"
+  },
+  "adminSection": {
+    "powerCard": "电源",
+    "dangerZone": "Danger zone",
+    "dangerZoneDescription": "These can’t be undone. Each one asks you to confirm first."
+  },
+  "firmwareSection": {
+    "installedCard": "Installed",
+    "firmware": "固件",
+    "firmwareHelp": "Reported by the radio.",
+    "hardware": "硬件",
+    "notReported": "Not reported yet",
+    "updateCard": "更新",
+    "openFlasher": "Open Web Flasher",
+    "openFlasherHelp": "Opens flasher.meshtastic.org in a new tab.",
+    "openFlasherHelpPreselect": "Opens flasher.meshtastic.org in a new tab and selects this radio's hardware when it can.",
+    "openFlasherAction": "Open flasher",
+    "guide": "Flashing guide",
+    "guideHelp": "Step-by-step instructions for each kind of hardware.",
+    "dfuHelp": "nRF52 radios can be put into DFU mode from Administration before flashing."
+  },
+  "helpSection": {
+    "resourcesCard": "资源",
+    "docs": "文档",
+    "docsHelp": "Setup guides and every setting explained.",
+    "webClient": "Web client guide",
+    "webClientHelp": "How this app works, from connecting to messaging.",
+    "gettingStarted": "Getting started",
+    "gettingStartedHelp": "Set up a new radio and join your local mesh.",
+    "issues": "Report a problem",
+    "issuesHelp": "Open an issue for this app on GitHub.",
+    "shortcutsCard": "Keyboard shortcuts",
+    "commandMenu": "Command menu",
+    "commandMenuHelp": "{{keys}} opens the command menu from anywhere.",
+    "goTo": "Go to {{page}}",
+    "show": "显示",
+    "openLink": "Open",
+    "walkthroughCard": "Getting started",
+    "walkthrough": "Replay the welcome walkthrough",
+    "walkthroughHelp": "Walk through connecting a radio, your name and channels again.",
+    "walkthroughAction": "开始",
+    "troubleshootingCard": "问题排查",
+    "diagnostics": "Diagnostics",
+    "diagnosticsAction": "下载",
+    "traces": "Traces",
+    "tracesHelp": "Saves request timings to the radio as an OpenTelemetry (OTLP JSON) file, for tools like Jaeger or Grafana Tempo. Addresses are removed."
+  },
+  "appSection": {
+    "browserOnlyTitle": "Saved in this browser only",
+    "browserOnlyDescription": "Changes here apply straight away and don’t change the radio."
+  },
+  "aboutSection": {
+    "versionsCard": "Versions",
+    "webClient": "Web client",
+    "radioFirmware": "Radio firmware",
+    "hardware": "硬件",
+    "legalCard": "Legal"
+  },
+  "securitySection": {
+    "keysCard": "Keys",
+    "keysCardDescription": "Used for direct messages and to prove messages came from this radio.",
+    "remoteAdminCard": "Remote admin",
+    "remoteAdminCardDescription": "Radios holding one of these keys can change this radio’s settings.",
+    "accessCard": "Access",
+    "accessCardDescription": "How apps can reach this radio and its logs.",
+    "publicKeyHelp": "Shared automatically so others can send you encrypted direct messages.",
+    "privateKeyHelp": "Never share this. If you regenerate it, others can’t send you direct messages until they hear your new key.",
+    "show": "显示",
+    "hide": "隐藏",
+    "edit": "编辑",
+    "done": "完成",
+    "cancel": "取消",
+    "adminKeyLabel": "Admin key {{number}}",
+    "adminKeyHelp": "Radios with this key can change this radio’s settings remotely.",
+    "newAdminKey": "New admin key",
+    "newAdminKeyHelp": "Paste the other radio’s public key (base64), choose one of your radios, or generate a new key pair.",
+    "addAdminKey": "Add admin key",
+    "addAdminKeyHelp": "Up to 3.",
+    "addKey": "+ Add key",
+    "removeAdminKey": "Remove admin key {{number}}",
+    "noAdminKeys": "No admin keys. Add one before turning on managed mode.",
+    "removeAdminKeyTitle": "Remove admin key {{number}}?",
+    "removeAdminKeyDescription": "The radio holding this key will no longer be able to change this radio’s settings.",
+    "removeLastManagedKey": "Managed mode is on and this is the last admin key. You can’t save until you add another key or turn managed mode off.",
+    "pickRadio": "Choose radio",
+    "pickRadioTitle": "Choose a radio to manage this one",
+    "pickRadioDescription": "Uses the selected radio’s public key. Once saved, that radio can change this node’s settings remotely, even when managed mode blocks changes from this app.",
+    "pickRadioSearch": "Search radios by name or ID",
+    "pickRadioEmpty": "No other radios with a public key yet.",
+    "keyVerified": "Verified",
+    "generateKey": "创建"
+  },
+  "remoteSettings": {
+    "banner": "Managing {{name}} remotely",
+    "bannerHelp": "Changes go to {{name}} over the mesh, one section at a time.",
+    "exit": "Exit",
+    "exitLabel": "Exit remote settings for {{name}}",
+    "loading": "Loading from {{name}}…",
+    "loadingHelp": "Answers over the mesh can take up to 30 seconds.",
+    "unreachableTitle": "No answer from {{name}}",
+    "unreachableDescription": "Try again or move closer. If the answer arrives late, it still shows up here.",
+    "unauthorizedTitle": "{{name}} refused this radio",
+    "unauthorizedDescription": "This radio’s public key is no longer an admin key on {{name}}. Check admin access again from the node’s details.",
+    "errorTitle": "Couldn’t load this from {{name}}",
+    "errorDescription": "Try again in a moment.",
+    "retry": "Try again",
+    "unavailableTitle": "Can’t manage this node remotely",
+    "notSetUp": "This radio isn’t set up to manage {{name}}. Check admin access from the node’s details first.",
+    "noRadio": "Connect to a radio to manage {{name}} remotely.",
+    "waiting": "Reading this radio’s keys…",
+    "openLocal": "Open this radio’s settings",
+    "restartNote": "Saving sends each changed section to {{name}} separately. It may restart to apply them.",
+    "savedDescription": "{{name}} may restart to apply the changes.",
+    "partialTitle": "Not everything was saved",
+    "partialDescription": "{{saved}} of {{total}} changed sections saved to {{name}}. The rest are still here to save again.",
+    "failedTitle": "Couldn’t save to {{name}}",
+    "failedUnreachable": "No answer from {{name}}. Your changes are still here; try again or move closer.",
+    "failedUnauthorized": "{{name}} refused the change: this radio is no longer one of its admins.",
+    "failedError": "{{name}} didn’t accept the change. Your changes are still here.",
+    "privateKeyRemote": "Kept as {{name}} sent it. The private key can’t be changed remotely.",
+    "securityLocked": "{{name}}’s firmware doesn’t share its private key over remote admin, so its security settings can’t be changed remotely without replacing its identity."
+  },
+  "managedMode": {
+    "bannerTitle": "This radio is managed",
+    "bannerDescription": "It only accepts settings changes from its admin radios. Changes made here are ignored, so its settings are shown read-only."
   }
 }

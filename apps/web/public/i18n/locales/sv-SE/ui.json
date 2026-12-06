@@ -11,17 +11,7 @@
     "manageConnections": "Hantera anslutningar",
     "nodes": "Noder"
   },
-  "app": {
-    "title": "Meshtastic",
-    "logo": "Meshtastic logotyp"
-  },
   "sidebar": {
-    "collapseToggle": {
-      "button": {
-        "open": "Öppna sidopanel",
-        "close": "Stäng sidopanel"
-      }
-    },
     "deviceInfo": {
       "volts": "{{voltage}} volt",
       "firmware": {
@@ -33,13 +23,10 @@
   },
   "batteryStatus": {
     "charging": "{{level}}%, laddar",
-    "pluggedIn": "Ansluten",
-    "title": "Batteri"
+    "pluggedIn": "Ansluten"
   },
   "search": {
-    "nodes": "Sök noder...",
-    "channels": "Sök kanaler...",
-    "commandPalette": "Sök kommandon..."
+    "channels": "Sök kanaler..."
   },
   "toast": {
     "positionRequestSent": {
@@ -57,14 +44,6 @@
     "savedChannel": {
       "title": "Sparat kanal: {{channelName}}"
     },
-    "messages": {
-      "pkiEncryption": {
-        "title": "Chatten använder PKI-kryptering."
-      },
-      "pskEncryption": {
-        "title": "Chatten använder PSK-kryptering."
-      }
-    },
     "configSaveError": {
       "title": "Kunde inte spara inställningarna",
       "description": "Ett fel inträffade när inställningarna sparades."
@@ -77,9 +56,9 @@
       "title": "Sparar inställningarna",
       "description": "Ändrignarna av {{case}}-inställningarna har sparats."
     },
-    "saveAllSuccess": {
+    "savePending": {
       "title": "Sparat",
-      "description": "Alla konfigurationsändringar har sparats."
+      "description": "Changes made while saving haven't been sent yet. Save again to send them."
     },
     "favoriteNode": {
       "title": "{{action}} {{nodeName}} {{direction}} dina favoriter.",
@@ -133,7 +112,9 @@
     "label": "Roll"
   },
   "filter": {
-    "label": "Filter"
+    "label": "Filter",
+    "checkAll": "Check all",
+    "uncheckAll": "Uncheck all"
   },
   "advanced": {
     "label": "Advancerat"
@@ -195,7 +176,7 @@
   "showUnheard": {
     "label": "Senast hörd okänt"
   },
-  "language": {
+  "languagePicker": {
     "label": "Språk",
     "changeLanguage": "Byt språk"
   },
@@ -223,8 +204,241 @@
     "stackTraceLabel": "Stackspårning:",
     "fallbackError": "{{error}}"
   },
-  "footer": {
-    "text": "Drivs av <0>▲ Vercel</0> | Meshtastic® är ett registrerat varumärke som tillhör Meshtastic LLC. | <1>Juridisk information</1>",
-    "commitSha": "Commit SHA: {{sha}}"
+  "settingsPages": {
+    "notConnected": "Connect a node to use these actions.",
+    "administration": {
+      "reboot": {
+        "label": "Starta om",
+        "description": "Restart the node now or after a delay, optionally into OTA mode.",
+        "action": "Reboot…"
+      },
+      "dfu": {
+        "label": "Reboot into DFU mode",
+        "description": "nRF52 boards only. The node stays in its bootloader and off the mesh until new firmware is flashed or it is reset.",
+        "action": "Enter DFU mode…",
+        "confirmTitle": "Reboot into DFU mode?",
+        "confirm": "Enter DFU mode",
+        "sent": "DFU request sent",
+        "failed": "Couldn't send the DFU request"
+      },
+      "shutdown": {
+        "label": "Stäng av",
+        "description": "Turn the node off, now or after a delay.",
+        "action": "Shut down…"
+      },
+      "factoryResetDevice": {
+        "label": "Återställ till standardinställningar",
+        "description": "Return all device state and configuration to factory defaults and clear Bluetooth pairings. Nodes and messages saved in this app are erased too.",
+        "action": "Factory reset…"
+      },
+      "factoryResetConfig": {
+        "label": "Factory reset configuration",
+        "description": "Return all device state and configuration to factory defaults, keeping Bluetooth pairings.",
+        "action": "Reset configuration…"
+      },
+      "resetNodeDb": {
+        "label": "Nollställ NodeDB",
+        "description": "Clear the device's node database and the message history saved in this app.",
+        "action": "Reset NodeDB…"
+      }
+    },
+    "backup": {
+      "title": "Device profile",
+      "description": "A profile (.cfg file) holds the node's names, channels, configuration and module configuration. The same format is used by the Android, Apple and command-line clients.",
+      "export": {
+        "label": "Exportera konfiguration",
+        "description": "Choose what to include, then save a .cfg file of this node's current settings.",
+        "action": "Export…",
+        "dialogTitle": "Exportera konfiguration",
+        "dialogDescription": "Choose which parts of this node's settings go into the file.",
+        "confirm": "Exportera",
+        "pendingChanges": "Save or reset your unsaved changes before exporting, so the file matches what's on the node.",
+        "failed": "Couldn't export the profile"
+      },
+      "import": {
+        "label": "Importera konfiguration",
+        "description": "Pick a .cfg file and choose which of its parts to apply. Nothing is sent to the node yet: the changes are staged like any other edit, so you can review them in the configuration pages and then press Save, or Reset to discard them.",
+        "action": "Choose file…",
+        "dialogTitle": "Importera konfiguration",
+        "dialogDescription": "Only the parts this file contains can be selected.",
+        "confirm": "Stage changes",
+        "staged": "Profile staged",
+        "stagedDescription": "Review the changes, then press Save to write them to the node.",
+        "failed": "Import failed",
+        "invalidFile": "This file isn't a valid device profile.",
+        "invalidChannels": "The profile's channel URL is invalid; nothing was staged.",
+        "notConnected": "Connect a node before importing."
+      },
+      "fields": {
+        "longName": "Long name",
+        "shortName": "Short name",
+        "channelUrl": "Channels (channel URL)",
+        "config": "Konfiguration",
+        "moduleConfig": "Modul konfiguration",
+        "fixedPosition": "Fixed position",
+        "isUnmessagable": "Meddelanden läses ej",
+        "isLicensed": "Licensed amateur radio",
+        "privateKey": "Private key"
+      },
+      "privateKeyWarning": "The private key is your node's identity. Anyone with this file could impersonate the node and read its direct messages. Include it only for your own backup, and keep the file safe.",
+      "privateKeyExcludedNote": "Without the private key, this app keeps the importing node's own keys, but other clients may give that node a new key pair when they install the security settings.",
+      "privateKeyImportWarning": "Importing a private key replaces this node's identity. Other nodes will see it as the node the file came from.",
+      "notApplied": "Not applied on import",
+      "skipped": {
+        "title": "Not applied:",
+        "owner": "names (the node's user info hasn't loaded)",
+        "isLicensed": "licensed flag (use the User page to change ham mode)",
+        "security": "security (the node's current keys haven't loaded)",
+        "trafficManagement": "traffic management",
+        "ringtone": "ringtone",
+        "cannedMessages": "canned messages"
+      }
+    },
+    "cleanNodes": {
+      "title": "Clean node database",
+      "description": "Caution: this removes nodes from both the app and the node's database. Selections are additive.",
+      "olderThan": "Clean up nodes last seen older than {{count}} days",
+      "olderThanDescription": "Nodes never heard count as old. Your own node, favourites and ignored nodes are always kept.",
+      "onlyUnknown": "Rensa endast okända noder",
+      "onlyUnknownDescription": "Unknown nodes are ones that never sent their user info (no long name).",
+      "queued": "{{count}} nodes queued for deletion",
+      "queued_one": "{{count}} node queued for deletion",
+      "queued_other": "{{count}} nodes queued for deletion",
+      "none": "No nodes match.",
+      "cleanNow": "Clean now",
+      "confirmTitle": "Clean node database?",
+      "confirmDescription": "Remove {{count}} nodes from the app and the node's database. This can't be undone.",
+      "confirmDescription_one": "Remove {{count}} node from the app and the node's database. This can't be undone.",
+      "confirmDescription_other": "Remove {{count}} nodes from the app and the node's database. This can't be undone.",
+      "done": "Removed {{count}} nodes",
+      "done_one": "Removed {{count}} node",
+      "done_other": "Removed {{count}} nodes",
+      "failed": "{{count}} could not be removed"
+    },
+    "debug": {
+      "title": "Device logs",
+      "description": "Log records the node has sent since this page was opened. The node only sends them when \"Debug log API\" is enabled on the Security page; they aren't stored, so leaving this page clears them.",
+      "securityLink": "Open Security settings",
+      "search": "Filter logs",
+      "clear": "Rensa",
+      "export": "Exportera",
+      "empty": "No log records yet.",
+      "noMatch": "No log records match the filter.",
+      "count": "{{shown}} of {{total}} records",
+      "capped": "Only the latest {{max}} records are kept."
+    },
+    "app": {
+      "appearance": "Appearance",
+      "appearanceDescription": "These settings are stored in this browser only.",
+      "theme": "Tema",
+      "themeDescription": "Light, dark, or follow the system setting.",
+      "language": "Språk",
+      "languageDescription": "The language of the app.",
+      "navigation": "Navigering",
+      "navigationDescription": "How the app brings you back to where you were.",
+      "reopenLastConversation": "Reopen the last conversation",
+      "reopenLastConversationDescription": "Messages opens the conversation you last had open on this radio, including after a reload. Turn off to start at the chat list; this also forgets the saved conversations.",
+      "build": "Build",
+      "buildDescription": "This web client's version and the commit it was built from. Include them when you report a problem.",
+      "version": "Version",
+      "commit": "Commit",
+      "notAvailable": "Not available"
+    },
+    "about": {
+      "whatIs": "What is Meshtastic?",
+      "whatIsDescription": "An open source, off-grid, decentralized mesh network that runs on affordable, low-power radios.",
+      "github": "GitHub repository",
+      "githubDescription": "Source code, issues and releases of this app.",
+      "website": "Website",
+      "documentation": "Documentation",
+      "license": "License",
+      "licenseDescription": "GNU General Public License v3.0",
+      "needHardware": "Need hardware?",
+      "needHardwareDescription": "Meshtastic needs a compatible device. See the supported devices to find one.",
+      "devices": "Supported devices",
+      "copyright": "Meshtastic® Copyright Meshtastic LLC",
+      "licenseNotice": "Free software under the GNU General Public License v3, with no warranty. You may redistribute it under the same license.",
+      "poweredBy": "Hosting by <0>▲ Vercel</0>. Meshtastic® is a registered trademark of Meshtastic LLC.",
+      "cookies": "Cookies",
+      "cookiesDescription": "Review or change which cookies this site may use.",
+      "cookiesAction": "Cookie settings"
+    }
+  },
+  "tabLock": {
+    "title": "Meshtastic is open in another tab",
+    "description": "Only one tab can use your radio and saved data at a time. Use it here to move Meshtastic to this tab and disconnect the other one.",
+    "useHere": "Use here",
+    "claiming": "Switching to this tab…"
+  },
+  "primitives": {
+    "bytesUsed": "{{used}} of {{limit}} bytes used",
+    "charsUsed": "{{used}} of {{limit}} characters used",
+    "overLimit": "Over the limit",
+    "online": "Online",
+    "offline": "Offline",
+    "connecting": "Ansluter",
+    "error": "Fel",
+    "unread_one": "{{count}} unread message",
+    "unread_other": "{{count}} unread messages",
+    "breadcrumb": "Breadcrumb",
+    "stepOf": "Step {{current}} of {{total}}",
+    "stepOfNamed": "Step {{current}} of {{total}} · {{name}}",
+    "progress": "Progress",
+    "unsavedChanges": "Osparade ändringar",
+    "typeToConfirm": "Type {{text}} to confirm",
+    "shortcut": "Keyboard shortcut: {{keys}}",
+    "share": "Dela",
+    "shareFailed": "Couldn't open the share sheet: {{message}}"
+  },
+  "shell": {
+    "appNavigation": "App",
+    "messagesUnread_one": "Messages, {{count}} unread",
+    "messagesUnread_other": "Messages, {{count}} unread",
+    "nodesCount_one": "Nodes ({{count}})",
+    "nodesCount_other": "Nodes ({{count}})",
+    "chats": "Chats",
+    "commandMenu": "Command menu",
+    "cookieSettings": "Cookie settings",
+    "deviceWithStatus": "Device {{name}}, {{status}}",
+    "statusConnected": "Ansluten",
+    "statusConnecting": "Ansluter…",
+    "statusConfiguring": "Syncing with device…",
+    "statusError": "Connection error",
+    "transportSerial": "Seriell kommunikation",
+    "transportBluetooth": "Bluetooth",
+    "transportHttp": "HTTP",
+    "connectedVia": "Connected via {{transport}}",
+    "notConnected": "Ej ansluten",
+    "power": "Ström",
+    "batteryLevel": "{{level}}% battery",
+    "volts": "{{value}} V",
+    "firmwareShort": "fw {{version}}",
+    "channelUtilization": "Channel util.",
+    "airUtilTx": "Air time TX",
+    "percent": "{{value}}%",
+    "deviceSettings": "Device settings",
+    "reboot": "Starta om enhet",
+    "managedUnavailable": "Radio is managed",
+    "directlyConnected": "Directly connected devices",
+    "remotelyManaged": "Remotely managed",
+    "manageRemotely": "Manage {{name}} remotely",
+    "checkAccess": "Check access",
+    "checkingAccess": "Checking…",
+    "checkAccessOn": "Check admin access on {{name}}",
+    "checkingAccessOn": "Checking admin access on {{name}}",
+    "activeDevice": "Utmatnings-LED aktiv hög",
+    "managingDevice": "Managing",
+    "managingVia": "{{name}}, remotely managed via {{radio}}",
+    "viaRadio": "Remotely managed via {{radio}}",
+    "switchToDevice": "Switch to {{name}}",
+    "connectAnother": "Connect another device",
+    "connectAnotherHint": "Bluetooth, Serial or HTTP. Each device keeps its own chats and nodes.",
+    "details": "Detaljer",
+    "resizeDetails": "Resize {{name}}",
+    "footer": {
+      "poweredBy": "Powered by <0>▲ Vercel</0>",
+      "trademark": "Meshtastic® is a registered trademark of Meshtastic LLC.",
+      "legal": "Legal Information"
+    }
   }
 }

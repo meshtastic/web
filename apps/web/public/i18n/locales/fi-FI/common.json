@@ -3,7 +3,7 @@
     "apply": "Hyväksy",
     "addConnection": "Lisää yhteys",
     "saveConnection": "Tallenna yhteys",
-    "backupKey": "Varmuuskopioi avain",
+    "saveChanges": "Tallenna muutokset",
     "cancel": "Peruuta",
     "connect": "Yhdistä",
     "clearMessages": "Tyhjennä viestit",
@@ -14,12 +14,10 @@
     "download": "Lataa",
     "disconnect": "Katkaise yhteys",
     "export": "Vie",
-    "generate": "Luo",
     "regenerate": "Luo uudelleen",
     "import": "Tuo",
     "message": "Viesti",
     "now": "Nyt",
-    "ok": "OK",
     "print": "Tulosta",
     "remove": "Poista",
     "requestNewKeys": "Pyydä uudet avaimet",
@@ -42,16 +40,13 @@
     "cps": "CPS",
     "dbm": "dBm",
     "hertz": "Hz",
-    "hop": {
-      "one": "Hyppy",
-      "plural": "Hyppyä"
-    },
     "hopsAway": {
       "one": "{{count}} hypyn päässä",
       "plural": "{{count}} hypyn päässä",
       "unknown": "Hyppyjen määrä tuntematon"
     },
     "megahertz": "MHz",
+    "kilohertz": "kHz",
     "raw": "raakatieto",
     "meter": {
       "one": "Metri",
@@ -82,9 +77,7 @@
     },
     "day": {
       "one": "Päivä",
-      "plural": "Päivää",
-      "today": "Tänään",
-      "yesterday": "Eilen"
+      "plural": "Päivää"
     },
     "month": {
       "one": "Kuukausi",
@@ -94,7 +87,6 @@
       "one": "Vuosi",
       "plural": "Vuotta"
     },
-    "snr": "SNR",
     "volt": {
       "one": "Voltti",
       "plural": "Voltit",
@@ -110,6 +102,17 @@
       "suffix": "°"
     }
   },
+  "interval": {
+    "seconds_one": "{{count}} sekunti",
+    "seconds_other": "{{count}} sekuntia",
+    "minutes_one": "{{count}} minuutti",
+    "minutes_other": "{{count}} minuuttia",
+    "hours_one": "{{count}} tunti",
+    "hours_other": "{{count}} tuntia",
+    "alwaysOn": "Aina käytössä",
+    "off": "Pois",
+    "deviceDefault": "Laitteen oletusasetus"
+  },
   "security": {
     "0bit": "Tyhjä",
     "8bit": "8-bittiä",
@@ -123,7 +126,6 @@
     "num": "??"
   },
   "nodeUnknownPrefix": "!",
-  "unset": "EI ASETETTU",
   "fallbackName": "Meshtastic {{last4}}",
   "node": "Laite",
   "formValidation": {
@@ -150,6 +152,10 @@
       "128bit": "Avaimen on oltava 128-bittinen jaettu avain (PSK).",
       "256bit": "Avaimen on oltava 256-bittinen jaettu avain (PSK)."
     },
+    "adminKey": {
+      "isPrivateKey": "Tämä on tämän radion yksityinen avain. Liitä tätä radiota hallinnoivan radion julkinen avain ja pidä yksityinen avain salassa.",
+      "isOwnPublicKey": "Tämä on tämän radion oma julkinen avain. Liitä tätä radiota hallinnoivan radion julkinen avain."
+    },
     "required": {
       "generic": "Tämä kenttä on pakollinen.",
       "managed": "Vähintään yksi hallinta-avain vaaditaan, jos laitetta hallitaan.",
@@ -157,8 +163,16 @@
     },
     "invalidOverrideFreq": {
       "number": "Virheellinen arvo, odotetaan taajuutta väliltä 410–930 MHz tai arvoa 0 (käytä oletusta)."
-    }
+    },
+    "presetNotAllowedInRegion": "Tämä esiasetus ei ole sallittu valitulla alueella. Valitse jokin luetelluista esiasetuksista.",
+    "presetNeedsFirmware28": "Tämä esiasetus edellyttää laiteohjelmiston versiota 2.8 tai uudempaa. Vanhempi laiteohjelmisto käyttää sen sijaan Long Fast -esiasetusta.",
+    "longNameTooManyBytes": "Liian pitkä: {{params.current}} / {{params.maximum}} tavua. Emojit ja aksenttimerkit sisältävät kirjaimet vievät kukin enemmän kuin yhden tavun, ja laiteohjelmisto katkaisee liian pitkät nimet.",
+    "regionNeedsFirmware28": "Tämä alue edellyttää laiteohjelmiston versiota 2.8 tai uudempaa. Päivitä radion laiteohjelmisto, jotta voit käyttää sitä."
   },
   "yes": "Kyllä",
-  "no": "Ei"
+  "no": "Ei",
+  "diagnostics": {
+    "download": "Lataa diagnostiikkatiedot",
+    "help": "Tallentaa sovelluksen viimeisimmät lokit virheraporttiin liitettäviksi. Radioiden osoitteet, sijainnit ja avaimet poistetaan."
+  }
 }

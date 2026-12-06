@@ -3,7 +3,7 @@
     "apply": "套用",
     "addConnection": "新增連線",
     "saveConnection": "儲存連線",
-    "backupKey": "備份金鑰",
+    "saveChanges": "Save changes",
     "cancel": "取消",
     "connect": "連線",
     "clearMessages": "清除訊息",
@@ -14,12 +14,10 @@
     "download": "下載",
     "disconnect": "中斷連線",
     "export": "匯出",
-    "generate": "生成",
     "regenerate": "重新產生",
     "import": "匯入",
     "message": "訊息:",
     "now": "現在",
-    "ok": "好的",
     "print": "列印",
     "remove": "移除",
     "requestNewKeys": "請求新金鑰",
@@ -42,16 +40,13 @@
     "cps": "字元/秒",
     "dbm": "dBm",
     "hertz": "Hz",
-    "hop": {
-      "one": "中繼數",
-      "plural": "跳數"
-    },
     "hopsAway": {
       "one": "相隔 {{count}} hop",
       "plural": "相隔 {{count}} hop",
       "unknown": "跳數未知"
     },
     "megahertz": "MHz",
+    "kilohertz": "kHz",
     "raw": "原始值",
     "meter": {
       "one": "公尺",
@@ -82,9 +77,7 @@
     },
     "day": {
       "one": "天",
-      "plural": "天",
-      "today": "今日",
-      "yesterday": "昨天"
+      "plural": "天"
     },
     "month": {
       "one": "月",
@@ -94,7 +87,6 @@
       "one": "年",
       "plural": "年"
     },
-    "snr": "SNR",
     "volt": {
       "one": "伏特",
       "plural": "伏特",
@@ -110,6 +102,17 @@
       "suffix": "°"
     }
   },
+  "interval": {
+    "seconds_one": "{{count}} second",
+    "seconds_other": "{{count}} seconds",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "hours_one": "{{count}} hour",
+    "hours_other": "{{count}} hours",
+    "alwaysOn": "Always on",
+    "off": "Off",
+    "deviceDefault": "Device default"
+  },
   "security": {
     "0bit": "空白",
     "8bit": "8 bit",
@@ -123,7 +126,6 @@
     "num": "？？"
   },
   "nodeUnknownPrefix": "！",
-  "unset": "未設定",
   "fallbackName": "Meshtastic {{last4}}",
   "node": "節點",
   "formValidation": {
@@ -150,6 +152,10 @@
       "128bit": "金鑰須為 128 bit 預共享金鑰 (PSK)。",
       "256bit": "金鑰須為 256 bit 預共享金鑰 (PSK)。"
     },
+    "adminKey": {
+      "isPrivateKey": "This is this radio’s private key. Paste the public key of the radio that will manage it, and keep the private key secret.",
+      "isOwnPublicKey": "This is this radio’s own public key. Paste the public key of the radio that will manage it."
+    },
     "required": {
       "generic": "這是必填欄位。",
       "managed": "若節點為受管理模式，則必須提供至少一個管理金鑰。",
@@ -157,8 +163,16 @@
     },
     "invalidOverrideFreq": {
       "number": "錯誤，數值須介於 410-930 MHz 之間，或輸入 0 (使用預設值)。"
-    }
+    },
+    "presetNotAllowedInRegion": "This preset is not allowed in the selected region. Pick one of the listed presets.",
+    "presetNeedsFirmware28": "This preset needs firmware 2.8 or newer. Older firmware falls back to Long Fast.",
+    "longNameTooManyBytes": "Too long: {{params.current}} of {{params.maximum}} bytes. Emoji and accented letters use more than one byte each, and longer names are cut off by the firmware.",
+    "regionNeedsFirmware28": "This region needs firmware 2.8 or newer. Update the node's firmware to use it."
   },
   "yes": "Yes",
-  "no": "No"
+  "no": "No",
+  "diagnostics": {
+    "download": "Download diagnostics",
+    "help": "Saves recent app logs to attach to a bug report. Radio addresses, locations and keys are removed."
+  }
 }

@@ -1,51 +1,134 @@
 {
-  "emptyState": "No results found.",
+  "emptyState": "Нічого не знайдено.",
   "page": {
-    "title": "Command Menu"
+    "title": "Меню команд"
   },
   "pinGroup": {
-    "label": "Pin command group"
+    "named": "Закріпити групу «{{group}}» вгорі"
   },
   "unpinGroup": {
-    "label": "Unpin command group"
+    "named": "Відкріпити групу «{{group}}»"
   },
   "goto": {
-    "label": "Goto",
+    "label": "Перейти до",
     "command": {
       "messages": "Повідомлення",
       "map": "Мапа",
-      "config": "Config",
+      "config": "Налаштування",
       "nodes": "Вузли"
     }
   },
+  "settings": {
+    "label": "Налаштування"
+  },
   "manage": {
-    "label": "Manage",
     "command": {
-      "switchNode": "Switch Node",
-      "connectNewNode": "Connect New Node"
+      "switchNode": "Перемкнути вузол",
+      "connectNewNode": "Під'єднати новий вузол"
     }
   },
   "contextual": {
-    "label": "Contextual",
     "command": {
-      "qrCode": "QR-код",
-      "qrGenerator": "Генератор",
-      "qrImport": "Імпортувати",
       "scheduleShutdown": "Розклад вимкнення",
-      "scheduleReboot": "Reboot Device",
-      "resetNodeDb": "Reset Node DB",
-      "dfuMode": "Enter DFU Mode",
-      "factoryResetDevice": "Factory Reset Device",
-      "factoryResetConfig": "Factory Reset Config",
-      "disconnect": "Disconnect"
+      "scheduleReboot": "Перезавантажити пристрій",
+      "resetNodeDb": "Скинути базу вузлів",
+      "dfuMode": "Увійти в режим DFU",
+      "factoryResetDevice": "Скинути пристрій до заводських налаштувань",
+      "factoryResetConfig": "Скинути конфігурацію до заводських налаштувань",
+      "disconnect": "Від'єднатися"
     }
   },
   "debug": {
-    "label": "Debug",
+    "label": "Налагодження",
     "command": {
-      "reconfigure": "Reconfigure",
-      "clearAllStoredMessages": "Clear All Stored Message",
-      "clearAllStores": "Clear All Local Storage"
+      "reconfigure": "Переналаштувати",
+      "clearAllStoredMessages": "Очистити всі збережені повідомлення",
+      "clearAllStores": "Очистити все локальне сховище"
     }
+  },
+  "search": {
+    "label": "Пошук команд",
+    "placeholder": "Шукайте чати, вузли, налаштування або введіть команду",
+    "pickNode": "Пошук вузлів",
+    "pickDevice": "Пошук пристроїв"
+  },
+  "groups": {
+    "conversations": "Бесіди",
+    "nodes": "Вузли",
+    "commands": "Команди",
+    "navigation": "Перейти до",
+    "settings": "Налаштування"
+  },
+  "action": {
+    "traceroute": "Трасування маршруту до…",
+    "qrGenerator": "Поділитися каналами через QR-код",
+    "qrImport": "Імпортувати канали з QR-коду"
+  },
+  "hint": {
+    "managed": "Радіопристрій керований",
+    "unread_one": "{{count}} непрочитане",
+    "unread_other": "{{count}} непрочитаних",
+    "channel": "Канал",
+    "directMessage": "Особисте повідомлення",
+    "direct": "Прямий",
+    "hops_one": "{{count}} стрибок",
+    "hops_other": "{{count}} стрибків",
+    "pickNode": "Виберіть вузол",
+    "pickDevice": "Виберіть пристрій",
+    "connectMethods": "Bluetooth, Серійний порт, HTTP",
+    "firmware": "Оновлення прошивки",
+    "switchToDevice": "Перемкнутися на цей пристрій"
+  },
+  "settingsHint": {
+    "user": "Назва, коротка назва, ліцензований режим",
+    "lora": "Регіон, пресет, ліміт стрибків",
+    "channels": "Назви, ключі, спільний доступ",
+    "security": "Ключі та адміністративний доступ",
+    "device": "Роль, позиція, живлення, дисплей, Bluetooth",
+    "module": "MQTT, серійний порт, телеметрія тощо",
+    "administration": "Перезавантаження, вимкнення, скидання",
+    "backup": "Імпорт або експорт профілю",
+    "firmware": "Встановлення нової прошивки",
+    "cleanNodes": "Видалення застарілих вузлів",
+    "debug": "Записи журналу пристрою",
+    "app": "Тема, мова та інше",
+    "messageFilter": "Приховування повідомлень зі словами",
+    "about": "Версія та ліцензії",
+    "help": "Посібники та спільнота"
+  },
+  "pages": {
+    "traceroute": "Маршрут",
+    "switchDevice": "Перемкнути пристрій",
+    "back": "Назад"
+  },
+  "footer": {
+    "move": "↑↓ для переміщення",
+    "open": "↵ щоб відкрити",
+    "commandsOnly": "Введіть > лише для команд",
+    "back": "⌫ щоб повернутися"
+  },
+  "results_one": "{{count}} результат",
+  "results_other": "{{count}} результатів",
+  "keys": {
+    "esc": "ESC",
+    "then": "потім",
+    "sequence": "{{first}} потім {{second}}",
+    "ctrl": "Ctrl"
+  },
+  "toast": {
+    "tracerouteFailed": "Не вдалося виконати трасування маршруту",
+    "notConnected": "Спочатку під'єднайте пристрій"
+  },
+  "keywords": {
+    "messageFilter": "фільтр слова блокувати приховати спам regex",
+    "user": "власник профіль назва ім'я",
+    "lora": "радіо регіон модем пресет",
+    "security": "ключі адмін безпека",
+    "backup": "резервна копія відновлення профіль",
+    "firmware": "оновлення прошивка прошити",
+    "app": "тема мова одиниці",
+    "help": "документація довідка підтримка",
+    "qr": "qr код",
+    "pin": "закріпити відкріпити обране"
   }
 }

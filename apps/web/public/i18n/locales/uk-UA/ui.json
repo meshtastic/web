@@ -7,21 +7,11 @@
     "channels": "Канали",
     "radioConfig": "Налаштування радіо",
     "deviceConfig": "Налаштування пристрою",
-    "moduleConfig": "Module Config",
-    "manageConnections": "Manage Connections",
+    "moduleConfig": "Налаштування модуля",
+    "manageConnections": "Керування з'єднаннями",
     "nodes": "Вузли"
   },
-  "app": {
-    "title": "Meshtastic",
-    "logo": "Логотип Meshtastic"
-  },
   "sidebar": {
-    "collapseToggle": {
-      "button": {
-        "open": "Відкрити бічну панель",
-        "close": "Закрити бічну панель"
-      }
-    },
     "deviceInfo": {
       "volts": "{{voltage}} Вольт",
       "firmware": {
@@ -32,57 +22,46 @@
     }
   },
   "batteryStatus": {
-    "charging": "{{level}}% charging",
-    "pluggedIn": "Plugged in",
-    "title": "Батарея"
+    "charging": "{{level}}% заряджається",
+    "pluggedIn": "Живлення від мережі"
   },
   "search": {
-    "nodes": "Пошук вузлів...",
-    "channels": "Пошук каналів...",
-    "commandPalette": "Пошук команд..."
+    "channels": "Пошук каналів..."
   },
   "toast": {
     "positionRequestSent": {
       "title": "Запит на позицію надіслано."
     },
     "requestingPosition": {
-      "title": "Requesting position, please wait..."
+      "title": "Запит позиції, будь ласка, зачекайте..."
     },
     "sendingTraceroute": {
-      "title": "Sending Traceroute, please wait..."
+      "title": "Надсилання Traceroute, будь ласка, зачекайте..."
     },
     "tracerouteSent": {
-      "title": "Traceroute sent."
+      "title": "Traceroute надіслано."
     },
     "savedChannel": {
-      "title": "Saved Channel: {{channelName}}"
-    },
-    "messages": {
-      "pkiEncryption": {
-        "title": "Чат використовує шифрування PKI."
-      },
-      "pskEncryption": {
-        "title": "Чат використовує PSK шифрування."
-      }
+      "title": "Канал збережено: {{channelName}}"
     },
     "configSaveError": {
       "title": "Помилка збереження налаштувань",
-      "description": "An error occurred while saving the configuration."
+      "description": "Сталася помилка під час збереження конфігурації."
     },
     "validationError": {
-      "title": "Config Errors Exist",
-      "description": "Please fix the configuration errors before saving."
+      "title": "Є помилки конфігурації",
+      "description": "Будь ласка, виправте помилки конфігурації перед збереженням."
     },
     "saveSuccess": {
-      "title": "Saving Config",
-      "description": "The configuration change {{case}} has been saved."
+      "title": "Збереження конфігурації",
+      "description": "Зміну конфігурації {{case}} збережено."
     },
-    "saveAllSuccess": {
-      "title": "Saved",
-      "description": "All configuration changes have been saved."
+    "savePending": {
+      "title": "Збережено",
+      "description": "Зміни, внесені під час збереження, ще не надіслано. Збережіть знову, щоб надіслати їх."
     },
     "favoriteNode": {
-      "title": "{{action}} {{nodeName}} {{direction}} favorites.",
+      "title": "{{action}} {{nodeName}} {{direction}} обраних.",
       "action": {
         "added": "Додано",
         "removed": "Видалено",
@@ -91,7 +70,7 @@
       }
     },
     "ignoreNode": {
-      "title": "{{action}} {{nodeName}} {{direction}} ignore list",
+      "title": "{{action}} {{nodeName}} {{direction}} списку ігнорованих",
       "action": {
         "added": "Додано",
         "removed": "Видалено",
@@ -115,16 +94,16 @@
     },
     "deliveryStatus": {
       "delivered": "Доставлено",
-      "failed": "Delivery Failed",
+      "failed": "Не вдалося доставити",
       "waiting": "Очікування",
-      "unknown": "Unknown"
+      "unknown": "Невідомо"
     }
   },
   "general": {
-    "label": "General"
+    "label": "Загальні"
   },
   "hardware": {
-    "label": "Hardware"
+    "label": "Обладнання"
   },
   "metrics": {
     "label": "Метрики"
@@ -133,24 +112,26 @@
     "label": "Роль"
   },
   "filter": {
-    "label": "Фільтри"
+    "label": "Фільтри",
+    "checkAll": "Позначити всі",
+    "uncheckAll": "Зняти всі позначки"
   },
   "advanced": {
     "label": "Розширені"
   },
   "clearInput": {
-    "label": "Clear input"
+    "label": "Очистити поле"
   },
   "resetFilters": {
     "label": "Скинути фільтри"
   },
   "nodeName": {
-    "label": "Node name/number",
+    "label": "Назва/номер вузла",
     "placeholder": "Meshtastic 1234"
   },
   "airtimeUtilization": {
-    "label": "Airtime Utilization (%)",
-    "short": "Airtime Util. (%)"
+    "label": "Використання ефірного часу (%)",
+    "short": "Викор. ефіру (%)"
   },
   "batteryLevel": {
     "label": "Рівень заряду батареї (%)",
@@ -161,17 +142,17 @@
     "title": "Напруга"
   },
   "channelUtilization": {
-    "label": "Channel Utilization (%)",
-    "short": "Channel Util. (%)"
+    "label": "Завантаженість каналу (%)",
+    "short": "Завант. каналу (%)"
   },
   "hops": {
-    "direct": "Direct",
-    "label": "Number of hops",
-    "text": "Number of hops: {{value}}"
+    "direct": "Прямий",
+    "label": "Кількість стрибків",
+    "text": "Кількість стрибків: {{value}}"
   },
   "lastHeard": {
-    "label": "Last heard",
-    "labelText": "Last heard: {{value}}",
+    "label": "Востаннє чутно",
+    "labelText": "Востаннє чутно: {{value}}",
     "nowLabel": "Зараз"
   },
   "snr": {
@@ -184,47 +165,280 @@
     "label": "Сховати"
   },
   "showOnly": {
-    "label": "Show Only"
+    "label": "Показати лише"
   },
   "viaMqtt": {
     "label": "Під'єднано за допомогою MQTT"
   },
   "hopsUnknown": {
-    "label": "Unknown number of hops"
+    "label": "Невідома кількість стрибків"
   },
   "showUnheard": {
-    "label": "Never heard"
+    "label": "Ніколи не чутно"
   },
-  "language": {
+  "languagePicker": {
     "label": "Мова",
     "changeLanguage": "Змінити мову"
   },
   "theme": {
     "dark": "Темна",
     "light": "Світла",
-    "system": "Automatic",
+    "system": "Автоматично",
     "changeTheme": "Змінити схему кольорів"
   },
   "errorPage": {
-    "title": "This is a little embarrassing...",
-    "description1": "We are really sorry but an error occurred in the web client that caused it to crash. <br /> This is not supposed to happen, and we are working hard to fix it.",
-    "description2": "The best way to prevent this from happening again to you or anyone else is to report the issue to us.",
-    "reportInstructions": "Please include the following information in your report:",
+    "title": "Це трохи незручно...",
+    "description1": "Нам дуже шкода, але у вебклієнті сталася помилка, яка спричинила збій. <br /> Такого не повинно траплятися, і ми наполегливо працюємо над виправленням.",
+    "description2": "Найкращий спосіб запобігти повторенню цього для вас чи інших — повідомити нас про проблему.",
+    "reportInstructions": "Будь ласка, додайте до звіту таку інформацію:",
     "reportSteps": {
-      "step1": "What you were doing when the error occurred",
-      "step2": "What you expected to happen",
-      "step3": "What actually happened",
-      "step4": "Any other relevant information"
+      "step1": "Що ви робили, коли виникла помилка",
+      "step2": "Що ви очікували побачити",
+      "step3": "Що сталося насправді",
+      "step4": "Будь-яку іншу корисну інформацію"
     },
     "reportLink": "Ви можете повідомити про проблему на нашому <0>GitHub</0>",
-    "connectionsLink": "Return to the <0>connections</0>",
+    "connectionsLink": "Повернутися до <0>з'єднань</0>",
     "detailsSummary": "Інформація про помилку",
     "errorMessageLabel": "Помилка:",
-    "stackTraceLabel": "Stack trace:",
+    "stackTraceLabel": "Стек викликів:",
     "fallbackError": "{{error}}"
   },
-  "footer": {
-    "text": "Powered by <0>▲ Vercel</0> | Meshtastic® is a registered trademark of Meshtastic LLC. | <1>Legal Information</1>",
-    "commitSha": "SHA коміту: {{sha}}"
+  "settingsPages": {
+    "notConnected": "Під'єднайте вузол, щоб використовувати ці дії.",
+    "administration": {
+      "reboot": {
+        "label": "Перевантажити",
+        "description": "Перезавантажити вузол зараз або із затримкою, за бажанням — у режим OTA.",
+        "action": "Перезавантажити…"
+      },
+      "dfu": {
+        "label": "Перезавантажити в режим DFU",
+        "description": "Лише для плат nRF52. Вузол залишається в завантажувачі й поза mesh-мережею, доки не буде прошитий або скинутий.",
+        "action": "Увійти в режим DFU…",
+        "confirmTitle": "Перезавантажити в режим DFU?",
+        "confirm": "Увійти в режим DFU",
+        "sent": "Запит DFU надіслано",
+        "failed": "Не вдалося надіслати запит DFU"
+      },
+      "shutdown": {
+        "label": "Вимкнути",
+        "description": "Вимкнути вузол зараз або із затримкою.",
+        "action": "Вимкнути…"
+      },
+      "factoryResetDevice": {
+        "label": "Скинути до заводських налаштувань",
+        "description": "Повернути весь стан і конфігурацію пристрою до заводських налаштувань та очистити пари Bluetooth. Вузли та повідомлення, збережені в цьому застосунку, також видаляються.",
+        "action": "Заводське скидання…"
+      },
+      "factoryResetConfig": {
+        "label": "Скинути конфігурацію до заводської",
+        "description": "Повернути весь стан і конфігурацію пристрою до заводських налаштувань, зберігаючи пари Bluetooth.",
+        "action": "Скинути конфігурацію…"
+      },
+      "resetNodeDb": {
+        "label": "Очищення бази вузлів",
+        "description": "Очистити базу даних вузлів пристрою та історію повідомлень, збережену в цьому застосунку.",
+        "action": "Скинути NodeDB…"
+      }
+    },
+    "backup": {
+      "title": "Профіль пристрою",
+      "description": "Профіль (файл .cfg) зберігає назви вузла, канали, конфігурацію та конфігурацію модулів. Такий самий формат використовується у клієнтах Android, Apple та командного рядка.",
+      "export": {
+        "label": "Експортувати налаштування",
+        "description": "Виберіть, що включити, і збережіть файл .cfg поточних налаштувань цього вузла.",
+        "action": "Експортувати…",
+        "dialogTitle": "Експортувати налаштування",
+        "dialogDescription": "Виберіть, які частини налаштувань цього вузла записати у файл.",
+        "confirm": "Експортувати",
+        "pendingChanges": "Збережіть або скиньте незбережені зміни перед експортом, щоб файл відповідав налаштуванням на вузлі.",
+        "failed": "Не вдалося експортувати профіль"
+      },
+      "import": {
+        "label": "Імпортувати налаштування",
+        "description": "Виберіть файл .cfg та вкажіть, які його частини застосувати. На вузол ще нічого не надсилається: зміни готуються як звичайне редагування, щоб ви могли переглянути їх на сторінках налаштувань і натиснути «Зберегти» або «Скинути» для скасування.",
+        "action": "Вибрати файл…",
+        "dialogTitle": "Імпортувати налаштування",
+        "dialogDescription": "Можна вибрати лише ті частини, які містяться в цьому файлі.",
+        "confirm": "Підготувати зміни",
+        "staged": "Профіль підготовлено",
+        "stagedDescription": "Перегляньте зміни та натисніть «Зберегти», щоб записати їх на вузол.",
+        "failed": "Помилка імпорту",
+        "invalidFile": "Цей файл не є коректним профілем пристрою.",
+        "invalidChannels": "URL каналів у профілі некоректний; нічого не підготовлено.",
+        "notConnected": "Під'єднайте вузол перед імпортом."
+      },
+      "fields": {
+        "longName": "Довга назва",
+        "shortName": "Коротка назва",
+        "channelUrl": "Канали (URL каналів)",
+        "config": "Налаштування",
+        "moduleConfig": "Налаштування модуля",
+        "fixedPosition": "Фіксована позиція",
+        "isUnmessagable": "Недоступний для повідомлень",
+        "isLicensed": "Ліцензований радіоаматор",
+        "privateKey": "Приватний ключ"
+      },
+      "privateKeyWarning": "Приватний ключ — це ідентифікатор вашого вузла. Будь-хто з цим файлом зможе видавати себе за ваш вузол і читати його особисті повідомлення. Додавайте його лише для власної резервної копії та зберігайте файл у безпеці.",
+      "privateKeyExcludedNote": "Без приватного ключа цей застосунок зберігає власні ключі вузла, що імпортує, але інші клієнти можуть створити нову пару ключів для цього вузла під час встановлення параметрів безпеки.",
+      "privateKeyImportWarning": "Імпорт приватного ключа замінює ідентифікатор цього вузла. Інші вузли бачитимуть його як вузол, із якого отримано файл.",
+      "notApplied": "Не застосовано при імпорті",
+      "skipped": {
+        "title": "Не застосовано:",
+        "owner": "назви (дані користувача вузла не завантажилися)",
+        "isLicensed": "прапорець ліцензії (використовуйте сторінку «Користувач» для зміни режиму радіоаматора)",
+        "security": "безпека (поточні ключі вузла не завантажилися)",
+        "trafficManagement": "керування трафіком",
+        "ringtone": "мелодія",
+        "cannedMessages": "шаблонні повідомлення"
+      }
+    },
+    "cleanNodes": {
+      "title": "Очистити базу вузлів",
+      "description": "Обережно: це видаляє вузли як із застосунку, так і з бази даних вузла. Критерії вибору додаються.",
+      "olderThan": "Очистити вузли, які востаннє бачили понад {{count}} дн. тому",
+      "olderThanDescription": "Вузли, які ніколи не чутно, вважаються старими. Ваш власний вузол, обрані та ігноровані вузли завжди зберігаються.",
+      "onlyUnknown": "Очистити лише невідомі вузли",
+      "onlyUnknownDescription": "Невідомими вважаються вузли, які ніколи не надсилали свої дані користувача (немає довгої назви).",
+      "queued": "{{count}} вузлів у черзі на видалення",
+      "queued_one": "{{count}} вузол у черзі на видалення",
+      "queued_other": "{{count}} вузлів у черзі на видалення",
+      "none": "Немає відповідних вузлів.",
+      "cleanNow": "Очистити зараз",
+      "confirmTitle": "Очистити базу вузлів?",
+      "confirmDescription": "Видалити {{count}} вузлів із застосунку та бази даних вузла. Цю дію неможливо скасувати.",
+      "confirmDescription_one": "Видалити {{count}} вузол із застосунку та бази даних вузла. Цю дію неможливо скасувати.",
+      "confirmDescription_other": "Видалити {{count}} вузлів із застосунку та бази даних вузла. Цю дію неможливо скасувати.",
+      "done": "Видалено {{count}} вузлів",
+      "done_one": "Видалено {{count}} вузол",
+      "done_other": "Видалено {{count}} вузлів",
+      "failed": "Не вдалося видалити {{count}}"
+    },
+    "debug": {
+      "title": "Журнали пристрою",
+      "description": "Записи журналу, які вузол надіслав із моменту відкриття цієї сторінки. Вузол надсилає їх лише тоді, коли на сторінці «Безпека» увімкнено «API журналу налагодження»; вони не зберігаються, тому вихід із цієї сторінки очищує їх.",
+      "securityLink": "Відкрити налаштування безпеки",
+      "search": "Фільтрувати журнали",
+      "clear": "Очистити",
+      "export": "Експортувати",
+      "empty": "Поки що немає записів журналу.",
+      "noMatch": "Жоден запис журналу не відповідає фільтру.",
+      "count": "{{shown}} із {{total}} записів",
+      "capped": "Зберігаються лише останні {{max}} записів."
+    },
+    "app": {
+      "appearance": "Вигляд",
+      "appearanceDescription": "Ці налаштування зберігаються лише в цьому браузері.",
+      "theme": "Тема",
+      "themeDescription": "Світла, темна або за системним налаштуванням.",
+      "language": "Мова",
+      "languageDescription": "Мова застосунку.",
+      "navigation": "Навігація",
+      "navigationDescription": "Як застосунок повертає вас туди, де ви були.",
+      "reopenLastConversation": "Відкривати останню бесіду",
+      "reopenLastConversationDescription": "«Повідомлення» відкривають бесіду, яка була відкритою останньою на цьому радіопристрої, включно з перезавантаженням. Вимкніть, щоб починати зі списку чатів; це також очищає збережені бесіди.",
+      "build": "Збірка",
+      "buildDescription": "Версія цього вебклієнта та коміт, із якого його зібрано. Вказуйте їх під час повідомлення про проблему.",
+      "version": "Версія",
+      "commit": "Коміт",
+      "notAvailable": "Недоступно"
+    },
+    "about": {
+      "whatIs": "Що таке Meshtastic?",
+      "whatIsDescription": "Децентралізована автономна mesh-мережа з відкритим кодом, що працює на доступних малопотужних радіопристроях.",
+      "github": "Репозиторій GitHub",
+      "githubDescription": "Вихідний код, звіти про помилки та релізи цього застосунку.",
+      "website": "Вебсайт",
+      "documentation": "Документація",
+      "license": "Ліцензія",
+      "licenseDescription": "Загальна публічна ліцензія GNU версії 3.0",
+      "needHardware": "Потрібне обладнання?",
+      "needHardwareDescription": "Meshtastic потребує сумісного пристрою. Перегляньте підтримувані пристрої, щоб обрати свій.",
+      "devices": "Підтримувані пристрої",
+      "copyright": "Meshtastic® — авторське право належить Meshtastic LLC",
+      "licenseNotice": "Вільне програмне забезпечення за ліцензією GNU General Public License v3, без жодних гарантій. Ви можете поширювати його за тією самою ліцензією.",
+      "poweredBy": "Хостинг від <0>▲ Vercel</0>. Meshtastic® є зареєстрованою торговою маркою Meshtastic LLC.",
+      "cookies": "Файли cookie",
+      "cookiesDescription": "Перегляньте або змініть, які файли cookie може використовувати цей сайт.",
+      "cookiesAction": "Налаштування файлів cookie"
+    }
+  },
+  "tabLock": {
+    "title": "Meshtastic відкрито в іншій вкладці",
+    "description": "Лише одна вкладка може використовувати ваш радіопристрій і збережені дані одночасно. Натисніть «Використовувати тут», щоб перенести Meshtastic у цю вкладку та від'єднати іншу.",
+    "useHere": "Використовувати тут",
+    "claiming": "Перемикання на цю вкладку…"
+  },
+  "primitives": {
+    "bytesUsed": "Використано {{used}} з {{limit}} байтів",
+    "charsUsed": "Використано {{used}} з {{limit}} символів",
+    "overLimit": "Перевищено ліміт",
+    "online": "В мережі",
+    "offline": "Не в мережі",
+    "connecting": "Під’єднання",
+    "error": "Помилка",
+    "unread_one": "{{count}} непрочитане повідомлення",
+    "unread_other": "{{count}} непрочитаних повідомлень",
+    "breadcrumb": "Навігаційний ланцюжок",
+    "stepOf": "Крок {{current}} з {{total}}",
+    "stepOfNamed": "Крок {{current}} з {{total}} · {{name}}",
+    "progress": "Прогрес",
+    "unsavedChanges": "Незбережені зміни",
+    "typeToConfirm": "Введіть {{text}} для підтвердження",
+    "shortcut": "Комбінація клавіш: {{keys}}",
+    "share": "Поділіться",
+    "shareFailed": "Не вдалося відкрити вікно поширення: {{message}}"
+  },
+  "shell": {
+    "appNavigation": "Застосунок",
+    "messagesUnread_one": "Повідомлення, {{count}} непрочитане",
+    "messagesUnread_other": "Повідомлення, {{count}} непрочитаних",
+    "nodesCount_one": "Вузли ({{count}})",
+    "nodesCount_other": "Вузли ({{count}})",
+    "chats": "Чати",
+    "commandMenu": "Меню команд",
+    "cookieSettings": "Налаштування файлів cookie",
+    "deviceWithStatus": "Пристрій {{name}}, {{status}}",
+    "statusConnected": "Під’єднано",
+    "statusConnecting": "З'єднання…",
+    "statusConfiguring": "Синхронізація з пристроєм…",
+    "statusError": "Помилка з'єднання",
+    "transportSerial": "Серійний порт",
+    "transportBluetooth": "Bluetooth",
+    "transportHttp": "HTTP",
+    "connectedVia": "Під'єднано через {{transport}}",
+    "notConnected": "Не під’єднано",
+    "power": "Живлення",
+    "batteryLevel": "{{level}}% заряду",
+    "volts": "{{value}} В",
+    "firmwareShort": "прошивка {{version}}",
+    "channelUtilization": "Завант. каналу",
+    "airUtilTx": "Ефір TX",
+    "percent": "{{value}}%",
+    "deviceSettings": "Налаштування пристрою",
+    "reboot": "Перезавантажити пристрій",
+    "managedUnavailable": "Радіопристрій керований",
+    "directlyConnected": "Безпосередньо під'єднані пристрої",
+    "remotelyManaged": "Віддалено керовані",
+    "manageRemotely": "Керувати {{name}} віддалено",
+    "checkAccess": "Перевірити доступ",
+    "checkingAccess": "Перевірка…",
+    "checkAccessOn": "Перевірити адмін-доступ на {{name}}",
+    "checkingAccessOn": "Перевірка адмін-доступу на {{name}}",
+    "activeDevice": "Активний пристрій",
+    "managingDevice": "Керування",
+    "managingVia": "{{name}}, віддалене керування через {{radio}}",
+    "viaRadio": "Віддалене керування через {{radio}}",
+    "switchToDevice": "Перемкнутися на {{name}}",
+    "connectAnother": "Під'єднати інший пристрій",
+    "connectAnotherHint": "Bluetooth, Серійний порт або HTTP. Кожен пристрій зберігає власні чати й вузли.",
+    "details": "Подробиці",
+    "resizeDetails": "Змінити розмір {{name}}",
+    "footer": {
+      "poweredBy": "Працює на <0>▲ Vercel</0>",
+      "trademark": "Meshtastic® є зареєстрованою торговою маркою Meshtastic LLC.",
+      "legal": "Юридична інформація"
+    }
   }
 }

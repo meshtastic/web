@@ -7,20 +7,9 @@
     "CooperativeGesturesHandler.MacHelpText": "Użyj ⌘ + przewiń, aby powiększyć mapę",
     "CooperativeGesturesHandler.MobileHelpText": "Użyj dwóch palców, aby przesunąć mapę"
   },
-  "layerTool": {
-    "nodeMarkers": "Pokaż węzły",
-    "directNeighbors": "Pokaż bezpośrednie połączenia",
-    "remoteNeighbors": "Pokaż zdalne połączenia",
-    "positionPrecision": "Pokaż dokładność położenia",
-    "traceroutes": "Pokaż trasy śledzenia",
-    "waypoints": "Pokaż punkty nawigacji"
-  },
-  "mapMenu": {
-    "locateAria": "Zlokalizuj mój węzeł",
-    "layersAria": "Zmień styl mapy"
-  },
   "waypointDetail": {
     "edit": "Edytuj",
+    "details": "Waypoint details",
     "description": "Opis:",
     "createdBy": "Edytowany przez:",
     "createdDate": "Utworzono:",
@@ -32,7 +21,53 @@
     "latitude": "Szerokość geograficzna:",
     "longitude": "Długość geograficzna:"
   },
-  "myNode": {
-    "tooltip": "To urządzenie"
+  "page": {
+    "title": "Mapa",
+    "nodesWithPosition_one": "{{count}} node with position",
+    "nodesWithPosition_other": "{{count}} nodes with position",
+    "findLabel": "Find a node on the map",
+    "findPlaceholder": "Find a node",
+    "nodeListLabel": "Nodes on map",
+    "showNodes": "Węzeł",
+    "noPositions": "No node has shared a position yet.",
+    "noMatches": "No nodes match."
+  },
+  "layers": {
+    "title": "Layers",
+    "open": "Map layers",
+    "nodeMarkers": "Węzeł",
+    "directNeighbors": "Direct links",
+    "remoteNeighbors": "Neighbor links",
+    "waypoints": "Waypoints",
+    "positionPrecision": "Precision circles",
+    "heatmap": "Heatmap",
+    "heatmapMode": "Heatmap mode",
+    "density": "Density",
+    "snr": "SNR:"
+  },
+  "controls": {
+    "label": "Map controls",
+    "center": "Center on my device",
+    "zoomIn": "Powiększ",
+    "zoomOut": "Oddal"
+  },
+  "selected": {
+    "close": "Zamknij",
+    "traceroute": "Pokaż trasę",
+    "moreDetails": "Node details",
+    "altitude": "{{value}} m altitude"
+  },
+  "pins": {
+    "expandStack_one": "Show {{count}} more node here",
+    "expandStack_other": "Show {{count}} more nodes here"
+  },
+  "snrTooltip": {
+    "label": "SNR:",
+    "unit": "dB"
+  },
+  "loadError": {
+    "title": "The map couldn't load",
+    "description": "Its code failed to download. This can happen after an update or while offline. Reload to try again.",
+    "reload": "Odśwież"
   }
 }

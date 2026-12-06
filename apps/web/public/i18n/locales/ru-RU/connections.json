@@ -1,4 +1,12 @@
 {
+  "drawer": {
+    "title": "Соединения",
+    "close": "Close connections",
+    "back": "Back to connections",
+    "addConnection": "Добавить соединение",
+    "resize": "Resize connections drawer",
+    "deleteConfirm": "Delete {{name}}?"
+  },
   "page": {
     "title": "Подключиться к Meshtastic устройству",
     "description": "Добавьте подключение к устройству через HTTP, Bluetooth, или COM-порт. Подключения будут сохранены в браузере"
@@ -15,20 +23,138 @@
   },
   "lastConnectedAt": "Последнее подключение: {{date}}",
   "neverConnected": "Никогда не подключался",
+  "default": "По умолчанию",
+  "button": {
+    "addConnection": "Добавить подключение",
+    "connect": "Подключить",
+    "disconnect": "Отключить",
+    "retry": "Повторить",
+    "delete": "Удалить",
+    "cancel": "Отмена",
+    "setDefault": "Установить по умолчанию",
+    "unsetDefault": "Снять по умолчанию",
+    "rename": "Rename",
+    "edit": "Редактировать"
+  },
+  "renameConnection": "Rename connection",
+  "renameDescription": "Enter a new name for this connection.",
+  "nameLabel": "Понятное имя",
+  "editConnection": {
+    "title": "Edit Connection",
+    "description": "Modify the settings for this connection."
+  },
   "toasts": {
-    "connected": "Подключено",
-    "nowConnected": "{{name}} подключен",
-    "nowDisconnected": "{{name}} отключен",
-    "disconnected": "Отключено",
     "failed": "Не удалось подключиться",
-    "checkConnetion": "Проверьте ваше устройство или настройки и повторите попытку",
-    "defaultSet": "Настройки по умолчанию установлены",
-    "defaultConnection": "Соединение по умолчанию теперь {{nameisconnected}}",
-    "deleted": "Удалено",
-    "deletedByName": "{{name}} был удален",
+    "checkConnection": "Проверьте ваше устройство или настройки и повторите попытку",
     "pickConnectionAgain": "Не удалось подключиться. Возможно, потребуется выбрать другой порт/устройство",
-    "added": "Подключение добавлено",
-    "savedByName": "{{name}} сохранено",
-    "savedCantConnect": "Соединение было сохранено, но не удалось подключиться"
+    "savedCantConnect": "Соединение было сохранено, но не удалось подключиться",
+    "renamed": "Renamed",
+    "renamedByName": "Connection renamed to {{name}}.",
+    "updated": "Обновлено",
+    "updatedByName": "{{name}} has been updated.",
+    "firmwareOutdated": "Firmware update recommended",
+    "firmwareOutdatedDescription": "This radio runs firmware {{version}}. Some features need {{minimum}} or newer.",
+    "storageUnavailable": "Messages won't be saved",
+    "storageUnavailableDescription": "The browser couldn't open the app's storage, so messages from this session will be gone after a reload. This can happen in a private window, or with the app open in other tabs."
+  },
+  "noRadio": {
+    "title": "No radio connected",
+    "description": "Connect your Meshtastic radio over Bluetooth, USB or the network to see your messages, nodes and map.",
+    "connect": "Connect a radio",
+    "reconnect": "Reconnect {{name}}",
+    "connecting": "Connecting to {{name}}…"
+  },
+  "overlay": {
+    "title": {
+      "connecting": "Подключение",
+      "reconnecting": "Reconnecting"
+    },
+    "phase": {
+      "connecting": "Opening transport…",
+      "reconnecting": "Reconnect attempt {{attempt}} of {{max}}…",
+      "configuring": "Streaming configuration…"
+    },
+    "chip": {
+      "identity": "Identity",
+      "metadata": "Метаданные",
+      "channels": "Каналы",
+      "nodes": "Ноды"
+    },
+    "stuckHint": "Taking longer than usual. The device may be in CLI / bootloader mode, or the firmware isn't responding to config requests.",
+    "cancel": "Отмена"
+  },
+  "status": {
+    "reconnecting": "reconnecting {{attempt}}/{{max}}"
+  },
+  "inUse": {
+    "busy": {
+      "title": "Your radio is open somewhere else",
+      "intro": "Another tab or app is using the radio's USB port. Only one can use it at a time."
+    },
+    "interrupted": {
+      "title": "Your radio stopped answering",
+      "intro": "It connected, then dropped or stopped answering. The most common cause is another Meshtastic tab or app using it at the same time."
+    },
+    "closeOtherTabs": {
+      "serial": "Close other tabs or apps that use the radio's USB port, including Meshtastic tabs on another site or port.",
+      "bluetooth": "Close other Meshtastic tabs, including ones on another site or port. Two connected at once interfere with each other.",
+      "http": "Close other Meshtastic tabs or apps connected to this address, including ones on another site or port. Two at once interfere with each other."
+    },
+    "quitApps": "Quit apps that use the port, such as the Meshtastic CLI, a serial monitor or Arduino IDE.",
+    "retry": "Then try again.",
+    "elsewhere": "Meshtastic tabs on another site or port, and other apps, can't be switched from here. Close them yourself."
+  },
+  "errors": {
+    "certNotTrusted": "Self-signed certificate not trusted. Open {{url}} in a new tab, accept the security warning, then return here and try again.",
+    "httpsNotReachable": "HTTPS endpoint not reachable. Check that the device is online.",
+    "httpNotReachable": "HTTP endpoint not reachable (may be blocked by CORS or a network issue)",
+    "openInNewTab": "Open in new tab →",
+    "firmwareTooOld": "Firmware {{version}} is too old for the web client. Update the radio to {{minimum}} or newer.",
+    "localNetworkDenied": "Chrome blocked local network access for this site. Click the site-info icon in the address bar, allow Local network, then Connect.",
+    "localNetworkPrompt": "Chrome needs your permission to reach the local network. Click Connect to allow it.",
+    "handshakeTimeout": "The radio stopped responding during the handshake. It may be in CLI or bootloader mode, or its firmware isn't answering config requests.",
+    "reconnectFailed": "Could not reconnect after {{attempts}} attempts.",
+    "connectionLost": "The connection to the radio was lost.",
+    "serialBusy": "The radio's USB port is in use by another tab or app.",
+    "openTimeout": "The radio didn't open. Close other tabs or apps using it, or unplug it and plug it back in, then try again."
+  },
+  "httpTest": {
+    "certNotTrusted": "Certificate not trusted. <0>Open in new tab</0> and accept the warning, then test again."
+  },
+  "certGuide": {
+    "title": "Your browser doesn't trust this radio's certificate yet",
+    "titleUncertain": "If the radio is on, your browser may not trust its certificate yet",
+    "description": "Radios use a self-signed certificate. Accept and trust the certificate once and your browser remembers it for this radio; you don't need to install anything.",
+    "steps": {
+      "firefox": [
+        "Click Open radio below.",
+        "On the warning page, click Advanced…",
+        "Click Accept the Risk and Continue to accept and trust the certificate.",
+        "Come back to this tab. The connection is checked again automatically."
+      ],
+      "safari": [
+        "Click Open radio below.",
+        "On the warning page, click Show Details.",
+        "Click visit this website, then Visit Website, and enter your Mac password if asked.",
+        "Come back to this tab. The connection is checked again automatically."
+      ],
+      "chromium": [
+        "Click Open radio below.",
+        "On the warning page, click Advanced.",
+        "Click Proceed to the radio's address (unsafe).",
+        "Come back to this tab. The connection is checked again automatically."
+      ]
+    },
+    "openRadio": "Open radio",
+    "openAgain": "Open radio again",
+    "waiting": "Waiting for you to accept and trust the certificate…",
+    "timedOut": "Still not trusted. Open the radio again and accept and trust the certificate.",
+    "trusted": "Certificate accepted. The radio is reachable."
+  },
+  "firmwareUpdate": {
+    "title": "Доступно обновление прошивки",
+    "message": "{{current}} is installed. Stable {{stable}} is available. Open Meshtastic Flasher to update this hardware.",
+    "action": "Открыть флешер Meshtastic",
+    "actionHint": "Opens Meshtastic Flasher in a new tab to update this radio to stable {{stable}}."
   }
 }
