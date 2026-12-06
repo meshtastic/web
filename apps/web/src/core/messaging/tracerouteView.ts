@@ -8,7 +8,7 @@ export interface TracerouteInput {
   readonly id: number;
   readonly from: number;
   readonly to: number;
-  readonly rxTime: Date;
+  readonly rxTime: Date | string | number;
   readonly data: {
     readonly route: readonly number[];
     readonly routeBack: readonly number[];
@@ -45,6 +45,9 @@ const sameItems = (a: readonly number[], b: readonly number[]): boolean =>
 export const toTracerouteView = (packet: TracerouteInput): TracerouteView => {
   const origin = packet.to;
   const destination = packet.from;
+  // Persisted device state can contain JSON-serialized date strings.
+  const at =
+    packet.rxTime instanceof Date ? packet.rxTime : new Date(packet.rxTime);
   const path = [origin, ...packet.data.route, destination];
   const hasReturn =
     packet.data.routeBack.length > 0 || packet.data.snrBack.length > 0;
@@ -54,7 +57,7 @@ export const toTracerouteView = (packet: TracerouteInput): TracerouteView => {
   return {
     id: packet.id,
     from: packet.from,
-    at: packet.rxTime,
+    at,
     path,
     snrTowards: packet.data.snrTowards.map(toDb),
     pathBack,
