@@ -1,51 +1,66 @@
 {
   "page": {
-    "sectionLabel": "Csatornák",
     "channelName": "Csatorna: {{channelName}}",
     "broadcastLabel": "Elsődleges",
-    "channelIndex": "Csat. {{index}}",
-    "import": "Importálás",
-    "export": "Exportálás"
+    "channelIndex": "Csat. {{index}}"
   },
-  "validation": {
-    "pskInvalid": "Adj meg egy érvényes {{bits}} bites PSK-t."
+  "header": {
+    "frequency": "Freq: {{frequency}} MHz",
+    "slot": "Slot: {{slot}}",
+    "slotAuto": "Slot: Auto"
   },
-  "settings": {
-    "label": "Csatorna beállítások",
-    "description": "Titkosítás, MQTT és egyéb beállítások"
-  },
-  "role": {
-    "label": "Szerepkör",
-    "description": "Az eszköz telemetriája az ELSŐDLEGES (PRIMARY) csatornán keresztül küldhető. Csak egy ELSŐDLEGES engedélyezett",
-    "options": {
-      "primary": "ELSŐDLEGES",
-      "disabled": "LETILTOTT",
-      "secondary": "MÁSODLAGOS"
+  "legend": {
+    "primary": "Elsődleges",
+    "secondary": "Másodlagos",
+    "dialog": {
+      "title": "Csatorna funkciók",
+      "description": "What the primary and secondary channels do and what the channel icons mean.",
+      "primaryFeature": "Időszakos pozíció- és telemetria-sugárzás",
+      "secondaryNoTelemetry": "Nincs időszakos telemetria-sugárzás",
+      "secondaryPositionFeature": "Az elsődleges csatornán a pozíció letiltása lehetővé teszi az időszakos pozíció-sugárzást az első olyan másodlagos csatornán, ahol a pozíció engedélyezett, ellenkező esetben kézi pozíciólekérés szükséges.",
+      "manualPositionRequest": "Kézi pozíciólekérés szükséges",
+      "iconMeanings": "Ikonmagyarázatok"
     }
   },
-  "psk": {
-    "label": "Előre megosztott kulcs (PSK)",
-    "description": "Támogatott PSK hossz: 256 bit, 128 bit, 8 bit, üres (0 bit)",
-    "generate": "Generálás"
+  "icons": {
+    "location": {
+      "label": "Helymegosztás",
+      "description": "Időszakos pozíció-sugárzás"
+    },
+    "uplink": {
+      "label": "MQTT Uplink Enabled",
+      "description": "A mesh üzenetei bármely csomópont beállított átjáróján keresztül kerülnek az internetre."
+    },
+    "downlink": {
+      "label": "MQTT Downlink Enabled",
+      "description": "A nyilvános internetes átjáróból érkező üzenetek továbbításra kerülnek a helyi mesh hálózatra. A zéró-ugrási szabály miatt az alapértelmezett MQTT szerver forgalma nem terjed tovább ennél az eszköznél."
+    }
   },
-  "name": {
-    "label": "Név",
-    "description": "Egyedi csatornanév (<12 bájt); hagyd üresen az alapértelmezett névhez"
+  "security": {
+    "label": "Biztonsági állapot",
+    "secure": {
+      "label": "Biztonságos",
+      "description": "A zöld lakat azt jelzi, hogy a csatorna biztonságosan titkosított 128 vagy 256 bites AES kulccsal."
+    },
+    "insecureNoPrecise": {
+      "label": "Nem biztonságos csatorna, nem pontos",
+      "description": "A sárga nyitott lakat azt jelzi, hogy a csatorna nincs biztonságosan titkosítva, nem pontos helyadatokra szolgál, és nincs kulcsa vagy csak 1 bájtos ismert kulcsot használ."
+    },
+    "insecurePreciseOnly": {
+      "label": "Nem biztonságos csatorna, pontos helyadatokkal",
+      "description": "A piros nyitott lakat azt jelzi, hogy a csatorna nincs biztonságosan titkosítva, pontos helyadatokat használ, és nincs kulcsa vagy csak 1 bájtos ismert kulcsot használ."
+    },
+    "insecurePreciseMqtt": {
+      "label": "Warning: Insecure, Precise Location & MQTT Uplink",
+      "description": "A piros nyitott lakat figyelmeztetéssel azt jelzi, hogy a csatorna nincs biztonságosan titkosítva, pontos helyadatokat használ, és az adatokat MQTT-n keresztül továbbítja az internetre, kulcs nélkül vagy 1 bájtos ismert kulccsal."
+    }
   },
-  "uplinkEnabled": {
-    "label": "Feltöltés engedélyezve",
-    "description": "Üzenetek küldése a helyi mesh hálózatból az MQTT felé"
-  },
-  "downlinkEnabled": {
-    "label": "Letöltés engedélyezve",
-    "description": "Üzenetek fogadása az MQTT-ről a helyi mesh hálózatba"
+  "validation": {
+    "pskInvalid": "Adj meg egy érvényes {{bits}} bites PSK-t.",
+    "pskAnyLength": "Use no key, the 1 byte default key, or a 128 or 256 bit key."
   },
   "positionPrecision": {
-    "label": "Helyzet",
-    "description": "A csatornával megosztott helyzet pontossága. Kikapcsolható.",
     "options": {
-      "none": "Helyzet megosztásának letiltása",
-      "precise": "Pontos helyzet",
       "metric_km23": "23 kilométeren belül",
       "metric_km12": "12 kilométeren belül",
       "metric_km5_8": "5.8 kilométeren belül",
@@ -67,5 +82,93 @@
       "imperial_ft300": "300 lábon belül",
       "imperial_ft150": "150 lábon belül"
     }
+  },
+  "beaconOffers": {
+    "title": "Mesh Beacon offers",
+    "from": "Invitation from {{sender}}",
+    "defaultChannel": "Default channel",
+    "addHint": "Joining adds this channel. The radio stays on its current settings.",
+    "switchHint": "Joining replaces your primary channel and LoRa settings. The radio retunes and reboots.",
+    "join": "Join",
+    "switch": "Switch",
+    "dismiss": "Bezárás"
+  },
+  "slots": {
+    "listLabel": "Channel slots",
+    "empty": "Üres",
+    "summary": "{{role}} · {{key}}",
+    "role": {
+      "primary": "Elsődleges",
+      "secondary": "Másodlagos",
+      "disabled": "Disabled"
+    },
+    "keyKind": {
+      "default": "Default key",
+      "aes128": "AES-128",
+      "aes256": "AES-256",
+      "none": "No encryption",
+      "custom": "Custom key"
+    },
+    "sharesPosition": "Shares position",
+    "unsaved": "Nem mentett módosítások"
+  },
+  "editor": {
+    "title": "Slot {{index}} · {{name}}",
+    "disabledHelp": "This slot is off. Make it secondary to add a channel here.",
+    "name": {
+      "label": "Barátságos név",
+      "help": "Up to 11 bytes. Leave blank for the default name."
+    },
+    "role": {
+      "label": "Szerepkör",
+      "help": "Slot 0 is the primary channel. Others are secondary or off."
+    },
+    "encryption": {
+      "label": "Encryption",
+      "help": "Default key is public: anyone with the app can read it."
+    },
+    "key": {
+      "label": "Key",
+      "help": "Share it only through the channel link or QR code.",
+      "show": "Show",
+      "hide": "Hide",
+      "generate": "Generate new",
+      "edit": "Szerkesztés",
+      "done": "Done"
+    },
+    "precision": {
+      "label": "Share position",
+      "help": "How precisely your location is shared on this channel.",
+      "off": "Off",
+      "precise": "Precise"
+    },
+    "mute": {
+      "label": "Értesítések némítása",
+      "help": "Silences notifications for this channel on this device and in apps that honour it."
+    },
+    "mqttCard": "MQTT for this channel",
+    "uplink": {
+      "label": "Uplink",
+      "help": "Send this channel’s messages to the MQTT server."
+    },
+    "downlink": {
+      "label": "Downlink",
+      "help": "Bring messages from the MQTT server into this channel."
+    },
+    "discardTitle": "Discard invalid changes?",
+    "discardDescription": "Slot {{index}} has changes that can’t be saved yet. Switching slots throws them away.",
+    "discardConfirm": "Discard and switch"
+  },
+  "share": {
+    "title": "Share this channel",
+    "qrLabel": "QR code for {{name}}",
+    "linkLabel": "Channel link",
+    "replaceHint": "A Replace link: it replaces the channels on the receiver's radio and applies your LoRa settings.",
+    "addHint": "An Add link: it adds this channel and keeps the receiver's channels and LoRa settings.",
+    "download": "Download QR",
+    "more": "More sharing options",
+    "import": "Import channels",
+    "notOnRadio": "Save this channel to the radio to share it.",
+    "waitingForLora": "Waiting for the radio's LoRa settings, which this link shares."
   }
 }

@@ -7,20 +7,9 @@
     "CooperativeGesturesHandler.MacHelpText": "使用⌘ + 滚动来缩放地图",
     "CooperativeGesturesHandler.MobileHelpText": "用两根手指移动地图"
   },
-  "layerTool": {
-    "nodeMarkers": "显示节点",
-    "directNeighbors": "显示直接连线",
-    "remoteNeighbors": "显示远程连接",
-    "positionPrecision": "显示位置精度",
-    "traceroutes": "显示轨迹",
-    "waypoints": "显示航点"
-  },
-  "mapMenu": {
-    "locateAria": "定位我的节点",
-    "layersAria": "更改地图样式"
-  },
   "waypointDetail": {
     "edit": "编辑",
+    "details": "Waypoint details",
     "description": "说明:",
     "createdBy": "编辑者：",
     "createdDate": "创建于:",
@@ -32,7 +21,53 @@
     "latitude": "纬度:",
     "longitude": "经度:"
   },
-  "myNode": {
-    "tooltip": "此设备"
+  "page": {
+    "title": "地图",
+    "nodesWithPosition_one": "{{count}} node with position",
+    "nodesWithPosition_other": "{{count}} nodes with position",
+    "findLabel": "Find a node on the map",
+    "findPlaceholder": "Find a node",
+    "nodeListLabel": "Nodes on map",
+    "showNodes": "节点",
+    "noPositions": "No node has shared a position yet.",
+    "noMatches": "No nodes match."
+  },
+  "layers": {
+    "title": "Layers",
+    "open": "Map layers",
+    "nodeMarkers": "节点",
+    "directNeighbors": "Direct links",
+    "remoteNeighbors": "Neighbor links",
+    "waypoints": "Waypoints",
+    "positionPrecision": "Precision circles",
+    "heatmap": "Heatmap",
+    "heatmapMode": "Heatmap mode",
+    "density": "Density",
+    "snr": "SNR"
+  },
+  "controls": {
+    "label": "Map controls",
+    "center": "Center on my device",
+    "zoomIn": "放大",
+    "zoomOut": "缩小"
+  },
+  "selected": {
+    "close": "关闭",
+    "traceroute": "追踪器",
+    "moreDetails": "Node details",
+    "altitude": "{{value}} m altitude"
+  },
+  "pins": {
+    "expandStack_one": "Show {{count}} more node here",
+    "expandStack_other": "Show {{count}} more nodes here"
+  },
+  "snrTooltip": {
+    "label": "SNR:",
+    "unit": "dB"
+  },
+  "loadError": {
+    "title": "The map couldn't load",
+    "description": "Its code failed to download. This can happen after an update or while offline. Reload to try again.",
+    "reload": "刷新"
   }
 }

@@ -1,59 +1,154 @@
 {
   "nodeDetail": {
-    "publicKeyEnabled": {
-      "label": "공개 키 활성화"
-    },
-    "noPublicKey": {
-      "label": "공개 키 없음"
-    },
-    "directMessage": {
-      "label": "DM {{shortName}}"
-    },
     "favorite": {
       "label": "즐겨찾기",
       "tooltip": "이 노드를 즐겨찾기에 추가하거나 삭제"
     },
-    "notFavorite": {
-      "label": "즐겨찾기 아님"
-    },
     "error": {
       "label": "Error",
       "text": "노드 정보를 가져오는 과정에서 오류가 발생했습니다. 나중에 다시 시도해 주세요."
-    },
-    "status": {
-      "heard": "수신",
-      "mqtt": "MQTT"
-    },
-    "elevation": {
-      "label": "고도"
-    },
-    "channelUtil": {
-      "label": "채널 사용률"
-    },
-    "airtimeUtil": {
-      "label": "통신 사용률"
     }
   },
   "nodesTable": {
-    "headings": {
-      "longName": "긴 이름",
-      "connection": "연결",
-      "lastHeard": "최근 수신",
-      "encryption": "암호화",
-      "model": "하드웨어",
-      "macAddress": "MAC 주소"
-    },
-    "connectionStatus": {
-      "direct": "직접 연결",
-      "away": "떨어짐",
-      "viaMqtt": ", MQTT 경유"
+    "lastHeardStatus": {
+      "never": "수신 된 적 없음"
     }
   },
-  "actions": {
-    "added": "추가됨",
-    "removed": "삭제됨",
-    "ignoreNode": "노드 무시하기",
-    "unignoreNode": "노드 무시 해제",
-    "requestPosition": "위치 요청"
+  "trust": {
+    "signed": {
+      "label": "Signed",
+      "tooltip": "This node signs its packets (XEdDSA), so your radio can verify they really come from it."
+    },
+    "unheard": {
+      "label": "Not heard on current LoRa settings",
+      "tooltip": "Last heard before this radio's LoRa settings changed. It may not be reachable on the current settings."
+    },
+    "muted": {
+      "label": "Muted",
+      "tooltip": "Notifications from this node are muted."
+    },
+    "statusMessage": {
+      "label": "Status message"
+    }
+  },
+  "page": {
+    "summary": "{{known}} known · {{recent}} heard in the last 2 h",
+    "searchLabel": "Search nodes",
+    "searchPlaceholder": "Search by name, short name or node ID",
+    "filtersLabel": "Filter nodes",
+    "sortLabel": "Sort nodes",
+    "sortBy": "Sort: {{column}}",
+    "favoritesFirst": "Favorites first",
+    "tableLabel": "Known nodes",
+    "noMatches": "No nodes match",
+    "noMatchesDescription": "Try another search or filter.",
+    "clearFilters": "Clear filters",
+    "noNodes": "No nodes yet",
+    "noNodesDescription": "Nodes show up here once your radio hears them.",
+    "selectPrompt": "Select a node to see its details and actions.",
+    "back": "Back to nodes",
+    "detailsShown": "Details for {{name}} shown in the side panel"
+  },
+  "quickFilter": {
+    "all": "All",
+    "favorites": "즐겨찾기",
+    "recent": "Heard < 2 h",
+    "direct": "직접 연결",
+    "hasPosition": "Has position"
+  },
+  "column": {
+    "node": "노드",
+    "name": "식별 이름",
+    "role": "역할",
+    "hardware": "하드웨어",
+    "hops": "Hops",
+    "snr": "SNR",
+    "battery": "배터리",
+    "distance": "거리",
+    "remoteAdmin": "Remote admin",
+    "lastHeard": "최근 수신",
+    "encryption": "암호화",
+    "actions": "작업"
+  },
+  "value": {
+    "direct": "직접 연결",
+    "hops_one": "{{count}} hop",
+    "hops_other": "{{count}} hops",
+    "hopsUnknown": "Unknown hops",
+    "viaMqtt": "MQTT 경유",
+    "never": "수신 된 적 없음",
+    "notAvailable": "—",
+    "pluggedIn": "전원 연결됨",
+    "db": "{{value}} dB",
+    "volts": "{{value}} V",
+    "thisRadio": "This radio",
+    "heardAgo": "heard {{time}}",
+    "neverHeard": "never heard",
+    "favorite": "즐겨찾기",
+    "ignored": "Ignored",
+    "encrypted": "Public key known: direct messages are end-to-end encrypted",
+    "notEncrypted": "No public key: direct messages use the channel key",
+    "messageNode": "Message {{name}}"
+  },
+  "details": {
+    "label": "Node details",
+    "message": "메시지",
+    "showOnMap": "Show on map",
+    "signal": "신호",
+    "quickActions": "Quick actions",
+    "traceroute": "추적 루트",
+    "requestPosition": "위치 요청",
+    "addFavorite": "Add to favorites",
+    "removeFavorite": "Remove from favorites",
+    "ignore": "Ignore node",
+    "unignore": "Stop ignoring node",
+    "verifyKey": "Verify key",
+    "checkAdminAccess": "Check admin access",
+    "checkAdminAccessAgain": "Check admin access again",
+    "checkingAdminAccess": "Checking…",
+    "remoteAdmin": "Remote admin",
+    "remove": "Remove node",
+    "allDetails": "Telemetry and raw data",
+    "about": "앱에 대하여",
+    "nodeId": "노드 ID",
+    "nodeNumber": "Node number",
+    "mac": "MAC address",
+    "status": "Status",
+    "messageable": "Accepts direct messages",
+    "power": "전원",
+    "voltage": "전압",
+    "channelUtil": "Channel utilization",
+    "airUtil": "Air TX utilization",
+    "uptime": "업타임",
+    "position": "위치",
+    "coordinates": "Coordinates",
+    "altitude": "Altitude",
+    "noPosition": "No position shared yet.",
+    "security": "보안",
+    "publicKey": "Public key",
+    "noPublicKey": "No public key",
+    "keyVerified": "Verified manually",
+    "keyNotVerified": "Not verified",
+    "signed": "Signs its packets (XEdDSA)",
+    "unheard": "Not heard on the current LoRa settings",
+    "meters": "{{value}} m",
+    "error": "This node reported an error, such as a public key mismatch. Messages to it may fail."
+  },
+  "toast": {
+    "tracerouteFailed": "Traceroute failed",
+    "positionRequestFailed": "Position request failed",
+    "keyVerificationFailed": "Could not start key verification",
+    "adminAccessGranted": "You can manage {{name}} remotely",
+    "adminAccessUnreachable": "Could not reach {{name}}. Try again or move closer.",
+    "adminAccessFailed": "Could not check admin access on {{name}}. Try again later."
+  },
+  "adminAccess": {
+    "refusedTitle": "{{name}} doesn’t list this radio’s key",
+    "refusedDescription": "To manage {{name}} from here, add this radio’s public key as an admin key on {{name}}, in Settings → Security → Remote admin. Then check again.",
+    "localPublicKey": "This radio’s public key",
+    "copyKey": "Copy key"
+  },
+  "avatar": {
+    "adminAccess": "You can manage this node remotely"
   }
 }

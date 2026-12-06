@@ -7,20 +7,9 @@
     "CooperativeGesturesHandler.MacHelpText": "Pidä ⌘-näppäin painettuna ja rullaa hiirellä suurentaaksesi tai pienentääksesi karttaa",
     "CooperativeGesturesHandler.MobileHelpText": "Käytä kahta sormea siirtääksesi karttaa"
   },
-  "layerTool": {
-    "nodeMarkers": "Näytä laitteet",
-    "directNeighbors": "Näytä suorat yhteydet",
-    "remoteNeighbors": "Näytä etäyhteydet",
-    "positionPrecision": "Näytä sijainnin tarkkuus",
-    "traceroutes": "Näytä reititykset",
-    "waypoints": "Näytä reittipisteet"
-  },
-  "mapMenu": {
-    "locateAria": "Paikanna laitteeni",
-    "layersAria": "Vaihda kartan tyyliä"
-  },
   "waypointDetail": {
     "edit": "Muokkaa",
+    "details": "Waypoint details",
     "description": "Kuvaus:",
     "createdBy": "Muokannut:",
     "createdDate": "Luotu:",
@@ -32,7 +21,53 @@
     "latitude": "Leveysaste:",
     "longitude": "Pituusaste:"
   },
-  "myNode": {
-    "tooltip": "Tämä laite"
+  "page": {
+    "title": "Kartta",
+    "nodesWithPosition_one": "{{count}} node with position",
+    "nodesWithPosition_other": "{{count}} nodes with position",
+    "findLabel": "Find a node on the map",
+    "findPlaceholder": "Find a node",
+    "nodeListLabel": "Nodes on map",
+    "showNodes": "Laitteet",
+    "noPositions": "No node has shared a position yet.",
+    "noMatches": "No nodes match."
+  },
+  "layers": {
+    "title": "Layers",
+    "open": "Map layers",
+    "nodeMarkers": "Laitteet",
+    "directNeighbors": "Direct links",
+    "remoteNeighbors": "Neighbor links",
+    "waypoints": "Reittipisteet",
+    "positionPrecision": "Precision circles",
+    "heatmap": "Heatmap",
+    "heatmapMode": "Heatmap mode",
+    "density": "Density",
+    "snr": "SNR"
+  },
+  "controls": {
+    "label": "Map controls",
+    "center": "Center on my device",
+    "zoomIn": "Suurenna",
+    "zoomOut": "Pienennä"
+  },
+  "selected": {
+    "close": "Sulje",
+    "traceroute": "Reitinselvitys",
+    "moreDetails": "Node details",
+    "altitude": "{{value}} m altitude"
+  },
+  "pins": {
+    "expandStack_one": "Show {{count}} more node here",
+    "expandStack_other": "Show {{count}} more nodes here"
+  },
+  "snrTooltip": {
+    "label": "SNR:",
+    "unit": "dB"
+  },
+  "loadError": {
+    "title": "The map couldn't load",
+    "description": "Its code failed to download. This can happen after an update or while offline. Reload to try again.",
+    "reload": "Lataa uudelleen"
   }
 }

@@ -1,59 +1,154 @@
 {
   "nodeDetail": {
-    "publicKeyEnabled": {
-      "label": "Public Key Enabled"
-    },
-    "noPublicKey": {
-      "label": "No Public Key"
-    },
-    "directMessage": {
-      "label": "Direct Message {{shortName}}"
-    },
     "favorite": {
       "label": "Обране",
-      "tooltip": "Add or remove this node from your favorites"
-    },
-    "notFavorite": {
-      "label": "Not a Favorite"
+      "tooltip": "Додати або видалити цей вузол з обраних"
     },
     "error": {
       "label": "Помилка",
-      "text": "An error occurred while fetching node details. Please try again later."
-    },
-    "status": {
-      "heard": "Heard",
-      "mqtt": "MQTT"
-    },
-    "elevation": {
-      "label": "Elevation"
-    },
-    "channelUtil": {
-      "label": "Channel Util"
-    },
-    "airtimeUtil": {
-      "label": "Airtime Util"
+      "text": "Виникла помилка під час отримання деталей вузла. Будь ласка, спробуйте пізніше."
     }
   },
   "nodesTable": {
-    "headings": {
-      "longName": "Довга назва",
-      "connection": "Connection",
-      "lastHeard": "Last Heard",
-      "encryption": "Шифрування",
-      "model": "Model",
-      "macAddress": "MAC-адреса"
-    },
-    "connectionStatus": {
-      "direct": "Direct",
-      "away": "away",
-      "viaMqtt": ", через MQTT"
+    "lastHeardStatus": {
+      "never": "Ніколи"
     }
   },
-  "actions": {
-    "added": "Додано",
-    "removed": "Видалено",
-    "ignoreNode": "Ігнорувати вузол",
-    "unignoreNode": "Unignore Node",
-    "requestPosition": "Запитати позицію"
+  "trust": {
+    "signed": {
+      "label": "Підписано",
+      "tooltip": "Цей вузол підписує свої пакети (XEdDSA), тому ваш радіопристрій може перевірити, що вони справді надійшли від нього."
+    },
+    "unheard": {
+      "label": "Не чутно за поточних налаштувань LoRa",
+      "tooltip": "Востаннє був на зв'язку до зміни налаштувань LoRa цього радіопристрою. За поточних налаштувань він може бути недосяжним."
+    },
+    "muted": {
+      "label": "Без сповіщень",
+      "tooltip": "Сповіщення від цього вузла вимкнено."
+    },
+    "statusMessage": {
+      "label": "Повідомлення статусу"
+    }
+  },
+  "page": {
+    "summary": "{{known}} відомих · {{recent}} чутно за останні 2 год",
+    "searchLabel": "Пошук вузлів",
+    "searchPlaceholder": "Шукати за назвою, короткою назвою або ID вузла",
+    "filtersLabel": "Фільтрувати вузли",
+    "sortLabel": "Сортувати вузли",
+    "sortBy": "Сортування: {{column}}",
+    "favoritesFirst": "Спочатку обрані",
+    "tableLabel": "Відомі вузли",
+    "noMatches": "Немає відповідних вузлів",
+    "noMatchesDescription": "Спробуйте інший пошуковий запит або фільтр.",
+    "clearFilters": "Очистити фільтри",
+    "noNodes": "Поки що немає вузлів",
+    "noNodesDescription": "Вузли з'являться тут, щойно ваш радіопристрій їх почує.",
+    "selectPrompt": "Виберіть вузол, щоб переглянути його деталі та дії.",
+    "back": "Назад до вузлів",
+    "detailsShown": "Деталі для {{name}} показано на бічній панелі"
+  },
+  "quickFilter": {
+    "all": "Усі",
+    "favorites": "Обране",
+    "recent": "Чутно < 2 год",
+    "direct": "Прямий",
+    "hasPosition": "Є координати"
+  },
+  "column": {
+    "node": "Вузол",
+    "name": "Дружня назва",
+    "role": "Роль",
+    "hardware": "Апаратне забезпечення",
+    "hops": "Стрибки",
+    "snr": "SNR",
+    "battery": "Батарея",
+    "distance": "Відстань",
+    "remoteAdmin": "Віддалене адміністрування",
+    "lastHeard": "Востаннє в мережі",
+    "encryption": "Шифрування",
+    "actions": "Дії"
+  },
+  "value": {
+    "direct": "Прямий",
+    "hops_one": "{{count}} стрибок",
+    "hops_other": "{{count}} стрибків",
+    "hopsUnknown": "Невідомо стрибків",
+    "viaMqtt": "через MQTT",
+    "never": "Ніколи",
+    "notAvailable": "—",
+    "pluggedIn": "Живлення від мережі",
+    "db": "{{value}} дБ",
+    "volts": "{{value}} В",
+    "thisRadio": "Цей радіопристрій",
+    "heardAgo": "чутно {{time}}",
+    "neverHeard": "ніколи не чутно",
+    "favorite": "Обране",
+    "ignored": "Ігнорується",
+    "encrypted": "Публічний ключ відомий: особисті повідомлення мають наскрізне шифрування",
+    "notEncrypted": "Немає публічного ключа: особисті повідомлення використовують ключ каналу",
+    "messageNode": "Написати {{name}}"
+  },
+  "details": {
+    "label": "Деталі вузла",
+    "message": "Повідомлення",
+    "showOnMap": "Показати на мапі",
+    "signal": "Сигнал",
+    "quickActions": "Швидкі дії",
+    "traceroute": "Маршрут",
+    "requestPosition": "Запит місцезнаходження",
+    "addFavorite": "Додати до обраних",
+    "removeFavorite": "Видалити з обраних",
+    "ignore": "Ігнорувати вузол",
+    "unignore": "Перестати ігнорувати вузол",
+    "verifyKey": "Перевірити ключ",
+    "checkAdminAccess": "Перевірити права адміністратора",
+    "checkAdminAccessAgain": "Перевірити права адміністратора знову",
+    "checkingAdminAccess": "Перевірка…",
+    "remoteAdmin": "Віддалене адміністрування",
+    "remove": "Видалити вузол",
+    "allDetails": "Телеметрія та сирі дані",
+    "about": "Про вузол",
+    "nodeId": "ID вузла",
+    "nodeNumber": "Номер вузла",
+    "mac": "MAC-адреса",
+    "status": "Статус",
+    "messageable": "Приймає особисті повідомлення",
+    "power": "Живлення",
+    "voltage": "Напруга",
+    "channelUtil": "Завантаженість каналу",
+    "airUtil": "Завантаженість ефіру (TX)",
+    "uptime": "Час роботи",
+    "position": "Місцезнаходження",
+    "coordinates": "Координати",
+    "altitude": "Висота",
+    "noPosition": "Координати ще не передавалися.",
+    "security": "Безпека",
+    "publicKey": "Публічний ключ",
+    "noPublicKey": "Немає публічного ключа",
+    "keyVerified": "Перевірено вручну",
+    "keyNotVerified": "Не перевірено",
+    "signed": "Підписує пакети (XEdDSA)",
+    "unheard": "Не чутно за поточних налаштувань LoRa",
+    "meters": "{{value}} м",
+    "error": "Цей вузол повідомив про помилку, наприклад про невідповідність публічного ключа. Повідомлення до нього можуть не доставлятися."
+  },
+  "toast": {
+    "tracerouteFailed": "Не вдалося виконати трасування маршруту",
+    "positionRequestFailed": "Не вдалося виконати запит позиції",
+    "keyVerificationFailed": "Не вдалося розпочати перевірку ключа",
+    "adminAccessGranted": "Ви можете керувати {{name}} віддалено",
+    "adminAccessUnreachable": "Не вдалося зв'язатися з {{name}}. Спробуйте ще раз або підійдіть ближче.",
+    "adminAccessFailed": "Не вдалося перевірити права адміністратора на {{name}}. Спробуйте пізніше."
+  },
+  "adminAccess": {
+    "refusedTitle": "{{name}} не містить ключа цього радіопристрою",
+    "refusedDescription": "Щоб керувати {{name}} звідси, додайте публічний ключ цього радіопристрою як ключ адміністратора на {{name}} в розділі Налаштування → Безпека → Віддалене адміністрування. Потім перевірте ще раз.",
+    "localPublicKey": "Публічний ключ цього радіопристрою",
+    "copyKey": "Копіювати ключ"
+  },
+  "avatar": {
+    "adminAccess": "Ви можете керувати цим вузлом віддалено"
   }
 }

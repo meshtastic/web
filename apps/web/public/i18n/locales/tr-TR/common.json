@@ -3,7 +3,7 @@
     "apply": "Uygula",
     "addConnection": "Add Connection",
     "saveConnection": "Save connection",
-    "backupKey": "Yedekleme Anahtarı",
+    "saveChanges": "Save changes",
     "cancel": "İptal",
     "connect": "Bağlan",
     "clearMessages": "Mesajları Sil",
@@ -14,12 +14,10 @@
     "download": "Yükle",
     "disconnect": "Bağlantıyı Kes",
     "export": "Dışa Aktar",
-    "generate": "Oluştur",
     "regenerate": "Yeniden Oluştur",
     "import": "İçeri aktar",
     "message": "Mesaj",
     "now": "Şimdi",
-    "ok": "Tamam",
     "print": "Yazdır",
     "remove": "Kaldır",
     "requestNewKeys": "Yeni Anahtar İste",
@@ -42,16 +40,13 @@
     "cps": "CPS",
     "dbm": "dBm",
     "hertz": "Hz",
-    "hop": {
-      "one": "Hop",
-      "plural": "Hop"
-    },
     "hopsAway": {
       "one": "{{count}} hop uzaklıkta",
       "plural": "{{count}} hop uzaklıkta",
       "unknown": "Hop uzaklığı bilinmiyor"
     },
     "megahertz": "MHz",
+    "kilohertz": "kHz",
     "raw": "ham",
     "meter": {
       "one": "Metre",
@@ -82,9 +77,7 @@
     },
     "day": {
       "one": "Gün",
-      "plural": "Gün",
-      "today": "Today",
-      "yesterday": "Yesterday"
+      "plural": "Gün"
     },
     "month": {
       "one": "Ay",
@@ -94,7 +87,6 @@
       "one": "Yıl",
       "plural": "Yıl"
     },
-    "snr": "SNR",
     "volt": {
       "one": "Volt",
       "plural": "Volt",
@@ -110,6 +102,17 @@
       "suffix": "°"
     }
   },
+  "interval": {
+    "seconds_one": "{{count}} second",
+    "seconds_other": "{{count}} seconds",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "hours_one": "{{count}} hour",
+    "hours_other": "{{count}} hours",
+    "alwaysOn": "Always on",
+    "off": "Off",
+    "deviceDefault": "Device default"
+  },
   "security": {
     "0bit": "Boş",
     "8bit": "8 bit",
@@ -123,7 +126,6 @@
     "num": "??"
   },
   "nodeUnknownPrefix": "!",
-  "unset": "UNSET",
   "fallbackName": "Meshtastic {{last4}}",
   "node": "Node",
   "formValidation": {
@@ -150,6 +152,10 @@
       "128bit": "Key is required to be a 128 bit pre-shared key (PSK).",
       "256bit": "Key is required to be a 256 bit pre-shared key (PSK)."
     },
+    "adminKey": {
+      "isPrivateKey": "This is this radio’s private key. Paste the public key of the radio that will manage it, and keep the private key secret.",
+      "isOwnPublicKey": "This is this radio’s own public key. Paste the public key of the radio that will manage it."
+    },
     "required": {
       "generic": "Bu alan zorunludur.",
       "managed": "Nodeun yönetilmesi için en az bir tane yönetici anahtarı gerekli.",
@@ -157,8 +163,16 @@
     },
     "invalidOverrideFreq": {
       "number": "Invalid format, expected a value in the range 410-930 MHz or 0 (use default)."
-    }
+    },
+    "presetNotAllowedInRegion": "This preset is not allowed in the selected region. Pick one of the listed presets.",
+    "presetNeedsFirmware28": "This preset needs firmware 2.8 or newer. Older firmware falls back to Long Fast.",
+    "longNameTooManyBytes": "Too long: {{params.current}} of {{params.maximum}} bytes. Emoji and accented letters use more than one byte each, and longer names are cut off by the firmware.",
+    "regionNeedsFirmware28": "This region needs firmware 2.8 or newer. Update the node's firmware to use it."
   },
   "yes": "Yes",
-  "no": "No"
+  "no": "No",
+  "diagnostics": {
+    "download": "Download diagnostics",
+    "help": "Saves recent app logs to attach to a bug report. Radio addresses, locations and keys are removed."
+  }
 }

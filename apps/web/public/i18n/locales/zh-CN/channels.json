@@ -1,51 +1,66 @@
 {
   "page": {
-    "sectionLabel": "频道",
     "channelName": "频道 {{channelName}}",
     "broadcastLabel": "主要",
-    "channelIndex": "Ch {{index}}",
-    "import": "导入",
-    "export": "导出"
+    "channelIndex": "Ch {{index}}"
   },
-  "validation": {
-    "pskInvalid": "请输入有效的 {{bits}} PSK。"
+  "header": {
+    "frequency": "Freq: {{frequency}} MHz",
+    "slot": "Slot: {{slot}}",
+    "slotAuto": "Slot: Auto"
   },
-  "settings": {
-    "label": "频道设置",
-    "description": "加密，MQTT & misc 设置"
-  },
-  "role": {
-    "label": "角色",
-    "description": "设备遥测数据通过主通道发送。只允许有一个主通道",
-    "options": {
-      "primary": "主要的",
-      "disabled": "已关闭",
-      "secondary": "SECONDARY"
+  "legend": {
+    "primary": "主要",
+    "secondary": "次要",
+    "dialog": {
+      "title": "频道特征",
+      "description": "What the primary and secondary channels do and what the channel icons mean.",
+      "primaryFeature": "定期广播位置和遥测",
+      "secondaryNoTelemetry": "关闭定期广播遥测",
+      "secondaryPositionFeature": "来自公共互联网网关的消息会被转发到本地 mesh 网络。由于采用零跳策略，来自默认 MQTT 服务器的流量不会传播到该设备之外。",
+      "manualPositionRequest": "需要手动定位请求",
+      "iconMeanings": "图标含义"
     }
   },
-  "psk": {
-    "label": "共享密钥",
-    "description": "支持的 PSK 长度：256-bit, 128-bit, 8-bit, 空(0位)",
-    "generate": "创建"
+  "icons": {
+    "location": {
+      "label": "位置共享",
+      "description": "定期广播"
+    },
+    "uplink": {
+      "label": "MQTT Uplink Enabled",
+      "description": "网格中的消息将通过节点配置的网关发送到公共互联网。"
+    },
+    "downlink": {
+      "label": "MQTT Downlink Enabled",
+      "description": "来自公共互联网网关的消息会被转发到本地 mesh 网络。由于采用零跳策略，来自默认 MQTT 服务器的流量不会传播到该设备之外。"
+    }
   },
-  "name": {
-    "label": "名称",
-    "description": "频道的唯一名称 <12字节，留空则使用默认值"
+  "security": {
+    "label": "安全状态",
+    "secure": {
+      "label": "安全",
+      "description": "绿色锁意为频道安全加密，使用128 位或 256 位 AES密钥。"
+    },
+    "insecureNoPrecise": {
+      "label": "不安全的频道，无精准位置",
+      "description": "黄色开锁意为频道未安全加密， 未启用精准位置数据，且不使用任何密钥或使用1字节已知密钥。"
+    },
+    "insecurePreciseOnly": {
+      "label": "不安全的频道，精准位置",
+      "description": "红色开锁意为频道未安全加密， 启用精确的位置数据，且不使用任何密钥或使用1字节已知密钥。"
+    },
+    "insecurePreciseMqtt": {
+      "label": "Warning: Insecure, Precise Location & MQTT Uplink",
+      "description": "带有警告的红色开锁意为频道未安全加密，启用精确的位置数据，正通过MQTT连接到互联网，且不使用任何密钥或使用1字节已知密钥。"
+    }
   },
-  "uplinkEnabled": {
-    "label": "启用上传",
-    "description": "将本地MESH网络中的信息发送到MQTT"
-  },
-  "downlinkEnabled": {
-    "label": "启用下载",
-    "description": "从MQTT向本地MESH网络发送信息"
+  "validation": {
+    "pskInvalid": "请输入有效的 {{bits}} PSK。",
+    "pskAnyLength": "Use no key, the 1 byte default key, or a 128 or 256 bit key."
   },
   "positionPrecision": {
-    "label": "位置",
-    "description": "与频道共享位置的精度。可以禁用。",
     "options": {
-      "none": "不共享位置",
-      "precise": "精确位置",
       "metric_km23": "23公里以内",
       "metric_km12": "12公里以内",
       "metric_km5_8": "5.8公里内",
@@ -67,5 +82,93 @@
       "imperial_ft300": "300英尺内",
       "imperial_ft150": "150英尺内"
     }
+  },
+  "beaconOffers": {
+    "title": "Mesh Beacon offers",
+    "from": "Invitation from {{sender}}",
+    "defaultChannel": "Default channel",
+    "addHint": "Joining adds this channel. The radio stays on its current settings.",
+    "switchHint": "Joining replaces your primary channel and LoRa settings. The radio retunes and reboots.",
+    "join": "Join",
+    "switch": "Switch",
+    "dismiss": "忽略"
+  },
+  "slots": {
+    "listLabel": "Channel slots",
+    "empty": "空",
+    "summary": "{{role}} · {{key}}",
+    "role": {
+      "primary": "主要",
+      "secondary": "次要",
+      "disabled": "禁用"
+    },
+    "keyKind": {
+      "default": "Default key",
+      "aes128": "AES-128",
+      "aes256": "AES-256",
+      "none": "No encryption",
+      "custom": "Custom key"
+    },
+    "sharesPosition": "Shares position",
+    "unsaved": "未保存的更改"
+  },
+  "editor": {
+    "title": "Slot {{index}} · {{name}}",
+    "disabledHelp": "This slot is off. Make it secondary to add a channel here.",
+    "name": {
+      "label": "易记名称",
+      "help": "Up to 11 bytes. Leave blank for the default name."
+    },
+    "role": {
+      "label": "角色",
+      "help": "Slot 0 is the primary channel. Others are secondary or off."
+    },
+    "encryption": {
+      "label": "加密",
+      "help": "Default key is public: anyone with the app can read it."
+    },
+    "key": {
+      "label": "Key",
+      "help": "Share it only through the channel link or QR code.",
+      "show": "显示",
+      "hide": "隐藏",
+      "generate": "Generate new",
+      "edit": "编辑",
+      "done": "完成"
+    },
+    "precision": {
+      "label": "Share position",
+      "help": "How precisely your location is shared on this channel.",
+      "off": "关闭",
+      "precise": "Precise"
+    },
+    "mute": {
+      "label": "消息免打扰",
+      "help": "Silences notifications for this channel on this device and in apps that honour it."
+    },
+    "mqttCard": "MQTT for this channel",
+    "uplink": {
+      "label": "Uplink",
+      "help": "Send this channel’s messages to the MQTT server."
+    },
+    "downlink": {
+      "label": "Downlink",
+      "help": "Bring messages from the MQTT server into this channel."
+    },
+    "discardTitle": "Discard invalid changes?",
+    "discardDescription": "Slot {{index}} has changes that can’t be saved yet. Switching slots throws them away.",
+    "discardConfirm": "Discard and switch"
+  },
+  "share": {
+    "title": "Share this channel",
+    "qrLabel": "QR code for {{name}}",
+    "linkLabel": "Channel link",
+    "replaceHint": "A Replace link: it replaces the channels on the receiver's radio and applies your LoRa settings.",
+    "addHint": "An Add link: it adds this channel and keeps the receiver's channels and LoRa settings.",
+    "download": "Download QR",
+    "more": "More sharing options",
+    "import": "Import channels",
+    "notOnRadio": "Save this channel to the radio to share it.",
+    "waitingForLora": "Waiting for the radio's LoRa settings, which this link shares."
   }
 }

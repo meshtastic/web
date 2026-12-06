@@ -1,275 +1,334 @@
 {
   "page": {
-    "tabAmbientLighting": "Ambient Lighting",
+    "tabAmbientLighting": "Фонова підсвітка",
     "tabAudio": "Аудіо",
-    "tabCannedMessage": "Canned",
-    "tabDetectionSensor": "Detection Sensor",
-    "tabExternalNotification": "Ext Notif",
+    "tabCannedMessage": "Шаблонне повідомлення",
+    "tabDetectionSensor": "Датчик виявлення",
+    "tabExternalNotification": "Зовнішні сповіщення",
     "tabMqtt": "MQTT",
-    "tabNeighborInfo": "Neighbor Info",
-    "tabPaxcounter": "Paxcounter",
+    "tabNeighborInfo": "Інформація про сусідів",
+    "tabPaxcounter": "Лічильник пристроїв",
     "tabRangeTest": "Тест дальності",
     "tabSerial": "Серійний порт",
-    "tabStoreAndForward": "S&F",
-    "tabTelemetry": "Телеметрія"
+    "tabStoreAndForward": "Зберегти та Перенаправити",
+    "tabTelemetry": "Телеметрія",
+    "tabRemoteHardware": "Віддалене обладнання",
+    "tabTak": "ТАК",
+    "tabMeshBeacon": "Маяк mesh-мережі"
   },
   "ambientLighting": {
-    "title": "Ambient Lighting Settings",
-    "description": "Settings for the Ambient Lighting module",
+    "title": "Налаштування фонової підсвітки",
+    "description": "Налаштування модуля фонової підсвітки",
     "ledState": {
-      "label": "LED State",
-      "description": "Sets LED to on or off"
+      "label": "Стан світлодіода",
+      "description": "Вмикає або вимикає світлодіод"
     },
     "current": {
-      "label": "Current",
-      "description": "Sets the current for the LED output. Default is 10"
+      "label": "Струм",
+      "description": "Задає силу струму для світлодіодного виходу. За замовчуванням 10"
     },
     "red": {
       "label": "Червоний",
-      "description": "Sets the red LED level. Values are 0-255"
+      "description": "Задає рівень червоного світлодіода. Значення від 0 до 255"
     },
     "green": {
       "label": "Зелений",
-      "description": "Sets the green LED level. Values are 0-255"
+      "description": "Задає рівень зеленого світлодіода. Значення від 0 до 255"
     },
     "blue": {
       "label": "Синій",
-      "description": "Sets the blue LED level. Values are 0-255"
+      "description": "Задає рівень синього світлодіода. Значення від 0 до 255"
+    },
+    "ambientLightingConfig": {
+      "label": "Конфігурація фонової підсвітки",
+      "description": "Конфігурація фонової підсвітки"
+    },
+    "color": {
+      "label": "Колір",
+      "description": "Колір світлодіода"
+    },
+    "advanced": {
+      "label": "Розширені",
+      "description": "Рівні червоного, зеленого та синього, 0–255"
     }
   },
   "audio": {
-    "title": "Audio Settings",
-    "description": "Settings for the Audio module",
+    "title": "Налаштування аудіо",
+    "description": "Налаштування аудіомодуля",
     "codec2Enabled": {
-      "label": "Codec 2 Enabled",
-      "description": "Enable Codec 2 audio encoding"
+      "label": "CODEC 2 увімкнено",
+      "description": "Увімкнути кодування аудіо Codec 2"
     },
     "pttPin": {
-      "label": "PTT Pin",
-      "description": "GPIO pin to use for PTT"
+      "label": "Контакт PTT",
+      "description": "Контакт GPIO для використання як PTT"
     },
     "bitrate": {
-      "label": "Bitrate",
-      "description": "Bitrate to use for audio encoding"
+      "label": "Бітрейт",
+      "description": "Бітрейт для кодування аудіо"
     },
     "i2sWs": {
-      "label": "i2S WS",
-      "description": "GPIO pin to use for i2S WS"
+      "label": "Вибір слова I2S",
+      "description": "Контакт GPIO для I2S WS"
     },
     "i2sSd": {
-      "label": "i2S SD",
-      "description": "GPIO pin to use for i2S SD"
+      "label": "Вибір входу I2S",
+      "description": "Контакт GPIO для I2S SD"
     },
     "i2sDin": {
-      "label": "i2S DIN",
-      "description": "GPIO pin to use for i2S DIN"
+      "label": "Вибір виходу I2S",
+      "description": "Контакт GPIO для I2S DIN"
     },
     "i2sSck": {
-      "label": "i2S SCK",
-      "description": "GPIO pin to use for i2S SCK"
+      "label": "I2S тактування",
+      "description": "Контакт GPIO для I2S SCK"
+    },
+    "audioConfig": {
+      "label": "Налаштування аудіо",
+      "description": "Конфігурація аудіо"
     }
   },
   "cannedMessage": {
-    "title": "Canned Message Settings",
-    "description": "Settings for the Canned Message module",
+    "title": "Налаштування шаблонних повідомлень",
+    "description": "Налаштування модуля шаблонних повідомлень",
     "moduleEnabled": {
-      "label": "Module Enabled",
-      "description": "Enable Canned Message"
+      "label": "Модуль увімкнено",
+      "description": "Увімкнути шаблонні повідомлення"
     },
     "rotary1Enabled": {
-      "label": "Rotary Encoder #1 Enabled",
-      "description": "Enable the rotary encoder"
+      "label": "Енкодер #1 активований",
+      "description": "Увімкнути поворотний енкодер"
     },
     "inputbrokerPinA": {
-      "label": "Encoder Pin A",
-      "description": "GPIO Pin Value (1-39) For encoder port A"
+      "label": "GPIO для енкодеру порт А",
+      "description": "Значення контакту GPIO (1–39) для порту A енкодера"
     },
     "inputbrokerPinB": {
-      "label": "Encoder Pin B",
-      "description": "GPIO Pin Value (1-39) For encoder port B"
+      "label": "GPIO пін для енкодеру порт B",
+      "description": "Значення контакту GPIO (1–39) для порту B енкодера"
     },
     "inputbrokerPinPress": {
-      "label": "Encoder Pin Press",
-      "description": "GPIO Pin Value (1-39) For encoder Press"
+      "label": "GPIO пін для кнопки енкодеру",
+      "description": "Значення контакту GPIO (1–39) для кнопки натискання енкодера"
     },
     "inputbrokerEventCw": {
-      "label": "Clockwise event",
-      "description": "Select input event."
+      "label": "Генерувати подію при повороті праворуч",
+      "description": "Виберіть подію вводу."
     },
     "inputbrokerEventCcw": {
-      "label": "Counter Clockwise event",
-      "description": "Select input event."
+      "label": "Генерувати подію при повороті ліворуч",
+      "description": "Виберіть подію вводу."
     },
     "inputbrokerEventPress": {
-      "label": "Press event",
-      "description": "Select input event"
+      "label": "Генерувати подію при натисканні",
+      "description": "Виберіть подію вводу"
     },
     "updown1Enabled": {
-      "label": "Up Down enabled",
-      "description": "Enable the up / down encoder"
+      "label": "Увімкнути керування Вгору/Вниз/Вибір",
+      "description": "Увімкнути енкодер вгору/вниз"
     },
     "allowInputSource": {
-      "label": "Allow Input Source",
-      "description": "Select from: '_any', 'rotEnc1', 'upDownEnc1', 'cardkb'"
+      "label": "Дозволити джерело введення",
+      "description": "Виберіть з: '_any', 'rotEnc1', 'upDownEnc1', 'cardkb'"
     },
     "sendBell": {
-      "label": "Send Bell",
-      "description": "Sends a bell character with each message"
+      "label": "Надсилати звуковий сигнал",
+      "description": "Надсилає символ дзвінка (bell) із кожним повідомленням"
+    },
+    "cannedMessageConfig": {
+      "label": "Конфігурація шаблонного повідомлення",
+      "description": "Конфігурація шаблонних повідомлень"
+    },
+    "enabled": {
+      "label": "Шаблонне повідомлення активоване",
+      "description": "Увімкнути шаблонні повідомлення"
+    },
+    "messages": {
+      "label": "Повідомлення",
+      "description": "Повідомлення для вибору на пристрої, розділені |. До 200 байтів",
+      "loading": "Зчитування повідомлень із пристрою…",
+      "unavailable": "Не вдалося зчитати повідомлення з пристрою"
     }
   },
   "detectionSensor": {
-    "title": "Detection Sensor Settings",
-    "description": "Settings for the Detection Sensor module",
+    "title": "Налаштування датчика виявлення",
+    "description": "Налаштування модуля датчика виявлення",
     "enabled": {
-      "label": "Увімкнено",
-      "description": "Enable or disable Detection Sensor Module"
+      "label": "Датчик виявлення увімкнено",
+      "description": "Увімкнути або вимкнути модуль датчика виявлення"
     },
     "minimumBroadcastSecs": {
-      "label": "Minimum Broadcast Seconds",
-      "description": "The interval in seconds of how often we can send a message to the mesh when a state change is detected"
+      "label": "Мінімальний час між трансляціями виявлення",
+      "description": "Інтервал у секундах, як часто можна надсилати повідомлення в mesh-мережу при виявленні зміни стану"
     },
     "stateBroadcastSecs": {
-      "label": "State Broadcast Seconds",
-      "description": "The interval in seconds of how often we should send a message to the mesh with the current state regardless of changes"
+      "label": "Інтервал трансляції стану",
+      "description": "Інтервал у секундах, як часто слід надсилати повідомлення в mesh-мережу з поточним станом незалежно від змін"
     },
     "sendBell": {
-      "label": "Send Bell",
-      "description": "Send ASCII bell with alert message"
+      "label": "Надсилати звуковий сигнал",
+      "description": "Надсилати ASCII-сигнал дзвінка з повідомленням тривоги"
     },
     "name": {
-      "label": "Friendly Name",
-      "description": "Used to format the message sent to mesh, max 20 Characters"
+      "label": "Дружня назва",
+      "description": "Використовується для форматування повідомлення в mesh-мережу, макс. 20 символів"
     },
     "monitorPin": {
-      "label": "Monitor Pin",
-      "description": "The GPIO pin to monitor for state changes"
+      "label": "GPIO контакт для моніторингу",
+      "description": "Контакт GPIO для моніторингу змін стану"
     },
     "detectionTriggerType": {
-      "label": "Detection Triggered Type",
-      "description": "The type of trigger event to be used"
+      "label": "Тип тригера",
+      "description": "Тип події тригера для використання"
     },
     "usePullup": {
-      "label": "Use Pullup",
-      "description": "Whether or not use INPUT_PULLUP mode for GPIO pin"
+      "label": "Використовувати режим INPUT_PULLUP",
+      "description": "Чи використовувати режим INPUT_PULLUP для контакту GPIO"
+    },
+    "detectionSensorConfig": {
+      "label": "Налаштування датчика виявлення",
+      "description": "Конфігурація датчика виявлення"
     }
   },
   "externalNotification": {
-    "title": "External Notification Settings",
-    "description": "Configure the external notification module",
+    "title": "Налаштування зовнішніх сповіщень",
+    "description": "Налаштуйте модуль зовнішніх сповіщень",
     "enabled": {
-      "label": "Module Enabled",
-      "description": "Enable External Notification"
+      "label": "Зовнішні сповіщення увімкнено",
+      "description": "Увімкнути зовнішні сповіщення"
     },
     "outputMs": {
-      "label": "Output MS",
-      "description": "Output MS"
+      "label": "Тривалість виходу GPIO",
+      "description": "Тривалість сигналу (мс)"
     },
     "output": {
-      "label": "Output",
-      "description": "Output"
+      "label": "Вихідний LED (GPIO)",
+      "description": "Вихід"
     },
     "outputVibra": {
-      "label": "Output Vibrate",
-      "description": "Output Vibrate"
+      "label": "Вихід вібросигналу (GPIO)",
+      "description": "Вихід вібрації"
     },
     "outputBuzzer": {
-      "label": "Output Buzzer",
-      "description": "Output Buzzer"
+      "label": "Вихідний гудок (GPIO)",
+      "description": "Вихід зумера"
     },
     "active": {
-      "label": "Active",
-      "description": "Active"
+      "label": "Активний",
+      "description": "Активний рівень"
     },
     "alertMessage": {
-      "label": "Alert Message",
-      "description": "Alert Message"
+      "label": "Мигання світлодіоду при повідомленнях тривоги",
+      "description": "Повідомлення тривоги"
     },
     "alertMessageVibra": {
-      "label": "Alert Message Vibrate",
-      "description": "Alert Message Vibrate"
+      "label": "Вібрація при повідомленнях тривоги",
+      "description": "Вібрація при повідомленні тривоги"
     },
     "alertMessageBuzzer": {
-      "label": "Alert Message Buzzer",
-      "description": "Alert Message Buzzer"
+      "label": "Звук зумеру при повідомленнях тривоги",
+      "description": "Зумер при повідомленні тривоги"
     },
     "alertBell": {
-      "label": "Alert Bell",
-      "description": "Should an alert be triggered when receiving an incoming bell?"
+      "label": "LED-індикатор сигналу тривоги",
+      "description": "Чи спрацьовувати сповіщенню при отриманні вхідного сигналу тривоги?"
     },
     "alertBellVibra": {
-      "label": "Alert Bell Vibrate",
-      "description": "Alert Bell Vibrate"
+      "label": "Вібрація сигналу тривоги",
+      "description": "Вібрація при сигналі тривоги"
     },
     "alertBellBuzzer": {
-      "label": "Alert Bell Buzzer",
-      "description": "Alert Bell Buzzer"
+      "label": "Зумер сигналу тривоги",
+      "description": "Зумер при сигналі тривоги"
     },
     "usePwm": {
-      "label": "Use PWM",
-      "description": "Use PWM"
+      "label": "Використовувати зумер із ШІМ-керуванням",
+      "description": "Використовувати ШІМ (PWM)"
     },
     "nagTimeout": {
-      "label": "Nag Timeout",
-      "description": "Nag Timeout"
+      "label": "Таймаут нагадування",
+      "description": "Таймаут повторного нагадування"
     },
     "useI2sAsBuzzer": {
-      "label": "Use I²S Pin as Buzzer",
-      "description": "Designate I²S Pin as Buzzer Output"
+      "label": "Використовувати I²S як зумер",
+      "description": "Призначити контакт I²S як вихід зумера"
+    },
+    "externalNotificationConfig": {
+      "label": "Налаштування зовнішніх сповіщень",
+      "description": "Конфігурація зовнішніх сповіщень"
+    },
+    "notificationsOnMessage": {
+      "label": "Сповіщення про отримання повідомлень",
+      "description": "Сповіщення про вхідні текстові повідомлення"
+    },
+    "notificationsOnAlert": {
+      "label": "Сповіщення при отриманні сигналу тривоги/дзвінка",
+      "description": "Сповіщення про вхідні пакети дзвінка/тривоги"
+    },
+    "advanced": {
+      "label": "Розширені",
+      "description": "Призначення контактів і таймінги"
+    },
+    "ringtone": {
+      "label": "Мелодія",
+      "description": "Мелодія, що відтворюється зумером, у форматі RTTTL. До 230 байтів",
+      "loading": "Зчитування мелодії з пристрою…",
+      "unavailable": "Не вдалося зчитати мелодію з пристрою"
     }
   },
   "mqtt": {
     "title": "Налаштування MQTT",
-    "description": "Settings for the MQTT module",
+    "description": "Налаштування модуля MQTT",
     "enabled": {
-      "label": "Увімкнено",
-      "description": "Enable or disable MQTT"
+      "label": "MQTT увімкнений",
+      "description": "Увімкнути або вимкнути MQTT"
     },
     "address": {
-      "label": "MQTT Server Address",
-      "description": "MQTT server address to use for default/custom servers"
+      "label": "Адреса",
+      "description": "Адреса сервера MQTT для стандартного або користувацького серверів"
     },
     "username": {
-      "label": "Ім'я користувача MQTT",
-      "description": "MQTT username to use for default/custom servers"
+      "label": "Ім'я користувача",
+      "description": "Ім'я користувача MQTT для стандартного або користувацького серверів"
     },
     "password": {
-      "label": "Пароль MQTT",
-      "description": "MQTT password to use for default/custom servers"
+      "label": "Пароль",
+      "description": "Пароль MQTT для стандартного або користувацького серверів"
     },
     "encryptionEnabled": {
-      "label": "Encryption Enabled",
-      "description": "Enable or disable MQTT encryption. Note: All messages are sent to the MQTT broker unencrypted if this option is not enabled, even when your uplink channels have encryption keys set. This includes position data."
+      "label": "Шифрування увімкнено",
+      "description": "Увімкнути або вимкнути шифрування MQTT.\nПримітка: Якщо цю опцію не ввімкнено, усі повідомлення надсилаються до MQTT-брокера без шифрування, навіть якщо для ваших каналів передавання (uplink) налаштовано ключі шифрування. Це також стосується даних про місцезнаходження."
     },
     "jsonEnabled": {
-      "label": "JSON Enabled",
-      "description": "Whether to send/consume JSON packets on MQTT"
+      "label": "Вивід JSON увімкнено",
+      "description": "Чи надсилати/приймати JSON-пакети через MQTT"
     },
     "tlsEnabled": {
-      "label": "TLS Enabled",
-      "description": "Enable or disable TLS"
+      "label": "TLS увімкнено",
+      "description": "Увімкнути або вимкнути TLS"
     },
     "root": {
-      "label": "Root topic",
-      "description": "MQTT root topic to use for default/custom servers"
+      "label": "Кореневий чат",
+      "description": "Коренева тема MQTT для стандартного або користувацького серверів"
     },
     "proxyToClientEnabled": {
-      "label": "MQTT Client Proxy Enabled",
-      "description": "Utilizes the network connection to proxy MQTT messages to the client."
+      "label": "Проксі для клієнта увімкнуто",
+      "description": "Використовує мережеве з'єднання для проксіювання повідомлень MQTT до клієнта."
     },
     "mapReportingEnabled": {
-      "label": "Map Reporting Enabled",
-      "description": "Your node will periodically send an unencrypted map report packet to the configured MQTT server, this includes id, short and long name, approximate location, hardware model, role, firmware version, LoRa region, modem preset and primary channel name."
+      "label": "Звітування на мапу",
+      "description": "Ваш вузол періодично надсилатиме незашифрований пакет звіту для мапи на налаштований сервер MQTT; він містить ID, коротку й довгу назви, приблизне місцезнаходження, модель обладнання, роль, версію прошивки, регіон LoRa, пресет модема та назву основного каналу."
     },
     "mapReportSettings": {
       "publishIntervalSecs": {
-        "label": "Map Report Publish Interval (s)",
-        "description": "Interval in seconds to publish map reports"
+        "label": "Інтервал публікації звіту на мапу (с)",
+        "description": "Інтервал у секундах для публікації звітів на мапу"
       },
       "positionPrecision": {
-        "label": "Approximate Location",
-        "description": "Position shared will be accurate within this distance",
+        "label": "Приблизне місцезнаходження",
+        "description": "Передане місцезнаходження матиме точність у межах цієї відстані",
         "options": {
-          "metric_km23": "",
+          "metric_km23": "У межах 23 км",
           "metric_km12": "У межах 12 км",
           "metric_km5_8": "У межах 5.8 км",
           "metric_km2_9": "У межах 2.9 км",
@@ -290,159 +349,312 @@
           "imperial_ft300": "У межах 300 фт",
           "imperial_ft150": "У межах 150 фт"
         }
+      },
+      "shouldReportLocation": {
+        "label": "Погоджуюся.",
+        "description": "Я прочитав(-ла) та зрозумів(-ла) викладене вище. Я добровільно даю згоду на незашифровану передачу даних мого вузла через MQTT.",
+        "consentHeader": "Згода на поширення незашифрованих даних вузла через MQTT",
+        "consentText": "Увімкнувши цю функцію, ви підтверджуєте та прямо даєте згоду на передачу географічного розташування вашого пристрою в реальному часі за протоколом MQTT без шифрування. Ці дані про розташування можуть використовуватися для відображення на живій мапі, відстеження пристрою та пов'язаних функцій телеметрії."
       }
+    },
+    "mqttConfigCard": {
+      "label": "Налаштування MQTT",
+      "description": "Підключення до брокера MQTT"
+    },
+    "mapReportingCard": {
+      "label": "Звітування на мапу",
+      "description": "Періодичний незашифрований звіт для мапи"
     }
   },
   "neighborInfo": {
-    "title": "Neighbor Info Settings",
-    "description": "Settings for the Neighbor Info module",
+    "title": "Налаштування інформації про сусідів",
+    "description": "Налаштування модуля інформації про сусідів",
     "enabled": {
-      "label": "Увімкнено",
-      "description": "Enable or disable Neighbor Info Module"
+      "label": "Інформацію про сусідів увімкнено",
+      "description": "Увімкнути або вимкнути модуль інформації про сусідів"
     },
     "updateInterval": {
-      "label": "Update Interval",
-      "description": "Interval in seconds of how often we should try to send our Neighbor Info to the mesh"
+      "label": "Інтервал оновлення",
+      "description": "Інтервал у секундах, як часто слід надсилати інформацію про сусідів у mesh-мережу"
+    },
+    "neighborInfoConfig": {
+      "label": "Налаштування інформації про сусідів",
+      "description": "Конфігурація інформації про сусідів"
+    },
+    "transmitOverLora": {
+      "label": "Передавати через LoRa",
+      "description": "Чи слід передавати інформацію про сусідів через LoRa. Недоступно на каналі зі стандартними ключем та назвою."
     }
   },
   "paxcounter": {
-    "title": "Paxcounter Settings",
-    "description": "Settings for the Paxcounter module",
+    "title": "Налаштування Paxcounter",
+    "description": "Налаштування модуля Paxcounter",
     "enabled": {
-      "label": "Module Enabled",
-      "description": "Enable Paxcounter"
+      "label": "Лічильник пристроїв активований",
+      "description": "Увімкнути Paxcounter"
     },
     "paxcounterUpdateInterval": {
-      "label": "Update Interval (seconds)",
-      "description": "How long to wait between sending paxcounter packets"
+      "label": "Інтервал оновлення Paxcounter",
+      "description": "Скільки чекати між надсиланням пакетів Paxcounter"
     },
     "wifiThreshold": {
-      "label": "WiFi RSSI Threshold",
-      "description": "At what WiFi RSSI level should the counter increase. Defaults to -80."
+      "label": "Поріг Wi-Fi",
+      "description": "При якому рівні RSSI Wi-Fi лічильник має збільшуватися. За замовчуванням -80."
     },
     "bleThreshold": {
-      "label": "BLE RSSI Threshold",
-      "description": "At what BLE RSSI level should the counter increase. Defaults to -80."
+      "label": "RSSI поріг BLE (за замовчуванням -80)",
+      "description": "При якому рівні RSSI BLE лічильник має збільшуватися. За замовчуванням -80."
+    },
+    "paxcounterConfig": {
+      "label": "Конфігурація лічильника пристроїв",
+      "description": "Конфігурація Paxcounter"
     }
   },
   "rangeTest": {
-    "title": "Range Test Settings",
-    "description": "Settings for the Range Test module",
+    "title": "Налаштування тесту дальності",
+    "description": "Налаштування модуля тесту дальності",
     "enabled": {
-      "label": "Module Enabled",
-      "description": "Enable Range Test"
+      "label": "Тест на відстань увімкнений",
+      "description": "Увімкнути тест дальності"
     },
     "sender": {
-      "label": "Message Interval",
-      "description": "How long to wait between sending test packets"
+      "label": "Інтервал надсилання",
+      "description": "Скільки чекати між надсиланням тестових пакетів"
     },
     "save": {
-      "label": "Save CSV to storage",
-      "description": "ESP32 Only"
-    }
+      "label": "Зберегти .CSV у сховищі (лише ESP32)",
+      "description": "Лише ESP32"
+    },
+    "rangeTestConfig": {
+      "label": "Налаштування тесту дальності",
+      "description": "Конфігурація тесту дальності"
+    },
+    "publicChannel": "Тест дальності не може працювати, доки основний канал використовує ключ за замовчуванням або без шифрування, тому його буде вимкнено при збереженні."
   },
   "serial": {
-    "title": "Serial Settings",
-    "description": "Settings for the Serial module",
+    "title": "Налаштування серійного порту",
+    "description": "Налаштування модуля серійного порту",
     "enabled": {
-      "label": "Module Enabled",
-      "description": "Enable Serial output"
+      "label": "Послідовний порт увімкнено",
+      "description": "Увімкнути вивід через послідовний порт"
     },
     "echo": {
-      "label": "Echo",
-      "description": "Any packets you send will be echoed back to your device"
+      "label": "Ехо",
+      "description": "Усі надіслані вами пакети повертатимуться ехом на ваш пристрій"
     },
     "rxd": {
-      "label": "Receive Pin",
-      "description": "Set the GPIO pin to the RXD pin you have set up."
+      "label": "RX пін",
+      "description": "Вкажіть контакт GPIO для налаштованого контакту RXD."
     },
     "txd": {
-      "label": "Transmit Pin",
-      "description": "Set the GPIO pin to the TXD pin you have set up."
+      "label": "TX пін",
+      "description": "Вкажіть контакт GPIO для налаштованого контакту TXD."
     },
     "baud": {
-      "label": "Baud Rate",
-      "description": "The serial baud rate"
+      "label": "Швидкість послідовного порту",
+      "description": "Швидкість передачі даних (бод)"
     },
     "timeout": {
       "label": "Таймаут",
-      "description": "Seconds to wait before we consider your packet as 'done'"
+      "description": "Секунди очікування, перш ніж пакет вважатиметься завершеним"
     },
     "mode": {
       "label": "Режим",
-      "description": "Select Mode"
+      "description": "Виберіть режим"
     },
     "overrideConsoleSerialPort": {
-      "label": "Override Console Serial Port",
-      "description": "If you have a serial port connected to the console, this will override it."
+      "label": "Перевизначити послідовний порт",
+      "description": "Якщо до консолі під'єднано послідовний порт, це перевизначить його."
+    },
+    "serialConfig": {
+      "label": "Налаштування послідовного порту",
+      "description": "Конфігурація модуля послідовного порту"
     }
   },
   "storeForward": {
-    "title": "Store & Forward Settings",
-    "description": "Settings for the Store & Forward module",
+    "title": "Налаштування збереження та пересилання",
+    "description": "Налаштування модуля збереження та пересилання",
     "enabled": {
-      "label": "Module Enabled",
-      "description": "Enable Store & Forward"
+      "label": "Збереження та пересилання увімкнено",
+      "description": "Увімкнути збереження та пересилання"
     },
     "heartbeat": {
-      "label": "Heartbeat Enabled",
-      "description": "Enable Store & Forward heartbeat"
+      "label": "Пульсація",
+      "description": "Увімкнути пульсацію збереження та пересилання"
     },
     "records": {
-      "label": "Number of records",
-      "description": "Number of records to store"
+      "label": "Кількість записів",
+      "description": "Кількість записів для зберігання"
     },
     "historyReturnMax": {
-      "label": "History return max",
-      "description": "Max number of records to return"
+      "label": "Максимальний обсяг історії",
+      "description": "Максимальна кількість записів для повернення"
     },
     "historyReturnWindow": {
-      "label": "History return window",
-      "description": "Return records from this time window (minutes)"
+      "label": "Максимальне вікно історії",
+      "description": "Повертати записи за цей проміжок часу (хвилини)"
+    },
+    "storeForwardConfig": {
+      "label": "Налаштування збереження та пересилання",
+      "description": "Конфігурація збереження та пересилання"
+    },
+    "isServer": {
+      "label": "Сервер",
+      "description": "Працювати як сервер збереження та пересилання"
     }
   },
   "telemetry": {
-    "title": "Telemetry Settings",
-    "description": "Settings for the Telemetry module",
+    "title": "Налаштування телеметрії",
+    "description": "Налаштування модуля телеметрії",
     "deviceUpdateInterval": {
-      "label": "Device Metrics",
-      "description": "Device metrics update interval (seconds)"
+      "label": "Інтервал оновлення показників пристрою",
+      "description": "Як часто надсилати метрики пристрою в mesh-мережу"
     },
     "environmentUpdateInterval": {
-      "label": "Environment metrics update interval (seconds)",
-      "description": ""
+      "label": "Інтервал оновлення екологічних показників",
+      "description": "Як часто надсилати показники середовища в mesh-мережу"
     },
     "environmentMeasurementEnabled": {
-      "label": "Module Enabled",
-      "description": "Enable the Environment Telemetry"
+      "label": "Модуль екологічних показників увімкнено",
+      "description": "Увімкнути телеметрію середовища"
     },
     "environmentScreenEnabled": {
-      "label": "Displayed on Screen",
-      "description": "Show the Telemetry Module on the OLED"
+      "label": "Екологічні показники на екрані увімкнено",
+      "description": "Показувати модуль телеметрії на OLED-екрані"
     },
     "environmentDisplayFahrenheit": {
-      "label": "Display Fahrenheit",
-      "description": "Display temp in Fahrenheit"
+      "label": "Показувати в Фаренгейтах",
+      "description": "Відображати температуру у градусах Фаренгейта"
     },
     "airQualityEnabled": {
-      "label": "Air Quality Enabled",
-      "description": "Enable the Air Quality Telemetry"
+      "label": "Модуль показників якості повітря увімкнено",
+      "description": "Увімкнути телеметрію якості повітря"
     },
     "airQualityInterval": {
-      "label": "Air Quality Update Interval",
-      "description": "How often to send Air Quality data over the mesh"
+      "label": "Інтервал оновлення показників якості повітря",
+      "description": "Як часто надсилати дані про якість повітря в mesh-мережу"
     },
     "powerMeasurementEnabled": {
-      "label": "Power Measurement Enabled",
-      "description": "Enable the Power Measurement Telemetry"
+      "label": "Вимірювання живлення увімкнено",
+      "description": "Увімкнути телеметрію вимірювання живлення"
     },
     "powerUpdateInterval": {
-      "label": "Power Update Interval",
-      "description": "How often to send Power data over the mesh"
+      "label": "Інтервал оновлення показників потужності",
+      "description": "Як часто надсилати дані про живлення в mesh-мережу"
     },
     "powerScreenEnabled": {
-      "label": "Power Screen Enabled",
-      "description": "Enable the Power Telemetry Screen"
+      "label": "Показники потужності на екрані ввімкнено",
+      "description": "Увімкнути екран телеметрії живлення"
+    },
+    "telemetryConfig": {
+      "label": "Налаштування телеметрії",
+      "description": "Конфігурація телеметрії"
+    },
+    "deviceTelemetryEnabled": {
+      "label": "Надсилати телеметрію пристрою",
+      "description": "Увімкнути/вимкнути модуль телеметрії пристрою для надсилання метрик у mesh-мережу."
     }
+  },
+  "remoteHardware": {
+    "title": "Налаштування віддаленого обладнання",
+    "description": "Налаштування модуля віддаленого обладнання",
+    "enabled": {
+      "label": "Конфігурація віддаленого пристрою активована",
+      "description": "Увімкнути модуль віддаленого обладнання"
+    },
+    "allowUndefinedPinAccess": {
+      "label": "Дозволити доступ до невизначених пінів",
+      "description": "Дозволити читання/запис контактів GPIO, не визначених у списку доступних контактів"
+    },
+    "availablePins": {
+      "label": "Доступні піни",
+      "description": "Контакти GPIO, які інші вузли можуть зчитувати або записувати через цей модуль, до чотирьох",
+      "gpioPin": "GPIO контакт",
+      "name": "Дружня назва",
+      "type": "Тип",
+      "types": {
+        "1": "Цифрове зчитування",
+        "2": "Цифровий запис"
+      },
+      "add": "Додати",
+      "remove": "Видалити"
+    }
+  },
+  "tak": {
+    "title": "Налаштування TAK",
+    "description": "Налаштування модуля плагіна ATAK (Team Awareness Kit)",
+    "team": {
+      "label": "Команда",
+      "description": "Колір / позначення команди, що передається в ATAK"
+    },
+    "role": {
+      "label": "Роль",
+      "description": "Роль учасника, що передається в ATAK"
+    },
+    "teamColor": {
+      "label": "Колір команди",
+      "description": "Виберіть команду за її кольором"
+    }
+  },
+  "meshBeacon": {
+    "title": "Маяк mesh-мережі",
+    "description": "Приймайте та надсилайте запрошення, які дозволяють сусіднім радіопристроям приєднатися до каналу",
+    "regionRequired": "Встановіть регіон вашого радіопристрою перед налаштуванням маяка.",
+    "requiresPreset": "Трансляція маяка оголошує пресет модема, до якого можуть приєднатися інші. Цей радіопристрій використовує користувацькі налаштування LoRa замість стандартного пресета, тому маяк міг би запросити людей на параметри, які вони не чують. Тут можна вимкнути трансляцію, але не ввімкнути її, доки пристрій не використовуватиме стандартний пресет модема.",
+    "region": {
+      "label": "Регіон",
+      "description": "Маяк завжди оголошує регіон і пресет цього радіопристрою"
+    },
+    "listenEnabled": {
+      "label": "Слухати маяки",
+      "description": "Отримувати маяки від інших вузлів. Їхній текст потрапляє у ваші повідомлення, а пропозиції каналів з'являються на сторінці «Канали»"
+    },
+    "broadcastEnabled": {
+      "label": "Транслювати маяк",
+      "description": "Періодично оголошувати цю mesh-мережу сусіднім вузлам"
+    },
+    "broadcastMessage": {
+      "label": "Повідомлення",
+      "description": "Текст, що надсилається з кожним маяком, до 100 байтів"
+    },
+    "broadcastIntervalSecs": {
+      "label": "Інтервал трансляції",
+      "description": "Як часто надсилати маяк. Мінімум — одна година"
+    },
+    "offerChannel": {
+      "groupLabel": "Запропонований канал",
+      "groupDescription": "Канал, до якого маяк запрошує приєднатися сусідні радіопристрої",
+      "label": "Запропонований канал",
+      "description": "Канал, чиї назву та ключ маяк пропонує слухачам",
+      "keep": "Поточний: {{name}}"
+    },
+    "targets": {
+      "label": "Цілі трансляції",
+      "description": "Куди надсилається кожен маяк. За замовчуванням використовуються поточні пресет і канал радіопристрою",
+      "target": "Ціль {{number}}",
+      "channel": "Канал",
+      "preset": "Пресет передачі",
+      "default": "За замовчуванням",
+      "channelNumber": "Канал {{index}}",
+      "add": "Додати ціль",
+      "remove": "Видалити ціль"
+    }
+  },
+  "summary": {
+    "mqtt": "З'єднання mesh-мережі із сервером MQTT через інтернет.",
+    "serial": "Надсилання та отримання повідомлень через послідовний порт.",
+    "externalNotification": "Зумери, світлодіоди або вібрація для нових повідомлень.",
+    "storeForward": "Зберігання повідомлень для радіопристроїв, що були поза зоною досяжності.",
+    "rangeTest": "Надсилання тестових повідомлень для вимірювання дальності.",
+    "telemetry": "Передача показників батареї, середовища та якості повітря.",
+    "cannedMessage": "Попередньо задані повідомлення для радіопристроїв без клавіатури.",
+    "audio": "Голосовий зв'язок Push-to-talk на підтримуваному обладнанні.",
+    "remoteHardware": "Керування контактами радіопристрою з іншого вузла.",
+    "neighborInfo": "Передача інформації про те, які радіопристрої ви чуєте напряму.",
+    "ambientLighting": "Керування RGB-світлодіодом на підтримуваному обладнанні.",
+    "detectionSensor": "Надсилання сповіщення при зміні стану контакту сенсора.",
+    "paxcounter": "Підрахунок пристроїв Wi-Fi та Bluetooth поблизу.",
+    "tak": "Налаштування для ATAK та інших клієнтів TAK.",
+    "meshBeacon": "Отримання та надсилання запрошень, що дозволяють сусіднім радіопристроям приєднатися до каналу."
   }
 }

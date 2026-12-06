@@ -4,13 +4,13 @@
     "title": "命令選單"
   },
   "pinGroup": {
-    "label": "置頂命令群組"
+    "named": "Pin {{group}} to the top"
   },
   "unpinGroup": {
-    "label": "取消置頂命令群組"
+    "named": "Unpin {{group}}"
   },
   "goto": {
-    "label": "前往",
+    "label": "Go to",
     "command": {
       "messages": "訊息",
       "map": "地圖",
@@ -18,19 +18,17 @@
       "nodes": "節點"
     }
   },
+  "settings": {
+    "label": "設定"
+  },
   "manage": {
-    "label": "管理",
     "command": {
       "switchNode": "切換節點",
       "connectNewNode": "連接新節點"
     }
   },
   "contextual": {
-    "label": "相關功能",
     "command": {
-      "qrCode": "QR 代碼",
-      "qrGenerator": "建立工具",
-      "qrImport": "匯入",
       "scheduleShutdown": "排程關機",
       "scheduleReboot": "重新啟動設備",
       "resetNodeDb": "重設節點資料庫",
@@ -47,5 +45,90 @@
       "clearAllStoredMessages": "清除所有已儲存訊息",
       "clearAllStores": "清除所有本地儲存資料"
     }
+  },
+  "search": {
+    "label": "Search commands",
+    "placeholder": "Search chats, nodes, settings, or type a command",
+    "pickNode": "Search nodes",
+    "pickDevice": "Search devices"
+  },
+  "groups": {
+    "conversations": "訊息",
+    "nodes": "節點",
+    "commands": "Commands",
+    "navigation": "Go to",
+    "settings": "設定"
+  },
+  "action": {
+    "traceroute": "Traceroute to…",
+    "qrGenerator": "Share channels as QR code",
+    "qrImport": "Import channels from QR code"
+  },
+  "hint": {
+    "managed": "Radio is managed",
+    "unread_one": "{{count}} unread",
+    "unread_other": "{{count}} unread",
+    "channel": "頻道",
+    "directMessage": "Direct message",
+    "direct": "直線",
+    "hops_one": "{{count}} hop",
+    "hops_other": "{{count}} hops",
+    "pickNode": "Pick a node",
+    "pickDevice": "Pick a device",
+    "connectMethods": "Bluetooth, Serial, HTTP",
+    "firmware": "Firmware update",
+    "switchToDevice": "Switch to this device"
+  },
+  "settingsHint": {
+    "user": "Name, short name, licensed mode",
+    "lora": "Region, preset, hop limit",
+    "channels": "Names, keys, sharing",
+    "security": "Keys and admin access",
+    "device": "Role, position, power, display, Bluetooth",
+    "module": "MQTT, serial, telemetry and more",
+    "administration": "Reboot, shutdown, factory reset",
+    "backup": "Import or export a profile",
+    "firmware": "Install new firmware",
+    "cleanNodes": "Remove stale nodes",
+    "debug": "Device log records",
+    "app": "Theme, language and more",
+    "messageFilter": "Hide messages containing words",
+    "about": "Version and licences",
+    "help": "Guides and community"
+  },
+  "pages": {
+    "traceroute": "路由追蹤",
+    "switchDevice": "Switch device",
+    "back": "返回"
+  },
+  "footer": {
+    "move": "↑↓ to move",
+    "open": "↵ to open",
+    "commandsOnly": "Type > for commands only",
+    "back": "⌫ to go back"
+  },
+  "results_one": "{{count}} result",
+  "results_other": "{{count}} results",
+  "keys": {
+    "esc": "esc",
+    "then": "then",
+    "sequence": "{{first}} then {{second}}",
+    "ctrl": "Ctrl"
+  },
+  "toast": {
+    "tracerouteFailed": "Traceroute failed",
+    "notConnected": "Connect a device first"
+  },
+  "keywords": {
+    "messageFilter": "filter words block hide mute spam regex",
+    "user": "owner profile name",
+    "lora": "radio region modem preset",
+    "security": "keys admin",
+    "backup": "backup restore profile",
+    "firmware": "update flash",
+    "app": "theme language units",
+    "help": "docs documentation support",
+    "qr": "qr code",
+    "pin": "pin unpin favourite"
   }
 }

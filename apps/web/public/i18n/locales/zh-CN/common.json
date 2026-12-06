@@ -3,7 +3,7 @@
     "apply": "申请",
     "addConnection": "添加连接",
     "saveConnection": "保存连接",
-    "backupKey": "备份密钥",
+    "saveChanges": "Save changes",
     "cancel": "取消",
     "connect": "连接",
     "clearMessages": "清除消息",
@@ -14,12 +14,10 @@
     "download": "下载",
     "disconnect": "断开",
     "export": "导出",
-    "generate": "创建",
     "regenerate": "重新生成",
     "import": "导入",
     "message": "信息",
     "now": "当前",
-    "ok": "确定",
     "print": "打印",
     "remove": "移除",
     "requestNewKeys": "要求新密钥",
@@ -42,16 +40,13 @@
     "cps": "CPS",
     "dbm": "dBm",
     "hertz": "赫兹",
-    "hop": {
-      "one": "跳",
-      "plural": "跳数"
-    },
     "hopsAway": {
       "one": "相隔{{count}} 跳",
       "plural": "相隔{{count}}跳",
       "unknown": "未知的跳跃"
     },
     "megahertz": "MHz",
+    "kilohertz": "kHz",
     "raw": "raw",
     "meter": {
       "one": "Meter",
@@ -82,9 +77,7 @@
     },
     "day": {
       "one": "天",
-      "plural": "天",
-      "today": "今天",
-      "yesterday": "昨天"
+      "plural": "天"
     },
     "month": {
       "one": "月",
@@ -94,7 +87,6 @@
       "one": "年",
       "plural": "年"
     },
-    "snr": "SNR",
     "volt": {
       "one": "Volt",
       "plural": "Volts",
@@ -110,6 +102,17 @@
       "suffix": "."
     }
   },
+  "interval": {
+    "seconds_one": "{{count}} second",
+    "seconds_other": "{{count}} seconds",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "hours_one": "{{count}} hour",
+    "hours_other": "{{count}} hours",
+    "alwaysOn": "Always on",
+    "off": "关闭",
+    "deviceDefault": "Device default"
+  },
   "security": {
     "0bit": "空",
     "8bit": "8 bit",
@@ -123,7 +126,6 @@
     "num": "？？"
   },
   "nodeUnknownPrefix": "！",
-  "unset": "未设置",
   "fallbackName": "Meshtastic {{last4}}",
   "node": "节点",
   "formValidation": {
@@ -150,6 +152,10 @@
       "128bit": "密钥必须是 128 位预共享密钥(PSK)。",
       "256bit": "密钥必须是 256 位预共享密钥(PSK)。"
     },
+    "adminKey": {
+      "isPrivateKey": "This is this radio’s private key. Paste the public key of the radio that will manage it, and keep the private key secret.",
+      "isOwnPublicKey": "This is this radio’s own public key. Paste the public key of the radio that will manage it."
+    },
     "required": {
       "generic": "此字段必填。",
       "managed": "如果节点被远程管理，至少有一个管理员密钥。",
@@ -157,8 +163,16 @@
     },
     "invalidOverrideFreq": {
       "number": "无效格式，期望值为 410-930 MHz 或 0 (使用默认值)。"
-    }
+    },
+    "presetNotAllowedInRegion": "This preset is not allowed in the selected region. Pick one of the listed presets.",
+    "presetNeedsFirmware28": "This preset needs firmware 2.8 or newer. Older firmware falls back to Long Fast.",
+    "longNameTooManyBytes": "Too long: {{params.current}} of {{params.maximum}} bytes. Emoji and accented letters use more than one byte each, and longer names are cut off by the firmware.",
+    "regionNeedsFirmware28": "This region needs firmware 2.8 or newer. Update the node's firmware to use it."
   },
   "yes": "是",
-  "no": "否"
+  "no": "否",
+  "diagnostics": {
+    "download": "Download diagnostics",
+    "help": "Saves recent app logs to attach to a bug report. Radio addresses, locations and keys are removed."
+  }
 }

@@ -2,16 +2,19 @@
   "page": {
     "tabAmbientLighting": "Környezeti fény",
     "tabAudio": "Hang",
-    "tabCannedMessage": "Canned",
+    "tabCannedMessage": "Előre beállított üzenet",
     "tabDetectionSensor": "Érzékelő szenzor",
-    "tabExternalNotification": "Ext Notif",
+    "tabExternalNotification": "Külső értesítés",
     "tabMqtt": "MQTT",
     "tabNeighborInfo": "Szomszéd-információ",
     "tabPaxcounter": "PaxCounter",
     "tabRangeTest": "Hatótáv-teszt",
     "tabSerial": "Soros port",
-    "tabStoreAndForward": "S&F",
-    "tabTelemetry": "Telemetria"
+    "tabStoreAndForward": "Tárolás és továbbítás",
+    "tabTelemetry": "Telemetria",
+    "tabRemoteHardware": "Távoli hardver",
+    "tabTak": "TAK",
+    "tabMeshBeacon": "Mesh Beacon"
   },
   "ambientLighting": {
     "title": "Ambient Lighting Settings",
@@ -35,13 +38,25 @@
     "blue": {
       "label": "Kék",
       "description": "Sets the blue LED level. Values are 0-255"
+    },
+    "ambientLightingConfig": {
+      "label": "Környezeti világítás beállításai",
+      "description": "Ambient Lighting configuration"
+    },
+    "color": {
+      "label": "Color",
+      "description": "LED color"
+    },
+    "advanced": {
+      "label": "Haladó",
+      "description": "Red, green and blue levels, 0-255"
     }
   },
   "audio": {
     "title": "Audio Settings",
     "description": "Settings for the Audio module",
     "codec2Enabled": {
-      "label": "Codec 2 Enabled",
+      "label": "CODEC 2 engedélyezve",
       "description": "Enable Codec 2 audio encoding"
     },
     "pttPin": {
@@ -53,20 +68,24 @@
       "description": "Bitrate to use for audio encoding"
     },
     "i2sWs": {
-      "label": "i2S WS",
+      "label": "I2S szóválasztás",
       "description": "GPIO pin to use for i2S WS"
     },
     "i2sSd": {
-      "label": "i2S SD",
+      "label": "I2S adat be",
       "description": "GPIO pin to use for i2S SD"
     },
     "i2sDin": {
-      "label": "i2S DIN",
+      "label": "I2S adat ki",
       "description": "GPIO pin to use for i2S DIN"
     },
     "i2sSck": {
-      "label": "i2S SCK",
+      "label": "I2S órajel",
       "description": "GPIO pin to use for i2S SCK"
+    },
+    "audioConfig": {
+      "label": "Hangbeállítások",
+      "description": "Audio configuration"
     }
   },
   "cannedMessage": {
@@ -77,59 +96,73 @@
       "description": "Enable Canned Message"
     },
     "rotary1Enabled": {
-      "label": "Rotary Encoder #1 Enabled",
+      "label": "1. forgóenkóder engedélyezve",
       "description": "Enable the rotary encoder"
     },
     "inputbrokerPinA": {
-      "label": "Encoder Pin A",
+      "label": "GPIO láb az A porthoz (forgóenkóder)",
       "description": "GPIO Pin Value (1-39) For encoder port A"
     },
     "inputbrokerPinB": {
-      "label": "Encoder Pin B",
+      "label": "GPIO láb a B porthoz (forgóenkóder)",
       "description": "GPIO Pin Value (1-39) For encoder port B"
     },
     "inputbrokerPinPress": {
-      "label": "Encoder Pin Press",
+      "label": "GPIO láb a nyomógomb porthoz (forgóenkóder)",
       "description": "GPIO Pin Value (1-39) For encoder Press"
     },
     "inputbrokerEventCw": {
-      "label": "Clockwise event",
+      "label": "Bemeneti esemény generálása óramutató járásával megegyező irányban",
       "description": "Select input event."
     },
     "inputbrokerEventCcw": {
-      "label": "Counter Clockwise event",
+      "label": "Bemeneti esemény generálása óramutató járásával ellentétes irányban",
       "description": "Select input event."
     },
     "inputbrokerEventPress": {
-      "label": "Press event",
+      "label": "Bemeneti esemény generálása nyomáskor",
       "description": "Select input event"
     },
     "updown1Enabled": {
-      "label": "Up Down enabled",
+      "label": "Fel/Le/Kiválaszt gomb engedélyezve",
       "description": "Enable the up / down encoder"
     },
     "allowInputSource": {
-      "label": "Allow Input Source",
+      "label": "Bemeneti forrás engedélyezése",
       "description": "Select from: '_any', 'rotEnc1', 'upDownEnc1', 'cardkb'"
     },
     "sendBell": {
       "label": "Send Bell",
       "description": "Sends a bell character with each message"
+    },
+    "cannedMessageConfig": {
+      "label": "Előre beállított üzenet beállításai",
+      "description": "Canned Message configuration"
+    },
+    "enabled": {
+      "label": "Előre beállított üzenet engedélyezve",
+      "description": "Enable Canned Message"
+    },
+    "messages": {
+      "label": "Üzenetek",
+      "description": "The messages to choose from on the device, separated by |. Up to 200 bytes",
+      "loading": "Reading the messages from the device…",
+      "unavailable": "Couldn't read the messages from the device"
     }
   },
   "detectionSensor": {
     "title": "Detection Sensor Settings",
     "description": "Settings for the Detection Sensor module",
     "enabled": {
-      "label": "Enabled",
+      "label": "Érzékelő szenzor engedélyezve",
       "description": "Enable or disable Detection Sensor Module"
     },
     "minimumBroadcastSecs": {
-      "label": "Minimum Broadcast Seconds",
+      "label": "Minimum time between detection broadcasts",
       "description": "The interval in seconds of how often we can send a message to the mesh when a state change is detected"
     },
     "stateBroadcastSecs": {
-      "label": "State Broadcast Seconds",
+      "label": "State Broadcast Interval",
       "description": "The interval in seconds of how often we should send a message to the mesh with the current state regardless of changes"
     },
     "sendBell": {
@@ -137,43 +170,47 @@
       "description": "Send ASCII bell with alert message"
     },
     "name": {
-      "label": "Friendly Name",
+      "label": "Barátságos név",
       "description": "Used to format the message sent to mesh, max 20 Characters"
     },
     "monitorPin": {
-      "label": "Monitor Pin",
+      "label": "Figyelt GPIO láb",
       "description": "The GPIO pin to monitor for state changes"
     },
     "detectionTriggerType": {
-      "label": "Detection Triggered Type",
+      "label": "Trigger Type",
       "description": "The type of trigger event to be used"
     },
     "usePullup": {
-      "label": "Use Pullup",
+      "label": "INPUT_PULLUP mód használata",
       "description": "Whether or not use INPUT_PULLUP mode for GPIO pin"
+    },
+    "detectionSensorConfig": {
+      "label": "Érzékelő szenzor beállításai",
+      "description": "Detection Sensor configuration"
     }
   },
   "externalNotification": {
     "title": "External Notification Settings",
     "description": "Configure the external notification module",
     "enabled": {
-      "label": "Module Enabled",
+      "label": "Külső értesítés engedélyezve",
       "description": "Enable External Notification"
     },
     "outputMs": {
-      "label": "Output MS",
+      "label": "GPIO Output Duration",
       "description": "Output MS"
     },
     "output": {
-      "label": "Output",
+      "label": "Kimeneti LED (GPIO)",
       "description": "Output"
     },
     "outputVibra": {
-      "label": "Output Vibrate",
+      "label": "Kimeneti rezgő (GPIO)",
       "description": "Output Vibrate"
     },
     "outputBuzzer": {
-      "label": "Output Buzzer",
+      "label": "Kimeneti csipogó (GPIO)",
       "description": "Output Buzzer"
     },
     "active": {
@@ -181,31 +218,31 @@
       "description": "Active"
     },
     "alertMessage": {
-      "label": "Alert Message",
+      "label": "Riasztási üzenet LED",
       "description": "Alert Message"
     },
     "alertMessageVibra": {
-      "label": "Alert Message Vibrate",
+      "label": "Riasztási üzenet rezgés",
       "description": "Alert Message Vibrate"
     },
     "alertMessageBuzzer": {
-      "label": "Alert Message Buzzer",
+      "label": "Riasztási üzenet csipogó",
       "description": "Alert Message Buzzer"
     },
     "alertBell": {
-      "label": "Alert Bell",
+      "label": "Riasztási harang LED",
       "description": "Should an alert be triggered when receiving an incoming bell?"
     },
     "alertBellVibra": {
-      "label": "Alert Bell Vibrate",
+      "label": "Riasztási harang rezgés",
       "description": "Alert Bell Vibrate"
     },
     "alertBellBuzzer": {
-      "label": "Alert Bell Buzzer",
+      "label": "Riasztási harang csipogó",
       "description": "Alert Bell Buzzer"
     },
     "usePwm": {
-      "label": "Use PWM",
+      "label": "PWM csipogó használata",
       "description": "Use PWM"
     },
     "nagTimeout": {
@@ -213,27 +250,49 @@
       "description": "Nag Timeout"
     },
     "useI2sAsBuzzer": {
-      "label": "Use I²S Pin as Buzzer",
+      "label": "Use I²S As Buzzer",
       "description": "Designate I²S Pin as Buzzer Output"
+    },
+    "externalNotificationConfig": {
+      "label": "Külső értesítés beállításai",
+      "description": "External notification configuration"
+    },
+    "notificationsOnMessage": {
+      "label": "Értesítés üzenet érkezésekor",
+      "description": "Alerts on incoming text messages"
+    },
+    "notificationsOnAlert": {
+      "label": "Értesítés riasztás/harang érkezésekor",
+      "description": "Alerts on incoming bell/alert packets"
+    },
+    "advanced": {
+      "label": "Haladó",
+      "description": "Pin assignments and timing"
+    },
+    "ringtone": {
+      "label": "Csengőhang",
+      "description": "Tune played on the buzzer, in RTTTL format. Up to 230 bytes",
+      "loading": "Reading the ringtone from the device…",
+      "unavailable": "Couldn't read the ringtone from the device"
     }
   },
   "mqtt": {
     "title": "MQTT Settings",
     "description": "Settings for the MQTT module",
     "enabled": {
-      "label": "Enabled",
+      "label": "MQTT engedélyezve",
       "description": "Enable or disable MQTT"
     },
     "address": {
-      "label": "MQTT Server Address",
+      "label": "Cím",
       "description": "MQTT server address to use for default/custom servers"
     },
     "username": {
-      "label": "MQTT Username",
+      "label": "Felhasználónév",
       "description": "MQTT username to use for default/custom servers"
     },
     "password": {
-      "label": "MQTT Password",
+      "label": "Jelszó",
       "description": "MQTT password to use for default/custom servers"
     },
     "encryptionEnabled": {
@@ -241,7 +300,7 @@
       "description": "Enable or disable MQTT encryption. Note: All messages are sent to the MQTT broker unencrypted if this option is not enabled, even when your uplink channels have encryption keys set. This includes position data."
     },
     "jsonEnabled": {
-      "label": "JSON Enabled",
+      "label": "JSON kimenet engedélyezve",
       "description": "Whether to send/consume JSON packets on MQTT"
     },
     "tlsEnabled": {
@@ -253,11 +312,11 @@
       "description": "MQTT root topic to use for default/custom servers"
     },
     "proxyToClientEnabled": {
-      "label": "MQTT Client Proxy Enabled",
+      "label": "Proxy kliens felé engedélyezve",
       "description": "Utilizes the network connection to proxy MQTT messages to the client."
     },
     "mapReportingEnabled": {
-      "label": "Map Reporting Enabled",
+      "label": "Map Reporting",
       "description": "Your node will periodically send an unencrypted map report packet to the configured MQTT server, this includes id, short and long name, approximate location, hardware model, role, firmware version, LoRa region, modem preset and primary channel name."
     },
     "mapReportSettings": {
@@ -290,62 +349,93 @@
           "imperial_ft300": "Within 300 feet",
           "imperial_ft150": "Within 150 feet"
         }
+      },
+      "shouldReportLocation": {
+        "label": "Elfogadom.",
+        "description": "I have read and understand the above. I voluntarily consent to the unencrypted transmission of my node data via MQTT.",
+        "consentHeader": "Hozzájárulás a csomópont titkosítatlan adatainak MQTT-n keresztüli megosztásához",
+        "consentText": "By enabling this feature, you acknowledge and expressly consent to the transmission of your device's real-time geographic location over the MQTT protocol without encryption. This location data may be used for purposes such as live map reporting, device tracking, and related telemetry functions."
       }
+    },
+    "mqttConfigCard": {
+      "label": "MQTT beállítások",
+      "description": "MQTT broker connection"
+    },
+    "mapReportingCard": {
+      "label": "Map Reporting",
+      "description": "Periodic unencrypted map report"
     }
   },
   "neighborInfo": {
     "title": "Neighbor Info Settings",
     "description": "Settings for the Neighbor Info module",
     "enabled": {
-      "label": "Enabled",
+      "label": "Szomszéd-információ engedélyezve",
       "description": "Enable or disable Neighbor Info Module"
     },
     "updateInterval": {
       "label": "Update Interval",
       "description": "Interval in seconds of how often we should try to send our Neighbor Info to the mesh"
+    },
+    "neighborInfoConfig": {
+      "label": "Szomszéd-információ beállításai",
+      "description": "Neighbor Info configuration"
+    },
+    "transmitOverLora": {
+      "label": "Továbbítás LoRa-n keresztül",
+      "description": "Whether NeighborInfo should be transmitted over LoRa. Not available on a channel with default key and name."
     }
   },
   "paxcounter": {
     "title": "Paxcounter Settings",
     "description": "Settings for the Paxcounter module",
     "enabled": {
-      "label": "Module Enabled",
+      "label": "Paxcounter engedélyezve",
       "description": "Enable Paxcounter"
     },
     "paxcounterUpdateInterval": {
-      "label": "Update Interval (seconds)",
+      "label": "Frissítési időköz",
       "description": "How long to wait between sending paxcounter packets"
     },
     "wifiThreshold": {
-      "label": "WiFi RSSI Threshold",
+      "label": "WiFi Threshold",
       "description": "At what WiFi RSSI level should the counter increase. Defaults to -80."
     },
     "bleThreshold": {
-      "label": "BLE RSSI Threshold",
+      "label": "BLE RSSI küszöbérték (alapértelmezés: -80)",
       "description": "At what BLE RSSI level should the counter increase. Defaults to -80."
+    },
+    "paxcounterConfig": {
+      "label": "Paxcounter beállításai",
+      "description": "Paxcounter configuration"
     }
   },
   "rangeTest": {
     "title": "Range Test Settings",
     "description": "Settings for the Range Test module",
     "enabled": {
-      "label": "Module Enabled",
+      "label": "Hatótáv-teszt engedélyezve",
       "description": "Enable Range Test"
     },
     "sender": {
-      "label": "Message Interval",
+      "label": "Sender Interval",
       "description": "How long to wait between sending test packets"
     },
     "save": {
-      "label": "Save CSV to storage",
+      "label": ".CSV mentése a tárhelyre (csak ESP32)",
       "description": "ESP32 Only"
-    }
+    },
+    "rangeTestConfig": {
+      "label": "Hatótáv-teszt beállításai",
+      "description": "Range Test configuration"
+    },
+    "publicChannel": "Range test can't run while the primary channel uses the default key or no key, so it is turned off when you save."
   },
   "serial": {
     "title": "Serial Settings",
     "description": "Settings for the Serial module",
     "enabled": {
-      "label": "Module Enabled",
+      "label": "Soros engedélyezve",
       "description": "Enable Serial output"
     },
     "echo": {
@@ -353,15 +443,15 @@
       "description": "Any packets you send will be echoed back to your device"
     },
     "rxd": {
-      "label": "Receive Pin",
+      "label": "Receive data (rxd) GPIO pin",
       "description": "Set the GPIO pin to the RXD pin you have set up."
     },
     "txd": {
-      "label": "Transmit Pin",
+      "label": "Transmit data (txd) GPIO pin",
       "description": "Set the GPIO pin to the TXD pin you have set up."
     },
     "baud": {
-      "label": "Baud Rate",
+      "label": "Soros baud ráta",
       "description": "The serial baud rate"
     },
     "timeout": {
@@ -373,19 +463,23 @@
       "description": "Select Mode"
     },
     "overrideConsoleSerialPort": {
-      "label": "Override Console Serial Port",
+      "label": "Konzol soros port felülbírálása",
       "description": "If you have a serial port connected to the console, this will override it."
+    },
+    "serialConfig": {
+      "label": "Soros beállítások",
+      "description": "Serial module configuration"
     }
   },
   "storeForward": {
     "title": "Store & Forward Settings",
     "description": "Settings for the Store & Forward module",
     "enabled": {
-      "label": "Module Enabled",
+      "label": "Store and Forward Enabled",
       "description": "Enable Store & Forward"
     },
     "heartbeat": {
-      "label": "Heartbeat Enabled",
+      "label": "Heartbeat jel",
       "description": "Enable Store & Forward heartbeat"
     },
     "records": {
@@ -399,25 +493,33 @@
     "historyReturnWindow": {
       "label": "Előzmény-visszaadás időablak",
       "description": "Return records from this time window (minutes)"
+    },
+    "storeForwardConfig": {
+      "label": "Tárolás és továbbítás beállításai",
+      "description": "Store & Forward configuration"
+    },
+    "isServer": {
+      "label": "Szerver",
+      "description": "Run as a Store & Forward server"
     }
   },
   "telemetry": {
     "title": "Telemetry Settings",
     "description": "Settings for the Telemetry module",
     "deviceUpdateInterval": {
-      "label": "Device Metrics",
-      "description": "Eszközmetrikák frissítési intervalluma (másodperc)"
+      "label": "Eszközmetrikák frissítési időköze",
+      "description": "How often to send device metrics over the mesh"
     },
     "environmentUpdateInterval": {
-      "label": "Környezeti metrikák frissítési intervalluma (másodperc)",
-      "description": ""
+      "label": "Környezeti metrikák frissítési időköze",
+      "description": "How often to send environment metrics over the mesh"
     },
     "environmentMeasurementEnabled": {
-      "label": "Module Enabled",
+      "label": "Környezeti metrika modul engedélyezve",
       "description": "Enable the Environment Telemetry"
     },
     "environmentScreenEnabled": {
-      "label": "Displayed on Screen",
+      "label": "Környezeti metrikák megjelenítése képernyőn",
       "description": "Show the Telemetry Module on the OLED"
     },
     "environmentDisplayFahrenheit": {
@@ -425,11 +527,11 @@
       "description": "Display temp in Fahrenheit"
     },
     "airQualityEnabled": {
-      "label": "Air Quality Enabled",
+      "label": "Levegőminőség-metrika modul engedélyezve",
       "description": "Enable the Air Quality Telemetry"
     },
     "airQualityInterval": {
-      "label": "Air Quality Update Interval",
+      "label": "Levegőminőségi metrikák frissítési időköze",
       "description": "How often to send Air Quality data over the mesh"
     },
     "powerMeasurementEnabled": {
@@ -437,12 +539,122 @@
       "description": "Enable the Power Measurement Telemetry"
     },
     "powerUpdateInterval": {
-      "label": "Power Update Interval",
+      "label": "Tápellátási metrikák frissítési időköze",
       "description": "How often to send Power data over the mesh"
     },
     "powerScreenEnabled": {
-      "label": "Power Screen Enabled",
+      "label": "Energia-metrikák megjelenítése képernyőn engedélyezve",
       "description": "Enable the Power Telemetry Screen"
+    },
+    "telemetryConfig": {
+      "label": "Telemetria beállítások",
+      "description": "Telemetry configuration"
+    },
+    "deviceTelemetryEnabled": {
+      "label": "Eszköztelemetria küldése",
+      "description": "Enable/Disable the device telemetry module to send metrics to the mesh."
     }
+  },
+  "remoteHardware": {
+    "title": "Remote Hardware Settings",
+    "description": "Settings for the Remote Hardware module",
+    "enabled": {
+      "label": "Távoli hardver engedélyezve",
+      "description": "Enable the Remote Hardware module"
+    },
+    "allowUndefinedPinAccess": {
+      "label": "Nem definiált pinek elérésének engedélyezése",
+      "description": "Allow reading/writing GPIO pins not defined in the available pins list"
+    },
+    "availablePins": {
+      "label": "Elérhető pinek",
+      "description": "GPIO pins other nodes may read or write through this module, up to four",
+      "gpioPin": "GPIO láb",
+      "name": "Barátságos név",
+      "type": "Típus",
+      "types": {
+        "1": "Digital read",
+        "2": "Digital write"
+      },
+      "add": "Új hozzáadása",
+      "remove": "Törlés"
+    }
+  },
+  "tak": {
+    "title": "TAK Settings",
+    "description": "Settings for the ATAK (Team Awareness Kit) plugin module",
+    "team": {
+      "label": "Team",
+      "description": "Team color / designation reported to ATAK"
+    },
+    "role": {
+      "label": "Szerepkör",
+      "description": "Member role reported to ATAK"
+    },
+    "teamColor": {
+      "label": "Team color",
+      "description": "Pick a team by its color"
+    }
+  },
+  "meshBeacon": {
+    "title": "Mesh Beacon",
+    "description": "Hear and send invitations that let nearby radios join a channel",
+    "regionRequired": "Set your radio's region before setting up a beacon.",
+    "requiresPreset": "Beacon broadcasting advertises a modem preset for others to join. This radio uses custom LoRa settings instead of a standard preset, so a beacon could invite people onto settings they cannot hear. Broadcasting can be turned off here, but not on, until the radio uses a standard modem preset.",
+    "region": {
+      "label": "Régió",
+      "description": "The beacon always advertises this radio's region and preset"
+    },
+    "listenEnabled": {
+      "label": "Listen for beacons",
+      "description": "Receive beacons from other nodes. Their text goes to your messages, and their channel offers appear on the Channels page"
+    },
+    "broadcastEnabled": {
+      "label": "Broadcast a beacon",
+      "description": "Periodically advertise this mesh to nearby nodes"
+    },
+    "broadcastMessage": {
+      "label": "Üzenet",
+      "description": "Text sent with each beacon, up to 100 bytes"
+    },
+    "broadcastIntervalSecs": {
+      "label": "Broadcast interval",
+      "description": "How often to send a beacon. The minimum is one hour"
+    },
+    "offerChannel": {
+      "groupLabel": "Offered channel",
+      "groupDescription": "The channel the beacon invites nearby radios to join",
+      "label": "Offered channel",
+      "description": "Channel whose name and key the beacon offers to listeners",
+      "keep": "Current: {{name}}"
+    },
+    "targets": {
+      "label": "Broadcast targets",
+      "description": "Where each beacon is sent. Default uses the radio's running preset and channel",
+      "target": "Target {{number}}",
+      "channel": "Csatorna",
+      "preset": "Transmit preset",
+      "default": "Alapértelmezett",
+      "channelNumber": "Channel {{index}}",
+      "add": "Add target",
+      "remove": "Remove target"
+    }
+  },
+  "summary": {
+    "mqtt": "Bridge the mesh to an MQTT server over the internet.",
+    "serial": "Send and receive messages over a serial port.",
+    "externalNotification": "Buzzers, LEDs or vibration for new messages.",
+    "storeForward": "Keep messages for radios that were out of range.",
+    "rangeTest": "Send test messages to measure range.",
+    "telemetry": "Share battery, environment and air quality readings.",
+    "cannedMessage": "Preset messages for radios without a keyboard.",
+    "audio": "Push-to-talk audio on supported hardware.",
+    "remoteHardware": "Control the radio’s pins from another node.",
+    "neighborInfo": "Share which radios you hear directly.",
+    "ambientLighting": "Control an RGB LED on supported hardware.",
+    "detectionSensor": "Send an alert when a sensor pin changes.",
+    "paxcounter": "Count nearby Wi-Fi and Bluetooth devices.",
+    "tak": "Settings for ATAK and other TAK clients.",
+    "meshBeacon": "Hear and send invitations that let nearby radios join a channel."
   }
 }

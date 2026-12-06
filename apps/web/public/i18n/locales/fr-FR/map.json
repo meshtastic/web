@@ -7,20 +7,9 @@
     "CooperativeGesturesHandler.MacHelpText": "Utiliser ⌘ + défilement pour zoomer sur la carte",
     "CooperativeGesturesHandler.MobileHelpText": "Utiliser les doigts pour déplacer la carte"
   },
-  "layerTool": {
-    "nodeMarkers": "Afficher les nœuds",
-    "directNeighbors": "Afficher les connexions directes",
-    "remoteNeighbors": "Afficher les connexions distantes",
-    "positionPrecision": "Afficher la précision des positions",
-    "traceroutes": "Afficher les traceroutes",
-    "waypoints": "Afficher les points de cheminement"
-  },
-  "mapMenu": {
-    "locateAria": "Localiser mon nœud",
-    "layersAria": "Changer le style de carte"
-  },
   "waypointDetail": {
     "edit": "Modifier",
+    "details": "Waypoint details",
     "description": "Description :",
     "createdBy": "Édité par :",
     "createdDate": "Créé :",
@@ -32,7 +21,53 @@
     "latitude": "Latitude :",
     "longitude": "Longitude :"
   },
-  "myNode": {
-    "tooltip": "Cet appareil"
+  "page": {
+    "title": "Carte",
+    "nodesWithPosition_one": "{{count}} node with position",
+    "nodesWithPosition_other": "{{count}} nodes with position",
+    "findLabel": "Find a node on the map",
+    "findPlaceholder": "Find a node",
+    "nodeListLabel": "Nodes on map",
+    "showNodes": "Nœuds",
+    "noPositions": "No node has shared a position yet.",
+    "noMatches": "No nodes match."
+  },
+  "layers": {
+    "title": "Layers",
+    "open": "Map layers",
+    "nodeMarkers": "Nœuds",
+    "directNeighbors": "Direct links",
+    "remoteNeighbors": "Neighbor links",
+    "waypoints": "Waypoints",
+    "positionPrecision": "Precision circles",
+    "heatmap": "Heatmap",
+    "heatmapMode": "Heatmap mode",
+    "density": "Density",
+    "snr": "SNR"
+  },
+  "controls": {
+    "label": "Map controls",
+    "center": "Center on my device",
+    "zoomIn": "Zoom +",
+    "zoomOut": "Zoom -"
+  },
+  "selected": {
+    "close": "Fermer",
+    "traceroute": "Traceroute",
+    "moreDetails": "Node details",
+    "altitude": "{{value}} m altitude"
+  },
+  "pins": {
+    "expandStack_one": "Show {{count}} more node here",
+    "expandStack_other": "Show {{count}} more nodes here"
+  },
+  "snrTooltip": {
+    "label": "SNR:",
+    "unit": "dB"
+  },
+  "loadError": {
+    "title": "The map couldn't load",
+    "description": "Its code failed to download. This can happen after an update or while offline. Reload to try again.",
+    "reload": "Recharger"
   }
 }

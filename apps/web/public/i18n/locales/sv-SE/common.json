@@ -3,7 +3,7 @@
     "apply": "Verkställ",
     "addConnection": "Lägg till anslutning",
     "saveConnection": "Spara anslutning",
-    "backupKey": "Säkerhetskopiera nyckel",
+    "saveChanges": "Save changes",
     "cancel": "Avbryt",
     "connect": "Anslut",
     "clearMessages": "Ta bort meddelanden",
@@ -14,12 +14,10 @@
     "download": "Ladda ner",
     "disconnect": "Koppla från",
     "export": "Exportera",
-    "generate": "Generera",
     "regenerate": "Förnya",
     "import": "Importera",
     "message": "Meddelande",
     "now": "Nu",
-    "ok": "Okej",
     "print": "Skriv ut",
     "remove": "Ta bort",
     "requestNewKeys": "Begär nya nycklar",
@@ -42,16 +40,13 @@
     "cps": "CPS",
     "dbm": "dBm",
     "hertz": "Hz",
-    "hop": {
-      "one": "hopp",
-      "plural": "hopp"
-    },
     "hopsAway": {
       "one": "{{count}} hopp bort",
       "plural": "{{count}} hopp bort",
       "unknown": "Okänt antal hopp bort"
     },
     "megahertz": "MHz",
+    "kilohertz": "kHz",
     "raw": "raw",
     "meter": {
       "one": "Meter",
@@ -82,9 +77,7 @@
     },
     "day": {
       "one": "Dag",
-      "plural": "Dagar",
-      "today": "Idag",
-      "yesterday": "Igår"
+      "plural": "Dagar"
     },
     "month": {
       "one": "Månad",
@@ -94,7 +87,6 @@
       "one": "År",
       "plural": "År"
     },
-    "snr": "SNR",
     "volt": {
       "one": "Volt",
       "plural": "Volt",
@@ -110,6 +102,17 @@
       "suffix": "°"
     }
   },
+  "interval": {
+    "seconds_one": "{{count}} second",
+    "seconds_other": "{{count}} seconds",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "hours_one": "{{count}} hour",
+    "hours_other": "{{count}} hours",
+    "alwaysOn": "Always on",
+    "off": "Av",
+    "deviceDefault": "Device default"
+  },
   "security": {
     "0bit": "Tom",
     "8bit": "8 bitar",
@@ -123,7 +126,6 @@
     "num": "??"
   },
   "nodeUnknownPrefix": "!",
-  "unset": "EJ SATT",
   "fallbackName": "Meshtastic {{last4}}",
   "node": "Nod",
   "formValidation": {
@@ -150,6 +152,10 @@
       "128bit": "Nyckeln måste vara en 128-bitars nyckel (PSK).",
       "256bit": "Nyckeln måste vara en 256-bitars nyckel (PSK)."
     },
+    "adminKey": {
+      "isPrivateKey": "This is this radio’s private key. Paste the public key of the radio that will manage it, and keep the private key secret.",
+      "isOwnPublicKey": "This is this radio’s own public key. Paste the public key of the radio that will manage it."
+    },
     "required": {
       "generic": "Obligatoriskt fält.",
       "managed": "Åtminstone en administratörsnyckel krävs om noden fjärrhanteras.",
@@ -157,8 +163,16 @@
     },
     "invalidOverrideFreq": {
       "number": "Ogiltigt format, förväntat värde i intervallet 410-930 MHz eller 0 (använd standard)."
-    }
+    },
+    "presetNotAllowedInRegion": "This preset is not allowed in the selected region. Pick one of the listed presets.",
+    "presetNeedsFirmware28": "This preset needs firmware 2.8 or newer. Older firmware falls back to Long Fast.",
+    "longNameTooManyBytes": "Too long: {{params.current}} of {{params.maximum}} bytes. Emoji and accented letters use more than one byte each, and longer names are cut off by the firmware.",
+    "regionNeedsFirmware28": "This region needs firmware 2.8 or newer. Update the node's firmware to use it."
   },
   "yes": "Ja",
-  "no": "Nej"
+  "no": "Nej",
+  "diagnostics": {
+    "download": "Download diagnostics",
+    "help": "Saves recent app logs to attach to a bug report. Radio addresses, locations and keys are removed."
+  }
 }

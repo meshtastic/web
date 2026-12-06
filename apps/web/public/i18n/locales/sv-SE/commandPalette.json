@@ -4,13 +4,13 @@
     "title": "Snabbmeny"
   },
   "pinGroup": {
-    "label": "Lägg till grupp i favoriter"
+    "named": "Pin {{group}} to the top"
   },
   "unpinGroup": {
-    "label": "Ta bort grupp från favoriter"
+    "named": "Unpin {{group}}"
   },
   "goto": {
-    "label": "Gå till",
+    "label": "Go to",
     "command": {
       "messages": "Meddelanden",
       "map": "Karta",
@@ -18,19 +18,17 @@
       "nodes": "Noder"
     }
   },
+  "settings": {
+    "label": "Inställningar"
+  },
   "manage": {
-    "label": "Hantera",
     "command": {
       "switchNode": "Byt nod",
       "connectNewNode": "Anslut ny nod"
     }
   },
   "contextual": {
-    "label": "Kontextuell",
     "command": {
-      "qrCode": "QR-kod",
-      "qrGenerator": "Generator",
-      "qrImport": "Import",
       "scheduleShutdown": "Schemalägg avstängning",
       "scheduleReboot": "Starta om enhet",
       "resetNodeDb": "Töm noddatabasen",
@@ -47,5 +45,90 @@
       "clearAllStoredMessages": "Radera alla sparade meddelanden",
       "clearAllStores": "Töm all lokal lagring"
     }
+  },
+  "search": {
+    "label": "Search commands",
+    "placeholder": "Search chats, nodes, settings, or type a command",
+    "pickNode": "Search nodes",
+    "pickDevice": "Search devices"
+  },
+  "groups": {
+    "conversations": "Konversationer",
+    "nodes": "Noder",
+    "commands": "Commands",
+    "navigation": "Go to",
+    "settings": "Inställningar"
+  },
+  "action": {
+    "traceroute": "Traceroute to…",
+    "qrGenerator": "Share channels as QR code",
+    "qrImport": "Import channels from QR code"
+  },
+  "hint": {
+    "managed": "Radio is managed",
+    "unread_one": "{{count}} unread",
+    "unread_other": "{{count}} unread",
+    "channel": "Kanal",
+    "directMessage": "Direct message",
+    "direct": "Direkt",
+    "hops_one": "{{count}} hop",
+    "hops_other": "{{count}} hops",
+    "pickNode": "Pick a node",
+    "pickDevice": "Pick a device",
+    "connectMethods": "Bluetooth, Serial, HTTP",
+    "firmware": "Firmware update",
+    "switchToDevice": "Switch to this device"
+  },
+  "settingsHint": {
+    "user": "Name, short name, licensed mode",
+    "lora": "Region, preset, hop limit",
+    "channels": "Names, keys, sharing",
+    "security": "Keys and admin access",
+    "device": "Role, position, power, display, Bluetooth",
+    "module": "MQTT, serial, telemetry and more",
+    "administration": "Reboot, shutdown, factory reset",
+    "backup": "Import or export a profile",
+    "firmware": "Install new firmware",
+    "cleanNodes": "Remove stale nodes",
+    "debug": "Device log records",
+    "app": "Theme, language and more",
+    "messageFilter": "Hide messages containing words",
+    "about": "Version and licences",
+    "help": "Guides and community"
+  },
+  "pages": {
+    "traceroute": "Traceroute (spåra rutt)",
+    "switchDevice": "Switch device",
+    "back": "Tillbaka"
+  },
+  "footer": {
+    "move": "↑↓ to move",
+    "open": "↵ to open",
+    "commandsOnly": "Type > for commands only",
+    "back": "⌫ to go back"
+  },
+  "results_one": "{{count}} result",
+  "results_other": "{{count}} results",
+  "keys": {
+    "esc": "esc",
+    "then": "then",
+    "sequence": "{{first}} then {{second}}",
+    "ctrl": "Ctrl"
+  },
+  "toast": {
+    "tracerouteFailed": "Traceroute failed",
+    "notConnected": "Connect a device first"
+  },
+  "keywords": {
+    "messageFilter": "filter words block hide mute spam regex",
+    "user": "owner profile name",
+    "lora": "radio region modem preset",
+    "security": "keys admin",
+    "backup": "backup restore profile",
+    "firmware": "update flash",
+    "app": "theme language units",
+    "help": "docs documentation support",
+    "qr": "qr code",
+    "pin": "pin unpin favourite"
   }
 }

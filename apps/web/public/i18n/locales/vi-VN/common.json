@@ -3,7 +3,7 @@
     "apply": "Áp dụng",
     "addConnection": "Add Connection",
     "saveConnection": "Lưu lại kết nối",
-    "backupKey": "Backup Key",
+    "saveChanges": "Save changes",
     "cancel": "Hủy",
     "connect": "Kết nối",
     "clearMessages": "Clear Messages",
@@ -14,12 +14,10 @@
     "download": "Download",
     "disconnect": "Disconnect",
     "export": "Xuất",
-    "generate": "Generate",
     "regenerate": "Regenerate",
     "import": "Nhập",
     "message": "Message",
     "now": "Bây giờ",
-    "ok": "OKê",
     "print": "In",
     "remove": "Remove",
     "requestNewKeys": "Request New Keys",
@@ -42,16 +40,13 @@
     "cps": "CPS",
     "dbm": "dBm",
     "hertz": "Hz",
-    "hop": {
-      "one": "Nhảy",
-      "plural": "Cú nhảy"
-    },
     "hopsAway": {
       "one": "{{count}} cú nhảy từ đây",
       "plural": "{{count}} hops away",
       "unknown": "Unknown hops away"
     },
     "megahertz": "MHz",
+    "kilohertz": "kHz",
     "raw": "raw",
     "meter": {
       "one": "Mét",
@@ -82,9 +77,7 @@
     },
     "day": {
       "one": "Ngày",
-      "plural": "Ngày",
-      "today": "Hôm nay",
-      "yesterday": "Hôm qua"
+      "plural": "Ngày"
     },
     "month": {
       "one": "Tháng",
@@ -94,7 +87,6 @@
       "one": "Năm",
       "plural": "Năm"
     },
-    "snr": "SNR",
     "volt": {
       "one": "Vôn",
       "plural": "Vôn",
@@ -110,6 +102,17 @@
       "suffix": "°"
     }
   },
+  "interval": {
+    "seconds_one": "{{count}} second",
+    "seconds_other": "{{count}} seconds",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "hours_one": "{{count}} hour",
+    "hours_other": "{{count}} hours",
+    "alwaysOn": "Always on",
+    "off": "Off",
+    "deviceDefault": "Device default"
+  },
   "security": {
     "0bit": "Rỗng",
     "8bit": "8 bit",
@@ -123,7 +126,6 @@
     "num": "??"
   },
   "nodeUnknownPrefix": "!",
-  "unset": "CHƯA ĐẶT",
   "fallbackName": "Meshtastic {{last4}}",
   "node": "Điểm",
   "formValidation": {
@@ -150,6 +152,10 @@
       "128bit": "Key is required to be a 128 bit pre-shared key (PSK).",
       "256bit": "Key is required to be a 256 bit pre-shared key (PSK)."
     },
+    "adminKey": {
+      "isPrivateKey": "This is this radio’s private key. Paste the public key of the radio that will manage it, and keep the private key secret.",
+      "isOwnPublicKey": "This is this radio’s own public key. Paste the public key of the radio that will manage it."
+    },
     "required": {
       "generic": "This field is required.",
       "managed": "At least one admin key is requred if the node is managed.",
@@ -157,8 +163,16 @@
     },
     "invalidOverrideFreq": {
       "number": "Invalid format, expected a value in the range 410-930 MHz or 0 (use default)."
-    }
+    },
+    "presetNotAllowedInRegion": "This preset is not allowed in the selected region. Pick one of the listed presets.",
+    "presetNeedsFirmware28": "This preset needs firmware 2.8 or newer. Older firmware falls back to Long Fast.",
+    "longNameTooManyBytes": "Too long: {{params.current}} of {{params.maximum}} bytes. Emoji and accented letters use more than one byte each, and longer names are cut off by the firmware.",
+    "regionNeedsFirmware28": "This region needs firmware 2.8 or newer. Update the node's firmware to use it."
   },
   "yes": "Có",
-  "no": "Không"
+  "no": "Không",
+  "diagnostics": {
+    "download": "Download diagnostics",
+    "help": "Saves recent app logs to attach to a bug report. Radio addresses, locations and keys are removed."
+  }
 }

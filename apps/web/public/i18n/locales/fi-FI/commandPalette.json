@@ -4,10 +4,10 @@
     "title": "Komentovalikko"
   },
   "pinGroup": {
-    "label": "Kiinnitä komentoryhmä"
+    "named": "Kiinnitä {{group}} ylimmäksi"
   },
   "unpinGroup": {
-    "label": "Irroita komentoryhmä"
+    "named": "Poista ryhmän {{group}} kiinnitys"
   },
   "goto": {
     "label": "Siirry",
@@ -18,19 +18,17 @@
       "nodes": "Laitteet"
     }
   },
+  "settings": {
+    "label": "Asetukset"
+  },
   "manage": {
-    "label": "Hallinnoi",
     "command": {
       "switchNode": "Vaihda laitetta",
       "connectNewNode": "Yhdistä uusi laite"
     }
   },
   "contextual": {
-    "label": "Kontekstin mukainen",
     "command": {
-      "qrCode": "QR-koodi",
-      "qrGenerator": "QR-koodigeneraattori",
-      "qrImport": "Tuo",
       "scheduleShutdown": "Ajasta sammutus",
       "scheduleReboot": "Käynnistä laite uudelleen",
       "resetNodeDb": "Nollaa laitteen DB-tietokanta",
@@ -47,5 +45,90 @@
       "clearAllStoredMessages": "Tyhjennä kaikki tallennetut viesti",
       "clearAllStores": "Tyhjennä kaikki paikallisesta tallennustilasta"
     }
+  },
+  "search": {
+    "label": "Hae komentoja",
+    "placeholder": "Hae keskusteluja, radioita tai asetuksia tai kirjoita komento",
+    "pickNode": "Hae radioita",
+    "pickDevice": "Hae laitteita"
+  },
+  "groups": {
+    "conversations": "Keskustelut",
+    "nodes": "Laitteet",
+    "commands": "Komennot",
+    "navigation": "Siirry",
+    "settings": "Asetukset"
+  },
+  "action": {
+    "traceroute": "Jäljitä reitti kohteeseen…",
+    "qrGenerator": "Jaa kanavat QR-koodina",
+    "qrImport": "Tuo kanavat QR-koodista"
+  },
+  "hint": {
+    "managed": "Radio on hallinnassa",
+    "unread_one": "{{count}} lukematon",
+    "unread_other": "{{count}} lukematonta",
+    "channel": "Kanava",
+    "directMessage": "Yksityisviesti",
+    "direct": "Suora",
+    "hops_one": "{{count}} hyppy",
+    "hops_other": "{{count}} hyppyä",
+    "pickNode": "Valitse radio",
+    "pickDevice": "Valitse laite",
+    "connectMethods": "Bluetooth, sarjayhteys, HTTP",
+    "firmware": "Laiteohjelmiston päivitys",
+    "switchToDevice": "Vaihda tähän laitteeseen"
+  },
+  "settingsHint": {
+    "user": "Nimi, lyhyt nimi, luvanvarainen tila",
+    "lora": "Alue, modeemin esiasetus, hyppyraja",
+    "channels": "Nimet, avaimet, jakaminen",
+    "security": "Avaimet ja ylläpitäjän käyttöoikeudet",
+    "device": "Rooli, sijainti, virta, näyttö, Bluetooth",
+    "module": "MQTT, sarjayhteys, telemetria ja muuta",
+    "administration": "Uudelleenkäynnistys, sammutus, tehdasasetusten palautus",
+    "backup": "Tuo tai vie profiili",
+    "firmware": "Asenna uusi laiteohjelmisto",
+    "cleanNodes": "Poista vanhentuneet radiot",
+    "debug": "Laitteen lokitiedot",
+    "app": "Teema, kieli ja muuta",
+    "messageFilter": "Piilota tiettyjä sanoja sisältävät viestit",
+    "about": "Versio ja lisenssit",
+    "help": "Ohjeet ja yhteisö"
+  },
+  "pages": {
+    "traceroute": "Reitinselvitys",
+    "switchDevice": "Vaihda laitetta",
+    "back": "Edellinen"
+  },
+  "footer": {
+    "move": "↑↓ siirtymiseen",
+    "open": "↵ avaa",
+    "commandsOnly": "Kirjoita > näyttääksesi vain komennot",
+    "back": "⌫ palaa takaisin"
+  },
+  "results_one": "{{count}} tulos",
+  "results_other": "{{count}} tulosta",
+  "keys": {
+    "esc": "esc",
+    "then": "sitten",
+    "sequence": "{{first}} sitten {{second}}",
+    "ctrl": "Ctrl"
+  },
+  "toast": {
+    "tracerouteFailed": "Reitinjäljitys epäonnistui",
+    "notConnected": "Yhdistä ensin laite"
+  },
+  "keywords": {
+    "messageFilter": "suodata sanat estä piilota mykistä roskaposti regex",
+    "user": "omistaja profiili nimi",
+    "lora": "radio alue modeemin esiasetus",
+    "security": "avaimet ylläpitäjä",
+    "backup": "varmuuskopio palautus profiili",
+    "firmware": "päivitys laiteohjelmiston asennus",
+    "app": "teema kieli yksiköt",
+    "help": "ohjeet dokumentaatio tuki",
+    "qr": "QR-koodi",
+    "pin": "kiinnitä irrota suosikki"
   }
 }
