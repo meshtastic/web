@@ -185,7 +185,6 @@
     "deliveryDetails": "Delivery details",
     "retry": "Retry",
     "delivered": "Delivered",
-    "deliveredProven": "Delivered · proven",
     "heardBy_one": "Heard by {{count}} node",
     "heardBy_other": "Heard by {{count}} nodes",
     "waiting": "Waiting for acknowledgement",
