@@ -82,6 +82,31 @@ describe("indexDB.ts persistence (steps 1–5)", () => {
     expect((out!.state.obj.inner as Map<string, number>).get("k")).toBe(7);
   });
 
+  // Date
+  it("round-trips a Date to the same instant", async () => {
+    const when = new Date("2026-12-07T21:36:31.524Z");
+    const out = await roundTrip({ state: { when }, version: 0 });
+    const w2 = out!.state.when as Date;
+    expect(w2 instanceof Date).toBe(true);
+    expect(w2.getTime()).toBe(when.getTime());
+  });
+
+  it("round-trips Dates nested in Maps and arrays", async () => {
+    const d1 = new Date(5000);
+    const d2 = new Date(9000);
+    const payload = {
+      state: {
+        m: new Map<number, Date>([[1, d1]]),
+        list: [{ at: d2 }],
+      },
+      version: 0,
+    };
+    const out = await roundTrip(payload);
+    const m2 = out!.state.m as Map<number, Date>;
+    expect(m2.get(1)!.getTime()).toBe(d1.getTime());
+    expect((out!.state.list[0].at as Date).getTime()).toBe(d2.getTime());
+  });
+
   // Uint8Array
   it("round-trips a Uint8Array (simple)", async () => {
     const u8 = new Uint8Array([1, 2, 255]);
