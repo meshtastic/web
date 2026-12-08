@@ -1,51 +1,66 @@
 {
   "page": {
-    "sectionLabel": "Kanaler",
     "channelName": "Kanal: {channelName}",
     "broadcastLabel": "Primär",
-    "channelIndex": "# {{index}}",
-    "import": "Importera",
-    "export": "Exportera"
+    "channelIndex": "# {{index}}"
   },
-  "validation": {
-    "pskInvalid": "Ange en giltig {{bits}}-bitars PSK."
+  "header": {
+    "frequency": "Freq: {{frequency}} MHz",
+    "slot": "Slot: {{slot}}",
+    "slotAuto": "Slot: Auto"
   },
-  "settings": {
-    "label": "Kanalinställningar",
-    "description": "Krypto, MQTT & diverse inställningar"
-  },
-  "role": {
-    "label": "Roll",
-    "description": "Enhetens telemetri skickas över PRIMÄR. Endast en PRIMÄR kanal tillåts",
-    "options": {
-      "primary": "PRIMÄR",
-      "disabled": "INAKTIVERAD",
-      "secondary": "SEKUNDÄR"
+  "legend": {
+    "primary": "Primär",
+    "secondary": "Sekundär",
+    "dialog": {
+      "title": "Kanalfunktioner",
+      "description": "What the primary and secondary channels do and what the channel icons mean.",
+      "primaryFeature": "Periodisk sändning av position och telemetri",
+      "secondaryNoTelemetry": "Inga periodiska sändningar av telemetri",
+      "secondaryPositionFeature": "Inaktivering av position på den primära kanalen tillåter periodiska positionsuppdateringar på den första sekundära kanalen med positionen aktiverad, annars krävs manuell positionsbegäran.",
+      "manualPositionRequest": "Manuell positionsbegäran krävs",
+      "iconMeanings": "Ikonbetydelser"
     }
   },
-  "psk": {
-    "label": "Delad nyckel (PSK)",
-    "description": "PSK-längder som stöds: 256-bit, 128-bit, 8-bit eller tom (0-bit)",
-    "generate": "Generera"
+  "icons": {
+    "location": {
+      "label": "Positionsdelning",
+      "description": "Periodisk positionssändning"
+    },
+    "uplink": {
+      "label": "MQTT Uplink Enabled",
+      "description": "Meddelanden från mesh-nätet kommer att skickas till internet via vilken nod som helst som är konfigurerad som gateway."
+    },
+    "downlink": {
+      "label": "MQTT Downlink Enabled",
+      "description": "Meddelanden från en offentlig internetgateway vidarebefordras till det lokala nätverket. På grund av noll-hopp-policyn kommer trafiken från standardservern MQTT inte att sprida sig längre än den här enheten."
+    }
   },
-  "name": {
-    "label": "Namn",
-    "description": "Ett unikt namn för kanalen, <12 bytes. Lämna tomt för standardnamn"
+  "security": {
+    "label": "Säkerhetsstatus",
+    "secure": {
+      "label": "Säker",
+      "description": "Ett grönt lås innebär att kanalen är säkert krypterad med antingen en 128 eller 256 bitars AES-nyckel."
+    },
+    "insecureNoPrecise": {
+      "label": "Osäker kanal. Inte exakt.",
+      "description": "Ett gult öppet lås innebär att kanalen inte är säkert krypterad, används inte för exakta platsdata, och använder antingen ingen nyckel alls eller en 1 byte känd nyckel."
+    },
+    "insecurePreciseOnly": {
+      "label": "Osäker kanal. Exakt plats.",
+      "description": "Ett gult öppet lås innebär att kanalen inte är säkert krypterad, används för exakta platsdata och använder antingen ingen nyckel alls eller en 1 byte känd nyckel."
+    },
+    "insecurePreciseMqtt": {
+      "label": "Warning: Insecure, Precise Location & MQTT Uplink",
+      "description": "Ett rött öppet lås med varning innebär att kanalen inte är säkert krypterad, används för exakta platsdata som är uppkopplade till internet via MQTT och använder antingen ingen nyckel alls eller en 1 byte känd nyckel."
+    }
   },
-  "uplinkEnabled": {
-    "label": "Upplänk aktiverad",
-    "description": "Skicka meddelanden från det lokala nätet till MQTT"
-  },
-  "downlinkEnabled": {
-    "label": "Nedlänk aktiverad",
-    "description": "Skicka meddelanden från MQTT till det lokala nätet"
+  "validation": {
+    "pskInvalid": "Ange en giltig {{bits}}-bitars PSK.",
+    "pskAnyLength": "Use no key, the 1 byte default key, or a 128 or 256 bit key."
   },
   "positionPrecision": {
-    "label": "Plats",
-    "description": "Platsprecisionen som kan delas med kanalen. Kan inaktiveras.",
     "options": {
-      "none": "Dela inte plats",
-      "precise": "Exakt plats",
       "metric_km23": "Inom 23 kilometer",
       "metric_km12": "Inom 12 kilometer",
       "metric_km5_8": "Inom 5,8 kilometer",
@@ -67,5 +82,93 @@
       "imperial_ft300": "Inom 300 fot",
       "imperial_ft150": "Inom 150 fot"
     }
+  },
+  "beaconOffers": {
+    "title": "Mesh Beacon offers",
+    "from": "Invitation from {{sender}}",
+    "defaultChannel": "Default channel",
+    "addHint": "Joining adds this channel. The radio stays on its current settings.",
+    "switchHint": "Joining replaces your primary channel and LoRa settings. The radio retunes and reboots.",
+    "join": "Join",
+    "switch": "Switch",
+    "dismiss": "Stäng"
+  },
+  "slots": {
+    "listLabel": "Channel slots",
+    "empty": "Tom",
+    "summary": "{{role}} · {{key}}",
+    "role": {
+      "primary": "Primär",
+      "secondary": "Sekundär",
+      "disabled": "Disabled"
+    },
+    "keyKind": {
+      "default": "Default key",
+      "aes128": "AES-128",
+      "aes256": "AES-256",
+      "none": "No encryption",
+      "custom": "Custom key"
+    },
+    "sharesPosition": "Shares position",
+    "unsaved": "Osparade ändringar"
+  },
+  "editor": {
+    "title": "Slot {{index}} · {{name}}",
+    "disabledHelp": "This slot is off. Make it secondary to add a channel here.",
+    "name": {
+      "label": "Visningsnamn",
+      "help": "Up to 11 bytes. Leave blank for the default name."
+    },
+    "role": {
+      "label": "Roll",
+      "help": "Slot 0 is the primary channel. Others are secondary or off."
+    },
+    "encryption": {
+      "label": "Kryptering",
+      "help": "Default key is public: anyone with the app can read it."
+    },
+    "key": {
+      "label": "Key",
+      "help": "Share it only through the channel link or QR code.",
+      "show": "Visa",
+      "hide": "Dölj",
+      "generate": "Generate new",
+      "edit": "Ändra",
+      "done": "Klart"
+    },
+    "precision": {
+      "label": "Share position",
+      "help": "How precisely your location is shared on this channel.",
+      "off": "Av",
+      "precise": "Precise"
+    },
+    "mute": {
+      "label": "Tysta notifieringar",
+      "help": "Silences notifications for this channel on this device and in apps that honour it."
+    },
+    "mqttCard": "MQTT for this channel",
+    "uplink": {
+      "label": "Uplink",
+      "help": "Send this channel’s messages to the MQTT server."
+    },
+    "downlink": {
+      "label": "Downlink",
+      "help": "Bring messages from the MQTT server into this channel."
+    },
+    "discardTitle": "Discard invalid changes?",
+    "discardDescription": "Slot {{index}} has changes that can’t be saved yet. Switching slots throws them away.",
+    "discardConfirm": "Discard and switch"
+  },
+  "share": {
+    "title": "Share this channel",
+    "qrLabel": "QR code for {{name}}",
+    "linkLabel": "Channel link",
+    "replaceHint": "A Replace link: it replaces the channels on the receiver's radio and applies your LoRa settings.",
+    "addHint": "An Add link: it adds this channel and keeps the receiver's channels and LoRa settings.",
+    "download": "Download QR",
+    "more": "More sharing options",
+    "import": "Import channels",
+    "notOnRadio": "Save this channel to the radio to share it.",
+    "waitingForLora": "Waiting for the radio's LoRa settings, which this link shares."
   }
 }

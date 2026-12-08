@@ -3,7 +3,7 @@
     "apply": "Zastosuj",
     "addConnection": "Dodaj połączenie",
     "saveConnection": "Zapisz połączenie",
-    "backupKey": "Kopia zapasowa",
+    "saveChanges": "Save changes",
     "cancel": "Anuluj",
     "connect": "Połącz",
     "clearMessages": "Wyczyść wiadomości",
@@ -14,12 +14,10 @@
     "download": "Pobierz",
     "disconnect": "Rozłącz",
     "export": "Eksportuj",
-    "generate": "Wygeneruj",
     "regenerate": "Wygeneruj ponownie",
     "import": "Importuj",
     "message": "Wiadomość",
     "now": "Teraz",
-    "ok": "OK",
     "print": "Drukuj",
     "remove": "Usuń",
     "requestNewKeys": "Żądaj nowych kluczy",
@@ -42,16 +40,13 @@
     "cps": " CPS",
     "dbm": "dBm",
     "hertz": "Hz",
-    "hop": {
-      "one": "Skok",
-      "plural": "Skoki"
-    },
     "hopsAway": {
       "one": "{{count}} przeskoków",
       "plural": "{{count}} przeskoków",
       "unknown": "Nieznana ilość przeskoków"
     },
     "megahertz": "MHz",
+    "kilohertz": "kHz",
     "raw": "surowe",
     "meter": {
       "one": "Metr",
@@ -82,9 +77,7 @@
     },
     "day": {
       "one": "Dzień",
-      "plural": "Dni",
-      "today": "Dziś",
-      "yesterday": "Wczoraj"
+      "plural": "Dni"
     },
     "month": {
       "one": "Miesiąc",
@@ -94,7 +87,6 @@
       "one": "Rok",
       "plural": "Lata"
     },
-    "snr": "SNR:",
     "volt": {
       "one": "Volt",
       "plural": "Voltów",
@@ -110,6 +102,17 @@
       "suffix": "°"
     }
   },
+  "interval": {
+    "seconds_one": "{{count}} second",
+    "seconds_other": "{{count}} seconds",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "hours_one": "{{count}} hour",
+    "hours_other": "{{count}} hours",
+    "alwaysOn": "Always on",
+    "off": "Wyłączony",
+    "deviceDefault": "Device default"
+  },
   "security": {
     "0bit": "Pusty",
     "8bit": "8-bitowy",
@@ -123,7 +126,6 @@
     "num": "??"
   },
   "nodeUnknownPrefix": "!",
-  "unset": "Nieustawione",
   "fallbackName": "Meshtastic {{last4}}",
   "node": "Węzeł",
   "formValidation": {
@@ -150,6 +152,10 @@
       "128bit": "Klucz musi być 128-bitowym kluczem (PSK).",
       "256bit": "Klucz musi być 256-bitowym kluczem (PSK)."
     },
+    "adminKey": {
+      "isPrivateKey": "This is this radio’s private key. Paste the public key of the radio that will manage it, and keep the private key secret.",
+      "isOwnPublicKey": "This is this radio’s own public key. Paste the public key of the radio that will manage it."
+    },
     "required": {
       "generic": "To pole jest wymagane.",
       "managed": "Co najmniej jeden klucz administratora jest wymagany, jeśli węzeł jest zarządzany.",
@@ -157,8 +163,16 @@
     },
     "invalidOverrideFreq": {
       "number": "Nieprawidłowy format, oczekiwano wartości w zakresie 410–930 MHz lub 0 (użyj wartości domyślnej)."
-    }
+    },
+    "presetNotAllowedInRegion": "This preset is not allowed in the selected region. Pick one of the listed presets.",
+    "presetNeedsFirmware28": "This preset needs firmware 2.8 or newer. Older firmware falls back to Long Fast.",
+    "longNameTooManyBytes": "Too long: {{params.current}} of {{params.maximum}} bytes. Emoji and accented letters use more than one byte each, and longer names are cut off by the firmware.",
+    "regionNeedsFirmware28": "This region needs firmware 2.8 or newer. Update the node's firmware to use it."
   },
   "yes": "Tak",
-  "no": "Nie"
+  "no": "Nie",
+  "diagnostics": {
+    "download": "Download diagnostics",
+    "help": "Saves recent app logs to attach to a bug report. Radio addresses, locations and keys are removed."
+  }
 }

@@ -4,30 +4,56 @@
     "title": "Supprimer tous les messages"
   },
   "import": {
-    "description": "Importer une liste de canaux depuis une adresse Meshtastic. <br />Une adresse valide commence par \"<italic>https://meshtastic.org/e/...</italic>\"",
+    "title": "Importer un ensemble de canaux",
+    "description": "Paste a channel link or the link from a channel QR code. Channel links start with \"<italic>https://meshtastic.org/e/</italic>\".",
     "error": {
-      "invalidUrl": "URL Meshtastic invalide"
+      "invalidUrl": "This isn't a Meshtastic channel link.",
+      "noChannels": "This link has no channels."
     },
-    "channelPrefix": "Canal : ",
-    "primary": "Primaire ",
-    "doNotImport": "Ne pas importer",
-    "channelName": "Nom",
-    "channelSlot": "Emplacement",
     "channelSetUrl": "URL du set de canaux ou du QR code",
-    "useLoraConfig": "Importer la configuration LoRa",
-    "presetDescription": "La configuration LoRa actuelle va être remplacée.",
-    "title": "Importer un ensemble de canaux"
+    "mode": "Import mode",
+    "replace": "Remplacer",
+    "add": "Ajouter",
+    "replaceDescription": "Removes the channels on your radio and applies the selected channels and the link's LoRa settings.",
+    "addDescription": "Adds the selected channels to free slots on your radio. Your channels and LoRa settings stay as they are.",
+    "addOnly": "This link carries no LoRa settings, so it can only add channels.",
+    "channelsHeading": "Channels in this link",
+    "unnamed": "Unnamed (preset default)",
+    "slotPrimary": "Principal",
+    "slot": "Slot {{slot}}",
+    "notImported": "Not imported",
+    "alreadyOnRadio": "Already on your radio",
+    "duplicate": "Same as a channel above",
+    "noSlot": "No free slot",
+    "nameConflict": "Your radio has a channel with this name and a different key.",
+    "freeSlots_one": "Your radio has {{count}} free channel slot.",
+    "freeSlots_other": "Your radio has {{count}} free channel slots.",
+    "alreadyOnRadioCount_one": "{{count}} channel is already on your radio and is left out.",
+    "alreadyOnRadioCount_other": "{{count}} channels are already on your radio and are left out.",
+    "noSlotCount_one": "{{count}} channel doesn't fit: your radio has no free slot for it.",
+    "noSlotCount_other": "{{count}} channels don't fit: your radio has no free slots for them.",
+    "replaces_one": "The {{count}} channel on your radio will be replaced.",
+    "replaces_other": "The {{count}} channels on your radio will be replaced.",
+    "loraApplied": "Your LoRa settings change to the link's modem settings, frequency slot and region.",
+    "loraNotLoaded": "Your radio's LoRa settings haven't loaded yet. You can replace once they do.",
+    "regionChange": "Region changes from {{from}} to {{to}}.",
+    "waitingForRadio": "Your radio's channels haven't loaded yet. You can import once they do.",
+    "selectOne": "Select at least one channel to import.",
+    "confirmReplace": "Replace channels",
+    "confirmAdd": "Add channels",
+    "beacon": {
+      "addTitle": "Joining a Mesh Beacon offer",
+      "addDescription": "The offered channel goes into a free secondary slot and your radio stays on its current settings. Apply stages the change; save it in Settings.",
+      "noFreeSlot": "Every secondary slot on your radio is in use. Remove a channel to make room, then join again.",
+      "switchTitle": "Switching to another mesh",
+      "switchDescription": "The offered channel replaces your primary channel and the LoRa settings change to the offered mesh. Apply stages the change. When you save it in Settings, the radio retunes and reboots, and you leave your current mesh."
+    }
   },
   "locationResponse": {
     "title": "Position : {{identifier}}",
     "altitude": "Altitude: ",
     "coordinates": "Coordonnées : ",
     "noCoordinates": "Pas de coordonnées"
-  },
-  "pkiRegenerateDialog": {
-    "title": "Régénérer la clé pré-partagée ?",
-    "description": "Êtes-vous sûr de vouloir régénérer la clé pré-partagée ?",
-    "regenerate": "Régénérer"
   },
   "addConnection": {
     "title": "Ajouter une connexion",
@@ -65,10 +91,6 @@
         "title": "Connexion au port série via le Web non supporté",
         "description": "Votre navigateur ou appareil ne supporte pas la connexion série via le Web"
       },
-      "portSelected": {
-        "title": "Port série sélectionné",
-        "description": "Autorisations d'accès au port accordées."
-      },
       "port": "Port",
       "selectPort": "Sélectionnez le port",
       "deviceName": "USB {{vendorId}} : {{productId}}",
@@ -79,25 +101,26 @@
       "inputPlaceholder": "192.168.1.10 ou meshtastic.local",
       "heading": "URL ou IP",
       "useHttps": "Utiliser HTTPS",
+      "localNetwork": {
+        "denied": "Local network access is blocked for this site. Allow it in the site settings (the icon next to the address bar), or switch to HTTPS.",
+        "unsupported": "This browser requires HTTPS on this page. Chrome and Edge can connect over HTTP to devices on your local network."
+      },
       "invalidUrl": {
         "title": "URL invalide",
         "description": "Veuillez saisir une URL HTTP ou HTTPS valide."
       },
       "connectionTest": {
-        "description": "Testez la connexion avant d'enregistrer pour vérifier que l'appareil est accessible.",
+        "description": "Test the connection before saving to verify the device is reachable.",
         "button": {
           "loading": "Test en cours...",
           "label": "Test de la connexion"
         },
         "reachable": "Joignable",
         "notReachable": "Non joignable",
+        "slowLocalName": "Looking up this .local name took a few seconds. Using the radio's IP address instead connects faster.",
         "success": {
           "title": "Test de connexion réussi",
           "description": "L'appareil semble joignable."
-        },
-        "failure": {
-          "title": "Échec du test de connexion",
-          "description": "Impossible de joindre l'appareil. Vérifiez l'URL et réessayez."
         }
       }
     }
@@ -128,35 +151,164 @@
     "publicKey": "Clé publique : ",
     "messageable": "Messageable : ",
     "KeyManuallyVerifiedTrue": "La clé publique a été vérifiée manuellement",
-    "KeyManuallyVerifiedFalse": "La clé publique n'est pas vérifiée manuellement"
+    "KeyManuallyVerifiedFalse": "La clé publique n'est pas vérifiée manuellement",
+    "verifyKey": "Verify Key",
+    "telemetry": {
+      "title": "Sensors:",
+      "kind": {
+        "environmentMetrics": "Environnement",
+        "airQualityMetrics": "Qualité de l'air",
+        "soilWaterMetrics": "Soil & Water",
+        "powerMetrics": "Alimentation",
+        "healthMetrics": "Health",
+        "localStats": "Statistiques locales",
+        "trafficManagementStats": "Gestion du trafic",
+        "hostMetrics": "Hôte"
+      },
+      "field": {
+        "environmentMetrics": {
+          "temperature": "Température",
+          "relativeHumidity": "Relative humidity",
+          "barometricPressure": "Pression atmosphérique",
+          "gasResistance": "Gas resistance",
+          "iaq": "Indoor air quality (IAQ)",
+          "voltage": "Tension",
+          "current": "Actif",
+          "lux": "Clair",
+          "whiteLux": "White light",
+          "irLux": "Infrared light",
+          "uvLux": "Ultraviolet light",
+          "windDirection": "Wind direction",
+          "windSpeed": "Wind speed",
+          "windGust": "Wind gust",
+          "windLull": "Wind lull",
+          "rainfall1h": "Rainfall (1 h)",
+          "rainfall24h": "Rainfall (24 h)",
+          "lightningStrikeCount1h": "Lightning strikes (1 h)",
+          "lightningDistanceKm": "Storm distance",
+          "soilMoisture": "Soil moisture",
+          "soilTemperature": "Soil temperature",
+          "distance": "Distance",
+          "weight": "Poids",
+          "radiation": "Radiation",
+          "oneWireTemperature": "One-wire temperature (ch {{channel}})",
+          "adcVoltage": "ADC voltage (ch {{channel}})"
+        },
+        "airQualityMetrics": {
+          "pm10Standard": "PM1.0 (standard)",
+          "pm25Standard": "PM2.5 (standard)",
+          "pm40Standard": "PM4.0 (standard)",
+          "pm100Standard": "PM10 (standard)",
+          "pm10Environmental": "PM1.0 (environmental)",
+          "pm25Environmental": "PM2.5 (environmental)",
+          "pm100Environmental": "PM10 (environmental)",
+          "particles03um": "Particles ≥0.3 µm",
+          "particles05um": "Particles ≥0.5 µm",
+          "particles10um": "Particles ≥1.0 µm",
+          "particles25um": "Particles ≥2.5 µm",
+          "particles40um": "Particles ≥4.0 µm",
+          "particles50um": "Particles ≥5.0 µm",
+          "particles100um": "Particles ≥10 µm",
+          "particlesTps": "Typical particle size",
+          "co2": "CO₂",
+          "co2Temperature": "CO₂ sensor temperature",
+          "co2Humidity": "CO₂ sensor humidity",
+          "formFormaldehyde": "Formaldehyde",
+          "formTemperature": "Formaldehyde sensor temperature",
+          "formHumidity": "Formaldehyde sensor humidity",
+          "pmTemperature": "PM sensor temperature",
+          "pmHumidity": "PM sensor humidity",
+          "pmVocIdx": "VOC index",
+          "pmNoxIdx": "NOx index",
+          "pmStatusFlags": "PM sensor status flags"
+        },
+        "soilWaterMetrics": {
+          "soilPh": "Soil pH",
+          "ph": "pH",
+          "electricalConductivity": "Electrical conductivity",
+          "salinity": "Salinity",
+          "nitrogen": "Nitrogen",
+          "phosphorus": "Phosphorus",
+          "potassium": "Potassium",
+          "nitrate": "Nitrate",
+          "ammonium": "Ammonium",
+          "dissolvedOxygen": "Dissolved oxygen",
+          "orp": "Oxidation-reduction potential",
+          "chemicalOxygenDemand": "Chemical oxygen demand",
+          "biochemicalOxygenDemand": "Biochemical oxygen demand",
+          "turbidity": "Turbidity",
+          "solarIrradiance": "Solar irradiance"
+        },
+        "powerMetrics": {
+          "channelVoltage": "Channel {{channel}} voltage",
+          "channelCurrent": "Channel {{channel}} current"
+        },
+        "healthMetrics": {
+          "heartBpm": "Heart rate",
+          "spO2": "SpO₂",
+          "temperature": "Body temperature"
+        },
+        "localStats": {
+          "uptimeSeconds": "Durée de fonctionnement",
+          "channelUtilization": "Utilisation du canal",
+          "airUtilTx": "Utilisation TX sur l’air",
+          "noiseFloor": "Noise floor",
+          "numOnlineNodes": "Nodes online",
+          "numTotalNodes": "Nodes total",
+          "numPacketsTx": "Packets sent",
+          "numPacketsRx": "Packets received",
+          "numPacketsRxBad": "Bad packets received",
+          "numRxDupe": "Duplicate packets received",
+          "numTxRelay": "Packets relayed",
+          "numTxRelayCanceled": "Relays canceled",
+          "numTxDropped": "Packets dropped (queue full)",
+          "heapFreeBytes": "Free heap",
+          "heapTotalBytes": "Heap total"
+        },
+        "trafficManagementStats": {
+          "packetsInspected": "Packets inspected",
+          "positionDedupDrops": "Duplicate positions dropped",
+          "nodeinfoCacheHits": "NodeInfo cache hits",
+          "rateLimitDrops": "Rate limit drops",
+          "unknownPacketDrops": "Unknown packets dropped",
+          "hopExhaustedPackets": "Hop limit exhausted",
+          "routerHopsPreserved": "Router hops preserved"
+        },
+        "hostMetrics": {
+          "uptimeSeconds": "Durée de fonctionnement",
+          "freememBytes": "Free memory",
+          "diskfree1Bytes": "Free disk (/)",
+          "diskfree2Bytes": "Free disk (secondary)",
+          "diskfree3Bytes": "Free disk (tertiary)",
+          "load": "Load (1 / 5 / 15 min)",
+          "userString": "Info"
+        }
+      }
+    },
+    "statusMessage": "Status: ",
+    "signedTrue": "Signs its packets (XEdDSA)"
   },
-  "pkiBackup": {
-    "loseKeysWarning": "Si vous perdez vos clés, vous devrez réinitialiser votre appareil.",
-    "secureBackup": "Il est important de sauvegarder vos clés publique et privée, et de stocker cette sauvegarde en lieu sûr !",
-    "footer": "=== FIN DES CLÉS ===",
-    "header": "=== CLÉS MESHTASTIC POUR {{longName}} ({{shortName}}) ===",
-    "privateKey": "Clé privée :",
-    "publicKey": "Clé publique :",
-    "fileName": "meshtastic_cles_{{longName}}_{{shortName}}.txt",
-    "title": "Sauvegarder les clés"
-  },
-  "pkiBackupReminder": {
-    "description": "Nous vous recommandons de sauvegarder régulièrement vos clés. Souhaitez-vous effectuer une sauvegarde maintenant ?",
-    "title": "Rappel de sauvegarde",
-    "remindLaterPrefix": "Me le rappeler dans",
-    "remindNever": "Ne plus me le rappeler",
-    "backupNow": "Sauvegarder maintenant"
+  "regionSetup": {
+    "title": "Définir votre région",
+    "description": "This device has no LoRa region configured and won't transmit until you pick one.",
+    "cta": "Set region"
   },
   "pkiRegenerate": {
     "description": "Êtes-vous sûr de vouloir régénérer la paire de clés ?",
     "title": "Régénérer la paire de clés"
   },
   "qr": {
-    "addChannels": "Ajouter des canaux",
-    "replaceChannels": "Remplacer les canaux",
-    "description": "La configuration LoRa actuelle sera également partagée.",
+    "title": "Générer un QR Code",
+    "description": "Pick the channels to share. Anyone with this link or code can use these channels, so share it only with people you trust.",
+    "linkMode": "What scanning the code does",
+    "replaceChannels": "Remplacer",
+    "addChannels": "Ajouter",
+    "replaceHint": "Replace overwrites every channel on their radio with these and applies your LoRa settings.",
+    "addHint": "Add keeps their channels and LoRa settings and adds these. The link carries no LoRa settings.",
+    "selectOne": "Select at least one channel to share.",
+    "waitingForLora": "Waiting for this radio's LoRa settings to load. A Replace link needs them; an Add link doesn't.",
     "sharableUrl": "URL partageable",
-    "title": "Générer un QR Code"
+    "shareTitle": "Meshtastic channels"
   },
   "reboot": {
     "title": "Redémarrer l'appareil",
@@ -234,5 +386,91 @@
     "description": "Cela réinitialisera la configuration d'usine de l'appareil connecté, effaçant toutes les configurations de l'appareil. Cette opération ne peut pas être annulée. Êtes-vous sûr de vouloir continuer ?",
     "confirm": "Réinitialisation d'usine de la config",
     "failedTitle": "Une erreur s'est produite lors de la réinitialisation d'usine. Merci de réessayer."
+  },
+  "keyVerification": {
+    "continue": "Continuer",
+    "cancel": "Annuler",
+    "inform": {
+      "title": "Vérification de la clé",
+      "description": "Share this security number with {{name}} so they can enter it on their device:"
+    },
+    "request": {
+      "title": "Vérification de la clé",
+      "description": "Enter the security number shown on {{name}}'s device:",
+      "placeholder": "Security number",
+      "submit": "Envoyer"
+    },
+    "final": {
+      "title": "Verify Key",
+      "description": "Confirm these characters match the ones shown on {{name}}'s device:",
+      "verify": "Verify",
+      "reject": "Don't Verify"
+    }
+  },
+  "lockdown": {
+    "title": "Radio locked",
+    "description": "This radio is in lockdown. Enter its passphrase to unlock it. Its channels and nodes stay hidden until you do.",
+    "provision": {
+      "title": "Set a lockdown passphrase",
+      "description": "This radio needs a lockdown passphrase before you can use it. The passphrase you set here encrypts its stored settings, and you will enter it to unlock the radio from now on.",
+      "warning": "A lost passphrase can't be recovered. Lockdown also permanently locks the radio's debug port, even if you disable lockdown later.",
+      "submit": "Set passphrase and unlock"
+    },
+    "failed": {
+      "title": "Unlock failed",
+      "description": "The radio rejected the passphrase.",
+      "backoff": "Too many attempts. You can try again in {{seconds}}s."
+    },
+    "reason": {
+      "label": "Reason: {{reason}}",
+      "needs_auth": "This connection needs the passphrase",
+      "token_missing": "No unlock is stored on the radio",
+      "token_expired": "The previous unlock has expired",
+      "token_boots_zero": "The previous unlock ran out of reboots",
+      "token_hmac_fail": "The stored unlock is invalid",
+      "token_dek_fail": "The stored unlock is invalid",
+      "token_wrong_size": "The stored unlock is damaged",
+      "token_bad_magic": "The stored unlock is damaged",
+      "not_provisioned": "No passphrase has been set yet"
+    },
+    "passphrase": {
+      "label": "Phrase de passe",
+      "confirmLabel": "Confirmer la phrase de passe",
+      "length": "Use 1 to 32 bytes.",
+      "mismatch": "The passphrases don't match."
+    },
+    "advanced": {
+      "label": "Avancé",
+      "boots": {
+        "label": "Reboots before it locks again",
+        "description": "The radio stays unlocked for this many reboots. 0 uses the radio's default."
+      },
+      "validFor": {
+        "label": "Expires after (hours)",
+        "description": "0 means no time limit."
+      },
+      "maxSession": {
+        "label": "Session limit (seconds)",
+        "description": "Longest a session can last after each boot. 0 means unlimited."
+      }
+    },
+    "unlock": "Unlock",
+    "waiting": "Waiting for the radio…",
+    "disconnect": "Déconnecter",
+    "disable": {
+      "title": "Disable lockdown?",
+      "description": "The radio decrypts its stored settings, removes the passphrase and reboots out of lockdown. This can't be undone: to use lockdown again you have to set it up from scratch. The radio's debug port stays locked.",
+      "confirmUnderstanding": "I understand that this can't be undone",
+      "submit": "Désactiver le verrouillage"
+    }
+  },
+  "generateAdminKey": {
+    "title": "Generate admin key pair",
+    "description": "This radio gets the public key. The private key goes on the radio that will manage this one.",
+    "privateKey": "Private key for the managing radio",
+    "warningTitle": "Save this key now",
+    "warning": "It won’t be shown again. Set it as the managing radio’s private key in Settings → Security. That replaces the managing radio’s identity, so others must hear its new key before they can send it direct messages.",
+    "saved": "I’ve saved the private key",
+    "use": "Use this key"
   }
 }

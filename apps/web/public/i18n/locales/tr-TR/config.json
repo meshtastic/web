@@ -13,38 +13,60 @@
     "tabSecurity": "Güvenlik"
   },
   "sidebar": {
-    "label": "Yapılandırma"
+    "label": "Yapılandırma",
+    "configuration": "Yapılandırma",
+    "backupRestore": "Yedekleme & Geri yükleme",
+    "advanced": "Gelişmiş",
+    "app": "App",
+    "information": "Bilgi"
+  },
+  "navigation": {
+    "user": "Kullanıcı",
+    "lora": "LoRa",
+    "channels": "Kanallar",
+    "security": "Güvenlik",
+    "deviceConfiguration": "Device configuration",
+    "moduleConfiguration": "Modül ayarları",
+    "administration": "Yönetim",
+    "deviceProfile": "Import / export configuration",
+    "firmwareUpdate": "Firmware update",
+    "cleanNodeDb": "Clean node database",
+    "debugPanel": "Debug panel",
+    "appSettings": "App settings",
+    "messageFilter": "Message filter",
+    "about": "Hakkında",
+    "help": "Help & documentation"
   },
   "device": {
-    "title": "Cihaz Ayarları",
+    "title": "Cihaz",
     "description": "Cihazınız için ayar",
     "buttonPin": {
       "description": "Buton pini geçersiz kılma",
-      "label": "Buton pini"
+      "label": "Button GPIO"
     },
     "buzzerPin": {
       "description": "Buzzer pinini geçersiz kıl",
-      "label": "Buzer pini"
+      "label": "Buzzer GPIO"
     },
-    "disableTripleClick": {
-      "description": "Üçlü tıklamayı kapat",
-      "label": "Üçlü Tıklamayı Kapat"
+    "tripleClickAdHocPing": {
+      "label": "Triple Click Ad Hoc Ping",
+      "description": "Send a position on the primary channel when the user button is triple clicked."
     },
     "doubleTapAsButtonPress": {
       "description": "Çift dokunuşu düğmeye basma olarak kabul edin",
-      "label": "Çift Dokunarak Düğmeye Bas"
+      "label": "Double Tap as Button"
     },
-    "ledHeartbeatDisabled": {
-      "description": "Varsayılan LED yanıp sönmesini kapat",
-      "label": "LED Kalp Atışı Kapalı"
+    "ledHeartbeat": {
+      "label": "LED Heartbeat",
+      "description": "Controls the blinking LED on the device. For most devices this controls one of up to 4 LEDs; the charger and GPS LEDs are not controllable."
     },
     "nodeInfoBroadcastInterval": {
       "description": "Ne sıklıkla node bilgi göndersin",
       "label": "Node Bilgisi Yayın Aralığı"
     },
     "posixTimezone": {
-      "description": "The POSIX timezone string for the device",
-      "label": "POSIX Zaman Dilimi"
+      "description": "Time zone for dates on the device screen and log.",
+      "label": "Time zone"
     },
     "rebroadcastMode": {
       "description": "How to handle rebroadcasting",
@@ -52,52 +74,75 @@
     },
     "role": {
       "description": "What role the device performs on the mesh",
-      "label": "Rol"
+      "label": "Device Role"
+    },
+    "options": {
+      "label": "Options",
+      "description": "Device role, rebroadcast mode, and node-info broadcast cadence"
+    },
+    "hardware": {
+      "label": "Donanım",
+      "description": "Hardware-related toggles"
+    },
+    "timeZone": {
+      "label": "Time Zone",
+      "description": "POSIX time zone for dates on the device screen and log"
+    },
+    "gpio": {
+      "label": "GPIO",
+      "description": "GPIO pin overrides"
+    },
+    "useBrowserTimeZone": {
+      "label": "Use browser time zone"
     }
   },
   "bluetooth": {
-    "title": "Bluetooth Ayarları",
+    "title": "Bluetooth",
     "description": "Bluetooth modül ayarları",
     "note": "Not: Bazı cihazlar (ESP32) aynı anda Bluetooth ve WiFi kullanamazlar.",
     "enabled": {
       "description": "Bluetooth Aç ya da Kapat",
-      "label": "Etkin"
+      "label": "Bluetooth Etkin"
     },
     "pairingMode": {
       "description": "Pin selection behaviour.",
       "label": "Eşleştirme Modu"
     },
     "pin": {
-      "description": "Pin to use when pairing",
-      "label": "Pin"
+      "description": "PIN to use when pairing in fixed-PIN mode",
+      "label": "Sabit PIN"
+    },
+    "bluetoothConfig": {
+      "label": "Bluetooth Ayarı",
+      "description": "Bluetooth configuration"
     }
   },
   "display": {
     "description": "Settings for the device display",
-    "title": "Ekran Ayarları",
+    "title": "Ekran",
     "headingBold": {
       "description": "Bolden the heading text",
       "label": "Bold Heading"
     },
     "carouselDelay": {
       "description": "How fast to cycle through windows",
-      "label": "Carousel Delay"
+      "label": "Carousel interval"
     },
     "compassNorthTop": {
       "description": "Fix north to the top of compass",
-      "label": "Compass North Top"
+      "label": "Always point north"
     },
     "displayMode": {
       "description": "Screen layout variant",
-      "label": "Display Mode"
+      "label": "Görüntü Modu"
     },
     "displayUnits": {
       "description": "Display metric or imperial units",
-      "label": "Display Units"
+      "label": "Görüntü Birimleri"
     },
     "flipScreen": {
       "description": "Ekranı 180 derece dönder",
-      "label": "Ekranı Dönder"
+      "label": "Ekranı Çevir"
     },
     "gpsDisplayUnits": {
       "description": "Coordinate display format",
@@ -105,46 +150,61 @@
     },
     "oledType": {
       "description": "Cihazın OLED ekran tipi",
-      "label": "OLED Tipi"
+      "label": "OLED type"
     },
     "screenTimeout": {
       "description": "Turn off the display after this long",
-      "label": "Screen Timeout"
+      "label": "Screen on for"
     },
     "twelveHourClock": {
-      "description": "12 saat formatını kullan",
-      "label": "12 saatlik zaman"
+      "description": "Display time in 12h format",
+      "label": "12h saat formatını kullan"
     },
     "wakeOnTapOrMotion": {
       "description": "Cihazı uyandırmak için dokun veya hareket ettir",
-      "label": "Wake on Tap or Motion"
+      "label": "Ekrana dokunuş veya hareketle uyan"
+    },
+    "deviceDisplay": {
+      "label": "Device Display",
+      "description": "Display orientation and clock"
+    },
+    "advanced": {
+      "label": "Gelişmiş",
+      "description": "Advanced display settings"
+    },
+    "compassOrientation": {
+      "label": "Pusula yönü",
+      "description": "Compass orientation relative to the screen"
     }
   },
   "lora": {
-    "title": "Mesh Ayarları",
-    "description": "Settings for the LoRa mesh",
+    "title": "LoRa",
+    "description": "LoRa radio configuration",
     "bandwidth": {
-      "description": "Channel bandwidth in MHz",
+      "description": "Channel bandwidth in kHz",
       "label": "Bant genişliği"
     },
     "boostedRxGain": {
       "description": "Boosted RX gain",
-      "label": "Boosted RX Gain"
+      "label": "RX Boosted Gain"
     },
     "codingRate": {
       "description": "The denominator of the coding rate",
       "label": "Coding Rate"
     },
-    "frequencyOffset": {
-      "description": "Frequency offset to correct for crystal calibration errors",
-      "label": "Frequency Offset"
+    "codingRateOverride": {
+      "label": "Coding Rate Override",
+      "description": "Adds error correction on top of the preset. A higher coding rate makes every packet longer on air and uses more of the duty cycle and channel utilization budget.",
+      "maxDescription": "This preset already uses the highest coding rate.",
+      "presetDefault": "Preset default ({{rate}})",
+      "fraction": "4/{{rate}}"
     },
     "frequencySlot": {
-      "description": "LoRa kanal frekans numarası",
+      "description": "Your node's operating frequency is calculated based on the region, modem preset, and this field. When 0, the slot is automatically calculated based on the primary channel name and will change from the default public slot.",
       "label": "Frequency Slot"
     },
     "hopLimit": {
-      "description": "Maximum number of hops",
+      "description": "Sets the maximum number of hops, default is 3. Increasing hops also increases congestion and should be used carefully. 0 hop broadcast messages will not get ACKs.",
       "label": "Hop Limiti"
     },
     "ignoreMqtt": {
@@ -152,12 +212,14 @@
       "label": "MQTT'yi Yoksay"
     },
     "modemPreset": {
-      "description": "Modem preset to use",
-      "label": "Modem Ön Ayarı"
+      "description": "Available modem presets, default is Long Fast.",
+      "descriptionForRegion": "Presets allowed in the selected region. The region's default is marked.",
+      "defaultSuffix": "(default)",
+      "label": "Presets"
     },
     "okToMqtt": {
       "description": "When set to true, this configuration indicates that the user approves the packet to be uploaded to MQTT. If set to false, remote nodes are requested not to forward packets to MQTT",
-      "label": "MQTT'ye Tamam"
+      "label": "Ok to MQTT"
     },
     "overrideDutyCycle": {
       "description": "Görev Döngüsünü Geçersiz Kıl",
@@ -165,10 +227,15 @@
     },
     "overrideFrequency": {
       "description": "Override frequency",
-      "label": "Override Frequency"
+      "label": "Frequency Override"
+    },
+    "paFanDisabled": {
+      "label": "PA fanı devre dışı",
+      "description": "Turn off the power amplifier's cooling fan"
     },
     "region": {
-      "description": "Düğümün için bölge seç",
+      "description": "The region where you will be using your radios.",
+      "licensedOnlySuffix": "(licensed operators only)",
       "label": "Bölge"
     },
     "spreadingFactor": {
@@ -198,15 +265,23 @@
     "radioSettings": {
       "label": "Radyo Ayarları",
       "description": "Settings for the LoRa radio"
+    },
+    "optionsCard": {
+      "label": "Options",
+      "description": "LoRa core options"
+    },
+    "advancedCard": {
+      "label": "Gelişmiş",
+      "description": "Advanced LoRa parameters"
     }
   },
   "network": {
-    "title": "WiFi Ayarı",
-    "description": "WiFi radyo ayarı",
+    "title": "Ağ",
+    "description": "Network configuration",
     "note": "Not: Bazı cihazlar (ESP32) aynı anda Bluetooth ve WiFi kullanamazlar.",
     "addressMode": {
       "description": "Address assignment selection",
-      "label": "Address Mode"
+      "label": "Address mode"
     },
     "dns": {
       "description": "DNS Sunucusu",
@@ -214,7 +289,7 @@
     },
     "ethernetEnabled": {
       "description": "Ethernet portunu aç ya da kapat",
-      "label": "Açık"
+      "label": "Ethernet etkin"
     },
     "gateway": {
       "description": "Varsayılan Geçit",
@@ -226,7 +301,7 @@
     },
     "psk": {
       "description": "Ağ şifresi",
-      "label": "PSK"
+      "label": "Şifre"
     },
     "ssid": {
       "description": "Ağ adı",
@@ -238,16 +313,17 @@
     },
     "wifiEnabled": {
       "description": "Enable or disable the WiFi radio",
-      "label": "Açık"
+      "label": "WiFi etkin"
     },
-    "meshViaUdp": {
-      "label": "UDP ile Mesh"
+    "udpBroadcast": {
+      "label": "UDP broadcasting",
+      "description": "Enable broadcasting packets via UDP over the local network."
     },
     "ntpServer": {
-      "label": "NTP Sunucusu"
+      "label": "NTP sunucusu"
     },
     "rsyslogServer": {
-      "label": "Rsyslog Server"
+      "label": "rsyslog sunucusu"
     },
     "ethernetConfigSettings": {
       "description": "Ethernet port configuration",
@@ -268,54 +344,78 @@
     "udpConfigSettings": {
       "description": "UDP over Mesh configuration",
       "label": "UDP Ayarları"
+    },
+    "wifiOptions": {
+      "label": "WiFi Options",
+      "description": "WiFi configuration"
+    },
+    "ethernetOptionsCard": {
+      "label": "Ethernet Options",
+      "description": "Ethernet configuration"
+    },
+    "advancedCard": {
+      "label": "Gelişmiş",
+      "description": "NTP, rsyslog, IPv4 mode and address overrides"
     }
   },
   "position": {
-    "title": "Position Settings",
-    "description": "Settings for the position module",
+    "title": "Konum",
+    "description": "Position settings",
     "broadcastInterval": {
-      "description": "How often your position is sent out over the mesh",
+      "description": "The maximum interval that can elapse without a node broadcasting a position.",
       "label": "Broadcast Interval"
     },
     "enablePin": {
-      "description": "GPS module enable pin override",
-      "label": "Enable Pin"
+      "description": "GPS enable GPIO pin override",
+      "label": "GPS EN GPIO"
     },
     "fixedPosition": {
       "description": "Don't report GPS position, but a manually-specified one",
-      "label": "Fixed Position"
+      "label": "Fixed Position",
+      "latitude": {
+        "label": "Enlem",
+        "description": "Decimal degrees between -90 and 90 (e.g., 37.7749)"
+      },
+      "longitude": {
+        "label": "Boylam",
+        "description": "Decimal degrees between -180 and 180 (e.g., -122.4194)"
+      },
+      "altitude": {
+        "label": "Rakım",
+        "description": "Optional — enter the altitude in {{unit}} above sea level (e.g., 100). Leave blank if unknown or add extra height for antennas/masts."
+      }
     },
     "gpsMode": {
       "description": "Configure whether device GPS is Enabled, Disabled, or Not Present",
       "label": "GPS Modu"
     },
     "gpsUpdateInterval": {
-      "description": "How often a GPS fix should be acquired",
-      "label": "GPS Update Interval"
+      "description": "How often should we try to get a GPS position (<10sec keeps GPS on).",
+      "label": "Update Interval"
     },
     "positionFlags": {
-      "description": "Optional fields to include when assembling position messages. The more fields are selected, the larger the message will be leading to longer airtime usage and a higher risk of packet loss.",
+      "description": "Optional fields to include when assembling position messages. The more fields are included, the larger the message will be — leading to longer airtime and a higher risk of packet loss.",
       "label": "Position Flags"
     },
     "receivePin": {
-      "description": "GPS module RX pin override",
-      "label": "Receive Pin"
+      "description": "GPS receive GPIO pin override",
+      "label": "GPS Receive GPIO"
     },
     "smartPositionEnabled": {
       "description": "Only send position when there has been a meaningful change in location",
-      "label": "Enable Smart Position"
+      "label": "Smart Position"
     },
     "smartPositionMinDistance": {
-      "description": "Minimum distance (in meters) that must be traveled before a position update is sent",
-      "label": "Smart Position Minimum Distance"
+      "description": "The minimum distance change in meters to be considered for a smart position broadcast.",
+      "label": "Minimum Distance"
     },
     "smartPositionMinInterval": {
-      "description": "Minimum interval (in seconds) that must pass before a position update is sent",
-      "label": "Smart Position Minimum Interval"
+      "description": "The fastest that position updates will be sent if the minimum distance has been satisfied.",
+      "label": "Minimum Interval"
     },
     "transmitPin": {
-      "description": "GPS module TX pin override",
-      "label": "Transmit Pin"
+      "description": "GPS transmit GPIO pin override",
+      "label": "GPS Transmit GPIO"
     },
     "intervalsSettings": {
       "description": "How often to send position updates",
@@ -334,16 +434,37 @@
       "unset": "Ayarlanmamış",
       "vehicleHeading": "Vehicle heading",
       "vehicleSpeed": "Vehicle speed"
+    },
+    "positionPacket": {
+      "label": "Position Packet",
+      "description": "Position broadcast configuration"
+    },
+    "deviceGps": {
+      "label": "Device GPS",
+      "description": "Device GPS configuration"
+    },
+    "advancedDeviceGps": {
+      "label": "Advanced Device GPS",
+      "description": "GPIO pin overrides for the GPS hardware"
+    },
+    "useBrowserLocation": {
+      "label": "Use browser location",
+      "busy": "Reading location…",
+      "failed": "Could not read browser location"
     }
   },
   "power": {
     "adcMultiplierOverride": {
       "description": "Used for tweaking battery voltage reading",
-      "label": "ADC Multiplier Override ratio"
+      "label": "ADC çarpanını geçersiz kılma oranı"
+    },
+    "adcOverrideEnabled": {
+      "label": "ADC multiplier override",
+      "description": "Override the battery voltage reading's ADC multiplier"
     },
     "ina219Address": {
       "description": "Address of the INA219 battery monitor",
-      "label": "INA219 Address"
+      "label": "Pilin INA_2XX I2C adresi"
     },
     "lightSleepDuration": {
       "description": "How long the device will be in light sleep for",
@@ -351,23 +472,23 @@
     },
     "minimumWakeTime": {
       "description": "Minimum amount of time the device will stay awake for after receiving a packet",
-      "label": "Minimum Wake Time"
+      "label": "Minimum wake time"
     },
     "noConnectionBluetoothDisabled": {
       "description": "If the device does not receive a Bluetooth connection, the BLE radio will be disabled after this long",
-      "label": "No Connection Bluetooth Disabled"
+      "label": "Wait for Bluetooth duration"
     },
     "powerSavingEnabled": {
       "description": "Select if powered from a low-current source (i.e. solar), to minimize power consumption as much as possible.",
-      "label": "Güç tasarrufu modunu etkinleştir"
+      "label": "Power saving"
     },
     "shutdownOnBatteryDelay": {
       "description": "Automatically shutdown node after this long when on battery, 0 for indefinite",
-      "label": "Shutdown on battery delay"
+      "label": "Shutdown on power loss"
     },
     "superDeepSleepDuration": {
       "description": "How long the device will be in super deep sleep for",
-      "label": "Super Deep Sleep Duration"
+      "label": "Super deep sleep duration"
     },
     "powerConfigSettings": {
       "description": "Settings for the power module",
@@ -376,23 +497,22 @@
     "sleepSettings": {
       "description": "Sleep settings for the power module",
       "label": "Uyku Ayarları"
+    },
+    "powerConfig": {
+      "label": "Güç Ayarı",
+      "description": "Power and sleep configuration"
     }
   },
   "security": {
     "description": "Settings for the Security configuration",
-    "title": "Security Settings",
-    "button_backupKey": "Yedekleme Anahtarı",
-    "adminChannelEnabled": {
-      "description": "Gelen cihaza güvenli olmayan eski yönetici kanalı üzerinde kontrol izni verin",
-      "label": "Eski Yöneticiye İzin Ver"
-    },
+    "title": "Güvenlik",
     "enableDebugLogApi": {
       "description": "Output live debug logging over serial, view and export position-redacted device logs over Bluetooth",
-      "label": "Enable Debug Log API"
+      "label": "Hata ayıklama kaydı API'si etkin"
     },
     "managed": {
       "description": "If enabled, device configuration options are only able to be changed remotely by a Remote Admin node via admin messages. Do not enable this option unless at least one suitable Remote Admin node has been setup, and the public key is stored in one of the fields above.",
-      "label": "Managed"
+      "label": "Yönetilen Mod"
     },
     "privateKey": {
       "description": "Used to create a shared key with a remote device",
@@ -412,7 +532,7 @@
     },
     "serialOutputEnabled": {
       "description": "Serial Console over the Stream API",
-      "label": "Serial Output Enabled"
+      "label": "Seri konsol"
     },
     "tertiaryAdminKey": {
       "description": "The tertiary public key authorized to send admin messages to this node",
@@ -425,14 +545,67 @@
     "loggingSettings": {
       "description": "Settings for Logging",
       "label": "Logging Settings"
+    },
+    "directMessageKey": {
+      "label": "Direct Message Key",
+      "description": "Public + private direct-message keys"
+    },
+    "adminKeysCard": {
+      "label": "Admin Keys",
+      "description": "Admin authentication keys"
+    },
+    "logsCard": {
+      "label": "Kayıtlar",
+      "description": "Logging configuration"
+    },
+    "administration": {
+      "label": "Yönetim",
+      "description": "Managed mode and lockdown"
+    },
+    "packetSignaturesCard": {
+      "label": "Packet authenticity",
+      "description": "How the device treats signed and unsigned packets it receives (firmware 2.8+)"
+    },
+    "packetSignaturePolicy": {
+      "label": "Protection level",
+      "compatible": "Compatible — Accept unsigned",
+      "compatibleDescription": "Accept unsigned traffic for maximum compatibility. A signature that can be checked and is wrong still drops the packet.",
+      "balanced": "Balanced — Prefer authenticated",
+      "balancedDescription": "Reject unsigned downgrade attempts from nodes known to sign.",
+      "strict": "Strict — Require authentication",
+      "strictDescription": "Only show and process cryptographically authenticated mesh packets. Older nodes and oversized packets may disappear.",
+      "unsupported": "This connected device does not support packet signature verification.",
+      "strictConfirm": {
+        "title": "Enable Strict authentication?",
+        "description": "Strict ignores every remote mesh packet that is not cryptographically authenticated. Older firmware, licensed or ham nodes without PKI keys, and oversized packets may disappear. PKI-authenticated direct messages remain available.",
+        "confirm": "Enable Strict"
+      }
+    },
+    "lockdown": {
+      "label": "Lockdown mode",
+      "description": "Encrypts the radio's stored settings and withholds them from clients until they unlock it with a passphrase.",
+      "status": "Status",
+      "state": {
+        "off": "Off",
+        "unlocked": "Unlocked",
+        "locked": "Kilitli",
+        "needsProvision": "Not set up",
+        "unlockFailed": "Unlock failed"
+      },
+      "bootsRemaining": "Reboots remaining: {{count}}",
+      "expires": "Expires: {{date}}",
+      "lockNow": "Lock now",
+      "lockNowDescription": "Reboots the radio into the locked state. You'll need the passphrase to use it again.",
+      "disable": "Disable lockdown",
+      "disableDescription": "Turns lockdown off for good. Requires the passphrase."
     }
   },
   "user": {
-    "title": "User Settings",
+    "title": "Kullanıcı",
     "description": "Configure your device name and identity settings",
     "longName": {
       "label": "Uzun Ad",
-      "description": "Your full display name (1-40 characters)",
+      "description": "Your full display name, up to 24 bytes. Emoji and accented letters use more than one byte each.",
       "validation": {
         "min": "Long name must be at least 1 character",
         "max": "Long name must be at most 40 characters"
@@ -440,19 +613,217 @@
     },
     "shortName": {
       "label": "Kısa Ad",
-      "description": "Your abbreviated name (2-4 characters)",
+      "description": "Your abbreviated name, up to 4 bytes (2–4 letters; one emoji fills it)",
       "validation": {
         "min": "Short name must be at least 2 characters",
-        "max": "Short name must be at most 4 characters"
+        "max": "Short name must be at most 4 bytes. Emoji and accented letters use more than one byte each."
       }
     },
     "isUnmessageable": {
       "label": "Mesaj gönderilemez",
-      "description": "Used to identify unmonitored or infrastructure nodes so that messaging is not available to nodes that will never respond."
+      "description": "İzlenmeyen veya Altyapı"
     },
     "isLicensed": {
-      "label": "Lisanslı amatör radyo",
-      "description": "Enable if you are a licensed amateur radio operator, enabling this option disables encryption and is not compatible with the default Meshtastic network."
+      "label": "Licensed amateur radio (Ham)",
+      "description": "Bu seçeneği aktif etmek şifrelemeyi devre dışı bırakır ve bu varsayılan Meshtastic ağı ile uyumsuzdur."
+    },
+    "userConfig": {
+      "label": "Kullanıcı Ayarı",
+      "description": "Identity and licensing"
+    },
+    "nodeId": {
+      "label": "Düğüm ID",
+      "description": "Read-only — assigned by the device"
+    },
+    "hardwareModel": {
+      "label": "Donanım modeli",
+      "description": "Read-only — reported by the device"
+    },
+    "statusMessage": {
+      "label": "Status Message",
+      "description": "A public status message that is broadcast to the mesh on change and every 12 hours. Up to 80 bytes."
     }
+  },
+  "sections": {
+    "userDescription": "Identity and licensing.",
+    "loraDescription": "Radio settings. Radios only hear each other when they use the same region and preset.",
+    "channelsDescription": "Up to 8 channels. Only radios with the same name and key can read a channel.",
+    "securityDescription": "Keys used for direct messages and remote administration.",
+    "deviceDescription": "How this radio behaves on the mesh.",
+    "moduleDescription": "Optional features. Each module has its own settings.",
+    "administrationDescription": "Restart or reset the connected radio.",
+    "backupDescription": "Save this radio’s settings to a file, or restore them.",
+    "firmwareDescription": "Firmware is installed with the Meshtastic Web Flasher.",
+    "cleanNodesDescription": "Remove old nodes so your node list and map stay useful.",
+    "debugDescription": "Live logs from the radio, for troubleshooting.",
+    "appDescription": "Preferences for this client. They stay in this browser and don’t change the radio.",
+    "messageFilterDescription": "Hide incoming messages that contain words you choose. Each radio keeps its own list, in this browser.",
+    "aboutDescription": "Versions and legal information.",
+    "helpDescription": "Guides, troubleshooting and community.",
+    "positionDescription": "GPS, fixed position and how often to share it.",
+    "powerDescription": "Power saving and shutdown on low battery.",
+    "networkDescription": "Wi-Fi and Ethernet, on radios that have them.",
+    "displayDescription": "Screen timeout, units and layout.",
+    "bluetoothDescription": "Pairing mode and PIN.",
+    "deviceRoleDescription": "Role, rebroadcasting and other device behaviour."
+  },
+  "settingsLayout": {
+    "search": "Search settings",
+    "noResults": "No settings match “{{query}}”.",
+    "learnMore": "Learn more",
+    "learnMoreAbout": "Learn more about {{section}} (opens in a new tab)",
+    "thisRadio": "this radio",
+    "backToSettings": "Back to settings",
+    "backTo": "Back to {{section}}",
+    "open": "Open",
+    "otherDeviceSettings": "Other device settings",
+    "sameLayout": "Same layout inside each",
+    "modules": "Modüller",
+    "moduleOn": "On · Configure",
+    "moduleOff": "Off · Configure",
+    "moduleConfigure": "Configure",
+    "unsavedTitle": "You have unsaved changes",
+    "restartNote": "Saving restarts {{device}}. It reconnects on its own in a few seconds.",
+    "savingTitle": "Saving changes",
+    "saveStage": {
+      "sending": "Sending your changes to {{device}}…",
+      "restarting": "{{device}} is restarting to apply them…",
+      "reconnecting": "Reconnecting to {{device}}…",
+      "loading": "Loading settings from {{device}}…"
+    },
+    "savedTitle": "Saved",
+    "savedBack": "{{device}} is back with your changes.",
+    "saveUnreachable": "Your changes are saved, but {{device}} hasn't reconnected yet. Check it in Connections.",
+    "savedManaged": "Managed mode is on. {{device}} now only accepts changes from its admin radios.",
+    "managedNotAloneTitle": "Save managed mode on its own",
+    "managedNotAloneDescription": "Once managed mode is on, {{device}} ignores changes from this app. Save or reset your other changes first, then turn on managed mode.",
+    "fixErrors": "Fix the highlighted fields before saving.",
+    "working": "Working…",
+    "opensInNewTab": "(opens in a new tab)"
+  },
+  "adminSection": {
+    "powerCard": "Güç",
+    "dangerZone": "Danger zone",
+    "dangerZoneDescription": "These can’t be undone. Each one asks you to confirm first."
+  },
+  "firmwareSection": {
+    "installedCard": "Installed",
+    "firmware": "Yazılım",
+    "firmwareHelp": "Reported by the radio.",
+    "hardware": "Donanım",
+    "notReported": "Not reported yet",
+    "updateCard": "Güncelle",
+    "openFlasher": "Open Web Flasher",
+    "openFlasherHelp": "Opens flasher.meshtastic.org in a new tab.",
+    "openFlasherHelpPreselect": "Opens flasher.meshtastic.org in a new tab and selects this radio's hardware when it can.",
+    "openFlasherAction": "Open flasher",
+    "guide": "Flashing guide",
+    "guideHelp": "Step-by-step instructions for each kind of hardware.",
+    "dfuHelp": "nRF52 radios can be put into DFU mode from Administration before flashing."
+  },
+  "helpSection": {
+    "resourcesCard": "Resources",
+    "docs": "Documentation",
+    "docsHelp": "Setup guides and every setting explained.",
+    "webClient": "Web client guide",
+    "webClientHelp": "How this app works, from connecting to messaging.",
+    "gettingStarted": "Getting started",
+    "gettingStartedHelp": "Set up a new radio and join your local mesh.",
+    "issues": "Report a problem",
+    "issuesHelp": "Open an issue for this app on GitHub.",
+    "shortcutsCard": "Keyboard shortcuts",
+    "commandMenu": "Command menu",
+    "commandMenuHelp": "{{keys}} opens the command menu from anywhere.",
+    "goTo": "Go to {{page}}",
+    "show": "Show",
+    "openLink": "Open",
+    "walkthroughCard": "Getting started",
+    "walkthrough": "Replay the welcome walkthrough",
+    "walkthroughHelp": "Walk through connecting a radio, your name and channels again.",
+    "walkthroughAction": "Start",
+    "troubleshootingCard": "Troubleshooting",
+    "diagnostics": "Diagnostics",
+    "diagnosticsAction": "İndir",
+    "traces": "Traces",
+    "tracesHelp": "Saves request timings to the radio as an OpenTelemetry (OTLP JSON) file, for tools like Jaeger or Grafana Tempo. Addresses are removed."
+  },
+  "appSection": {
+    "browserOnlyTitle": "Saved in this browser only",
+    "browserOnlyDescription": "Changes here apply straight away and don’t change the radio."
+  },
+  "aboutSection": {
+    "versionsCard": "Versions",
+    "webClient": "Web client",
+    "radioFirmware": "Radio firmware",
+    "hardware": "Donanım",
+    "legalCard": "Legal"
+  },
+  "securitySection": {
+    "keysCard": "Keys",
+    "keysCardDescription": "Used for direct messages and to prove messages came from this radio.",
+    "remoteAdminCard": "Remote admin",
+    "remoteAdminCardDescription": "Radios holding one of these keys can change this radio’s settings.",
+    "accessCard": "Access",
+    "accessCardDescription": "How apps can reach this radio and its logs.",
+    "publicKeyHelp": "Shared automatically so others can send you encrypted direct messages.",
+    "privateKeyHelp": "Never share this. If you regenerate it, others can’t send you direct messages until they hear your new key.",
+    "show": "Show",
+    "hide": "Hide",
+    "edit": "Düzenle",
+    "done": "Done",
+    "cancel": "İptal",
+    "adminKeyLabel": "Admin key {{number}}",
+    "adminKeyHelp": "Radios with this key can change this radio’s settings remotely.",
+    "newAdminKey": "New admin key",
+    "newAdminKeyHelp": "Paste the other radio’s public key (base64), choose one of your radios, or generate a new key pair.",
+    "addAdminKey": "Add admin key",
+    "addAdminKeyHelp": "Up to 3.",
+    "addKey": "+ Add key",
+    "removeAdminKey": "Remove admin key {{number}}",
+    "noAdminKeys": "No admin keys. Add one before turning on managed mode.",
+    "removeAdminKeyTitle": "Remove admin key {{number}}?",
+    "removeAdminKeyDescription": "The radio holding this key will no longer be able to change this radio’s settings.",
+    "removeLastManagedKey": "Managed mode is on and this is the last admin key. You can’t save until you add another key or turn managed mode off.",
+    "pickRadio": "Choose radio",
+    "pickRadioTitle": "Choose a radio to manage this one",
+    "pickRadioDescription": "Uses the selected radio’s public key. Once saved, that radio can change this node’s settings remotely, even when managed mode blocks changes from this app.",
+    "pickRadioSearch": "Search radios by name or ID",
+    "pickRadioEmpty": "No other radios with a public key yet.",
+    "keyVerified": "Verified",
+    "generateKey": "Oluştur"
+  },
+  "remoteSettings": {
+    "banner": "Managing {{name}} remotely",
+    "bannerHelp": "Changes go to {{name}} over the mesh, one section at a time.",
+    "exit": "Exit",
+    "exitLabel": "Exit remote settings for {{name}}",
+    "loading": "Loading from {{name}}…",
+    "loadingHelp": "Answers over the mesh can take up to 30 seconds.",
+    "unreachableTitle": "No answer from {{name}}",
+    "unreachableDescription": "Try again or move closer. If the answer arrives late, it still shows up here.",
+    "unauthorizedTitle": "{{name}} refused this radio",
+    "unauthorizedDescription": "This radio’s public key is no longer an admin key on {{name}}. Check admin access again from the node’s details.",
+    "errorTitle": "Couldn’t load this from {{name}}",
+    "errorDescription": "Try again in a moment.",
+    "retry": "Try again",
+    "unavailableTitle": "Can’t manage this node remotely",
+    "notSetUp": "This radio isn’t set up to manage {{name}}. Check admin access from the node’s details first.",
+    "noRadio": "Connect to a radio to manage {{name}} remotely.",
+    "waiting": "Reading this radio’s keys…",
+    "openLocal": "Open this radio’s settings",
+    "restartNote": "Saving sends each changed section to {{name}} separately. It may restart to apply them.",
+    "savedDescription": "{{name}} may restart to apply the changes.",
+    "partialTitle": "Not everything was saved",
+    "partialDescription": "{{saved}} of {{total}} changed sections saved to {{name}}. The rest are still here to save again.",
+    "failedTitle": "Couldn’t save to {{name}}",
+    "failedUnreachable": "No answer from {{name}}. Your changes are still here; try again or move closer.",
+    "failedUnauthorized": "{{name}} refused the change: this radio is no longer one of its admins.",
+    "failedError": "{{name}} didn’t accept the change. Your changes are still here.",
+    "privateKeyRemote": "Kept as {{name}} sent it. The private key can’t be changed remotely.",
+    "securityLocked": "{{name}}’s firmware doesn’t share its private key over remote admin, so its security settings can’t be changed remotely without replacing its identity."
+  },
+  "managedMode": {
+    "bannerTitle": "This radio is managed",
+    "bannerDescription": "It only accepts settings changes from its admin radios. Changes made here are ignored, so its settings are shown read-only."
   }
 }

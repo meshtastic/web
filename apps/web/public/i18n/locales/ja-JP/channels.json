@@ -1,51 +1,66 @@
 {
   "page": {
-    "sectionLabel": "チャンネル",
     "channelName": "Channel: {{channelName}}",
     "broadcastLabel": "プライマリ",
-    "channelIndex": "Ch {{index}}",
-    "import": "インポート",
-    "export": "Export"
+    "channelIndex": "Ch {{index}}"
   },
-  "validation": {
-    "pskInvalid": "Please enter a valid {{bits}} bit PSK."
+  "header": {
+    "frequency": "Freq: {{frequency}} MHz",
+    "slot": "Slot: {{slot}}",
+    "slotAuto": "Slot: Auto"
   },
-  "settings": {
-    "label": "チャンネル設定",
-    "description": "Crypto, MQTT & misc settings"
-  },
-  "role": {
-    "label": "役割",
-    "description": "Device telemetry is sent over PRIMARY. Only one PRIMARY allowed",
-    "options": {
-      "primary": "PRIMARY",
-      "disabled": "DISABLED",
-      "secondary": "SECONDARY"
+  "legend": {
+    "primary": "プライマリ",
+    "secondary": "セカンダリ",
+    "dialog": {
+      "title": "チャンネル機能",
+      "description": "What the primary and secondary channels do and what the channel icons mean.",
+      "primaryFeature": "定期的な位置情報とテレメトリのブロードキャスト",
+      "secondaryNoTelemetry": "定期的なテレメトリブロードキャストなし",
+      "secondaryPositionFeature": "プライマリーチャンネルで位置情報を無効にすると、位置情報が有効な最初のセカンダリーチャンネルで定期的な位置情報ブロードキャストが可能になります。無効にしない場合は、手動での位置情報リクエストが必要です。",
+      "manualPositionRequest": "手動での位置情報のリクエストが必要",
+      "iconMeanings": "アイコンの意味"
     }
   },
-  "psk": {
-    "label": "Pre-Shared Key",
-    "description": "Supported PSK lengths: 256-bit, 128-bit, 8-bit, Empty (0-bit)",
-    "generate": "Generate"
+  "icons": {
+    "location": {
+      "label": "位置情報の共有",
+      "description": "定期的な位置情報ブロードキャスト"
+    },
+    "uplink": {
+      "label": "MQTT Uplink Enabled",
+      "description": "メッシュからのメッセージは、いずれかのノードに設定されたゲートウェイを通じてパブリックなインターネットに送信されます。"
+    },
+    "downlink": {
+      "label": "MQTT Downlink Enabled",
+      "description": "パブリックなインターネットゲートウェイからのメッセージが、ローカルメッシュに転送されます。ゼロホップポリシーにより、デフォルトの MQTT サーバーからのトラフィックはこのデバイスより先には伝播しません。"
+    }
   },
-  "name": {
-    "label": "名前",
-    "description": "A unique name for the channel <12 bytes, leave blank for default"
+  "security": {
+    "label": "セキュリティ状態",
+    "secure": {
+      "label": "安全",
+      "description": "緑のロックは、チャンネルが 128 ビットまたは 256 ビットの AES 鍵で安全に暗号化されていることを示します。"
+    },
+    "insecureNoPrecise": {
+      "label": "安全でないチャンネル、正確な位置情報なし",
+      "description": "黄色い開いたロックは、チャンネルが安全に暗号化されておらず、正確な位置データには使用されず、鍵が全くないか既知の 1 バイト鍵を使用していることを示します。"
+    },
+    "insecurePreciseOnly": {
+      "label": "安全でないチャンネル、正確な位置情報あり",
+      "description": "赤い開いたロックは、チャンネルが安全に暗号化されておらず、正確な位置データに使用され、鍵が全くないか既知の 1 バイト鍵を使用していることを示します。"
+    },
+    "insecurePreciseMqtt": {
+      "label": "Warning: Insecure, Precise Location & MQTT Uplink",
+      "description": "警告付きの赤い開いたロックは、チャンネルが安全に暗号化されておらず、MQTT 経由でインターネットにアップリンクされている正確な位置データに使用され、鍵が全くないか既知の 1 バイト鍵を使用していることを示します。"
+    }
   },
-  "uplinkEnabled": {
-    "label": "Uplink Enabled",
-    "description": "Send messages from the local mesh to MQTT"
-  },
-  "downlinkEnabled": {
-    "label": "Downlink Enabled",
-    "description": "Send messages from MQTT to the local mesh"
+  "validation": {
+    "pskInvalid": "Please enter a valid {{bits}} bit PSK.",
+    "pskAnyLength": "Use no key, the 1 byte default key, or a 128 or 256 bit key."
   },
   "positionPrecision": {
-    "label": "Location",
-    "description": "The precision of the location to share with the channel. Can be disabled.",
     "options": {
-      "none": "Do not share location",
-      "precise": "Precise Location",
       "metric_km23": "Within 23 kilometers",
       "metric_km12": "Within 12 kilometers",
       "metric_km5_8": "Within 5.8 kilometers",
@@ -67,5 +82,93 @@
       "imperial_ft300": "Within 300 feet",
       "imperial_ft150": "Within 150 feet"
     }
+  },
+  "beaconOffers": {
+    "title": "Mesh Beacon offers",
+    "from": "Invitation from {{sender}}",
+    "defaultChannel": "Default channel",
+    "addHint": "Joining adds this channel. The radio stays on its current settings.",
+    "switchHint": "Joining replaces your primary channel and LoRa settings. The radio retunes and reboots.",
+    "join": "参加",
+    "switch": "Switch",
+    "dismiss": "閉じる"
+  },
+  "slots": {
+    "listLabel": "Channel slots",
+    "empty": "Empty",
+    "summary": "{{role}} · {{key}}",
+    "role": {
+      "primary": "プライマリ",
+      "secondary": "セカンダリ",
+      "disabled": "無効"
+    },
+    "keyKind": {
+      "default": "Default key",
+      "aes128": "AES-128",
+      "aes256": "AES-256",
+      "none": "No encryption",
+      "custom": "Custom key"
+    },
+    "sharesPosition": "Shares position",
+    "unsaved": "Unsaved changes"
+  },
+  "editor": {
+    "title": "Slot {{index}} · {{name}}",
+    "disabledHelp": "This slot is off. Make it secondary to add a channel here.",
+    "name": {
+      "label": "名前",
+      "help": "Up to 11 bytes. Leave blank for the default name."
+    },
+    "role": {
+      "label": "役割",
+      "help": "Slot 0 is the primary channel. Others are secondary or off."
+    },
+    "encryption": {
+      "label": "暗号化",
+      "help": "Default key is public: anyone with the app can read it."
+    },
+    "key": {
+      "label": "Key",
+      "help": "Share it only through the channel link or QR code.",
+      "show": "表示",
+      "hide": "非表示",
+      "generate": "Generate new",
+      "edit": "編集",
+      "done": "完了"
+    },
+    "precision": {
+      "label": "Share position",
+      "help": "How precisely your location is shared on this channel.",
+      "off": "オフ",
+      "precise": "Precise"
+    },
+    "mute": {
+      "label": "通知をミュート",
+      "help": "Silences notifications for this channel on this device and in apps that honour it."
+    },
+    "mqttCard": "MQTT for this channel",
+    "uplink": {
+      "label": "Uplink",
+      "help": "Send this channel’s messages to the MQTT server."
+    },
+    "downlink": {
+      "label": "Downlink",
+      "help": "Bring messages from the MQTT server into this channel."
+    },
+    "discardTitle": "Discard invalid changes?",
+    "discardDescription": "Slot {{index}} has changes that can’t be saved yet. Switching slots throws them away.",
+    "discardConfirm": "Discard and switch"
+  },
+  "share": {
+    "title": "Share this channel",
+    "qrLabel": "QR code for {{name}}",
+    "linkLabel": "Channel link",
+    "replaceHint": "A Replace link: it replaces the channels on the receiver's radio and applies your LoRa settings.",
+    "addHint": "An Add link: it adds this channel and keeps the receiver's channels and LoRa settings.",
+    "download": "Download QR",
+    "more": "More sharing options",
+    "import": "Import channels",
+    "notOnRadio": "Save this channel to the radio to share it.",
+    "waitingForLora": "Waiting for the radio's LoRa settings, which this link shares."
   }
 }

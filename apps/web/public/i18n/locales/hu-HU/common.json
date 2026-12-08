@@ -3,7 +3,7 @@
     "apply": "Alkalmaz",
     "addConnection": "Add Connection",
     "saveConnection": "Save connection",
-    "backupKey": "Kulcs biztonsági mentése",
+    "saveChanges": "Save changes",
     "cancel": "Megszakítani",
     "connect": "Csatlakozás",
     "clearMessages": "Üzenetek törlése",
@@ -14,12 +14,10 @@
     "download": "Letöltés",
     "disconnect": "Leválasztás",
     "export": "Exportálás",
-    "generate": "Generálás",
     "regenerate": "Újragenerálás",
     "import": "Importálás",
     "message": "Üzenet",
     "now": "Most",
-    "ok": "OK",
     "print": "Nyomtatás",
     "remove": "Törlés",
     "requestNewKeys": "Új kulcsok kérése",
@@ -42,16 +40,13 @@
     "cps": "CPS",
     "dbm": "dBm",
     "hertz": "Hz",
-    "hop": {
-      "one": "Ugrás",
-      "plural": "Ugrások"
-    },
     "hopsAway": {
       "one": "{{count}} ugrásnyira",
       "plural": "{{count}} ugrásnyira",
       "unknown": "Ismeretlen ugrásszám távolság"
     },
     "megahertz": "MHz",
+    "kilohertz": "kHz",
     "raw": "nyers",
     "meter": {
       "one": "Méter",
@@ -82,9 +77,7 @@
     },
     "day": {
       "one": "Nap",
-      "plural": "Napok",
-      "today": "Ma",
-      "yesterday": "Tegnap"
+      "plural": "Napok"
     },
     "month": {
       "one": "Hónap",
@@ -94,7 +87,6 @@
       "one": "Év",
       "plural": "Évek"
     },
-    "snr": "SNR",
     "volt": {
       "one": "Volt",
       "plural": "Volt",
@@ -110,6 +102,17 @@
       "suffix": "°"
     }
   },
+  "interval": {
+    "seconds_one": "{{count}} second",
+    "seconds_other": "{{count}} seconds",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "hours_one": "{{count}} hour",
+    "hours_other": "{{count}} hours",
+    "alwaysOn": "Always on",
+    "off": "Off",
+    "deviceDefault": "Device default"
+  },
   "security": {
     "0bit": "Üres",
     "8bit": "8 bit",
@@ -123,7 +126,6 @@
     "num": "??"
   },
   "nodeUnknownPrefix": "!",
-  "unset": "NEM BEÁLLÍTOTT",
   "fallbackName": "Meshtastic {{last4}}",
   "node": "Csomópont",
   "formValidation": {
@@ -150,6 +152,10 @@
       "128bit": "A kulcsnak 128 bites előre megosztott kulcsnak (PSK) kell lennie.",
       "256bit": "A kulcsnak 256 bites előre megosztott kulcsnak (PSK) kell lennie."
     },
+    "adminKey": {
+      "isPrivateKey": "This is this radio’s private key. Paste the public key of the radio that will manage it, and keep the private key secret.",
+      "isOwnPublicKey": "This is this radio’s own public key. Paste the public key of the radio that will manage it."
+    },
     "required": {
       "generic": "A mező kitöltése kötelező.",
       "managed": "Legalább egy admin kulcs szükséges, ha a csomópont kezelt.",
@@ -157,8 +163,16 @@
     },
     "invalidOverrideFreq": {
       "number": "Érvénytelen formátum, 410–930 MHz közötti értéket vagy 0-t (alapértelmezett) várunk."
-    }
+    },
+    "presetNotAllowedInRegion": "This preset is not allowed in the selected region. Pick one of the listed presets.",
+    "presetNeedsFirmware28": "This preset needs firmware 2.8 or newer. Older firmware falls back to Long Fast.",
+    "longNameTooManyBytes": "Too long: {{params.current}} of {{params.maximum}} bytes. Emoji and accented letters use more than one byte each, and longer names are cut off by the firmware.",
+    "regionNeedsFirmware28": "This region needs firmware 2.8 or newer. Update the node's firmware to use it."
   },
   "yes": "Igen",
-  "no": "Nem"
+  "no": "Nem",
+  "diagnostics": {
+    "download": "Download diagnostics",
+    "help": "Saves recent app logs to attach to a bug report. Radio addresses, locations and keys are removed."
+  }
 }

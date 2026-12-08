@@ -3,7 +3,7 @@
     "apply": "Применить",
     "addConnection": "Добавить подключение",
     "saveConnection": "Сохранить подключение",
-    "backupKey": "Резервное копирование",
+    "saveChanges": "Save changes",
     "cancel": "Отмена",
     "connect": "Подключиться",
     "clearMessages": "Очистить сообщения",
@@ -14,12 +14,10 @@
     "download": "Скачать",
     "disconnect": "Отключиться",
     "export": "Экспорт",
-    "generate": "Создать",
     "regenerate": "Сгенерировать новый",
     "import": "Импортировать",
     "message": "Сообщение",
     "now": "Сейчас",
-    "ok": "Лады",
     "print": "Печать",
     "remove": "Удалить",
     "requestNewKeys": "Запросить новые ключи",
@@ -42,16 +40,13 @@
     "cps": "Чирпов",
     "dbm": "дБм",
     "hertz": "Гц",
-    "hop": {
-      "one": "Хоп",
-      "plural": "Хопов"
-    },
     "hopsAway": {
       "one": "{{count}} хопов до",
       "plural": "{{count}} хопов",
       "unknown": "Неизвестное кол-во хопов"
     },
     "megahertz": "МГц",
+    "kilohertz": "кГц",
     "raw": "исх.",
     "meter": {
       "one": "Метр",
@@ -82,9 +77,7 @@
     },
     "day": {
       "one": "День",
-      "plural": "Дней",
-      "today": "Сегодня",
-      "yesterday": "Вчера"
+      "plural": "Дней"
     },
     "month": {
       "one": "Месяц",
@@ -94,7 +87,6 @@
       "one": "Год",
       "plural": "Лет"
     },
-    "snr": "Сигнал/шум",
     "volt": {
       "one": "Вольт",
       "plural": "Вольт",
@@ -110,6 +102,17 @@
       "suffix": "°"
     }
   },
+  "interval": {
+    "seconds_one": "{{count}} second",
+    "seconds_other": "{{count}} seconds",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "hours_one": "{{count}} hour",
+    "hours_other": "{{count}} hours",
+    "alwaysOn": "Always on",
+    "off": "Выкл",
+    "deviceDefault": "Device default"
+  },
   "security": {
     "0bit": "Пусто",
     "8bit": "8 бит",
@@ -123,7 +126,6 @@
     "num": "??"
   },
   "nodeUnknownPrefix": "!",
-  "unset": "Не установлено",
   "fallbackName": "Meshtastic {{last4}}",
   "node": "Нода",
   "formValidation": {
@@ -150,6 +152,10 @@
       "128bit": "Общий ключ должен быть 128-битным (PSK)",
       "256bit": "Общий ключ должен быть 256-битным (PSK)"
     },
+    "adminKey": {
+      "isPrivateKey": "This is this radio’s private key. Paste the public key of the radio that will manage it, and keep the private key secret.",
+      "isOwnPublicKey": "This is this radio’s own public key. Paste the public key of the radio that will manage it."
+    },
     "required": {
       "generic": "Это поле обязательное",
       "managed": "Для управления нодой требуется по крайней мере один ключ администратора",
@@ -157,8 +163,16 @@
     },
     "invalidOverrideFreq": {
       "number": "Недопустимый формат, должно быть значение в диапазоне 410-930 МГц (0 по умолчанию)"
-    }
+    },
+    "presetNotAllowedInRegion": "This preset is not allowed in the selected region. Pick one of the listed presets.",
+    "presetNeedsFirmware28": "This preset needs firmware 2.8 or newer. Older firmware falls back to Long Fast.",
+    "longNameTooManyBytes": "Too long: {{params.current}} of {{params.maximum}} bytes. Emoji and accented letters use more than one byte each, and longer names are cut off by the firmware.",
+    "regionNeedsFirmware28": "This region needs firmware 2.8 or newer. Update the node's firmware to use it."
   },
   "yes": "Да",
-  "no": "Нет"
+  "no": "Нет",
+  "diagnostics": {
+    "download": "Download diagnostics",
+    "help": "Saves recent app logs to attach to a bug report. Radio addresses, locations and keys are removed."
+  }
 }

@@ -1,59 +1,154 @@
 {
   "nodeDetail": {
-    "publicKeyEnabled": {
-      "label": "Publiczny klucz włączony"
-    },
-    "noPublicKey": {
-      "label": "Brak klucza publicznego"
-    },
-    "directMessage": {
-      "label": "Wiadomość bezpośrednia {{shortName}}"
-    },
     "favorite": {
       "label": "Ulubiony",
       "tooltip": "Dodaj lub usuń ten węzeł z ulubionych"
     },
-    "notFavorite": {
-      "label": "Nie ulubiony"
-    },
     "error": {
       "label": "Błąd",
       "text": "Wystąpił błąd podczas pobierania danych węzła. Spróbuj ponownie później."
-    },
-    "status": {
-      "heard": "Usłyszano",
-      "mqtt": "MQTT"
-    },
-    "elevation": {
-      "label": "Elewacja"
-    },
-    "channelUtil": {
-      "label": "Użycie kanału"
-    },
-    "airtimeUtil": {
-      "label": "Użycie czasu ant"
     }
   },
   "nodesTable": {
-    "headings": {
-      "longName": "Długa nazwa",
-      "connection": "Połączenie",
-      "lastHeard": "Ostatnio słyszany",
-      "encryption": "Szyfrowanie",
-      "model": "Model",
-      "macAddress": "Adres MAC"
-    },
-    "connectionStatus": {
-      "direct": "Bezpośrednio",
-      "away": "nieobecny",
-      "viaMqtt": ", przez MQTT"
+    "lastHeardStatus": {
+      "never": "Nigdy"
     }
   },
-  "actions": {
-    "added": "Dodano",
-    "removed": "Usunięto",
-    "ignoreNode": "Ignoruj węzeł",
-    "unignoreNode": "Od-ignoruj węzeł",
-    "requestPosition": "Poproś o pozycję"
+  "trust": {
+    "signed": {
+      "label": "Signed",
+      "tooltip": "This node signs its packets (XEdDSA), so your radio can verify they really come from it."
+    },
+    "unheard": {
+      "label": "Not heard on current LoRa settings",
+      "tooltip": "Last heard before this radio's LoRa settings changed. It may not be reachable on the current settings."
+    },
+    "muted": {
+      "label": "Muted",
+      "tooltip": "Notifications from this node are muted."
+    },
+    "statusMessage": {
+      "label": "Status message"
+    }
+  },
+  "page": {
+    "summary": "{{known}} known · {{recent}} heard in the last 2 h",
+    "searchLabel": "Search nodes",
+    "searchPlaceholder": "Search by name, short name or node ID",
+    "filtersLabel": "Filter nodes",
+    "sortLabel": "Sort nodes",
+    "sortBy": "Sort: {{column}}",
+    "favoritesFirst": "Favorites first",
+    "tableLabel": "Known nodes",
+    "noMatches": "No nodes match",
+    "noMatchesDescription": "Try another search or filter.",
+    "clearFilters": "Clear filters",
+    "noNodes": "No nodes yet",
+    "noNodesDescription": "Nodes show up here once your radio hears them.",
+    "selectPrompt": "Select a node to see its details and actions.",
+    "back": "Back to nodes",
+    "detailsShown": "Details for {{name}} shown in the side panel"
+  },
+  "quickFilter": {
+    "all": "Wszystkie",
+    "favorites": "Ulubione",
+    "recent": "Heard < 2 h",
+    "direct": "Bezpośrednio",
+    "hasPosition": "Has position"
+  },
+  "column": {
+    "node": "Węzeł",
+    "name": "Przyjazna nazwa",
+    "role": "Rola",
+    "hardware": "Sprzęt",
+    "hops": "Skoki",
+    "snr": "SNR:",
+    "battery": "Bateria",
+    "distance": "Odległość",
+    "remoteAdmin": "Remote admin",
+    "lastHeard": "Aktywność",
+    "encryption": "Szyfrowanie",
+    "actions": "Actions"
+  },
+  "value": {
+    "direct": "Bezpośrednio",
+    "hops_one": "{{count}} hop",
+    "hops_other": "{{count}} hops",
+    "hopsUnknown": "Unknown hops",
+    "viaMqtt": "Przez MQTT",
+    "never": "Nigdy",
+    "notAvailable": "—",
+    "pluggedIn": "Podłączony",
+    "db": "{{value}} dB",
+    "volts": "{{value}} V",
+    "thisRadio": "This radio",
+    "heardAgo": "heard {{time}}",
+    "neverHeard": "never heard",
+    "favorite": "Ulubiony",
+    "ignored": "Ignored",
+    "encrypted": "Public key known: direct messages are end-to-end encrypted",
+    "notEncrypted": "No public key: direct messages use the channel key",
+    "messageNode": "Message {{name}}"
+  },
+  "details": {
+    "label": "Node details",
+    "message": "Wiadomość",
+    "showOnMap": "Show on map",
+    "signal": "Sygnał:",
+    "quickActions": "Quick actions",
+    "traceroute": "Pokaż trasę",
+    "requestPosition": "Poproś o pozycję",
+    "addFavorite": "Dodaj do ulubionych",
+    "removeFavorite": "Usuń z ulubionych",
+    "ignore": "Ignoruj węzeł",
+    "unignore": "Stop ignoring node",
+    "verifyKey": "Verify key",
+    "checkAdminAccess": "Check admin access",
+    "checkAdminAccessAgain": "Check admin access again",
+    "checkingAdminAccess": "Checking…",
+    "remoteAdmin": "Remote admin",
+    "remove": "Usuń węzeł",
+    "allDetails": "Telemetry and raw data",
+    "about": "O aplikacji",
+    "nodeId": "ID węzła",
+    "nodeNumber": "Node number",
+    "mac": "MAC address",
+    "status": "Status",
+    "messageable": "Accepts direct messages",
+    "power": "Zasilanie",
+    "voltage": "Napięcie",
+    "channelUtil": "Wykorzystanie kanału",
+    "airUtil": "Wykorzystanie eteru",
+    "uptime": "Czas pracy",
+    "position": "Pozycjonowanie",
+    "coordinates": "Coordinates",
+    "altitude": "Wysokość",
+    "noPosition": "No position shared yet.",
+    "security": "Bezpieczeństwo",
+    "publicKey": "Public key",
+    "noPublicKey": "No public key",
+    "keyVerified": "Verified manually",
+    "keyNotVerified": "Not verified",
+    "signed": "Signs its packets (XEdDSA)",
+    "unheard": "Not heard on the current LoRa settings",
+    "meters": "{{value}} m",
+    "error": "This node reported an error, such as a public key mismatch. Messages to it may fail."
+  },
+  "toast": {
+    "tracerouteFailed": "Traceroute failed",
+    "positionRequestFailed": "Position request failed",
+    "keyVerificationFailed": "Could not start key verification",
+    "adminAccessGranted": "You can manage {{name}} remotely",
+    "adminAccessUnreachable": "Could not reach {{name}}. Try again or move closer.",
+    "adminAccessFailed": "Could not check admin access on {{name}}. Try again later."
+  },
+  "adminAccess": {
+    "refusedTitle": "{{name}} doesn’t list this radio’s key",
+    "refusedDescription": "To manage {{name}} from here, add this radio’s public key as an admin key on {{name}}, in Settings → Security → Remote admin. Then check again.",
+    "localPublicKey": "This radio’s public key",
+    "copyKey": "Copy key"
+  },
+  "avatar": {
+    "adminAccess": "You can manage this node remotely"
   }
 }

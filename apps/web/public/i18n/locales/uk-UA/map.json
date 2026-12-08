@@ -3,36 +3,71 @@
     "GeolocateControl.FindMyLocation": "Визначити моє місце розтушування",
     "NavigationControl.ZoomIn": "Приблизити",
     "NavigationControl.ZoomOut": "Віддалити",
-    "CooperativeGesturesHandler.WindowsHelpText": "Use Ctrl + scroll to zoom the map",
-    "CooperativeGesturesHandler.MacHelpText": "Use ⌘ + scroll to zoom the map",
-    "CooperativeGesturesHandler.MobileHelpText": "Use two fingers to move the map"
-  },
-  "layerTool": {
-    "nodeMarkers": "Show nodes",
-    "directNeighbors": "Show direct connections",
-    "remoteNeighbors": "Show remote connections",
-    "positionPrecision": "Show position precision",
-    "traceroutes": "Show traceroutes",
-    "waypoints": "Show waypoints"
-  },
-  "mapMenu": {
-    "locateAria": "Locate my node",
-    "layersAria": "Змінити стиль мапи"
+    "CooperativeGesturesHandler.WindowsHelpText": "Використовуйте Ctrl + коліщатко для масштабування мапи",
+    "CooperativeGesturesHandler.MacHelpText": "Використовуйте ⌘ + коліщатко для масштабування мапи",
+    "CooperativeGesturesHandler.MobileHelpText": "Використовуйте два пальці для переміщення мапи"
   },
   "waypointDetail": {
     "edit": "Редагувати",
+    "details": "Деталі дорожньої точки",
     "description": "Опис:",
     "createdBy": "Відредаговано:",
     "createdDate": "Створено:",
     "updated": "Оновлено:",
     "expires": "Діє до:",
     "distance": "Відстань:",
-    "bearing": "Absolute bearing:",
+    "bearing": "Абсолютний азимут:",
     "lockedTo": "Заблоковано:",
     "latitude": "Широта:",
     "longitude": "Довгота:"
   },
-  "myNode": {
-    "tooltip": "Цей пристрій"
+  "page": {
+    "title": "Мапа",
+    "nodesWithPosition_one": "{{count}} вузол із координатами",
+    "nodesWithPosition_other": "{{count}} вузлів із координатами",
+    "findLabel": "Знайти вузол на мапі",
+    "findPlaceholder": "Знайти вузол",
+    "nodeListLabel": "Вузли на мапі",
+    "showNodes": "Вузли",
+    "noPositions": "Жоден вузол ще не поділився своїми координатами.",
+    "noMatches": "Немає відповідних вузлів."
+  },
+  "layers": {
+    "title": "Шари",
+    "open": "Шари мапи",
+    "nodeMarkers": "Вузли",
+    "directNeighbors": "Прямі з'єднання",
+    "remoteNeighbors": "Сусідні з'єднання",
+    "waypoints": "Дорожні точки",
+    "positionPrecision": "Кола точності",
+    "heatmap": "Теплова мапа",
+    "heatmapMode": "Режим теплової мапи",
+    "density": "Щільність",
+    "snr": "SNR"
+  },
+  "controls": {
+    "label": "Елементи керування мапою",
+    "center": "Центрувати на моєму пристрої",
+    "zoomIn": "Приблизити",
+    "zoomOut": "Віддалити"
+  },
+  "selected": {
+    "close": "Закрити",
+    "traceroute": "Маршрут",
+    "moreDetails": "Деталі вузла",
+    "altitude": "Висота {{value}} м"
+  },
+  "pins": {
+    "expandStack_one": "Показати ще {{count}} вузол тут",
+    "expandStack_other": "Показати ще {{count}} вузлів тут"
+  },
+  "snrTooltip": {
+    "label": "сигнал/шум:",
+    "unit": "дБ"
+  },
+  "loadError": {
+    "title": "Не вдалося завантажити мапу",
+    "description": "Не вдалося завантажити її код. Це може статися після оновлення або в офлайн-режимі. Перезавантажте сторінку, щоб спробувати ще раз.",
+    "reload": "Перезавантажити"
   }
 }

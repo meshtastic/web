@@ -3,37 +3,329 @@
     "title": "Сообщения: {{chatName}}",
     "placeholder": "Введите сообщение"
   },
-  "emptyState": {
-    "title": "Выберите чат",
-    "text": "Пока нет сообщений"
-  },
-  "selectChatPrompt": {
-    "text": "Выберите канал или ноду для начала общения"
-  },
-  "sendMessage": {
-    "placeholder": "Введите ваше сообщение здесь...",
-    "sendButton": "Отправить"
-  },
   "actionsMenu": {
     "addReactionLabel": "Добавить реакцию",
     "replyLabel": "Ответить"
   },
-  "deliveryStatus": {
-    "delivered": {
-      "label": "Сообщение доставлено",
-      "displayText": "Сообщение доставлено"
-    },
-    "failed": {
-      "label": "Не удалось отправить сообщение",
-      "displayText": "Ошибка отправки"
-    },
-    "unknown": {
-      "label": "Статус сообщения неизвестен",
-      "displayText": "Неизвестное состояние"
-    },
-    "waiting": {
-      "label": "Отправка сообщения",
-      "displayText": "Ожидание отправки"
+  "signature": {
+    "signed": {
+      "label": "Signed message",
+      "tooltip": "Signed by the sender (XEdDSA) and verified by your radio."
     }
+  },
+  "diagnostics": {
+    "transport": {
+      "mqtt": {
+        "label": "Via MQTT",
+        "tooltip": "Reached the mesh through an MQTT gateway."
+      },
+      "udp": {
+        "label": "Via UDP",
+        "tooltip": "Reached your radio over multicast UDP."
+      },
+      "api": {
+        "label": "Via API",
+        "tooltip": "Sent to your radio by an app connected to it."
+      }
+    }
+  },
+  "status": {
+    "title": "Статус доставки сообщения",
+    "errorTitle": "Ошибки",
+    "showDetails": "Показать статус сообщения",
+    "resend": "Отправить",
+    "close": "Закрыть",
+    "relays_one": "Acknowledged by {{count}} node",
+    "relays_other": "Acknowledged by {{count}} nodes",
+    "relayedBy": "Relayed by {{relay}}",
+    "ackRelayedBy": "Ack relayed by {{relay}}",
+    "enroute": "Отправка…",
+    "delivered": "Отправлено в сеть",
+    "relayedNotConfirmed": "Передано, не подтверждено получателем",
+    "recipientDelivered": "Доставлено получателю",
+    "recipientDeliveredProven": "Доставлено получателю - доказано",
+    "ackProofInvalid": "Сбой проверки доставки",
+    "unknown": "Неизвестно",
+    "error": {
+      "maxRetransmit": "Не удалось доставить в сеть",
+      "noRoute": "Нет маршрута",
+      "noChannel": "Несовпадение канала/ключа",
+      "noInterface": "Нет радиоинтерфейса",
+      "dutyCycleLimit": "Ограничение рабочего цикла (Dity cycle)",
+      "rateLimitExceeded": "Ограничение скорости",
+      "tooLarge": "Слишком большое сообщение для отправки",
+      "noResponse": "Нет ответа приложения",
+      "badRequest": "Неверный запрос",
+      "notAuthorized": "Не авторизовано",
+      "pkiFailed": "Не удалось отправить зашифрованное сообщение",
+      "pkiUnknownPubkey": "Получателю нужен ваш ключ",
+      "pkiSendFailPublicKey": "Ключ получателя недоступен",
+      "adminBadSessionKey": "Сеанс администратора истёк",
+      "adminPublicKeyUnauthorized": "Ключ администратора не авторизован",
+      "unknownError": "Not delivered"
+    },
+    "detail": {
+      "noRoute": "В mesh-сети не найден маршрут к целевой ноде. Повторите попытку, когда больше нод станут доступны.",
+      "gotNak": "Нода отклонила это сообщение. Повторите попытку, когда маршрут изменится.",
+      "timeout": "Подтверждение не было получено вовремя. Повтори попытку, когда улучшится сигнал или покрытие mesh-сети.",
+      "maxRetransmit": "Ни одна нода не подтвердила это сообщение. Повтори попытку, когда улучшится сигнал или покрытие mesh-сети.",
+      "noChannel": "Отправитель или получатель не смогли использовать совпадающий канал/ключ для этого сообщения.",
+      "noInterface": "У отправителя нет подходящего радиоинтерфейса для этого сообщения.",
+      "dutyCycleLimit": "Местные ограничения эфирного времени временно блокируют отправку. Подождите перед повторной попыткой.",
+      "rateLimitExceeded": "Сообщения отправляются слишком быстро. Подождите перед повторной попыткой.",
+      "tooLarge": "Сократи сообщение и отправь его снова.",
+      "noResponse": "Назначение получило запрос, но ни одно приложение или модуль не ответили. Повторите попытку, когда получатель будет доступен.",
+      "badRequest": "Назначение отклонило этот запрос как недействительный.",
+      "notAuthorized": "Назначение отклонило этот запрос, так как он не авторизован.",
+      "pkiFailed": "Не удалось использовать зашифрованный путь отправки. Дождитесь синхронизации информации о нодах или ключей, затем повторите попытку.",
+      "pkiUnknownPubkey": "Получатель ещё не знает твой открытый ключ. Твоя нода может автоматически делиться своей информацией; повторите попытку после синхронизации.",
+      "pkiSendFailPublicKey": "Твоя нода ещё не имеет открытого ключа получателя. Дождись синхронизации информации о нодах, затем повтори попытку.",
+      "adminBadSessionKey": "Ключ сеанса администратора отсутствует, истёк или недействителен. Запросите новый сеанс, прежде чем повторить попытку.",
+      "adminPublicKeyUnauthorized": "Удалённая нода не авторизует твой ключ администратора."
+    },
+    "proof": {
+      "verified": "Доставка проверена",
+      "verifiedInfo": "Упомянутая вами нода подтвердила, что она получил это сообщение.",
+      "failed": "Сбой проверки доставки",
+      "failedInfo": "Что-то признало это сообщение без ключа, только зацепки получателя.",
+      "noKey": "Доказательство доставки не проверено",
+      "noKeyInfo": "Доказательство доставки прибыло, но не было ключа для его проверки."
+    }
+  },
+  "sidebar": {
+    "title": "Сообщения",
+    "chatsTitle": "Chats",
+    "newDm": "New direct message",
+    "search": "Search chats, nodes, settings",
+    "searchMobile": "Search chats and nodes",
+    "filterLabel": "Filter conversations",
+    "filterAll": "Всё",
+    "filterUnread": "Unread",
+    "filterFavorites": "Избранное",
+    "filterChannels": "Каналы",
+    "channels": "Каналы",
+    "directMessages": "Личные сообщения",
+    "addChannel": "Добавить канал",
+    "previewYou": "You: {{text}}",
+    "previewSender": "{{name}}: {{text}}",
+    "noMessages": "Пока нет сообщений",
+    "emptyFilter": "No conversations here",
+    "noDirect": "No direct messages yet"
+  },
+  "chats": {
+    "title": "Pick a chat to start",
+    "description": "Choose a channel or direct message on the left, or start something new.",
+    "newDmTitle": "New direct message",
+    "newDmHint": "Pick a node you've heard",
+    "addChannelTitle": "Add a channel",
+    "addChannelHint": "From a link or QR code",
+    "jumpTitle": "Jump anywhere",
+    "jumpHint": "Press {{shortcut}}",
+    "heardRecently": "Heard recently"
+  },
+  "header": {
+    "encrypted": "Encrypted",
+    "defaultKey": "Default key",
+    "notEncrypted": "Not encrypted",
+    "channelNumber": "Channel {{index}}",
+    "nodesKnown_one": "{{count}} node known",
+    "nodesKnown_other": "{{count}} nodes known",
+    "endToEnd": "End-to-end encrypted",
+    "channelKey": "Encrypted with channel key",
+    "heardAgo": "heard {{time}}",
+    "neverHeard": "never heard",
+    "traceroute": "Трассировка маршрута",
+    "requestPosition": "Запросить позицию",
+    "showOnMap": "Показать на карте",
+    "moreActions": "More conversation actions",
+    "clearConversation": "Clear this conversation",
+    "clearConfirmTitle": "Clear this conversation?",
+    "clearConfirmDescription": "Removes every message in {{name}} from this browser. Other nodes keep their copies.",
+    "clearConfirm": "Очистить",
+    "deleteAll": "Delete all messages…",
+    "nodeDetails": "Node details",
+    "back": "Back to chats",
+    "channelDetails": "Channel details",
+    "closeDetails": "Close details",
+    "pkiTooltip": "Messages to this node are encrypted with its public key.",
+    "pskTooltip": "This node's public key is unknown, so messages use the channel key."
+  },
+  "thread": {
+    "label": "Messages in {{name}}",
+    "loadingOlder": "Loading older messages…",
+    "empty": "No messages yet. Say hello.",
+    "newMessages_one": "{{count}} new message",
+    "newMessages_other": "{{count}} new messages",
+    "announceIncoming": "New message from {{name}}: {{text}}",
+    "you": "В",
+    "hops_one": "{{count}} hop",
+    "hops_other": "{{count}} hops",
+    "snr": "SNR {{value}} dB",
+    "rssi": "RSSI {{value}} dBm",
+    "sendFailed": "Message not sent",
+    "reactionFailed": "Reaction not sent",
+    "retryFailed": "Couldn't send again",
+    "copied": "Скопировано в буфер обмена",
+    "hopsUnknown": "? hops",
+    "announceMany_one": "{{count}} new message",
+    "announceMany_other": "{{count}} new messages",
+    "copyFailed": "Couldn't copy the text"
+  },
+  "bubble": {
+    "reactOrReply": "React or reply",
+    "reactOrReplyTo": "React or reply to {{name}}",
+    "actions": "Message actions",
+    "reactWith": "React with {{name}}",
+    "moreReactions": "Больше реакций",
+    "pickReaction": "Pick a reaction",
+    "reply": "Ответить",
+    "replyTo": "Reply to {{name}}",
+    "moreActions": "Ещё действия",
+    "copyText": "Copy text",
+    "deliveryDetails": "Delivery details",
+    "retry": "Повторить",
+    "delivered": "Доставлено",
+    "deliveredProven": "Delivered · proven",
+    "heardBy_one": "Heard by {{count}} node",
+    "heardBy_other": "Heard by {{count}} nodes",
+    "waiting": "Waiting for acknowledgement",
+    "relayedWaiting": "Relayed, waiting for acknowledgement",
+    "notDelivered": "Not delivered",
+    "notDeliveredReason": "Not delivered ({{reason}})",
+    "fromYou": "В"
+  },
+  "reactions": {
+    "label": "Реакции",
+    "chip_one": "{{emoji}} {{count}} reaction",
+    "chip_other": "{{emoji}} {{count}} reactions",
+    "chipMine_one": "{{emoji}} {{count}} reaction, including you",
+    "chipMine_other": "{{emoji}} {{count}} reactions, including you",
+    "sending": "Sending reaction",
+    "failed": "Your reaction wasn't delivered",
+    "retry": "Send {{emoji}} again"
+  },
+  "reply": {
+    "replyingTo": "Replying to {{name}}",
+    "yourself": "yourself",
+    "cancel": "Отменить ответ",
+    "unavailable": "Original message unavailable",
+    "quote": "{{name}}: {{text}}",
+    "showOriginal": "Show original message from {{name}}"
+  },
+  "composer": {
+    "label": "Message {{name}}",
+    "placeholderChannel": "Message #{{name}}",
+    "placeholderDm": "Message {{name}}",
+    "placeholderMobile": "Сообщение",
+    "send": "Отправить",
+    "hintKeys": "Enter to send · Shift+Enter for new line",
+    "hintDmPki": "Direct messages are encrypted with {{name}}'s public key and wait for an acknowledgement",
+    "hintDmPsk": "Direct messages to {{name}} use the channel key and wait for an acknowledgement",
+    "notConnected": "Connect a device to send messages",
+    "emoji": "Emoji"
+  },
+  "channelDetails": {
+    "role": "Роль",
+    "rolePrimary": "Первичный",
+    "roleSecondary": "Вторичный",
+    "encryption": "Шифрование",
+    "encNone": "Отсутствует",
+    "encDefault": "Default key",
+    "encAes128": "AES-128",
+    "encAes256": "AES-256",
+    "muted": "Muted",
+    "shareQr": "Share QR",
+    "settings": "Channel settings",
+    "recentlyHeard": "Recently heard",
+    "window": "Last 2 h",
+    "sortBy": "Сортировать по",
+    "sortCurrent": "Sort recently heard: {{sort}}",
+    "sortFavoritesThen": "Favorites, then {{column}}",
+    "noneHeard": "No nodes heard on this channel in the last 2 hours.",
+    "searchHeard": "Search recently heard",
+    "closeSearch": "Close search",
+    "noHeardMatch": "No recently heard nodes match “{{query}}”.",
+    "viewAllNodes_one": "View all {{count}} node",
+    "viewAllNodes_other": "View all {{count}} nodes",
+    "heardMeta": "{{hops}} · {{time}}",
+    "messageNode": "Message {{name}}"
+  },
+  "newDm": {
+    "title": "New direct message",
+    "description": "Pick a node to message.",
+    "search": "Поиск нод",
+    "empty": "No nodes match.",
+    "heard": "Heard {{time}}"
+  },
+  "traceroute": {
+    "title": "Traceroute result",
+    "route": "Route",
+    "returnRoute": "Обратный маршрут",
+    "snr": "SNR {{values}}",
+    "sameReturn": "return path is the same",
+    "noReturn": "no return path reported",
+    "unknownSnr": "?",
+    "snrValue": "{{value}} dB",
+    "then": ", then"
+  },
+  "filter": {
+    "enable": "Фильтровать все диалоги",
+    "enableDescription": "Скрывать сообщения, содержащие фильтры в каждом канале и ЛС. Выключает их для одного разговора из меню.",
+    "words": "Filter words",
+    "wordsDescription": "Сообщения, содержащие эти слова будут скрыты",
+    "inputLabel": "Filter word",
+    "inputPlaceholder": "Добавьте слово или регулярное выражение:шаблон",
+    "add": "Добавить",
+    "remove": "Remove {{word}}",
+    "empty": "Фильтр слов не настроен",
+    "wholeWord": "Совпадение всего слова",
+    "regexPattern": "Шаблон регулярного выражения",
+    "errorEmpty": "Type a word, or regex: and a pattern.",
+    "errorDuplicate": "That’s already in the list.",
+    "errorEmptyPattern": "Add a pattern after regex:",
+    "errorInvalidRegex": "Not a valid regular expression: {{reason}}",
+    "errorStorage": "Couldn’t save the filter. Try again.",
+    "notConnected": "Connect a radio to edit its message filter. Each radio keeps its own words.",
+    "filterConversation": "Filter messages",
+    "showFiltered": "Show {{count}} filtered",
+    "hideFiltered": "Hide {{count}} filtered",
+    "settings": "Message filter settings",
+    "filteredLabel": "Отфильтрованные"
+  },
+  "emojiPicker": {
+    "label": "Emoji",
+    "frequent": "Frequently used",
+    "tapbackTo": "Tapback to {{name}}",
+    "sendAsTapback": "Send as tapback",
+    "tapbackOn": "Picks react to {{name}}'s message",
+    "tapbackOff": "Picks go into your reply",
+    "search": "Search emoji",
+    "categories": "Emoji categories",
+    "results": "Search results",
+    "noResults": "Эмодзи не найдены",
+    "loading": "Loading emoji…",
+    "loadFailed": "Couldn't load the emoji",
+    "noRoom": "No room for that emoji: messages are limited to 200 bytes",
+    "skinTone": "Skin tone",
+    "tone0": "Default skin tone",
+    "tone1": "Light skin tone",
+    "tone2": "Medium-light skin tone",
+    "tone3": "Medium skin tone",
+    "tone4": "Medium-dark skin tone",
+    "tone5": "Dark skin tone",
+    "categorySmileysEmotion": "Smileys & emotion",
+    "categoryPeopleBody": "People & body",
+    "categoryAnimalsNature": "Animals & nature",
+    "categoryFoodDrink": "Food & drink",
+    "categoryTravelPlaces": "Travel & places",
+    "categoryActivities": "Активности",
+    "categoryObjects": "Предметы",
+    "categorySymbols": "Символы",
+    "categoryFlags": "Флаги"
+  },
+  "mentions": {
+    "suggestions": "Mention a node",
+    "mentionsYou": "Mentions you",
+    "sidebarMention": "Mentions you"
   }
 }

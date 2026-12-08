@@ -1,25 +1,23 @@
 {
   "button": {
     "apply": "Застосувати",
-    "addConnection": "Add Connection",
-    "saveConnection": "Save connection",
-    "backupKey": "Резервний ключ",
+    "addConnection": "Додати з'єднання",
+    "saveConnection": "Зберегти з'єднання",
+    "saveChanges": "Зберегти зміни",
     "cancel": "Скасувати",
-    "connect": "Connect",
-    "clearMessages": "Clear Messages",
+    "connect": "Під'єднатися",
+    "clearMessages": "Очистити повідомлення",
     "close": "Закрити",
     "confirm": "Підтвердити",
     "delete": "Видалити",
     "dismiss": "Відхилити",
-    "download": "Download",
-    "disconnect": "Disconnect",
+    "download": "Завантажити",
+    "disconnect": "Від'єднатися",
     "export": "Експортувати",
-    "generate": "Згенерувати",
     "regenerate": "Перегенерувати",
     "import": "Імпортувати",
     "message": "Повідомлення",
     "now": "Зараз",
-    "ok": "Гаразд",
     "print": "Видрукувати",
     "remove": "Видалити",
     "requestNewKeys": "Запросити нові ключі",
@@ -27,10 +25,10 @@
     "reset": "Скинути",
     "retry": "Повторити",
     "save": "Зберегти",
-    "setDefault": "Set as default",
-    "unsetDefault": "Unset default",
+    "setDefault": "Зробити за замовчуванням",
+    "unsetDefault": "Зняти за замовчуванням",
     "scanQr": "Сканувати QR-код",
-    "traceRoute": "Trace Route",
+    "traceRoute": "Трасувати маршрут",
     "submit": "Надіслати"
   },
   "app": {
@@ -42,29 +40,26 @@
     "cps": "CPS",
     "dbm": "дБм",
     "hertz": "Гц",
-    "hop": {
-      "one": "Hop",
-      "plural": "Hops"
-    },
     "hopsAway": {
-      "one": "{{count}} hop away",
-      "plural": "{{count}} hops away",
-      "unknown": "Unknown hops away"
+      "one": "За {{count}} стрибок",
+      "plural": "За {{count}} стрибків",
+      "unknown": "Невідома кількість стрибків"
     },
     "megahertz": "МГц",
-    "raw": "raw",
+    "kilohertz": "кГц",
+    "raw": "без одиниць",
     "meter": {
       "one": "Метр",
-      "plural": "Meters",
+      "plural": "Метрів",
       "suffix": "м"
     },
     "kilometer": {
       "one": "Кілометр",
-      "plural": "Kilometers",
+      "plural": "Кілометрів",
       "suffix": "км"
     },
     "minute": {
-      "one": "Minute",
+      "one": "Хвилина",
       "plural": "Хвилин"
     },
     "hour": {
@@ -82,83 +77,102 @@
     },
     "day": {
       "one": "День",
-      "plural": "Днів",
-      "today": "Сьогодні",
-      "yesterday": "Вчора"
+      "plural": "Днів"
     },
     "month": {
       "one": "Місяць",
       "plural": "Місяців"
     },
     "year": {
-      "one": "Year",
-      "plural": "Years"
+      "one": "Рік",
+      "plural": "Років"
     },
-    "snr": "SNR",
     "volt": {
       "one": "Вольт",
       "plural": "Вольт",
       "suffix": "В"
     },
     "record": {
-      "one": "Records",
-      "plural": "Records"
+      "one": "Запис",
+      "plural": "Записів"
     },
     "degree": {
-      "one": "Degree",
-      "plural": "Degrees",
+      "one": "Градус",
+      "plural": "Градусів",
       "suffix": "°"
     }
   },
+  "interval": {
+    "seconds_one": "{{count}} секунда",
+    "seconds_other": "{{count}} секунд",
+    "minutes_one": "{{count}} хвилина",
+    "minutes_other": "{{count}} хвилин",
+    "hours_one": "{{count}} година",
+    "hours_other": "{{count}} годин",
+    "alwaysOn": "Завжди увімкнено",
+    "off": "Вимкнено",
+    "deviceDefault": "За замовчуванням на пристрої"
+  },
   "security": {
-    "0bit": "Empty",
+    "0bit": "Порожній",
     "8bit": "8 біт",
     "128bit": "128 біт",
     "256bit": "256 біт"
   },
   "unknown": {
-    "longName": "Unknown",
-    "shortName": "UNK",
-    "notAvailable": "N/A",
+    "longName": "Невідомий",
+    "shortName": "Н/Д",
+    "notAvailable": "Н/Д",
     "num": "??"
   },
   "nodeUnknownPrefix": "!",
-  "unset": "UNSET",
-  "fallbackName": "Meshtastic {{last4}}",
-  "node": "Node",
+  "fallbackName": "Мештастік {{last4}}",
+  "node": "Вузол",
   "formValidation": {
-    "unsavedChanges": "Unsaved changes",
+    "unsavedChanges": "Незбережені зміни",
     "tooBig": {
-      "string": "Too long, expected less than or equal to {{maximum}} characters.",
-      "number": "Too big, expected a number smaller than or equal to {{maximum}}.",
-      "bytes": "Too big, expected less than or equal to {{params.maximum}} bytes."
+      "string": "Занадто довге значення, очікується не більше {{maximum}} символів.",
+      "number": "Занадто велике значення, очікується число не більше {{maximum}}.",
+      "bytes": "Занадто великий розмір, очікується не більше {{params.maximum}} байтів."
     },
     "tooSmall": {
-      "string": "Too short, expected more than or equal to {{minimum}} characters.",
-      "number": "Too small, expected a number larger than or equal to {{minimum}}."
+      "string": "Занадто коротке значення, очікується щонайменше {{minimum}} символів.",
+      "number": "Занадто мале значення, очікується число не менше {{minimum}}."
     },
     "invalidFormat": {
       "ipv4": "Невірний формат, потрібна IPv4-адреса.",
-      "key": "Invalid format, expected a Base64 encoded pre-shared key (PSK)."
+      "key": "Невірний формат, очікується попередньо спільний ключ (PSK) у кодуванні Base64."
     },
     "invalidType": {
-      "number": "Invalid type, expected a number."
+      "number": "Невірний тип, очікується число."
     },
     "pskLength": {
       "0bit": "Ключ повинен бути пустим.",
-      "8bit": "Key is required to be an 8 bit pre-shared key (PSK).",
-      "128bit": "Key is required to be a 128 bit pre-shared key (PSK).",
-      "256bit": "Key is required to be a 256 bit pre-shared key (PSK)."
+      "8bit": "Ключ має бути 8-бітним попереднім спільним ключем (PSK).",
+      "128bit": "Ключ має бути 128-бітним попереднім спільним ключем (PSK).",
+      "256bit": "Ключ має бути 256-бітним попереднім спільним ключем (PSK)."
+    },
+    "adminKey": {
+      "isPrivateKey": "Це приватний ключ цього радіопристрою. Вставте публічний ключ радіопристрою, який керуватиме ним, і тримайте приватний ключ у таємниці.",
+      "isOwnPublicKey": "Це власний публічний ключ цього радіопристрою. Вставте публічний ключ радіопристрою, який керуватиме ним."
     },
     "required": {
       "generic": "Це поле є обов'язковим.",
-      "managed": "At least one admin key is requred if the node is managed.",
-      "key": "Key is required."
+      "managed": "Потрібен принаймні один ключ адміністратора, якщо вузол керований.",
+      "key": "Ключ є обов'язковим."
     },
     "invalidOverrideFreq": {
-      "number": "Invalid format, expected a value in the range 410-930 MHz or 0 (use default)."
-    }
+      "number": "Невірний формат, очікується значення в діапазоні 410-930 МГц або 0 (за замовчуванням)."
+    },
+    "presetNotAllowedInRegion": "Цей пресет заборонений у вибраному регіоні. Оберіть один із наведених пресетів.",
+    "presetNeedsFirmware28": "Для цього пресету потрібна прошивка 2.8 або новіша. Старіша прошивка перемикається на Long Fast.",
+    "longNameTooManyBytes": "Занадто довга назва: {{params.current}} із {{params.maximum}} байтів. Емодзі та літери з діакритикою займають більше одного байта кожна, а довші назви обрізаються прошивкою.",
+    "regionNeedsFirmware28": "Для цього регіону потрібна прошивка 2.8 або новіша. Оновіть прошивку вузла, щоб використовувати його."
   },
-  "yes": "Yes",
-  "no": "No"
+  "yes": "Так",
+  "no": "Ні",
+  "diagnostics": {
+    "download": "Завантажити діагностику",
+    "help": "Зберігає останні журнали застосунку для звіту про помилку. Адреси радіопристроїв, координати та ключі видаляються."
+  }
 }

@@ -1,59 +1,154 @@
 {
   "nodeDetail": {
-    "publicKeyEnabled": {
-      "label": "Открытый ключ доступен"
-    },
-    "noPublicKey": {
-      "label": "Нет открытого ключа"
-    },
-    "directMessage": {
-      "label": "Личное сообщение {{shortName}}"
-    },
     "favorite": {
       "label": "Избранное",
       "tooltip": "Добавить или удалить эту ноду из списка избранных"
     },
-    "notFavorite": {
-      "label": "Не в списке избранных"
-    },
     "error": {
       "label": "Ошибки",
       "text": "Произошла ошибка при получении информации о ноде. Пожалуйста, повторите попытку позже."
-    },
-    "status": {
-      "heard": "Слышали",
-      "mqtt": "MQTT"
-    },
-    "elevation": {
-      "label": "Высота"
-    },
-    "channelUtil": {
-      "label": "Использование канала"
-    },
-    "airtimeUtil": {
-      "label": "Использование эфира"
     }
   },
   "nodesTable": {
-    "headings": {
-      "longName": "Полное имя",
-      "connection": "Соединения",
-      "lastHeard": "Последний раз слышали",
-      "encryption": "Шифрование",
-      "model": "Модель",
-      "macAddress": "MAC-адрес"
-    },
-    "connectionStatus": {
-      "direct": "Прямой",
-      "away": "отключен",
-      "viaMqtt": ", через MQTT"
+    "lastHeardStatus": {
+      "never": "Никогда"
     }
   },
-  "actions": {
-    "added": "Добавлено",
-    "removed": "Удалено",
-    "ignoreNode": "Игнорировать ноду",
-    "unignoreNode": "Не игнорировать ноду",
-    "requestPosition": "Запросить позицию"
+  "trust": {
+    "signed": {
+      "label": "Signed",
+      "tooltip": "This node signs its packets (XEdDSA), so your radio can verify they really come from it."
+    },
+    "unheard": {
+      "label": "Not heard on current LoRa settings",
+      "tooltip": "Last heard before this radio's LoRa settings changed. It may not be reachable on the current settings."
+    },
+    "muted": {
+      "label": "Muted",
+      "tooltip": "Notifications from this node are muted."
+    },
+    "statusMessage": {
+      "label": "Status message"
+    }
+  },
+  "page": {
+    "summary": "{{known}} known · {{recent}} heard in the last 2 h",
+    "searchLabel": "Поиск нод",
+    "searchPlaceholder": "Search by name, short name or node ID",
+    "filtersLabel": "Filter nodes",
+    "sortLabel": "Sort nodes",
+    "sortBy": "Sort: {{column}}",
+    "favoritesFirst": "Favorites first",
+    "tableLabel": "Known nodes",
+    "noMatches": "No nodes match",
+    "noMatchesDescription": "Try another search or filter.",
+    "clearFilters": "Clear filters",
+    "noNodes": "No nodes yet",
+    "noNodesDescription": "Nodes show up here once your radio hears them.",
+    "selectPrompt": "Select a node to see its details and actions.",
+    "back": "Back to nodes",
+    "detailsShown": "Details for {{name}} shown in the side panel"
+  },
+  "quickFilter": {
+    "all": "Всё",
+    "favorites": "Избранное",
+    "recent": "Heard < 2 h",
+    "direct": "Прямой",
+    "hasPosition": "Has position"
+  },
+  "column": {
+    "node": "Нода",
+    "name": "Понятное имя",
+    "role": "Роль",
+    "hardware": "Оборудование",
+    "hops": "Хопов",
+    "snr": "Сигнал/шум",
+    "battery": "Батарея",
+    "distance": "Расстояние",
+    "remoteAdmin": "Remote admin",
+    "lastHeard": "Последний раз слышен",
+    "encryption": "Шифрование",
+    "actions": "Действия"
+  },
+  "value": {
+    "direct": "Прямой",
+    "hops_one": "{{count}} hop",
+    "hops_other": "{{count}} hops",
+    "hopsUnknown": "Unknown hops",
+    "viaMqtt": "через MQTT",
+    "never": "Никогда",
+    "notAvailable": "\n—",
+    "pluggedIn": "Заряжается ",
+    "db": "{{value}} dB",
+    "volts": "{{value}} V",
+    "thisRadio": "This radio",
+    "heardAgo": "heard {{time}}",
+    "neverHeard": "never heard",
+    "favorite": "Избранное",
+    "ignored": "Ignored",
+    "encrypted": "Public key known: direct messages are end-to-end encrypted",
+    "notEncrypted": "No public key: direct messages use the channel key",
+    "messageNode": "Message {{name}}"
+  },
+  "details": {
+    "label": "Node details",
+    "message": "Сообщение",
+    "showOnMap": "Показать на карте",
+    "signal": "Сигнал",
+    "quickActions": "Quick actions",
+    "traceroute": "Трассировка маршрута",
+    "requestPosition": "Запросить позицию",
+    "addFavorite": "Добавить в избранные",
+    "removeFavorite": "Убрать из избранных",
+    "ignore": "Игнорировать ноду",
+    "unignore": "Stop ignoring node",
+    "verifyKey": "Verify key",
+    "checkAdminAccess": "Check admin access",
+    "checkAdminAccessAgain": "Check admin access again",
+    "checkingAdminAccess": "Checking…",
+    "remoteAdmin": "Remote admin",
+    "remove": "Удалить ноду",
+    "allDetails": "Telemetry and raw data",
+    "about": "О приложении",
+    "nodeId": "ID ноды",
+    "nodeNumber": "Node number",
+    "mac": "MAC address",
+    "status": "Статус",
+    "messageable": "Accepts direct messages",
+    "power": "Питание",
+    "voltage": "Напряжение",
+    "channelUtil": "Использование канала",
+    "airUtil": "Использование эфира",
+    "uptime": "Аптайм",
+    "position": "Местоположение",
+    "coordinates": "Coordinates",
+    "altitude": "Высота",
+    "noPosition": "No position shared yet.",
+    "security": "Безопасность",
+    "publicKey": "Public key",
+    "noPublicKey": "Нет открытого ключа",
+    "keyVerified": "Verified manually",
+    "keyNotVerified": "Not verified",
+    "signed": "Signs its packets (XEdDSA)",
+    "unheard": "Not heard on the current LoRa settings",
+    "meters": "{{value}} m",
+    "error": "This node reported an error, such as a public key mismatch. Messages to it may fail."
+  },
+  "toast": {
+    "tracerouteFailed": "Traceroute failed",
+    "positionRequestFailed": "Position request failed",
+    "keyVerificationFailed": "Could not start key verification",
+    "adminAccessGranted": "You can manage {{name}} remotely",
+    "adminAccessUnreachable": "Could not reach {{name}}. Try again or move closer.",
+    "adminAccessFailed": "Could not check admin access on {{name}}. Try again later."
+  },
+  "adminAccess": {
+    "refusedTitle": "{{name}} doesn’t list this radio’s key",
+    "refusedDescription": "To manage {{name}} from here, add this radio’s public key as an admin key on {{name}}, in Settings → Security → Remote admin. Then check again.",
+    "localPublicKey": "This radio’s public key",
+    "copyKey": "Copy key"
+  },
+  "avatar": {
+    "adminAccess": "You can manage this node remotely"
   }
 }

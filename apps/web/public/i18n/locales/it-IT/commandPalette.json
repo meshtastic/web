@@ -4,33 +4,31 @@
     "title": "Menu Comandi"
   },
   "pinGroup": {
-    "label": "Fissa gruppo comandi"
+    "named": "Pin {{group}} to the top"
   },
   "unpinGroup": {
-    "label": "Rimuovi gruppo comandi"
+    "named": "Unpin {{group}}"
   },
   "goto": {
-    "label": "Vai a",
+    "label": "Go to",
     "command": {
       "messages": "Messaggi",
       "map": "Mappa",
-      "config": "Configurazione",
+      "config": "Impostazioni",
       "nodes": "Nodi"
     }
   },
+  "settings": {
+    "label": "Impostazioni"
+  },
   "manage": {
-    "label": "Gestisci",
     "command": {
       "switchNode": "Cambia Nodo",
       "connectNewNode": "Connetti Nuovo Nodo"
     }
   },
   "contextual": {
-    "label": "Contestuale",
     "command": {
-      "qrCode": "Codice QR",
-      "qrGenerator": "Generatore",
-      "qrImport": "Importa",
       "scheduleShutdown": "Pianifica Spegnimento",
       "scheduleReboot": "Riavvia il Dispositivo",
       "resetNodeDb": "Resetta DB dei Nodi",
@@ -47,5 +45,90 @@
       "clearAllStoredMessages": "Cancella Tutti i Messaggi Memorizzati",
       "clearAllStores": "Elimina tutti i dati locali"
     }
+  },
+  "search": {
+    "label": "Search commands",
+    "placeholder": "Search chats, nodes, settings, or type a command",
+    "pickNode": "Search nodes",
+    "pickDevice": "Search devices"
+  },
+  "groups": {
+    "conversations": "Conversazioni",
+    "nodes": "Nodi",
+    "commands": "Commands",
+    "navigation": "Go to",
+    "settings": "Impostazioni"
+  },
+  "action": {
+    "traceroute": "Traceroute to…",
+    "qrGenerator": "Share channels as QR code",
+    "qrImport": "Import channels from QR code"
+  },
+  "hint": {
+    "managed": "Radio is managed",
+    "unread_one": "{{count}} unread",
+    "unread_other": "{{count}} unread",
+    "channel": "Canale",
+    "directMessage": "Direct message",
+    "direct": "Diretto",
+    "hops_one": "{{count}} hop",
+    "hops_other": "{{count}} hops",
+    "pickNode": "Pick a node",
+    "pickDevice": "Pick a device",
+    "connectMethods": "Bluetooth, Serial, HTTP",
+    "firmware": "Firmware update",
+    "switchToDevice": "Switch to this device"
+  },
+  "settingsHint": {
+    "user": "Name, short name, licensed mode",
+    "lora": "Region, preset, hop limit",
+    "channels": "Names, keys, sharing",
+    "security": "Keys and admin access",
+    "device": "Role, position, power, display, Bluetooth",
+    "module": "MQTT, serial, telemetry and more",
+    "administration": "Reboot, shutdown, factory reset",
+    "backup": "Import or export a profile",
+    "firmware": "Install new firmware",
+    "cleanNodes": "Remove stale nodes",
+    "debug": "Device log records",
+    "app": "Theme, language and more",
+    "messageFilter": "Hide messages containing words",
+    "about": "Version and licences",
+    "help": "Guides and community"
+  },
+  "pages": {
+    "traceroute": "Traceroute",
+    "switchDevice": "Switch device",
+    "back": "Indietro"
+  },
+  "footer": {
+    "move": "↑↓ to move",
+    "open": "↵ to open",
+    "commandsOnly": "Type > for commands only",
+    "back": "⌫ to go back"
+  },
+  "results_one": "{{count}} result",
+  "results_other": "{{count}} results",
+  "keys": {
+    "esc": "esc",
+    "then": "then",
+    "sequence": "{{first}} then {{second}}",
+    "ctrl": "Ctrl"
+  },
+  "toast": {
+    "tracerouteFailed": "Traceroute failed",
+    "notConnected": "Connect a device first"
+  },
+  "keywords": {
+    "messageFilter": "filter words block hide mute spam regex",
+    "user": "owner profile name",
+    "lora": "radio region modem preset",
+    "security": "keys admin",
+    "backup": "backup restore profile",
+    "firmware": "update flash",
+    "app": "theme language units",
+    "help": "docs documentation support",
+    "qr": "qr code",
+    "pin": "pin unpin favourite"
   }
 }

@@ -1,59 +1,154 @@
 {
   "nodeDetail": {
-    "publicKeyEnabled": {
-      "label": "公鑰已啟用"
-    },
-    "noPublicKey": {
-      "label": "沒有公鑰"
-    },
-    "directMessage": {
-      "label": "私人訊息 {{shortName}}"
-    },
     "favorite": {
       "label": "收藏",
       "tooltip": "將此節點加入/移除收藏"
     },
-    "notFavorite": {
-      "label": "非最愛"
-    },
     "error": {
       "label": "錯誤",
       "text": "無法取得節點詳細資料，請稍後重試。"
-    },
-    "status": {
-      "heard": "已收到",
-      "mqtt": "MQTT"
-    },
-    "elevation": {
-      "label": "海拔高度"
-    },
-    "channelUtil": {
-      "label": "頻道利用率"
-    },
-    "airtimeUtil": {
-      "label": "空中時間利用率"
     }
   },
   "nodesTable": {
-    "headings": {
-      "longName": "完整名稱",
-      "connection": "連線",
-      "lastHeard": "最後接收時間",
-      "encryption": "加密",
-      "model": "型號",
-      "macAddress": "MAC 地址"
-    },
-    "connectionStatus": {
-      "direct": "直線",
-      "away": "離線",
-      "viaMqtt": "，透過 MQTT"
+    "lastHeardStatus": {
+      "never": "從未"
     }
   },
-  "actions": {
-    "added": "已添加",
-    "removed": "已移除",
-    "ignoreNode": "忽略節點",
-    "unignoreNode": "取消忽略節點",
-    "requestPosition": "請求位置"
+  "trust": {
+    "signed": {
+      "label": "Signed",
+      "tooltip": "This node signs its packets (XEdDSA), so your radio can verify they really come from it."
+    },
+    "unheard": {
+      "label": "Not heard on current LoRa settings",
+      "tooltip": "Last heard before this radio's LoRa settings changed. It may not be reachable on the current settings."
+    },
+    "muted": {
+      "label": "Muted",
+      "tooltip": "Notifications from this node are muted."
+    },
+    "statusMessage": {
+      "label": "Status message"
+    }
+  },
+  "page": {
+    "summary": "{{known}} known · {{recent}} heard in the last 2 h",
+    "searchLabel": "Search nodes",
+    "searchPlaceholder": "Search by name, short name or node ID",
+    "filtersLabel": "Filter nodes",
+    "sortLabel": "Sort nodes",
+    "sortBy": "Sort: {{column}}",
+    "favoritesFirst": "Favorites first",
+    "tableLabel": "Known nodes",
+    "noMatches": "No nodes match",
+    "noMatchesDescription": "Try another search or filter.",
+    "clearFilters": "Clear filters",
+    "noNodes": "No nodes yet",
+    "noNodesDescription": "Nodes show up here once your radio hears them.",
+    "selectPrompt": "Select a node to see its details and actions.",
+    "back": "Back to nodes",
+    "detailsShown": "Details for {{name}} shown in the side panel"
+  },
+  "quickFilter": {
+    "all": "全部",
+    "favorites": "最愛",
+    "recent": "Heard < 2 h",
+    "direct": "直線",
+    "hasPosition": "Has position"
+  },
+  "column": {
+    "node": "節點",
+    "name": "顯示名稱",
+    "role": "角色",
+    "hardware": "硬體",
+    "hops": "跳",
+    "snr": "SNR",
+    "battery": "電池",
+    "distance": "距離",
+    "remoteAdmin": "Remote admin",
+    "lastHeard": "最近一次收到排序",
+    "encryption": "加密",
+    "actions": "動作"
+  },
+  "value": {
+    "direct": "直線",
+    "hops_one": "{{count}} hop",
+    "hops_other": "{{count}} hops",
+    "hopsUnknown": "Unknown hops",
+    "viaMqtt": "有節點MQTT排序",
+    "never": "從未",
+    "notAvailable": "—",
+    "pluggedIn": "已插電",
+    "db": "{{value}} dB",
+    "volts": "{{value}} V",
+    "thisRadio": "This radio",
+    "heardAgo": "heard {{time}}",
+    "neverHeard": "never heard",
+    "favorite": "我的最愛",
+    "ignored": "Ignored",
+    "encrypted": "Public key known: direct messages are end-to-end encrypted",
+    "notEncrypted": "No public key: direct messages use the channel key",
+    "messageNode": "Message {{name}}"
+  },
+  "details": {
+    "label": "Node details",
+    "message": "訊息：",
+    "showOnMap": "Show on map",
+    "signal": "信號",
+    "quickActions": "Quick actions",
+    "traceroute": "路由追蹤",
+    "requestPosition": "要求位置",
+    "addFavorite": "新增至我的最愛",
+    "removeFavorite": "從我的最愛中移除",
+    "ignore": "忽略節點",
+    "unignore": "Stop ignoring node",
+    "verifyKey": "Verify key",
+    "checkAdminAccess": "Check admin access",
+    "checkAdminAccessAgain": "Check admin access again",
+    "checkingAdminAccess": "Checking…",
+    "remoteAdmin": "Remote admin",
+    "remove": "移除節點",
+    "allDetails": "Telemetry and raw data",
+    "about": "About（關於）",
+    "nodeId": "節點 ID",
+    "nodeNumber": "Node number",
+    "mac": "MAC address",
+    "status": "Status",
+    "messageable": "Accepts direct messages",
+    "power": "電力",
+    "voltage": "電壓",
+    "channelUtil": "頻道使用率",
+    "airUtil": "空中發射使用率",
+    "uptime": "運行時間",
+    "position": "位置",
+    "coordinates": "Coordinates",
+    "altitude": "海拔高度",
+    "noPosition": "No position shared yet.",
+    "security": "安全性",
+    "publicKey": "Public key",
+    "noPublicKey": "No public key",
+    "keyVerified": "Verified manually",
+    "keyNotVerified": "Not verified",
+    "signed": "Signs its packets (XEdDSA)",
+    "unheard": "Not heard on the current LoRa settings",
+    "meters": "{{value}} m",
+    "error": "This node reported an error, such as a public key mismatch. Messages to it may fail."
+  },
+  "toast": {
+    "tracerouteFailed": "Traceroute failed",
+    "positionRequestFailed": "Position request failed",
+    "keyVerificationFailed": "Could not start key verification",
+    "adminAccessGranted": "You can manage {{name}} remotely",
+    "adminAccessUnreachable": "Could not reach {{name}}. Try again or move closer.",
+    "adminAccessFailed": "Could not check admin access on {{name}}. Try again later."
+  },
+  "adminAccess": {
+    "refusedTitle": "{{name}} doesn’t list this radio’s key",
+    "refusedDescription": "To manage {{name}} from here, add this radio’s public key as an admin key on {{name}}, in Settings → Security → Remote admin. Then check again.",
+    "localPublicKey": "This radio’s public key",
+    "copyKey": "Copy key"
+  },
+  "avatar": {
+    "adminAccess": "You can manage this node remotely"
   }
 }

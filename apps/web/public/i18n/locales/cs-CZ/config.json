@@ -13,38 +13,60 @@
     "tabSecurity": "Zabezpečení"
   },
   "sidebar": {
-    "label": "Configuration"
+    "label": "Configuration",
+    "configuration": "Nastavení",
+    "backupRestore": "Zálohování a obnovení",
+    "advanced": "Rozšířené",
+    "app": "Aplikace",
+    "information": "Informace"
+  },
+  "navigation": {
+    "user": "Uživatel",
+    "lora": "LoRa",
+    "channels": "Kanály",
+    "security": "Zabezpečení",
+    "deviceConfiguration": "Nastavení zařízení",
+    "moduleConfiguration": "Nastavení modulů",
+    "administration": "Administrace",
+    "deviceProfile": "Import / export configuration",
+    "firmwareUpdate": "Firmware update",
+    "cleanNodeDb": "Clean node database",
+    "debugPanel": "Debug panel",
+    "appSettings": "App settings",
+    "messageFilter": "Message filter",
+    "about": "O aplikaci",
+    "help": "Help & documentation"
   },
   "device": {
-    "title": "Device Settings",
+    "title": "Zařízení",
     "description": "Settings for the device",
     "buttonPin": {
       "description": "Button pin override",
-      "label": "Button Pin"
+      "label": "Tlačítko GPIO"
     },
     "buzzerPin": {
       "description": "Buzzer pin override",
-      "label": "Buzzer Pin"
+      "label": "Bzučák GPIO"
     },
-    "disableTripleClick": {
-      "description": "Disable triple click",
-      "label": "Disable Triple Click"
+    "tripleClickAdHocPing": {
+      "label": "Okamžitý ping (trojitý stisk)",
+      "description": "Při trojím stisku tlačítka odeslat polohu na primární kanál."
     },
     "doubleTapAsButtonPress": {
       "description": "Treat double tap as button press",
       "label": "Dvojité klepnutí jako stisk tlačítka"
     },
-    "ledHeartbeatDisabled": {
-      "description": "Disable default blinking LED",
-      "label": "LED Heartbeat Disabled"
+    "ledHeartbeat": {
+      "label": "Blikání LED při provozu",
+      "description": "Controls the blinking LED on the device. For most devices this controls one of up to 4 LEDs; the charger and GPS LEDs are not controllable."
     },
     "nodeInfoBroadcastInterval": {
       "description": "How often to broadcast node info",
       "label": "Interval vysílání NodeInfo (v sekundách)"
     },
     "posixTimezone": {
-      "description": "The POSIX timezone string for the device",
-      "label": "POSIX časové pásmo"
+      "description": "Časové pásmo pro zobrazování dat na displeji a v záznamech (logu).",
+      "label": "Time zone"
     },
     "rebroadcastMode": {
       "description": "How to handle rebroadcasting",
@@ -52,52 +74,75 @@
     },
     "role": {
       "description": "What role the device performs on the mesh",
-      "label": "Role"
+      "label": "Role zařízení"
+    },
+    "options": {
+      "label": "Nastavení",
+      "description": "Device role, rebroadcast mode, and node-info broadcast cadence"
+    },
+    "hardware": {
+      "label": "Hardware",
+      "description": "Hardware-related toggles"
+    },
+    "timeZone": {
+      "label": "Časové pásmo",
+      "description": "POSIX time zone for dates on the device screen and log"
+    },
+    "gpio": {
+      "label": "GPIO",
+      "description": "GPIO pin overrides"
+    },
+    "useBrowserTimeZone": {
+      "label": "Use browser time zone"
     }
   },
   "bluetooth": {
-    "title": "Nastavení Bluetooth",
+    "title": "Bluetooth",
     "description": "Settings for the Bluetooth module",
     "note": "Note: Some devices (ESP32) cannot use both Bluetooth and WiFi at the same time.",
     "enabled": {
       "description": "Enable or disable Bluetooth",
-      "label": "Povoleno"
+      "label": "Bluetooth povoleno"
     },
     "pairingMode": {
       "description": "Pin selection behaviour.",
       "label": "Režim párování"
     },
     "pin": {
-      "description": "Pin to use when pairing",
-      "label": "Pin"
+      "description": "PIN to use when pairing in fixed-PIN mode",
+      "label": "Pevný PIN"
+    },
+    "bluetoothConfig": {
+      "label": "Nastavení bluetooth",
+      "description": "Bluetooth configuration"
     }
   },
   "display": {
     "description": "Settings for the device display",
-    "title": "Display Settings",
+    "title": "Obrazovka",
     "headingBold": {
       "description": "Bolden the heading text",
       "label": "Tučný nadpis"
     },
     "carouselDelay": {
       "description": "How fast to cycle through windows",
-      "label": "Carousel Delay"
+      "label": "Interval přepínání obrazovek"
     },
     "compassNorthTop": {
       "description": "Fix north to the top of compass",
-      "label": "Compass North Top"
+      "label": "Vždy ukazovat na sever"
     },
     "displayMode": {
       "description": "Screen layout variant",
-      "label": "Display Mode"
+      "label": "Režim obrazovky"
     },
     "displayUnits": {
       "description": "Display metric or imperial units",
-      "label": "Display Units"
+      "label": "Zobrazení jednotek"
     },
     "flipScreen": {
       "description": "Flip display 180 degrees",
-      "label": "Flip Screen"
+      "label": "Překlopit obrazovku"
     },
     "gpsDisplayUnits": {
       "description": "Coordinate display format",
@@ -105,46 +150,61 @@
     },
     "oledType": {
       "description": "Type of OLED screen attached to the device",
-      "label": "OLED Type"
+      "label": "Typ OLED displeje"
     },
     "screenTimeout": {
       "description": "Turn off the display after this long",
-      "label": "Screen Timeout"
+      "label": "Obrazovka zapnutá po dobu"
     },
     "twelveHourClock": {
-      "description": "Use 12-hour clock format",
-      "label": "12-Hour Clock"
+      "description": "Display time in 12h format",
+      "label": "Použít 12h formát hodin"
     },
     "wakeOnTapOrMotion": {
       "description": "Wake the device on tap or motion",
-      "label": "Wake on Tap or Motion"
+      "label": "Probudit obrazovku při klepnutí nebo pohybu"
+    },
+    "deviceDisplay": {
+      "label": "Obrazovka zařízení",
+      "description": "Display orientation and clock"
+    },
+    "advanced": {
+      "label": "Rozšířené",
+      "description": "Advanced display settings"
+    },
+    "compassOrientation": {
+      "label": "Orientace kompasu",
+      "description": "Compass orientation relative to the screen"
     }
   },
   "lora": {
-    "title": "Mesh Settings",
-    "description": "Settings for the LoRa mesh",
+    "title": "LoRa",
+    "description": "LoRa radio configuration",
     "bandwidth": {
-      "description": "Channel bandwidth in MHz",
+      "description": "Channel bandwidth in kHz",
       "label": "Šířka pásma"
     },
     "boostedRxGain": {
       "description": "Boosted RX gain",
-      "label": "Boosted RX Gain"
+      "label": "Zvýšené zesílení přijímače (RX)"
     },
     "codingRate": {
       "description": "The denominator of the coding rate",
       "label": "Coding Rate"
     },
-    "frequencyOffset": {
-      "description": "Frequency offset to correct for crystal calibration errors",
-      "label": "Frequency Offset"
+    "codingRateOverride": {
+      "label": "Coding Rate Override",
+      "description": "Přidává korekci chyb nad rámec zvoleného profilu. Vyšší kódovací poměr prodlužuje dobu vysílání každého paketu a více zatěžuje povolený vysílací čas a kapacitu kanálu.",
+      "maxDescription": "This preset already uses the highest coding rate.",
+      "presetDefault": "Preset default ({{rate}})",
+      "fraction": "4/{{rate}}"
     },
     "frequencySlot": {
-      "description": "LoRa frequency channel number",
+      "description": "Your node's operating frequency is calculated based on the region, modem preset, and this field. When 0, the slot is automatically calculated based on the primary channel name and will change from the default public slot.",
       "label": "Frekvenční slot"
     },
     "hopLimit": {
-      "description": "Maximum number of hops",
+      "description": "Nastaví maximální počet skoků, výchozí hodnota je 3. Zvýšení počtu skoků zároveň zvyšuje zahlcení sítě, proto je třeba tuto možnost používat opatrně. Zprávy s 0 skoky (broadcast) neobdrží potvrzení (ACK).",
       "label": "Hop Limit"
     },
     "ignoreMqtt": {
@@ -152,8 +212,10 @@
       "label": "Ignorovat MQTT"
     },
     "modemPreset": {
-      "description": "Modem preset to use",
-      "label": "Předvolba modemu"
+      "description": "Dostupné předvolby modemu, výchozí je Long Fast.",
+      "descriptionForRegion": "Presets allowed in the selected region. The region's default is marked.",
+      "defaultSuffix": "(default)",
+      "label": "Předvolby"
     },
     "okToMqtt": {
       "description": "When set to true, this configuration indicates that the user approves the packet to be uploaded to MQTT. If set to false, remote nodes are requested not to forward packets to MQTT",
@@ -165,10 +227,15 @@
     },
     "overrideFrequency": {
       "description": "Override frequency",
-      "label": "Override Frequency"
+      "label": "Ruční nastavení frekvence"
+    },
+    "paFanDisabled": {
+      "label": "PA Fan Disabled",
+      "description": "Turn off the power amplifier's cooling fan"
     },
     "region": {
-      "description": "Sets the region for your node",
+      "description": "Oblast, ve které budete svá rádia používat.",
+      "licensedOnlySuffix": "(licensed operators only)",
       "label": "Region"
     },
     "spreadingFactor": {
@@ -198,15 +265,23 @@
     "radioSettings": {
       "label": "Radio Settings",
       "description": "Settings for the LoRa radio"
+    },
+    "optionsCard": {
+      "label": "Nastavení",
+      "description": "LoRa core options"
+    },
+    "advancedCard": {
+      "label": "Rozšířené",
+      "description": "Advanced LoRa parameters"
     }
   },
   "network": {
-    "title": "WiFi Config",
-    "description": "WiFi radio configuration",
+    "title": "Síť",
+    "description": "Network configuration",
     "note": "Note: Some devices (ESP32) cannot use both Bluetooth and WiFi at the same time.",
     "addressMode": {
       "description": "Address assignment selection",
-      "label": "Address Mode"
+      "label": "Address mode"
     },
     "dns": {
       "description": "DNS Server",
@@ -214,7 +289,7 @@
     },
     "ethernetEnabled": {
       "description": "Enable or disable the Ethernet port",
-      "label": "Povoleno"
+      "label": "Ethernet povolen"
     },
     "gateway": {
       "description": "Default Gateway",
@@ -226,7 +301,7 @@
     },
     "psk": {
       "description": "Network password",
-      "label": "PSK"
+      "label": "Heslo"
     },
     "ssid": {
       "description": "Network name",
@@ -238,16 +313,17 @@
     },
     "wifiEnabled": {
       "description": "Enable or disable the WiFi radio",
-      "label": "Povoleno"
+      "label": "WiFi povoleno"
     },
-    "meshViaUdp": {
-      "label": "Mesh via UDP"
+    "udpBroadcast": {
+      "label": "UDP vysílání",
+      "description": "Povolit vysílání paketů přes UDP v místní síti."
     },
     "ntpServer": {
-      "label": "NTP Server"
+      "label": "NTP server"
     },
     "rsyslogServer": {
-      "label": "Rsyslog Server"
+      "label": "rsyslog server"
     },
     "ethernetConfigSettings": {
       "description": "Ethernet port configuration",
@@ -268,54 +344,78 @@
     "udpConfigSettings": {
       "description": "UDP over Mesh configuration",
       "label": "UDP Konfigurace"
+    },
+    "wifiOptions": {
+      "label": "Nastavení WiFi",
+      "description": "WiFi configuration"
+    },
+    "ethernetOptionsCard": {
+      "label": "Nastavení Ethernetu",
+      "description": "Ethernet configuration"
+    },
+    "advancedCard": {
+      "label": "Rozšířené",
+      "description": "NTP, rsyslog, IPv4 mode and address overrides"
     }
   },
   "position": {
-    "title": "Position Settings",
-    "description": "Settings for the position module",
+    "title": "Pozice",
+    "description": "Position settings",
     "broadcastInterval": {
-      "description": "How often your position is sent out over the mesh",
+      "description": "Maximální interval, který může uplynout, aniž by uzel odeslal polohový paket.",
       "label": "Interval vysílání"
     },
     "enablePin": {
-      "description": "GPS module enable pin override",
-      "label": "Enable Pin"
+      "description": "GPS enable GPIO pin override",
+      "label": "GPS EN GPIO"
     },
     "fixedPosition": {
       "description": "Don't report GPS position, but a manually-specified one",
-      "label": "Pevná poloha"
+      "label": "Pevná poloha",
+      "latitude": {
+        "label": "Zeměpisná šířka",
+        "description": "Decimal degrees between -90 and 90 (e.g., 37.7749)"
+      },
+      "longitude": {
+        "label": "Zeměpisná délka",
+        "description": "Decimal degrees between -180 and 180 (e.g., -122.4194)"
+      },
+      "altitude": {
+        "label": "Nadm. výška",
+        "description": "Optional — enter the altitude in {{unit}} above sea level (e.g., 100). Leave blank if unknown or add extra height for antennas/masts."
+      }
     },
     "gpsMode": {
       "description": "Configure whether device GPS is Enabled, Disabled, or Not Present",
       "label": "GPS Mode"
     },
     "gpsUpdateInterval": {
-      "description": "How often a GPS fix should be acquired",
-      "label": "GPS Update Interval"
+      "description": "How often should we try to get a GPS position (<10sec keeps GPS on).",
+      "label": "Interval aktualizace GPS"
     },
     "positionFlags": {
-      "description": "Optional fields to include when assembling position messages. The more fields are selected, the larger the message will be leading to longer airtime usage and a higher risk of packet loss.",
+      "description": "Optional fields to include when assembling position messages. The more fields are included, the larger the message will be — leading to longer airtime and a higher risk of packet loss.",
       "label": "Příznaky polohy"
     },
     "receivePin": {
-      "description": "GPS module RX pin override",
-      "label": "Receive Pin"
+      "description": "GPS receive GPIO pin override",
+      "label": "GPS Receive GPIO"
     },
     "smartPositionEnabled": {
       "description": "Only send position when there has been a meaningful change in location",
-      "label": "Enable Smart Position"
+      "label": "Chytrá poloha"
     },
     "smartPositionMinDistance": {
-      "description": "Minimum distance (in meters) that must be traveled before a position update is sent",
-      "label": "Smart Position Minimum Distance"
+      "description": "Minimální změna vzdálenosti v metrech, která se bere v úvahu pro chytré vysílání polohy.",
+      "label": "Chytrá vzdálenost"
     },
     "smartPositionMinInterval": {
-      "description": "Minimum interval (in seconds) that must pass before a position update is sent",
-      "label": "Smart Position Minimum Interval"
+      "description": "Nejkratší interval, ve kterém budou odesílány aktualizace polohy, pokud byla splněna minimální vzdálenost.",
+      "label": "Chytrý Interval"
     },
     "transmitPin": {
-      "description": "GPS module TX pin override",
-      "label": "Transmit Pin"
+      "description": "GPS transmit GPIO pin override",
+      "label": "GPS Transmit GPIO"
     },
     "intervalsSettings": {
       "description": "How often to send position updates",
@@ -334,16 +434,37 @@
       "unset": "Zrušit nastavení",
       "vehicleHeading": "Vehicle heading",
       "vehicleSpeed": "Vehicle speed"
+    },
+    "positionPacket": {
+      "label": "Polohový paket",
+      "description": "Position broadcast configuration"
+    },
+    "deviceGps": {
+      "label": "GPS zařízení",
+      "description": "Device GPS configuration"
+    },
+    "advancedDeviceGps": {
+      "label": "Pokročilé nastavení GPS zařízení",
+      "description": "GPIO pin overrides for the GPS hardware"
+    },
+    "useBrowserLocation": {
+      "label": "Use browser location",
+      "busy": "Reading location…",
+      "failed": "Could not read browser location"
     }
   },
   "power": {
     "adcMultiplierOverride": {
       "description": "Used for tweaking battery voltage reading",
-      "label": "ADC Multiplier Override ratio"
+      "label": "Vlastní hodnota násobiče pro ADC"
+    },
+    "adcOverrideEnabled": {
+      "label": "Přepsání násobiče ADC",
+      "description": "Override the battery voltage reading's ADC multiplier"
     },
     "ina219Address": {
       "description": "Address of the INA219 battery monitor",
-      "label": "INA219 Address"
+      "label": "Adresa INA_2XX I2C baterie"
     },
     "lightSleepDuration": {
       "description": "How long the device will be in light sleep for",
@@ -351,23 +472,23 @@
     },
     "minimumWakeTime": {
       "description": "Minimum amount of time the device will stay awake for after receiving a packet",
-      "label": "Minimum Wake Time"
+      "label": "Minimální doba probuzení"
     },
     "noConnectionBluetoothDisabled": {
       "description": "If the device does not receive a Bluetooth connection, the BLE radio will be disabled after this long",
-      "label": "No Connection Bluetooth Disabled"
+      "label": "Doba čekání na Bluetooth"
     },
     "powerSavingEnabled": {
       "description": "Select if powered from a low-current source (i.e. solar), to minimize power consumption as much as possible.",
-      "label": "Povolit úsporný režim"
+      "label": "Power saving"
     },
     "shutdownOnBatteryDelay": {
       "description": "Automatically shutdown node after this long when on battery, 0 for indefinite",
-      "label": "Shutdown on battery delay"
+      "label": "Vypnutí při ztrátě napájení"
     },
     "superDeepSleepDuration": {
       "description": "How long the device will be in super deep sleep for",
-      "label": "Super Deep Sleep Duration"
+      "label": "Doba super hlubokého spánku"
     },
     "powerConfigSettings": {
       "description": "Settings for the power module",
@@ -376,23 +497,22 @@
     "sleepSettings": {
       "description": "Sleep settings for the power module",
       "label": "Sleep Settings"
+    },
+    "powerConfig": {
+      "label": "Nastavení napájení",
+      "description": "Power and sleep configuration"
     }
   },
   "security": {
     "description": "Settings for the Security configuration",
-    "title": "Security Settings",
-    "button_backupKey": "Backup Key",
-    "adminChannelEnabled": {
-      "description": "Allow incoming device control over the insecure legacy admin channel",
-      "label": "Allow Legacy Admin"
-    },
+    "title": "Zabezpečení",
     "enableDebugLogApi": {
       "description": "Output live debug logging over serial, view and export position-redacted device logs over Bluetooth",
-      "label": "Enable Debug Log API"
+      "label": "Ladící protokol API povolen"
     },
     "managed": {
       "description": "If enabled, device configuration options are only able to be changed remotely by a Remote Admin node via admin messages. Do not enable this option unless at least one suitable Remote Admin node has been setup, and the public key is stored in one of the fields above.",
-      "label": "Managed"
+      "label": "Řízený režim"
     },
     "privateKey": {
       "description": "Used to create a shared key with a remote device",
@@ -412,7 +532,7 @@
     },
     "serialOutputEnabled": {
       "description": "Serial Console over the Stream API",
-      "label": "Serial Output Enabled"
+      "label": "Sériová komunikace"
     },
     "tertiaryAdminKey": {
       "description": "The tertiary public key authorized to send admin messages to this node",
@@ -425,14 +545,67 @@
     "loggingSettings": {
       "description": "Settings for Logging",
       "label": "Logging Settings"
+    },
+    "directMessageKey": {
+      "label": "Klíč pro přímé zprávy",
+      "description": "Public + private direct-message keys"
+    },
+    "adminKeysCard": {
+      "label": "Administrátorský klíč",
+      "description": "Admin authentication keys"
+    },
+    "logsCard": {
+      "label": "Logy",
+      "description": "Logging configuration"
+    },
+    "administration": {
+      "label": "Administrace",
+      "description": "Managed mode and lockdown"
+    },
+    "packetSignaturesCard": {
+      "label": "Pravost paketu",
+      "description": "How the device treats signed and unsigned packets it receives (firmware 2.8+)"
+    },
+    "packetSignaturePolicy": {
+      "label": "Úroveň ochrany",
+      "compatible": "Kompatibilní — přijímat nepodepsané",
+      "compatibleDescription": "Přijímat nepodepsaný provoz pro maximální kompatibilitu. Pokud lze podpis ověřit a je neplatný, paket se přesto zahodí.",
+      "balanced": "Vyvážená — upřednostňovat ověřené",
+      "balancedDescription": "Reject unsigned downgrade attempts from nodes known to sign.",
+      "strict": "Přísná — vyžadovat ověření",
+      "strictDescription": "Zobrazovat a zpracovávat pouze kryptograficky ověřené pakety mesh sítě. Starší uzly a příliš velké pakety nemusí být dostupné.",
+      "unsupported": "Toto připojené zařízení nepodporuje ověřování kryptografických podpisů paketů.",
+      "strictConfirm": {
+        "title": "Povolit přísné ověřování?",
+        "description": "Přísný režim ignoruje každý paket z okolní mesh sítě, který není kryptograficky ověřený. Starší firmware, licencované nebo radioamatérské uzly bez klíčů PKI a příliš velké pakety nemusí být dostupné. Přímé zprávy ověřené pomocí PKI zůstávají dostupné.",
+        "confirm": "Povolit přísný režim"
+      }
+    },
+    "lockdown": {
+      "label": "Režim uzamčení",
+      "description": "Encrypts the radio's stored settings and withholds them from clients until they unlock it with a passphrase.",
+      "status": "Stav",
+      "state": {
+        "off": "Vypnuto",
+        "unlocked": "Unlocked",
+        "locked": "Uzamknout",
+        "needsProvision": "Not set up",
+        "unlockFailed": "Unlock failed"
+      },
+      "bootsRemaining": "Reboots remaining: {{count}}",
+      "expires": "Expires: {{date}}",
+      "lockNow": "Lock now",
+      "lockNowDescription": "Reboots the radio into the locked state. You'll need the passphrase to use it again.",
+      "disable": "Zakázat uzamčení",
+      "disableDescription": "Turns lockdown off for good. Requires the passphrase."
     }
   },
   "user": {
-    "title": "User Settings",
+    "title": "Uživatel",
     "description": "Configure your device name and identity settings",
     "longName": {
       "label": "Dlouhé jméno",
-      "description": "Your full display name (1-40 characters)",
+      "description": "Your full display name, up to 24 bytes. Emoji and accented letters use more than one byte each.",
       "validation": {
         "min": "Long name must be at least 1 character",
         "max": "Long name must be at most 40 characters"
@@ -440,19 +613,217 @@
     },
     "shortName": {
       "label": "Krátké jméno",
-      "description": "Your abbreviated name (2-4 characters)",
+      "description": "Your abbreviated name, up to 4 bytes (2–4 letters; one emoji fills it)",
       "validation": {
         "min": "Short name must be at least 2 characters",
-        "max": "Short name must be at most 4 characters"
+        "max": "Short name must be at most 4 bytes. Emoji and accented letters use more than one byte each."
       }
     },
     "isUnmessageable": {
       "label": "Nepřijímá zprávy",
-      "description": "Used to identify unmonitored or infrastructure nodes so that messaging is not available to nodes that will never respond."
+      "description": "Nesledované nebo infrastruktura"
     },
     "isLicensed": {
-      "label": "Licencované amatérské rádio (HAM)",
-      "description": "Enable if you are a licensed amateur radio operator, enabling this option disables encryption and is not compatible with the default Meshtastic network."
+      "label": "Licencované amatérské rádio (Ham)",
+      "description": "Povolení této možnosti zruší šifrování a není kompatibilní se základním nastavením Meshtastic sítě."
+    },
+    "userConfig": {
+      "label": "Nastavení uživatele",
+      "description": "Identity and licensing"
+    },
+    "nodeId": {
+      "label": "Identifikátor uzlu",
+      "description": "Read-only — assigned by the device"
+    },
+    "hardwareModel": {
+      "label": "Hardwarový model",
+      "description": "Read-only — reported by the device"
+    },
+    "statusMessage": {
+      "label": "Stavová zpráva",
+      "description": "A public status message that is broadcast to the mesh on change and every 12 hours. Up to 80 bytes."
     }
+  },
+  "sections": {
+    "userDescription": "Identity and licensing.",
+    "loraDescription": "Radio settings. Radios only hear each other when they use the same region and preset.",
+    "channelsDescription": "Up to 8 channels. Only radios with the same name and key can read a channel.",
+    "securityDescription": "Keys used for direct messages and remote administration.",
+    "deviceDescription": "How this radio behaves on the mesh.",
+    "moduleDescription": "Optional features. Each module has its own settings.",
+    "administrationDescription": "Restart or reset the connected radio.",
+    "backupDescription": "Save this radio’s settings to a file, or restore them.",
+    "firmwareDescription": "Firmware is installed with the Meshtastic Web Flasher.",
+    "cleanNodesDescription": "Remove old nodes so your node list and map stay useful.",
+    "debugDescription": "Live logs from the radio, for troubleshooting.",
+    "appDescription": "Preferences for this client. They stay in this browser and don’t change the radio.",
+    "messageFilterDescription": "Hide incoming messages that contain words you choose. Each radio keeps its own list, in this browser.",
+    "aboutDescription": "Versions and legal information.",
+    "helpDescription": "Guides, troubleshooting and community.",
+    "positionDescription": "GPS, fixed position and how often to share it.",
+    "powerDescription": "Power saving and shutdown on low battery.",
+    "networkDescription": "Wi-Fi and Ethernet, on radios that have them.",
+    "displayDescription": "Screen timeout, units and layout.",
+    "bluetoothDescription": "Pairing mode and PIN.",
+    "deviceRoleDescription": "Role, rebroadcasting and other device behaviour."
+  },
+  "settingsLayout": {
+    "search": "Vyhledávání nastavení",
+    "noResults": "No settings match “{{query}}”.",
+    "learnMore": "Zjistit více",
+    "learnMoreAbout": "Learn more about {{section}} (opens in a new tab)",
+    "thisRadio": "this radio",
+    "backToSettings": "Back to settings",
+    "backTo": "Back to {{section}}",
+    "open": "Open",
+    "otherDeviceSettings": "Other device settings",
+    "sameLayout": "Same layout inside each",
+    "modules": "Modules",
+    "moduleOn": "On · Configure",
+    "moduleOff": "Off · Configure",
+    "moduleConfigure": "Configure",
+    "unsavedTitle": "You have unsaved changes",
+    "restartNote": "Saving restarts {{device}}. It reconnects on its own in a few seconds.",
+    "savingTitle": "Saving changes",
+    "saveStage": {
+      "sending": "Sending your changes to {{device}}…",
+      "restarting": "{{device}} is restarting to apply them…",
+      "reconnecting": "Reconnecting to {{device}}…",
+      "loading": "Loading settings from {{device}}…"
+    },
+    "savedTitle": "Saved",
+    "savedBack": "{{device}} is back with your changes.",
+    "saveUnreachable": "Your changes are saved, but {{device}} hasn't reconnected yet. Check it in Connections.",
+    "savedManaged": "Managed mode is on. {{device}} now only accepts changes from its admin radios.",
+    "managedNotAloneTitle": "Save managed mode on its own",
+    "managedNotAloneDescription": "Once managed mode is on, {{device}} ignores changes from this app. Save or reset your other changes first, then turn on managed mode.",
+    "fixErrors": "Fix the highlighted fields before saving.",
+    "working": "Working…",
+    "opensInNewTab": "(opens in a new tab)"
+  },
+  "adminSection": {
+    "powerCard": "Napájení",
+    "dangerZone": "Danger zone",
+    "dangerZoneDescription": "These can’t be undone. Each one asks you to confirm first."
+  },
+  "firmwareSection": {
+    "installedCard": "Installed",
+    "firmware": "Firmware",
+    "firmwareHelp": "Reported by the radio.",
+    "hardware": "Hardware",
+    "notReported": "Not reported yet",
+    "updateCard": "Aktualizovat",
+    "openFlasher": "Open Web Flasher",
+    "openFlasherHelp": "Opens flasher.meshtastic.org in a new tab.",
+    "openFlasherHelpPreselect": "Opens flasher.meshtastic.org in a new tab and selects this radio's hardware when it can.",
+    "openFlasherAction": "Open flasher",
+    "guide": "Flashing guide",
+    "guideHelp": "Step-by-step instructions for each kind of hardware.",
+    "dfuHelp": "nRF52 radios can be put into DFU mode from Administration before flashing."
+  },
+  "helpSection": {
+    "resourcesCard": "Zdroje",
+    "docs": "Dokumentace",
+    "docsHelp": "Setup guides and every setting explained.",
+    "webClient": "Web client guide",
+    "webClientHelp": "How this app works, from connecting to messaging.",
+    "gettingStarted": "Getting started",
+    "gettingStartedHelp": "Set up a new radio and join your local mesh.",
+    "issues": "Report a problem",
+    "issuesHelp": "Open an issue for this app on GitHub.",
+    "shortcutsCard": "Keyboard shortcuts",
+    "commandMenu": "Command menu",
+    "commandMenuHelp": "{{keys}} opens the command menu from anywhere.",
+    "goTo": "Go to {{page}}",
+    "show": "Zobrazit",
+    "openLink": "Open",
+    "walkthroughCard": "Getting started",
+    "walkthrough": "Replay the welcome walkthrough",
+    "walkthroughHelp": "Walk through connecting a radio, your name and channels again.",
+    "walkthroughAction": "Spustit",
+    "troubleshootingCard": "Troubleshooting",
+    "diagnostics": "Diagnostics",
+    "diagnosticsAction": "Stáhnout",
+    "traces": "Traces",
+    "tracesHelp": "Saves request timings to the radio as an OpenTelemetry (OTLP JSON) file, for tools like Jaeger or Grafana Tempo. Addresses are removed."
+  },
+  "appSection": {
+    "browserOnlyTitle": "Saved in this browser only",
+    "browserOnlyDescription": "Changes here apply straight away and don’t change the radio."
+  },
+  "aboutSection": {
+    "versionsCard": "Versions",
+    "webClient": "Web client",
+    "radioFirmware": "Radio firmware",
+    "hardware": "Hardware",
+    "legalCard": "Legal"
+  },
+  "securitySection": {
+    "keysCard": "Keys",
+    "keysCardDescription": "Used for direct messages and to prove messages came from this radio.",
+    "remoteAdminCard": "Remote admin",
+    "remoteAdminCardDescription": "Radios holding one of these keys can change this radio’s settings.",
+    "accessCard": "Access",
+    "accessCardDescription": "How apps can reach this radio and its logs.",
+    "publicKeyHelp": "Shared automatically so others can send you encrypted direct messages.",
+    "privateKeyHelp": "Never share this. If you regenerate it, others can’t send you direct messages until they hear your new key.",
+    "show": "Zobrazit",
+    "hide": "Skrýt",
+    "edit": "Upravit",
+    "done": "Hotovo",
+    "cancel": "Zrušit",
+    "adminKeyLabel": "Admin key {{number}}",
+    "adminKeyHelp": "Radios with this key can change this radio’s settings remotely.",
+    "newAdminKey": "New admin key",
+    "newAdminKeyHelp": "Paste the other radio’s public key (base64), choose one of your radios, or generate a new key pair.",
+    "addAdminKey": "Add admin key",
+    "addAdminKeyHelp": "Up to 3.",
+    "addKey": "+ Add key",
+    "removeAdminKey": "Remove admin key {{number}}",
+    "noAdminKeys": "No admin keys. Add one before turning on managed mode.",
+    "removeAdminKeyTitle": "Remove admin key {{number}}?",
+    "removeAdminKeyDescription": "The radio holding this key will no longer be able to change this radio’s settings.",
+    "removeLastManagedKey": "Managed mode is on and this is the last admin key. You can’t save until you add another key or turn managed mode off.",
+    "pickRadio": "Choose radio",
+    "pickRadioTitle": "Choose a radio to manage this one",
+    "pickRadioDescription": "Uses the selected radio’s public key. Once saved, that radio can change this node’s settings remotely, even when managed mode blocks changes from this app.",
+    "pickRadioSearch": "Search radios by name or ID",
+    "pickRadioEmpty": "No other radios with a public key yet.",
+    "keyVerified": "Verified",
+    "generateKey": "Generovat"
+  },
+  "remoteSettings": {
+    "banner": "Managing {{name}} remotely",
+    "bannerHelp": "Changes go to {{name}} over the mesh, one section at a time.",
+    "exit": "Exit",
+    "exitLabel": "Exit remote settings for {{name}}",
+    "loading": "Loading from {{name}}…",
+    "loadingHelp": "Answers over the mesh can take up to 30 seconds.",
+    "unreachableTitle": "No answer from {{name}}",
+    "unreachableDescription": "Try again or move closer. If the answer arrives late, it still shows up here.",
+    "unauthorizedTitle": "{{name}} refused this radio",
+    "unauthorizedDescription": "This radio’s public key is no longer an admin key on {{name}}. Check admin access again from the node’s details.",
+    "errorTitle": "Couldn’t load this from {{name}}",
+    "errorDescription": "Try again in a moment.",
+    "retry": "Try again",
+    "unavailableTitle": "Can’t manage this node remotely",
+    "notSetUp": "This radio isn’t set up to manage {{name}}. Check admin access from the node’s details first.",
+    "noRadio": "Connect to a radio to manage {{name}} remotely.",
+    "waiting": "Reading this radio’s keys…",
+    "openLocal": "Open this radio’s settings",
+    "restartNote": "Saving sends each changed section to {{name}} separately. It may restart to apply them.",
+    "savedDescription": "{{name}} may restart to apply the changes.",
+    "partialTitle": "Not everything was saved",
+    "partialDescription": "{{saved}} of {{total}} changed sections saved to {{name}}. The rest are still here to save again.",
+    "failedTitle": "Couldn’t save to {{name}}",
+    "failedUnreachable": "No answer from {{name}}. Your changes are still here; try again or move closer.",
+    "failedUnauthorized": "{{name}} refused the change: this radio is no longer one of its admins.",
+    "failedError": "{{name}} didn’t accept the change. Your changes are still here.",
+    "privateKeyRemote": "Kept as {{name}} sent it. The private key can’t be changed remotely.",
+    "securityLocked": "{{name}}’s firmware doesn’t share its private key over remote admin, so its security settings can’t be changed remotely without replacing its identity."
+  },
+  "managedMode": {
+    "bannerTitle": "This radio is managed",
+    "bannerDescription": "It only accepts settings changes from its admin radios. Changes made here are ignored, so its settings are shown read-only."
   }
 }

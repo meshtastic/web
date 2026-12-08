@@ -1,59 +1,154 @@
 {
   "nodeDetail": {
-    "publicKeyEnabled": {
-      "label": "Julkinen avain käytössä"
-    },
-    "noPublicKey": {
-      "label": "Ei julkinen avain"
-    },
-    "directMessage": {
-      "label": "Suora Viesti {{shortName}}"
-    },
     "favorite": {
       "label": "Suosikki",
       "tooltip": "Lisää tai poista tämä laite suosikeistasi"
     },
-    "notFavorite": {
-      "label": "Ei suosikki"
-    },
     "error": {
       "label": "Virhe",
       "text": "Tapahtui virhe haettaessa laitteen tietoja. Yritä uudelleen myöhemmin."
-    },
-    "status": {
-      "heard": "Kuultu",
-      "mqtt": "MQTT"
-    },
-    "elevation": {
-      "label": "Korkeus"
-    },
-    "channelUtil": {
-      "label": "Kanavan käyttö"
-    },
-    "airtimeUtil": {
-      "label": "Lähetysajan käyttö"
     }
   },
   "nodesTable": {
-    "headings": {
-      "longName": "Pitkä nimi",
-      "connection": "Yhteys",
-      "lastHeard": "Viimeksi kuultu",
-      "encryption": "Salaus",
-      "model": "Malli",
-      "macAddress": "MAC-osoite"
-    },
-    "connectionStatus": {
-      "direct": "Suora",
-      "away": "poissa",
-      "viaMqtt": ", MQTT välityksellä"
+    "lastHeardStatus": {
+      "never": "Ei koskaan"
     }
   },
-  "actions": {
-    "added": "Lisätty",
-    "removed": "Poistettu",
-    "ignoreNode": "Älä huomioi laitetta",
-    "unignoreNode": "Huomioi laite uudelleen",
-    "requestPosition": "Pyydä sijaintia"
+  "trust": {
+    "signed": {
+      "label": "Signed",
+      "tooltip": "This node signs its packets (XEdDSA), so your radio can verify they really come from it."
+    },
+    "unheard": {
+      "label": "Not heard on current LoRa settings",
+      "tooltip": "Last heard before this radio's LoRa settings changed. It may not be reachable on the current settings."
+    },
+    "muted": {
+      "label": "Muted",
+      "tooltip": "Notifications from this node are muted."
+    },
+    "statusMessage": {
+      "label": "Status message"
+    }
+  },
+  "page": {
+    "summary": "{{known}} known · {{recent}} heard in the last 2 h",
+    "searchLabel": "Search nodes",
+    "searchPlaceholder": "Search by name, short name or node ID",
+    "filtersLabel": "Filter nodes",
+    "sortLabel": "Sort nodes",
+    "sortBy": "Sort: {{column}}",
+    "favoritesFirst": "Favorites first",
+    "tableLabel": "Known nodes",
+    "noMatches": "No nodes match",
+    "noMatchesDescription": "Try another search or filter.",
+    "clearFilters": "Clear filters",
+    "noNodes": "No nodes yet",
+    "noNodesDescription": "Nodes show up here once your radio hears them.",
+    "selectPrompt": "Select a node to see its details and actions.",
+    "back": "Back to nodes",
+    "detailsShown": "Details for {{name}} shown in the side panel"
+  },
+  "quickFilter": {
+    "all": "Kaikki",
+    "favorites": "Suosikit",
+    "recent": "Heard < 2 h",
+    "direct": "Suora",
+    "hasPosition": "Has position"
+  },
+  "column": {
+    "node": "Laite",
+    "name": "Nimi",
+    "role": "Rooli",
+    "hardware": "Laitteisto",
+    "hops": "Hyppyä",
+    "snr": "SNR",
+    "battery": "Akku",
+    "distance": "Etäisyys",
+    "remoteAdmin": "Remote admin",
+    "lastHeard": "Viimeksi kuultu",
+    "encryption": "Salaus",
+    "actions": "Toiminnot"
+  },
+  "value": {
+    "direct": "Suora",
+    "hops_one": "{{count}} hop",
+    "hops_other": "{{count}} hops",
+    "hopsUnknown": "Unknown hops",
+    "viaMqtt": "MQTT:n kautta",
+    "never": "Ei koskaan",
+    "notAvailable": "—",
+    "pluggedIn": "Kytketty verkkovirtaan",
+    "db": "{{value}} dB",
+    "volts": "{{value}} V",
+    "thisRadio": "This radio",
+    "heardAgo": "heard {{time}}",
+    "neverHeard": "never heard",
+    "favorite": "Suosikki",
+    "ignored": "Ignored",
+    "encrypted": "Public key known: direct messages are end-to-end encrypted",
+    "notEncrypted": "No public key: direct messages use the channel key",
+    "messageNode": "Message {{name}}"
+  },
+  "details": {
+    "label": "Node details",
+    "message": "Viesti",
+    "showOnMap": "Show on map",
+    "signal": "Signaali ",
+    "quickActions": "Quick actions",
+    "traceroute": "Reitinselvitys",
+    "requestPosition": "Pyydä sijaintia",
+    "addFavorite": "Lisää suosikkeihin",
+    "removeFavorite": "Poista suosikeista",
+    "ignore": "Älä huomioi laitetta",
+    "unignore": "Stop ignoring node",
+    "verifyKey": "Verify key",
+    "checkAdminAccess": "Check admin access",
+    "checkAdminAccessAgain": "Check admin access again",
+    "checkingAdminAccess": "Checking…",
+    "remoteAdmin": "Remote admin",
+    "remove": "Poista laite",
+    "allDetails": "Telemetry and raw data",
+    "about": "Tietoja",
+    "nodeId": "Laiteen ID",
+    "nodeNumber": "Node number",
+    "mac": "MAC address",
+    "status": "Tila",
+    "messageable": "Accepts direct messages",
+    "power": "Virta",
+    "voltage": "Jännite",
+    "channelUtil": "Kanavan käyttöaste",
+    "airUtil": "Ilmatien TX käyttöaste",
+    "uptime": "Käyttöaika",
+    "position": "Sijainti",
+    "coordinates": "Coordinates",
+    "altitude": "Korkeus",
+    "noPosition": "No position shared yet.",
+    "security": "Turvallisuus",
+    "publicKey": "Public key",
+    "noPublicKey": "No public key",
+    "keyVerified": "Verified manually",
+    "keyNotVerified": "Not verified",
+    "signed": "Signs its packets (XEdDSA)",
+    "unheard": "Not heard on the current LoRa settings",
+    "meters": "{{value}} m",
+    "error": "This node reported an error, such as a public key mismatch. Messages to it may fail."
+  },
+  "toast": {
+    "tracerouteFailed": "Traceroute failed",
+    "positionRequestFailed": "Position request failed",
+    "keyVerificationFailed": "Could not start key verification",
+    "adminAccessGranted": "You can manage {{name}} remotely",
+    "adminAccessUnreachable": "Could not reach {{name}}. Try again or move closer.",
+    "adminAccessFailed": "Could not check admin access on {{name}}. Try again later."
+  },
+  "adminAccess": {
+    "refusedTitle": "{{name}} doesn’t list this radio’s key",
+    "refusedDescription": "To manage {{name}} from here, add this radio’s public key as an admin key on {{name}}, in Settings → Security → Remote admin. Then check again.",
+    "localPublicKey": "This radio’s public key",
+    "copyKey": "Copy key"
+  },
+  "avatar": {
+    "adminAccess": "You can manage this node remotely"
   }
 }

@@ -4,33 +4,31 @@
     "title": "Menu poleceń"
   },
   "pinGroup": {
-    "label": "Przypnij grupę poleceń"
+    "named": "Pin {{group}} to the top"
   },
   "unpinGroup": {
-    "label": "Odepnij grupę poleceń"
+    "named": "Unpin {{group}}"
   },
   "goto": {
-    "label": "Idź do",
+    "label": "Go to",
     "command": {
       "messages": "Wiadomości",
       "map": "Mapa",
-      "config": "Konfiguracja",
+      "config": "Ustawienia",
       "nodes": "Węzeł"
     }
   },
+  "settings": {
+    "label": "Ustawienia"
+  },
   "manage": {
-    "label": "Zarządzaj",
     "command": {
       "switchNode": "Zmień węzeł",
       "connectNewNode": "Podłącz nowe urządzenie"
     }
   },
   "contextual": {
-    "label": "Kontekstowy",
     "command": {
-      "qrCode": "Kod QR",
-      "qrGenerator": "Generator",
-      "qrImport": "Zaimportuj",
       "scheduleShutdown": "Zaplanowane wyłączenie",
       "scheduleReboot": "Zrestartuj urządzenie",
       "resetNodeDb": "Usuń bazę węzłów",
@@ -47,5 +45,90 @@
       "clearAllStoredMessages": "Wyczyść wszystkie zachowane wiadomości",
       "clearAllStores": "Wyczyść całą pamięć lokalną"
     }
+  },
+  "search": {
+    "label": "Search commands",
+    "placeholder": "Search chats, nodes, settings, or type a command",
+    "pickNode": "Search nodes",
+    "pickDevice": "Search devices"
+  },
+  "groups": {
+    "conversations": "Czaty",
+    "nodes": "Węzeł",
+    "commands": "Commands",
+    "navigation": "Go to",
+    "settings": "Ustawienia"
+  },
+  "action": {
+    "traceroute": "Traceroute to…",
+    "qrGenerator": "Share channels as QR code",
+    "qrImport": "Import channels from QR code"
+  },
+  "hint": {
+    "managed": "Radio is managed",
+    "unread_one": "{{count}} unread",
+    "unread_other": "{{count}} unread",
+    "channel": "Kanał",
+    "directMessage": "Direct message",
+    "direct": "Bezpośrednio",
+    "hops_one": "{{count}} hop",
+    "hops_other": "{{count}} hops",
+    "pickNode": "Pick a node",
+    "pickDevice": "Pick a device",
+    "connectMethods": "Bluetooth, Serial, HTTP",
+    "firmware": "Firmware update",
+    "switchToDevice": "Switch to this device"
+  },
+  "settingsHint": {
+    "user": "Name, short name, licensed mode",
+    "lora": "Region, preset, hop limit",
+    "channels": "Names, keys, sharing",
+    "security": "Keys and admin access",
+    "device": "Role, position, power, display, Bluetooth",
+    "module": "MQTT, serial, telemetry and more",
+    "administration": "Reboot, shutdown, factory reset",
+    "backup": "Import or export a profile",
+    "firmware": "Install new firmware",
+    "cleanNodes": "Remove stale nodes",
+    "debug": "Device log records",
+    "app": "Theme, language and more",
+    "messageFilter": "Hide messages containing words",
+    "about": "Version and licences",
+    "help": "Guides and community"
+  },
+  "pages": {
+    "traceroute": "Pokaż trasę",
+    "switchDevice": "Switch device",
+    "back": "Wstecz"
+  },
+  "footer": {
+    "move": "↑↓ to move",
+    "open": "↵ to open",
+    "commandsOnly": "Type > for commands only",
+    "back": "⌫ to go back"
+  },
+  "results_one": "{{count}} result",
+  "results_other": "{{count}} results",
+  "keys": {
+    "esc": "esc",
+    "then": "then",
+    "sequence": "{{first}} then {{second}}",
+    "ctrl": "Ctrl"
+  },
+  "toast": {
+    "tracerouteFailed": "Traceroute failed",
+    "notConnected": "Connect a device first"
+  },
+  "keywords": {
+    "messageFilter": "filter words block hide mute spam regex",
+    "user": "owner profile name",
+    "lora": "radio region modem preset",
+    "security": "keys admin",
+    "backup": "backup restore profile",
+    "firmware": "update flash",
+    "app": "theme language units",
+    "help": "docs documentation support",
+    "qr": "qr code",
+    "pin": "pin unpin favourite"
   }
 }

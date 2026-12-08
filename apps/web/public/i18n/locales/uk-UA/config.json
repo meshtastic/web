@@ -8,216 +8,291 @@
     "tabDisplay": "Дисплей",
     "tabLora": "LoRa",
     "tabNetwork": "Мережа",
-    "tabPosition": "Position",
+    "tabPosition": "Місцезнаходження",
     "tabPower": "Живлення",
     "tabSecurity": "Безпека"
   },
   "sidebar": {
-    "label": "Налаштування"
+    "label": "Налаштування",
+    "configuration": "Налаштування",
+    "backupRestore": "Резервна копія & Відновлення",
+    "advanced": "Розширені",
+    "app": "Застосунок",
+    "information": "Інформація"
+  },
+  "navigation": {
+    "user": "Користувач",
+    "lora": "LoRa",
+    "channels": "Канали",
+    "security": "Безпека",
+    "deviceConfiguration": "Налаштування пристрою",
+    "moduleConfiguration": "Налаштування модуля",
+    "administration": "Адміністрування",
+    "deviceProfile": "Імпорт / експорт конфігурації",
+    "firmwareUpdate": "Оновлення прошивки",
+    "cleanNodeDb": "Очищення бази вузлів",
+    "debugPanel": "Панель налагодження",
+    "appSettings": "Налаштування застосунку",
+    "messageFilter": "Фільтр повідомлень",
+    "about": "Про",
+    "help": "Довідка та документація"
   },
   "device": {
-    "title": "Налаштування пристрою",
-    "description": "Settings for the device",
+    "title": "Пристрій",
+    "description": "Налаштування пристрою",
     "buttonPin": {
-      "description": "Button pin override",
-      "label": "Button Pin"
+      "description": "Перевизначення контакту кнопки",
+      "label": "GPIO кнопки"
     },
     "buzzerPin": {
-      "description": "Buzzer pin override",
-      "label": "Buzzer Pin"
+      "description": "Перевизначення контакту зумера",
+      "label": "GPIO гудка"
     },
-    "disableTripleClick": {
-      "description": "Disable triple click",
-      "label": "Disable Triple Click"
+    "tripleClickAdHocPing": {
+      "label": "Швидка перевірка зв'язку потрійним натисканням",
+      "description": "Надсилати геопозицію в основний канал при потрійному натисканні кнопки."
     },
     "doubleTapAsButtonPress": {
-      "description": "Treat double tap as button press",
-      "label": "Double Tap as Button Press"
+      "description": "Сприймати подвійний дотик як натискання кнопки",
+      "label": "Подвійний дотик як натискання кнопки"
     },
-    "ledHeartbeatDisabled": {
-      "description": "Disable default blinking LED",
-      "label": "LED Heartbeat Disabled"
+    "ledHeartbeat": {
+      "label": "Частота мигання світлодіоду",
+      "description": "Керує миганням світлодіода на пристрої. Для більшості пристроїв це керує одним із до 4 світлодіодів; світлодіоди зарядки та GPS не керовані."
     },
     "nodeInfoBroadcastInterval": {
-      "description": "How often to broadcast node info",
-      "label": "Node Info Broadcast Interval"
+      "description": "Як часто транслювати інформацію про вузол",
+      "label": "Інтервал трансляції даних вузла"
     },
     "posixTimezone": {
-      "description": "The POSIX timezone string for the device",
-      "label": "Часова зона POSIX"
+      "description": "Часовий пояс для дати на екрані та журналі пристрою.",
+      "label": "Часовий пояс"
     },
     "rebroadcastMode": {
-      "description": "How to handle rebroadcasting",
-      "label": "Rebroadcast Mode"
+      "description": "Як обробляти ретрансляцію",
+      "label": "Режим ретрансляції"
     },
     "role": {
-      "description": "What role the device performs on the mesh",
-      "label": "Роль"
+      "description": "Яку роль пристрій виконує в mesh-мережі",
+      "label": "Роль пристрою"
+    },
+    "options": {
+      "label": "Налаштування",
+      "description": "Роль пристрою, режим ретрансляції та інтервал трансляції інформації про вузол"
+    },
+    "hardware": {
+      "label": "Апаратне забезпечення",
+      "description": "Перемикачі, пов'язані з обладнанням"
+    },
+    "timeZone": {
+      "label": "Часовий пояс",
+      "description": "Часовий пояс POSIX для дат на екрані пристрою та в журналі"
+    },
+    "gpio": {
+      "label": "GPIO",
+      "description": "Перевизначення контактів GPIO"
+    },
+    "useBrowserTimeZone": {
+      "label": "Використовувати часовий пояс браузера"
     }
   },
   "bluetooth": {
-    "title": "Налаштування Bluetooth",
-    "description": "Settings for the Bluetooth module",
-    "note": "Note: Some devices (ESP32) cannot use both Bluetooth and WiFi at the same time.",
+    "title": "Bluetooth",
+    "description": "Налаштування модуля Bluetooth",
+    "note": "Примітка: Деякі пристрої (ESP32) не можуть одночасно використовувати Bluetooth та Wi-Fi.",
     "enabled": {
       "description": "Увімкнути або вимкнути Bluetooth",
-      "label": "Увімкнено"
+      "label": "Bluetooth увімкнено"
     },
     "pairingMode": {
-      "description": "Pin selection behaviour.",
-      "label": "Pairing mode"
+      "description": "Поведінка вибору PIN-коду.",
+      "label": "Режим сполучення"
     },
     "pin": {
-      "description": "Pin to use when pairing",
-      "label": "Контакт"
+      "description": "PIN-код для сполучення в режимі фіксованого PIN",
+      "label": "Фіксований PIN"
+    },
+    "bluetoothConfig": {
+      "label": "Налаштування Bluetooth",
+      "description": "Конфігурація Bluetooth"
     }
   },
   "display": {
-    "description": "Settings for the device display",
-    "title": "Display Settings",
+    "description": "Налаштування дисплея пристрою",
+    "title": "Дисплей",
     "headingBold": {
-      "description": "Bolden the heading text",
-      "label": "Bold Heading"
+      "description": "Зробити текст заголовків жирним",
+      "label": "Жирний заголовок"
     },
     "carouselDelay": {
-      "description": "How fast to cycle through windows",
-      "label": "Carousel Delay"
+      "description": "Як швидко перемикатися між вікнами",
+      "label": "Інтервал гортання каруселі"
     },
     "compassNorthTop": {
-      "description": "Fix north to the top of compass",
-      "label": "Compass North Top"
+      "description": "Зафіксувати північ угорі компаса",
+      "label": "Завжди вказувати на північ"
     },
     "displayMode": {
-      "description": "Screen layout variant",
-      "label": "Display Mode"
+      "description": "Варіант макета екрана",
+      "label": "Режим екрану"
     },
     "displayUnits": {
-      "description": "Display metric or imperial units",
-      "label": "Display Units"
+      "description": "Показувати метричні або імперські одиниці",
+      "label": "Одиниці виміру"
     },
     "flipScreen": {
       "description": "Перевернути екран на 180 градусів",
       "label": "Перевернути екран"
     },
     "gpsDisplayUnits": {
-      "description": "Coordinate display format",
-      "label": "GPS Display Units"
+      "description": "Формат відображення координат",
+      "label": "Одиниці відображення GPS"
     },
     "oledType": {
-      "description": "Type of OLED screen attached to the device",
+      "description": "Тип OLED-екрана, під'єднаного до пристрою",
       "label": "Тип OLED"
     },
     "screenTimeout": {
-      "description": "Turn off the display after this long",
-      "label": "Screen Timeout"
+      "description": "Вимикати дисплей через цей час",
+      "label": "Екран включено для"
     },
     "twelveHourClock": {
-      "description": "Використовувати 12-г формат часу",
-      "label": "12-годинний формат часу"
+      "description": "Показувати час у 12-годинному форматі",
+      "label": "Використовувати 12-г формат часу"
     },
     "wakeOnTapOrMotion": {
-      "description": "Wake the device on tap or motion",
-      "label": "Wake on Tap or Motion"
+      "description": "Пробуджувати пристрій при дотику або русі",
+      "label": "Пробуджувати екран при дотику або русі"
+    },
+    "deviceDisplay": {
+      "label": "Дисплей пристрою",
+      "description": "Орієнтація дисплея та годинник"
+    },
+    "advanced": {
+      "label": "Розширені",
+      "description": "Розширені налаштування дисплея"
+    },
+    "compassOrientation": {
+      "label": "Орієнтація компаса",
+      "description": "Орієнтація компаса відносно екрана"
     }
   },
   "lora": {
-    "title": "Mesh Settings",
-    "description": "Settings for the LoRa mesh",
+    "title": "LoRa",
+    "description": "Конфігурація радіомодуля LoRa",
     "bandwidth": {
-      "description": "Channel bandwidth in MHz",
-      "label": "Bandwidth"
+      "description": "Смуга пропускання каналу в кГц",
+      "label": "Ширина смуги"
     },
     "boostedRxGain": {
-      "description": "Boosted RX gain",
-      "label": "Boosted RX Gain"
+      "description": "Підсилене підсилення прийому (RX)",
+      "label": "Підсилення передачі"
     },
     "codingRate": {
-      "description": "The denominator of the coding rate",
-      "label": "Coding Rate"
+      "description": "Знаменник швидкості кодування",
+      "label": "Швидкість кодування"
     },
-    "frequencyOffset": {
-      "description": "Frequency offset to correct for crystal calibration errors",
-      "label": "Frequency Offset"
+    "codingRateOverride": {
+      "label": "Перевизначення швидкості кодування",
+      "description": "Додає корекцію помилок поверх пресета. Вища швидкість кодування робить кожен пакет довшим в ефірі та витрачає більше робочого циклу й пропускної здатності каналу.",
+      "maxDescription": "Цей пресет уже використовує найвищу швидкість кодування.",
+      "presetDefault": "За замовчуванням пресета ({{rate}})",
+      "fraction": "4/{{rate}}"
     },
     "frequencySlot": {
-      "description": "LoRa frequency channel number",
-      "label": "Frequency Slot"
+      "description": "Робоча частота вашого вузла обчислюється на основі регіону, пресета модема та цього поля. Якщо 0, слот обчислюється автоматично на основі назви основного каналу і відрізнятиметься від публічного слота за замовчуванням.",
+      "label": "Частотний слот"
     },
     "hopLimit": {
-      "description": "Maximum number of hops",
-      "label": "Hop Limit"
+      "description": "Встановлює максимальну кількість стрибків, стандартно — 3. Збільшення цього значення підвищує завантаженість ефіру, тому його слід використовувати обережно. Повідомлення з 0 стрибків не отримують підтвердження ACK.",
+      "label": "Ліміт стрибків"
     },
     "ignoreMqtt": {
-      "description": "Don't forward MQTT messages over the mesh",
+      "description": "Не пересилати повідомлення MQTT у mesh-мережу",
       "label": "Ігнорувати MQTT"
     },
     "modemPreset": {
-      "description": "Modem preset to use",
-      "label": "Modem Preset"
+      "description": "Доступні пресети для модема, за замовчуванням — Long Fast.",
+      "descriptionForRegion": "Пресети, дозволені у вибраному регіоні. Стандартний для регіону позначено.",
+      "defaultSuffix": "(за замовчуванням)",
+      "label": "Пресети"
     },
     "okToMqtt": {
-      "description": "When set to true, this configuration indicates that the user approves the packet to be uploaded to MQTT. If set to false, remote nodes are requested not to forward packets to MQTT",
-      "label": "OK to MQTT"
+      "description": "Якщо увімкнено, це налаштування вказує, що користувач дозволяє завантажувати пакет в MQTT. Якщо вимкнено, віддалені вузли отримують запит не пересилати пакети до MQTT",
+      "label": "MQTT: Готово"
     },
     "overrideDutyCycle": {
-      "description": "Override Duty Cycle",
-      "label": "Override Duty Cycle"
+      "description": "Перевизначити робочий цикл",
+      "label": "Перевизначити робочий цикл"
     },
     "overrideFrequency": {
       "description": "Перевизначити частоту",
       "label": "Перевизначити частоту"
     },
+    "paFanDisabled": {
+      "label": "Вентилятор вимкнений",
+      "description": "Вимкнути вентилятор охолодження підсилювача потужності"
+    },
     "region": {
-      "description": "Sets the region for your node",
+      "description": "Регіон, де ви будете використовувати радіо.",
+      "licensedOnlySuffix": "(лише для ліцензованих операторів)",
       "label": "Регіон"
     },
     "spreadingFactor": {
-      "description": "Indicates the number of chirps per symbol",
-      "label": "Spreading Factor"
+      "description": "Вказує кількість чирпів на символ",
+      "label": "Коефіцієнт розширення (SF)"
     },
     "transmitEnabled": {
-      "description": "Enable/Disable transmit (TX) from the LoRa radio",
-      "label": "Transmit Enabled"
+      "description": "Увімкнути/вимкнути передачу (TX) з радіомодуля LoRa",
+      "label": "Передачу увімкнено"
     },
     "transmitPower": {
-      "description": "Max transmit power",
+      "description": "Максимальна потужність передачі",
       "label": "Потужність передачі"
     },
     "usePreset": {
-      "description": "Use one of the predefined modem presets",
-      "label": "Use Preset"
+      "description": "Використовувати один із попередньо визначених пресетів модема",
+      "label": "Використовувати пресет"
     },
     "meshSettings": {
-      "description": "Settings for the LoRa mesh",
-      "label": "Mesh Settings"
+      "description": "Налаштування мережі LoRa mesh",
+      "label": "Налаштування Mesh"
     },
     "waveformSettings": {
-      "description": "Settings for the LoRa waveform",
-      "label": "Waveform Settings"
+      "description": "Налаштування сигналу LoRa",
+      "label": "Налаштування форми сигналу"
     },
     "radioSettings": {
-      "label": "Radio Settings",
-      "description": "Settings for the LoRa radio"
+      "label": "Налаштування радіо",
+      "description": "Налаштування радіомодуля LoRa"
+    },
+    "optionsCard": {
+      "label": "Налаштування",
+      "description": "Основні параметри LoRa"
+    },
+    "advancedCard": {
+      "label": "Розширені",
+      "description": "Розширені параметри LoRa"
     }
   },
   "network": {
-    "title": "Налаштування WiFi",
-    "description": "WiFi radio configuration",
-    "note": "Note: Some devices (ESP32) cannot use both Bluetooth and WiFi at the same time.",
+    "title": "Мережа",
+    "description": "Конфігурація мережі",
+    "note": "Примітка: Деякі пристрої (ESP32) не можуть одночасно використовувати Bluetooth та Wi-Fi.",
     "addressMode": {
-      "description": "Address assignment selection",
-      "label": "Address Mode"
+      "description": "Вибір способу призначення адреси",
+      "label": "Режим адреси"
     },
     "dns": {
       "description": "DNS-сервер",
       "label": "DNS"
     },
     "ethernetEnabled": {
-      "description": "Enable or disable the Ethernet port",
-      "label": "Увімкнено"
+      "description": "Увімкнути або вимкнути порт Ethernet",
+      "label": "Ethernet увімкнено"
     },
     "gateway": {
-      "description": "Default Gateway",
+      "description": "Шлюз за замовчуванням",
       "label": "Шлюз"
     },
     "ip": {
@@ -225,8 +300,8 @@
       "label": "IP-адреса"
     },
     "psk": {
-      "description": "Network password",
-      "label": "PSK"
+      "description": "Пароль мережі",
+      "label": "Пароль"
     },
     "ssid": {
       "description": "Назва мережі",
@@ -238,221 +313,517 @@
     },
     "wifiEnabled": {
       "description": "Увімкнути або вимкнути WiFi радіо",
-      "label": "Увімкнено"
+      "label": "WiFi увімкнено"
     },
-    "meshViaUdp": {
-      "label": "Mesh via UDP"
+    "udpBroadcast": {
+      "label": "Трансляція UDP",
+      "description": "Увімкнути трансляцію пакетів через UDP через локальну мережу."
     },
     "ntpServer": {
       "label": "NTP-сервер"
     },
     "rsyslogServer": {
-      "label": "Rsyslog-сервер"
+      "label": "rsyslog-сервер"
     },
     "ethernetConfigSettings": {
-      "description": "Ethernet port configuration",
-      "label": "Ethernet Config"
+      "description": "Налаштування порту Ethernet",
+      "label": "Налаштування Ethernet"
     },
     "ipConfigSettings": {
-      "description": "IP configuration",
-      "label": "IP Config"
+      "description": "Налаштування IP",
+      "label": "Налаштування IP"
     },
     "ntpConfigSettings": {
       "description": "Налаштування NTP",
       "label": "Налаштування NTP"
     },
     "rsyslogConfigSettings": {
-      "description": "Rsyslog configuration",
+      "description": "Налаштування Rsyslog",
       "label": "Налаштування Rsyslog"
     },
     "udpConfigSettings": {
-      "description": "UDP over Mesh configuration",
+      "description": "Налаштування UDP через Mesh",
       "label": "Налаштування UDP"
+    },
+    "wifiOptions": {
+      "label": "Налаштування WiFi",
+      "description": "Конфігурація Wi-Fi"
+    },
+    "ethernetOptionsCard": {
+      "label": "Налаштування Ethernet",
+      "description": "Конфігурація Ethernet"
+    },
+    "advancedCard": {
+      "label": "Розширені",
+      "description": "NTP, rsyslog, режим IPv4 та перевизначення адрес"
     }
   },
   "position": {
-    "title": "Position Settings",
-    "description": "Settings for the position module",
+    "title": "Місцезнаходження",
+    "description": "Налаштування позиціонування",
     "broadcastInterval": {
-      "description": "How often your position is sent out over the mesh",
-      "label": "Broadcast Interval"
+      "description": "Максимальний інтервал, після якого вузол обов'язково надсилає свої координати.",
+      "label": "Інтервал трансляції"
     },
     "enablePin": {
-      "description": "GPS module enable pin override",
-      "label": "Enable Pin"
+      "description": "Перевизначення контакту GPIO для увімкнення GPS",
+      "label": "GPS EN GPIO"
     },
     "fixedPosition": {
-      "description": "Don't report GPS position, but a manually-specified one",
-      "label": "Fixed Position"
+      "description": "Не передавати дані GPS, а використовувати задану вручну позицію",
+      "label": "Фіксована позиція",
+      "latitude": {
+        "label": "Широта",
+        "description": "Десяткові градуси від -90 до 90 (наприклад, 37.7749)"
+      },
+      "longitude": {
+        "label": "Довгота",
+        "description": "Десяткові градуси від -180 до 180 (наприклад, -122.4194)"
+      },
+      "altitude": {
+        "label": "Висота",
+        "description": "Необов'язково — введіть висоту в {{unit}} над рівнем моря (наприклад, 100). Залиште порожнім, якщо невідомо, або додайте висоту антени/щогли."
+      }
     },
     "gpsMode": {
-      "description": "Configure whether device GPS is Enabled, Disabled, or Not Present",
+      "description": "Налаштувати статус GPS пристрою: Увімкнено, Вимкнено або Відсутній",
       "label": "Режим GPS"
     },
     "gpsUpdateInterval": {
-      "description": "How often a GPS fix should be acquired",
-      "label": "GPS Update Interval"
+      "description": "Як часто намагатися отримати координати GPS (<10 с тримає GPS постійно увімкненим).",
+      "label": "Інтервал опитування GPS"
     },
     "positionFlags": {
-      "description": "Optional fields to include when assembling position messages. The more fields are selected, the larger the message will be leading to longer airtime usage and a higher risk of packet loss.",
-      "label": "Position Flags"
+      "description": "Додаткові поля, які додаються до повідомлень про позицію. Чим більше полів включено, тим більшим буде повідомлення — це збільшує час в ефірі та ризик втрати пакетів.",
+      "label": "Прапорці позиції"
     },
     "receivePin": {
-      "description": "GPS module RX pin override",
-      "label": "Receive Pin"
+      "description": "Перевизначення контакту GPIO прийому GPS",
+      "label": "GPIO отримання GPS"
     },
     "smartPositionEnabled": {
-      "description": "Only send position when there has been a meaningful change in location",
-      "label": "Enable Smart Position"
+      "description": "Надсилати позицію лише за суттєвої зміни місцезнаходження",
+      "label": "Інтелектуальне передавання позиції"
     },
     "smartPositionMinDistance": {
-      "description": "Minimum distance (in meters) that must be traveled before a position update is sent",
-      "label": "Smart Position Minimum Distance"
+      "description": "Мінімальна дистанція в метрах, після подолання якої вузол оновить геопозицію.",
+      "label": "Інтелектуальна дистанція"
     },
     "smartPositionMinInterval": {
-      "description": "Minimum interval (in seconds) that must pass before a position update is sent",
-      "label": "Smart Position Minimum Interval"
+      "description": "Найменший проміжок часу між розсилками координат при активному русі.",
+      "label": "Інтелектуальний інтервал"
     },
     "transmitPin": {
-      "description": "GPS module TX pin override",
-      "label": "Transmit Pin"
+      "description": "Перевизначення контакту GPIO передачі GPS",
+      "label": "GPIO передачі GPS"
     },
     "intervalsSettings": {
-      "description": "How often to send position updates",
+      "description": "Як часто надсилати оновлення позиції",
       "label": "Інтервали"
     },
     "flags": {
-      "placeholder": "Select position flags...",
+      "placeholder": "Виберіть прапорці позиції...",
       "altitude": "Висота",
-      "altitudeGeoidalSeparation": "Altitude Geoidal Separation",
-      "altitudeMsl": "Altitude is Mean Sea Level",
-      "dop": "Dilution of precision (DOP) PDOP used by default",
-      "hdopVdop": "If DOP is set, use HDOP / VDOP values instead of PDOP",
-      "numSatellites": "Number of satellites",
-      "sequenceNumber": "Sequence number",
+      "altitudeGeoidalSeparation": "Висота геоїда",
+      "altitudeMsl": "Висота над рівнем моря (MSL)",
+      "dop": "Зниження точності (DOP), за замовчуванням PDOP",
+      "hdopVdop": "Якщо DOP увімкнено, використовувати HDOP / VDOP замість PDOP",
+      "numSatellites": "Кількість супутників",
+      "sequenceNumber": "Порядковий номер",
       "timestamp": "Мітка часу",
       "unset": "Скинути",
-      "vehicleHeading": "Vehicle heading",
+      "vehicleHeading": "Курс транспорту",
       "vehicleSpeed": "Швидкість транспортного засобу"
+    },
+    "positionPacket": {
+      "label": "Пакет позиції",
+      "description": "Налаштування трансляції позиції"
+    },
+    "deviceGps": {
+      "label": "GPS пристрій",
+      "description": "Конфігурація GPS пристрою"
+    },
+    "advancedDeviceGps": {
+      "label": "Розширений пристрій GPS",
+      "description": "Перевизначення контактів GPIO для апаратного модуля GPS"
+    },
+    "useBrowserLocation": {
+      "label": "Використати геопозицію браузера",
+      "busy": "Визначення місцезнаходження…",
+      "failed": "Не вдалося отримати геопозицію браузера"
     }
   },
   "power": {
     "adcMultiplierOverride": {
-      "description": "Used for tweaking battery voltage reading",
-      "label": "ADC Multiplier Override ratio"
+      "description": "Використовується для калібрування показників напруги батареї",
+      "label": "Множник корекції напруги"
+    },
+    "adcOverrideEnabled": {
+      "label": "Корекція множника напруги",
+      "description": "Перевизначити множник АЦП для вимірювання напруги батареї"
     },
     "ina219Address": {
-      "description": "Address of the INA219 battery monitor",
-      "label": "Адреса ІНА219"
+      "description": "Адреса монітора батареї INA219",
+      "label": "I2C адреса INA_2XX батареї"
     },
     "lightSleepDuration": {
-      "description": "How long the device will be in light sleep for",
-      "label": "Light Sleep Duration"
+      "description": "Тривалість перебування пристрою в режимі легкого сну",
+      "label": "Тривалість легкого сну"
     },
     "minimumWakeTime": {
-      "description": "Minimum amount of time the device will stay awake for after receiving a packet",
-      "label": "Minimum Wake Time"
+      "description": "Мінімальний час, протягом якого пристрій залишається активним після отримання пакета",
+      "label": "Мінімальний час в робочому режимі"
     },
     "noConnectionBluetoothDisabled": {
-      "description": "If the device does not receive a Bluetooth connection, the BLE radio will be disabled after this long",
-      "label": "No Connection Bluetooth Disabled"
+      "description": "Якщо пристрій не отримує підключення Bluetooth, радіомодуль BLE буде вимкнено через цей час",
+      "label": "Тривалість очікування Bluetooth"
     },
     "powerSavingEnabled": {
-      "description": "Select if powered from a low-current source (i.e. solar), to minimize power consumption as much as possible.",
-      "label": "Увімкнути енергоощадний режим"
+      "description": "Виберіть, якщо пристрій живиться від малопотужного джерела (наприклад, сонячної панелі), щоб максимально зменшити енергоспоживання.",
+      "label": "Енергоощадний режим"
     },
     "shutdownOnBatteryDelay": {
-      "description": "Automatically shutdown node after this long when on battery, 0 for indefinite",
-      "label": "Shutdown on battery delay"
+      "description": "Автоматично вимикати вузол через цей час при роботі від батареї (0 — без обмеження)",
+      "label": "Вимкнути при втраті живлення"
     },
     "superDeepSleepDuration": {
-      "description": "How long the device will be in super deep sleep for",
-      "label": "Super Deep Sleep Duration"
+      "description": "Тривалість перебування пристрою в режимі глибокого сну",
+      "label": "Тривалість глибокого сну"
     },
     "powerConfigSettings": {
-      "description": "Settings for the power module",
+      "description": "Налаштування модуля живлення",
       "label": "Налаштування живлення"
     },
     "sleepSettings": {
-      "description": "Sleep settings for the power module",
+      "description": "Налаштування режиму сну для модуля живлення",
       "label": "Налаштування режиму сну"
+    },
+    "powerConfig": {
+      "label": "Налаштування живлення",
+      "description": "Конфігурація живлення та режиму сну"
     }
   },
   "security": {
-    "description": "Settings for the Security configuration",
-    "title": "Налаштування безпеки",
-    "button_backupKey": "Резервний ключ",
-    "adminChannelEnabled": {
-      "description": "Allow incoming device control over the insecure legacy admin channel",
-      "label": "Allow Legacy Admin"
-    },
+    "description": "Налаштування параметрів безпеки",
+    "title": "Безпека",
     "enableDebugLogApi": {
-      "description": "Output live debug logging over serial, view and export position-redacted device logs over Bluetooth",
-      "label": "Enable Debug Log API"
+      "description": "Виводити поточні журнали налагодження через серійний порт, переглядати та експортувати журнали без координат через Bluetooth",
+      "label": "API журналу відладки увімкнено"
     },
     "managed": {
-      "description": "If enabled, device configuration options are only able to be changed remotely by a Remote Admin node via admin messages. Do not enable this option unless at least one suitable Remote Admin node has been setup, and the public key is stored in one of the fields above.",
-      "label": "Managed"
+      "description": "Якщо увімкнено, параметри пристрою можна змінювати лише віддалено з вузла віддаленого адміністратора через адмін-повідомлення. Не вмикайте цей параметр, доки не налаштовано принаймні один відповідний вузол адміністратора та його публічний ключ не збережено в одному з полів вище.",
+      "label": "Керований режим"
     },
     "privateKey": {
-      "description": "Used to create a shared key with a remote device",
+      "description": "Використовується для створення спільного ключа з віддаленим пристроєм",
       "label": "Приватний ключ"
     },
     "publicKey": {
-      "description": "Sent out to other nodes on the mesh to allow them to compute a shared secret key",
+      "description": "Надсилається іншим вузлам у mesh-мережі, щоб вони могли обчислити спільний секретний ключ",
       "label": "Відкритий ключ"
     },
     "primaryAdminKey": {
-      "description": "The primary public key authorized to send admin messages to this node",
-      "label": "Primary Admin Key"
+      "description": "Основний публічний ключ, авторизований для надсилання адмін-повідомлень цьому вузлу",
+      "label": "Основний ключ адміністратора"
     },
     "secondaryAdminKey": {
-      "description": "The secondary public key authorized to send admin messages to this node",
-      "label": "Secondary Admin Key"
+      "description": "Додатковий публічний ключ, авторизований для надсилання адмін-повідомлень цьому вузлу",
+      "label": "Додатковий ключ адміністратора"
     },
     "serialOutputEnabled": {
-      "description": "Serial Console over the Stream API",
-      "label": "Serial Output Enabled"
+      "description": "Послідовна консоль через Stream API",
+      "label": "Серійна консоль"
     },
     "tertiaryAdminKey": {
-      "description": "The tertiary public key authorized to send admin messages to this node",
-      "label": "Tertiary Admin Key"
+      "description": "Третій публічний ключ, авторизований для надсилання адмін-повідомлень цьому вузлу",
+      "label": "Третій ключ адміністратора"
     },
     "adminSettings": {
-      "description": "Settings for Admin",
-      "label": "Admin Settings"
+      "description": "Налаштування адміністрування",
+      "label": "Налаштування адміністратора"
     },
     "loggingSettings": {
-      "description": "Settings for Logging",
-      "label": "Logging Settings"
+      "description": "Налаштування журналювання",
+      "label": "Налаштування журналювання"
+    },
+    "directMessageKey": {
+      "label": "Ключ для прямого повідомлення",
+      "description": "Публічний та приватний ключі особистих повідомлень"
+    },
+    "adminKeysCard": {
+      "label": "Ключ адміністратора",
+      "description": "Ключі автентифікації адміністратора"
+    },
+    "logsCard": {
+      "label": "Журнали подій",
+      "description": "Конфігурація журналювання"
+    },
+    "administration": {
+      "label": "Адміністрування",
+      "description": "Керований режим і блокування"
+    },
+    "packetSignaturesCard": {
+      "label": "Справжність пакетів",
+      "description": "Як пристрій обробляє підписані та непідписані пакети, які отримує (прошивка 2.8+)"
+    },
+    "packetSignaturePolicy": {
+      "label": "Рівень захисту",
+      "compatible": "Сумісний — приймати непідписані",
+      "compatibleDescription": "Приймає непідписаний трафік для максимальної сумісності. Підпис, який вдається перевірити і він хибний, усе одно відхиляє пакет.",
+      "balanced": "Збалансований — віддавати перевагу автентифікованим",
+      "balancedDescription": "Відхиляє спроби непідписаного зниження рівня захисту від вузлів, про які відомо, що вони підписують пакети.",
+      "strict": "Суворий — вимагати автентифікацію",
+      "strictDescription": "Показує та обробляє лише криптографічно автентифіковані пакети mesh-мережі. Старіші вузли та завеликі пакети можуть зникнути.",
+      "unsupported": "Цей під'єднаний пристрій не підтримує перевірку підписів пакетів.",
+      "strictConfirm": {
+        "title": "Увімкнути сувору автентифікацію?",
+        "description": "Суворий режим ігнорує кожен віддалений пакет mesh-мережі, який не є криптографічно автентифікованим. Старіша прошивка, ліцензовані/радіоаматорські вузли без ключів PKI та завеликі пакети можуть зникнути. Особисті повідомлення з автентифікацією PKI залишаться доступними.",
+        "confirm": "Увімкнути суворий режим"
+      }
+    },
+    "lockdown": {
+      "label": "Режим блокування",
+      "description": "Шифрує збережені налаштування радіопристрою та приховує їх від клієнтів, доки їх не розблокують парольною фразою.",
+      "status": "Статус",
+      "state": {
+        "off": "Вимкнено",
+        "unlocked": "Розблоковано",
+        "locked": "Блоковано",
+        "needsProvision": "Не налаштовано",
+        "unlockFailed": "Помилка розблокування"
+      },
+      "bootsRemaining": "Залишилося перезавантажень: {{count}}",
+      "expires": "Дійсне до: {{date}}",
+      "lockNow": "Заблокувати зараз",
+      "lockNowDescription": "Перезавантажує радіопристрій у заблокований стан. Для повторного використання знадобиться парольна фраза.",
+      "disable": "Вимкнути блокування",
+      "disableDescription": "Назавжди вимикає режим блокування. Потрібна парольна фраза."
     }
   },
   "user": {
-    "title": "User Settings",
-    "description": "Configure your device name and identity settings",
+    "title": "Користувач",
+    "description": "Налаштуйте назву та ідентифікаційні параметри вашого пристрою",
     "longName": {
       "label": "Довга назва",
-      "description": "Your full display name (1-40 characters)",
+      "description": "Ваше повне відображуване ім'я, до 24 байтів. Емодзі та літери з діакритикою займають більше одного байта кожна.",
       "validation": {
-        "min": "Long name must be at least 1 character",
-        "max": "Long name must be at most 40 characters"
+        "min": "Довга назва має містити принаймні 1 символ",
+        "max": "Довга назва має містити щонайбільше 40 символів"
       }
     },
     "shortName": {
       "label": "Коротка назва",
-      "description": "Your abbreviated name (2-4 characters)",
+      "description": "Ваша скорочена назва, до 4 байтів (2–4 літери; один емодзі заповнює її повністю)",
       "validation": {
-        "min": "Short name must be at least 2 characters",
-        "max": "Short name must be at most 4 characters"
+        "min": "Коротка назва має містити принаймні 2 символи",
+        "max": "Коротка назва має містити щонайбільше 4 байти. Емодзі та літери з діакритикою займають більше одного байта кожна."
       }
     },
     "isUnmessageable": {
-      "label": "Unmessageable",
-      "description": "Used to identify unmonitored or infrastructure nodes so that messaging is not available to nodes that will never respond."
+      "label": "Без повідомлень",
+      "description": "Автономний або Інфраструктурний"
     },
     "isLicensed": {
-      "label": "Licensed amateur radio (HAM)",
-      "description": "Enable if you are a licensed amateur radio operator, enabling this option disables encryption and is not compatible with the default Meshtastic network."
+      "label": "Ліцензований радіоаматор (Ham)",
+      "description": "Включення цієї опції вимикає шифрування і не сумісне зі стандартною мережею Meshtastic."
+    },
+    "userConfig": {
+      "label": "Налаштування користувача",
+      "description": "Ідентифікація та ліцензування"
+    },
+    "nodeId": {
+      "label": "ID вузла",
+      "description": "Лише для читання — призначається пристроєм"
+    },
+    "hardwareModel": {
+      "label": "Модель обладнання",
+      "description": "Лише для читання — повідомляється пристроєм"
+    },
+    "statusMessage": {
+      "label": "Статус повідомлення",
+      "description": "Публічне повідомлення статусу, що транслюється в mesh-мережу при зміні та кожні 12 годин. До 80 байтів."
     }
+  },
+  "sections": {
+    "userDescription": "Ідентифікація та ліцензування.",
+    "loraDescription": "Налаштування радіо. Радіопристрої чують одне одного лише тоді, коли використовують однаковий регіон і пресет.",
+    "channelsDescription": "До 8 каналів. Лише радіопристрої з такою самою назвою та ключем можуть читати канал.",
+    "securityDescription": "Ключі, що використовуються для особистих повідомлень і віддаленого адміністрування.",
+    "deviceDescription": "Як цей радіопристрій поводиться в mesh-мережі.",
+    "moduleDescription": "Додаткові функції. Кожен модуль має власні налаштування.",
+    "administrationDescription": "Перезавантажити або скинути під'єднаний радіопристрій.",
+    "backupDescription": "Зберегти налаштування цього радіопристрою у файл або відновити їх.",
+    "firmwareDescription": "Прошивка встановлюється за допомогою Meshtastic Web Flasher.",
+    "cleanNodesDescription": "Видалити старі вузли, щоб список вузлів і мапа залишалися зручними.",
+    "debugDescription": "Живі журнали з радіопристрою для усунення несправностей.",
+    "appDescription": "Параметри для цього клієнта. Вони зберігаються в цьому браузері та не змінюють радіопристрій.",
+    "messageFilterDescription": "Приховувати вхідні повідомлення, що містять вибрані вами слова. Кожен радіопристрій зберігає власний список у цьому браузері.",
+    "aboutDescription": "Версії та юридична інформація.",
+    "helpDescription": "Посібники, усунення несправностей і спільнота.",
+    "positionDescription": "GPS, фіксована позиція та частота її передачі.",
+    "powerDescription": "Енергозбереження та вимкнення при низькому заряді батареї.",
+    "networkDescription": "Wi-Fi та Ethernet на радіопристроях, які їх підтримують.",
+    "displayDescription": "Час очікування екрана, одиниці виміру та макет.",
+    "bluetoothDescription": "Режим сполучення та PIN-код.",
+    "deviceRoleDescription": "Роль, ретрансляція та інша поведінка пристрою."
+  },
+  "settingsLayout": {
+    "search": "Пошук налаштувань",
+    "noResults": "Жодні налаштування не відповідають запиту «{{query}}».",
+    "learnMore": "Докладніше",
+    "learnMoreAbout": "Дізнатися більше про {{section}} (відкривається в новій вкладці)",
+    "thisRadio": "цей радіопристрій",
+    "backToSettings": "Назад до налаштувань",
+    "backTo": "Назад до «{{section}}»",
+    "open": "Відкрити",
+    "otherDeviceSettings": "Інші налаштування пристрою",
+    "sameLayout": "Однаковий макет всередині кожного",
+    "modules": "Модулі",
+    "moduleOn": "Увімк. · Налаштувати",
+    "moduleOff": "Вимк. · Налаштувати",
+    "moduleConfigure": "Налаштувати",
+    "unsavedTitle": "У вас є незбережені зміни",
+    "restartNote": "Збереження перезавантажить {{device}}. Пристрій самостійно перепід'єднається за кілька секунд.",
+    "savingTitle": "Збереження змін",
+    "saveStage": {
+      "sending": "Надсилання ваших змін на {{device}}…",
+      "restarting": "{{device}} перезавантажується для їх застосування…",
+      "reconnecting": "Перепід'єднання до {{device}}…",
+      "loading": "Завантаження налаштувань із {{device}}…"
+    },
+    "savedTitle": "Збережено",
+    "savedBack": "{{device}} повернувся з вашими змінами.",
+    "saveUnreachable": "Ваші зміни збережено, але {{device}} ще не перепід'єднався. Перевірте це в розділі «З'єднання».",
+    "savedManaged": "Керований режим увімкнено. {{device}} тепер приймає зміни лише від своїх радіопристроїв-адміністраторів.",
+    "managedNotAloneTitle": "Збережіть керований режим окремо",
+    "managedNotAloneDescription": "Щойно керований режим увімкнено, {{device}} ігнорує зміни з цього застосунку. Спочатку збережіть або скиньте інші зміни, а потім увімкніть керований режим.",
+    "fixErrors": "Виправте виділені поля перед збереженням.",
+    "working": "Виконання…",
+    "opensInNewTab": "(відкривається в новій вкладці)"
+  },
+  "adminSection": {
+    "powerCard": "Живлення",
+    "dangerZone": "Небезпечна зона",
+    "dangerZoneDescription": "Ці дії неможливо скасувати. Кожна з них спочатку запитує підтвердження."
+  },
+  "firmwareSection": {
+    "installedCard": "Встановлено",
+    "firmware": "Прошивка",
+    "firmwareHelp": "Повідомляється радіопристроєм.",
+    "hardware": "Апаратне забезпечення",
+    "notReported": "Ще не повідомлено",
+    "updateCard": "Оновити",
+    "openFlasher": "Відкрити Web Flasher",
+    "openFlasherHelp": "Відкриває flasher.meshtastic.org у новій вкладці.",
+    "openFlasherHelpPreselect": "Відкриває flasher.meshtastic.org у новій вкладці та за можливості вибирає обладнання цього радіопристрою.",
+    "openFlasherAction": "Відкрити прошивальник",
+    "guide": "Посібник із прошивання",
+    "guideHelp": "Покрокові інструкції для кожного типу обладнання.",
+    "dfuHelp": "Радіопристрої на базі nRF52 можна перевести в режим DFU з розділу «Адміністрування» перед прошиванням."
+  },
+  "helpSection": {
+    "resourcesCard": "Ресурси",
+    "docs": "Документація",
+    "docsHelp": "Посібники з налаштування та пояснення кожного параметра.",
+    "webClient": "Посібник із вебклієнта",
+    "webClientHelp": "Як працює цей застосунок — від під'єднання до обміну повідомленнями.",
+    "gettingStarted": "Початок роботи",
+    "gettingStartedHelp": "Налаштуйте новий радіопристрій та приєднайтеся до локальної mesh-мережі.",
+    "issues": "Повідомити про проблему",
+    "issuesHelp": "Створити звіт про помилку для цього застосунку на GitHub.",
+    "shortcutsCard": "Комбінації клавіш",
+    "commandMenu": "Меню команд",
+    "commandMenuHelp": "{{keys}} відкриває меню команд із будь-якого місця.",
+    "goTo": "Перейти до {{page}}",
+    "show": "Показати",
+    "openLink": "Відкрити",
+    "walkthroughCard": "Початок роботи",
+    "walkthrough": "Повторити початковий інструктаж",
+    "walkthroughHelp": "Знову пройти кроки під'єднання радіопристрою, введення назви та налаштування каналів.",
+    "walkthroughAction": "Почати",
+    "troubleshootingCard": "Усунення несправностей",
+    "diagnostics": "Діагностика",
+    "diagnosticsAction": "Завантажити",
+    "traces": "Трасування",
+    "tracesHelp": "Зберігає часові мітки запитів до радіопристрою у вигляді файлу OpenTelemetry (OTLP JSON) для інструментів на кшталт Jaeger або Grafana Tempo. Адреси видаляються."
+  },
+  "appSection": {
+    "browserOnlyTitle": "Зберігається лише в цьому браузері",
+    "browserOnlyDescription": "Зміни тут застосовуються одразу і не змінюють радіопристрій."
+  },
+  "aboutSection": {
+    "versionsCard": "Версії",
+    "webClient": "Вебклієнт",
+    "radioFirmware": "Прошивка радіопристрою",
+    "hardware": "Апаратне забезпечення",
+    "legalCard": "Юридична інформація"
+  },
+  "securitySection": {
+    "keysCard": "Ключі",
+    "keysCardDescription": "Використовуються для особистих повідомлень і підтвердження того, що повідомлення надійшли саме з цього радіопристрою.",
+    "remoteAdminCard": "Віддалене адміністрування",
+    "remoteAdminCardDescription": "Радіопристрої, які мають один із цих ключів, можуть змінювати налаштування цього пристрою.",
+    "accessCard": "Доступ",
+    "accessCardDescription": "Як застосунки можуть отримувати доступ до цього радіопристрою та його журналів.",
+    "publicKeyHelp": "Передається автоматично, щоб інші могли надсилати вам зашифровані особисті повідомлення.",
+    "privateKeyHelp": "Ніколи нікому не передавайте. Якщо ви перегенеруєте його, інші не зможуть надсилати вам особисті повідомлення, доки не отримають ваш новий ключ.",
+    "show": "Показати",
+    "hide": "Сховати",
+    "edit": "Редагувати",
+    "done": "Готово",
+    "cancel": "Скасувати",
+    "adminKeyLabel": "Ключ адміністратора {{number}}",
+    "adminKeyHelp": "Радіопристрої з цим ключем можуть змінювати налаштування цього пристрою віддалено.",
+    "newAdminKey": "Новий ключ адміністратора",
+    "newAdminKeyHelp": "Вставте публічний ключ іншого радіопристрою (base64), виберіть один зі своїх радіопристроїв або згенеруйте нову пару ключів.",
+    "addAdminKey": "Додати ключ адміністратора",
+    "addAdminKeyHelp": "До 3.",
+    "addKey": "+ Додати ключ",
+    "removeAdminKey": "Видалити ключ адміністратора {{number}}",
+    "noAdminKeys": "Немає ключів адміністратора. Додайте хоча б один перед увімкненням керованого режиму.",
+    "removeAdminKeyTitle": "Видалити ключ адміністратора {{number}}?",
+    "removeAdminKeyDescription": "Радіопристрій із цим ключем більше не зможе змінювати налаштування цього пристрою.",
+    "removeLastManagedKey": "Керований режим увімкнено, і це останній ключ адміністратора. Ви не можете зберегти зміни, доки не додасте інший ключ або не вимкнете керований режим.",
+    "pickRadio": "Вибрати радіопристрій",
+    "pickRadioTitle": "Виберіть радіопристрій для керування цим",
+    "pickRadioDescription": "Використовує публічний ключ вибраного радіопристрою. Після збереження цей пристрій зможе змінювати налаштування поточного вузла віддалено, навіть коли керований режим блокує зміни з цього застосунку.",
+    "pickRadioSearch": "Пошук радіопристроїв за назвою або ID",
+    "pickRadioEmpty": "Поки що немає інших радіопристроїв із публічним ключем.",
+    "keyVerified": "Перевірено",
+    "generateKey": "Згенерувати"
+  },
+  "remoteSettings": {
+    "banner": "Віддалене керування {{name}}",
+    "bannerHelp": "Зміни надсилаються до {{name}} через mesh-мережу по одному розділу за раз.",
+    "exit": "Вийти",
+    "exitLabel": "Вийти з віддалених налаштувань для {{name}}",
+    "loading": "Завантаження з {{name}}…",
+    "loadingHelp": "Відповіді через mesh-мережу можуть тривати до 30 секунд.",
+    "unreachableTitle": "Немає відповіді від {{name}}",
+    "unreachableDescription": "Спробуйте ще раз або підійдіть ближче. Якщо відповідь надійде пізніше, вона все одно з'явиться тут.",
+    "unauthorizedTitle": "{{name}} відхилив цей радіопристрій",
+    "unauthorizedDescription": "Публічний ключ цього радіопристрою більше не є ключем адміністратора на {{name}}. Перевірте права адміністратора ще раз у деталях вузла.",
+    "errorTitle": "Не вдалося завантажити це з {{name}}",
+    "errorDescription": "Спробуйте ще раз за мить.",
+    "retry": "Спробувати ще раз",
+    "unavailableTitle": "Неможливо керувати цим вузлом віддалено",
+    "notSetUp": "Цей радіопристрій не налаштовано для керування {{name}}. Спочатку перевірте права адміністратора в деталях вузла.",
+    "noRadio": "Під'єднайте радіопристрій, щоб керувати {{name}} віддалено.",
+    "waiting": "Зчитування ключів цього радіопристрою…",
+    "openLocal": "Відкрити налаштування цього радіопристрою",
+    "restartNote": "Збереження надсилає кожен змінений розділ до {{name}} окремо. Пристрій може перезавантажитися для їх застосування.",
+    "savedDescription": "{{name}} може перезавантажитися для застосування змін.",
+    "partialTitle": "Не все було збережено",
+    "partialDescription": "Збережено {{saved}} із {{total}} змінених розділів на {{name}}. Решта все ще тут, щоб спробувати зберегти знову.",
+    "failedTitle": "Не вдалося зберегти на {{name}}",
+    "failedUnreachable": "Немає відповіді від {{name}}. Ваші зміни все ще тут; спробуйте ще раз або підійдіть ближче.",
+    "failedUnauthorized": "{{name}} відхилив зміну: цей радіопристрій більше не є одним із його адміністраторів.",
+    "failedError": "{{name}} не прийняв зміну. Ваші зміни все ще тут.",
+    "privateKeyRemote": "Збережено так, як надіслав {{name}}. Приватний ключ не можна змінювати віддалено.",
+    "securityLocked": "Прошивка {{name}} не передає свій приватний ключ під час віддаленого адміністрування, тому його налаштування безпеки не можна змінити віддалено без заміни його ідентифікатора."
+  },
+  "managedMode": {
+    "bannerTitle": "Цей радіопристрій керований",
+    "bannerDescription": "Він приймає зміни налаштувань лише від своїх радіопристроїв-адміністраторів. Зміни, внесені тут, ігноруються, тому налаштування показані лише для читання."
   }
 }

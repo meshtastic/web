@@ -1,103 +1,126 @@
 {
   "deleteMessages": {
-    "description": "This action will clear all message history. This cannot be undone. Are you sure you want to continue?",
+    "description": "Ця дія очистить всю історію повідомлень. Її неможливо скасувати. Ви впевнені, що хочете продовжити?",
     "title": "Очистити всі повідомлення"
   },
   "import": {
-    "description": "The current LoRa configuration will be overridden.",
+    "title": "Імпортувати набір каналів",
+    "description": "Вставте посилання на канал або посилання з QR-коду каналу. Посилання на канали починаються з \"<italic>https://meshtastic.org/e/</italic>\".",
     "error": {
-      "invalidUrl": "Invalid Meshtastic URL"
+      "invalidUrl": "Це не посилання на канал Meshtastic.",
+      "noChannels": "Це посилання не містить каналів."
     },
-    "channelPrefix": "Канал: ",
-    "primary": "Primary ",
-    "doNotImport": "No not import",
-    "channelName": "Ім'я",
-    "channelSlot": "Slot",
-    "channelSetUrl": "Channel Set/QR Code URL",
-    "useLoraConfig": "Import LoRa Config",
-    "presetDescription": "The current LoRa Config will be replaced.",
-    "title": "Import Channel Set"
+    "channelSetUrl": "URL набору каналів / QR-коду",
+    "mode": "Режим імпорту",
+    "replace": "Замінити",
+    "add": "Додати",
+    "replaceDescription": "Видаляє канали на вашому радіопристрої та застосовує вибрані канали й налаштування LoRa з посилання.",
+    "addDescription": "Додає вибрані канали у вільні слоти на вашому радіопристрої. Ваші поточні канали та налаштування LoRa залишаються без змін.",
+    "addOnly": "Це посилання не містить налаштувань LoRa, тому воно може лише додавати канали.",
+    "channelsHeading": "Канали в цьому посиланні",
+    "unnamed": "Без назви (стандартний пресет)",
+    "slotPrimary": "Основний",
+    "slot": "Слот {{slot}}",
+    "notImported": "Не імпортовано",
+    "alreadyOnRadio": "Уже на вашому радіопристрої",
+    "duplicate": "Такий самий, як канал вище",
+    "noSlot": "Немає вільного слота",
+    "nameConflict": "На вашому радіопристрої вже є канал із такою назвою та іншим ключем.",
+    "freeSlots_one": "На вашому радіопристрої є {{count}} вільний слот каналу.",
+    "freeSlots_other": "На вашому радіопристрої є {{count}} вільних слотів каналів.",
+    "alreadyOnRadioCount_one": "{{count}} канал уже є на вашому радіопристрої та пропущений.",
+    "alreadyOnRadioCount_other": "{{count}} каналів уже є на вашому радіопристрої та пропущені.",
+    "noSlotCount_one": "{{count}} канал не вміщується: на вашому радіопристрої немає для нього вільного слота.",
+    "noSlotCount_other": "{{count}} каналів не вміщуються: на вашому радіопристрої немає для них вільних слотів.",
+    "replaces_one": "Буде замінено {{count}} канал на вашому радіопристрої.",
+    "replaces_other": "Буде замінено {{count}} каналів на вашому радіопристрої.",
+    "loraApplied": "Ваші налаштування LoRa зміняться на параметри модема, частотний слот і регіон із посилання.",
+    "loraNotLoaded": "Налаштування LoRa вашого радіопристрою ще не завантажилися. Ви зможете замінити канали, коли вони завантажаться.",
+    "regionChange": "Регіон змінюється з {{from}} на {{to}}.",
+    "waitingForRadio": "Канали вашого радіопристрою ще не завантажилися. Ви зможете імпортувати, коли вони завантажаться.",
+    "selectOne": "Виберіть принаймні один канал для імпорту.",
+    "confirmReplace": "Замінити канали",
+    "confirmAdd": "Додати канали",
+    "beacon": {
+      "addTitle": "Приєднання до пропозиції Mesh Beacon",
+      "addDescription": "Запропонований канал потрапляє у вільний вторинний слот, а радіопристрій залишається на поточних налаштуваннях. «Застосувати» підготує зміни; збережіть їх у Налаштуваннях.",
+      "noFreeSlot": "Усі вторинні слоти на вашому радіопристрої зайняті. Видаліть канал, щоб звільнити місце, і приєднайтеся знову.",
+      "switchTitle": "Перемикання на іншу mesh-мережу",
+      "switchDescription": "Запропонований канал замінить ваш основний канал, а налаштування LoRa зміняться на параметри запропонованої мережі. «Застосувати» підготує зміни. Коли ви збережете їх у Налаштуваннях, радіопристрій переналаштується, перезавантажиться, і ви залишите поточну mesh-мережу."
+    }
   },
   "locationResponse": {
     "title": "Розташування: {{identifier}}",
     "altitude": "Висота: ",
     "coordinates": "Координати: ",
-    "noCoordinates": "No Coordinates"
-  },
-  "pkiRegenerateDialog": {
-    "title": "Regenerate Pre-Shared Key?",
-    "description": "Are you sure you want to regenerate the pre-shared key?",
-    "regenerate": "Перегенерувати"
+    "noCoordinates": "Немає координат"
   },
   "addConnection": {
-    "title": "Add connection",
-    "description": "Choose a connection type and fill in the details",
+    "title": "Додати з'єднання",
+    "description": "Виберіть тип з'єднання та заповніть деталі",
     "validation": {
-      "requiresWebBluetooth": "This connection type requires <0>Web Bluetooth</0>. Please use a supported browser, like Chrome or Edge.",
-      "requiresWebSerial": "This connection type requires <0>Web Serial</0>. Please use a supported browser, like Chrome or Edge.",
-      "requiresSecureContext": "This application requires a <0>secure context</0>. Please connect using HTTPS or localhost.",
-      "additionallyRequiresSecureContext": "Additionally, it requires a <0>secure context</0>. Please connect using HTTPS or localhost."
+      "requiresWebBluetooth": "Для цього типу з'єднання потрібен <0>Web Bluetooth</0>. Будь ласка, використовуйте підтримуваний браузер, як-от Chrome або Edge.",
+      "requiresWebSerial": "Для цього типу з'єднання потрібен <0>Web Serial</0>. Будь ласка, використовуйте підтримуваний браузер, як-от Chrome або Edge.",
+      "requiresSecureContext": "Цей застосунок вимагає <0>захищеного контексту</0>. Будь ласка, під'єднайтеся через HTTPS або localhost.",
+      "additionallyRequiresSecureContext": "Крім того, потрібен <0>захищений контекст</0>. Будь ласка, під'єднайтеся через HTTPS або localhost."
     },
     "bluetoothConnection": {
-      "namePlaceholder": "My Bluetooth Node",
+      "namePlaceholder": "Мій Bluetooth-вузол",
       "supported": {
-        "title": "Web Bluetooth supported"
+        "title": "Web Bluetooth підтримується"
       },
       "notSupported": {
-        "title": "Web Bluetooth not supported",
-        "description": "Your browser or device does not support Web Bluetooth"
+        "title": "Web Bluetooth не підтримується",
+        "description": "Ваш браузер або пристрій не підтримує Web Bluetooth"
       },
-      "short": "BT: {{deviceName}}",
-      "long": "Bluetooth Device",
+      "short": "ᛒ: {{deviceName}}",
+      "long": "Пристрій Bluetooth",
       "device": "Пристрій",
       "selectDevice": "Оберіть пристрій",
-      "selected": "Bluetooth device selected",
-      "notSelected": "No device selected",
-      "helperText": "Uses the Meshtastic Bluetooth service for discovery."
+      "selected": "Пристрій Bluetooth вибрано",
+      "notSelected": "Пристрій не вибрано",
+      "helperText": "Використовує службу Meshtastic Bluetooth для пошуку."
     },
     "serialConnection": {
-      "namePlaceholder": "My Serial Node",
-      "helperText": "Selecting a port grants permission so the app can open it to connect.",
+      "namePlaceholder": "Мій Serial-вузол",
+      "helperText": "Вибір порту надає дозвіл, щоб застосунок міг відкрити його для з'єднання.",
       "supported": {
-        "title": "Web Serial supported"
+        "title": "Web Serial підтримується"
       },
       "notSupported": {
-        "title": "Web Serial not supported",
-        "description": "Your browser or device does not support Web Serial"
-      },
-      "portSelected": {
-        "title": "Serial port selected",
-        "description": "Port permissions granted."
+        "title": "Web Serial не підтримується",
+        "description": "Ваш браузер або пристрій не підтримує Web Serial"
       },
       "port": "Порт",
       "selectPort": "Виберіть порт",
       "deviceName": "USB {{vendorId}}:{{productId}}",
-      "notSelected": "No port selected"
+      "notSelected": "Порт не вибрано"
     },
     "httpConnection": {
-      "namePlaceholder": "My HTTP Node",
+      "namePlaceholder": "Мій HTTP-вузол",
       "inputPlaceholder": "192.168.1.10 або meshtastic.local",
       "heading": "URL або IP",
       "useHttps": "Використовувати HTTPS",
+      "localNetwork": {
+        "denied": "Доступ до локальної мережі заблоковано для цього сайту. Дозвольте його в налаштуваннях сайту (іконка поруч з адресним рядком) або перейдіть на HTTPS.",
+        "unsupported": "Цей браузер вимагає HTTPS на цій сторінці. Chrome та Edge можуть під'єднуватися через HTTP до пристроїв у вашій локальній мережі."
+      },
       "invalidUrl": {
         "title": "Некоректна адреса URL",
-        "description": "Please enter a valid HTTP or HTTPS URL."
+        "description": "Будь ласка, введіть коректну адресу HTTP або HTTPS."
       },
       "connectionTest": {
-        "description": "Test the connetion before saving to verify the device is reachable.",
+        "description": "Перевірте з'єднання перед збереженням, щоб переконатися, що пристрій доступний.",
         "button": {
           "loading": "Тестування...",
           "label": "Перевірка зʼєднання"
         },
-        "reachable": "Reachable",
-        "notReachable": "Not reachable",
+        "reachable": "Доступний",
+        "notReachable": "Недоступний",
+        "slowLocalName": "Пошук цього .local імені зайняв кілька секунд. Використання IP-адреси радіопристрою під'єднується швидше.",
         "success": {
           "title": "Тест з'єднання успішний",
-          "description": "The device appears to be reachable."
-        },
-        "failure": {
-          "title": "Connection test failed",
-          "description": "Could not reach the device. Check the URL and try again."
+          "description": "Схоже, пристрій доступний."
         }
       }
     }
@@ -105,134 +128,349 @@
   "nodeDetails": {
     "message": "Повідомлення",
     "requestPosition": "Запитати позицію",
-    "traceRoute": "Trace Route",
-    "airTxUtilization": "Air TX utilization",
-    "allRawMetrics": "All Raw Metrics:",
+    "traceRoute": "Трасувати маршрут",
+    "airTxUtilization": "Завантаженість ефіру (TX)",
+    "allRawMetrics": "Усі сирі метрики:",
     "batteryLevel": "Рівень заряду батареї",
-    "channelUtilization": "Channel utilization",
+    "channelUtilization": "Завантаженість каналу",
     "details": "Подробиці:",
-    "deviceMetrics": "Device Metrics:",
-    "hardware": "Hardware: ",
-    "lastHeard": "Last Heard: ",
-    "nodeHexPrefix": "Node Hex: ",
-    "nodeNumber": "Node Number: ",
+    "deviceMetrics": "Метрики пристрою:",
+    "hardware": "Обладнання: ",
+    "lastHeard": "Востаннє чутно: ",
+    "nodeHexPrefix": "Hex вузла: ",
+    "nodeNumber": "Номер вузла: ",
     "position": "Розташування:",
     "role": "Роль: ",
     "uptime": "Час роботи: ",
     "voltage": "Напруга",
-    "title": "Node Details for {{identifier}}",
-    "ignoreNode": "Ignore node",
-    "removeNode": "Remove node",
-    "unignoreNode": "Unignore node",
-    "security": "Security:",
+    "title": "Деталі вузла {{identifier}}",
+    "ignoreNode": "Ігнорувати вузол",
+    "removeNode": "Видалити вузол",
+    "unignoreNode": "Перестати ігнорувати вузол",
+    "security": "Безпека:",
     "publicKey": "Відкритий ключ: ",
-    "messageable": "Messageable: ",
-    "KeyManuallyVerifiedTrue": "Public Key has been manually verified",
-    "KeyManuallyVerifiedFalse": "Public Key is not manually verified"
+    "messageable": "Доступний для повідомлень: ",
+    "KeyManuallyVerifiedTrue": "Публічний ключ перевірено вручну",
+    "KeyManuallyVerifiedFalse": "Публічний ключ не перевірено вручну",
+    "verifyKey": "Перевірити ключ",
+    "telemetry": {
+      "title": "Сенсори:",
+      "kind": {
+        "environmentMetrics": "Середовище",
+        "airQualityMetrics": "Якість повітря",
+        "soilWaterMetrics": "Ґрунт і вода",
+        "powerMetrics": "Живлення",
+        "healthMetrics": "Здоров'я",
+        "localStats": "Локальна статистика",
+        "trafficManagementStats": "Керування трафіком",
+        "hostMetrics": "Хост"
+      },
+      "field": {
+        "environmentMetrics": {
+          "temperature": "Температура",
+          "relativeHumidity": "Відносна вологість",
+          "barometricPressure": "Атмосферний тиск",
+          "gasResistance": "Опір газу",
+          "iaq": "Якість повітря в приміщенні (IAQ)",
+          "voltage": "Напруга",
+          "current": "Струм",
+          "lux": "Освітленість",
+          "whiteLux": "Біле світло",
+          "irLux": "Інфрачервоне світло",
+          "uvLux": "Ультрафіолетове світло",
+          "windDirection": "Напрямок вітру",
+          "windSpeed": "Швидкість вітру",
+          "windGust": "Пориви вітру",
+          "windLull": "Затишшя вітру",
+          "rainfall1h": "Опади (1 год)",
+          "rainfall24h": "Опади (24 год)",
+          "lightningStrikeCount1h": "Удари блискавок (1 год)",
+          "lightningDistanceKm": "Відстань до грози",
+          "soilMoisture": "Вологість ґрунту",
+          "soilTemperature": "Температура ґрунту",
+          "distance": "Відстань",
+          "weight": "Вага",
+          "radiation": "Радіація",
+          "oneWireTemperature": "Температура 1-Wire (кан. {{channel}})",
+          "adcVoltage": "Напруга АЦП (кан. {{channel}})"
+        },
+        "airQualityMetrics": {
+          "pm10Standard": "PM1.0 (стандарт)",
+          "pm25Standard": "PM2.5 (стандарт)",
+          "pm40Standard": "PM4.0 (стандарт)",
+          "pm100Standard": "PM10 (стандарт)",
+          "pm10Environmental": "PM1.0 (навколишнє)",
+          "pm25Environmental": "PM2.5 (навколишнє)",
+          "pm100Environmental": "PM10 (навколишнє)",
+          "particles03um": "Частинки ≥0,3 мкм",
+          "particles05um": "Частинки ≥0,5 мкм",
+          "particles10um": "Частинки ≥1,0 мкм",
+          "particles25um": "Частинки ≥2,5 мкм",
+          "particles40um": "Частинки ≥4,0 мкм",
+          "particles50um": "Частинки ≥5,0 мкм",
+          "particles100um": "Частинки ≥10 мкм",
+          "particlesTps": "Типовий розмір частинок",
+          "co2": "CO₂",
+          "co2Temperature": "Температура сенсора CO₂",
+          "co2Humidity": "Вологість сенсора CO₂",
+          "formFormaldehyde": "Формальдегід",
+          "formTemperature": "Температура сенсора формальдегіду",
+          "formHumidity": "Вологість сенсора формальдегіду",
+          "pmTemperature": "Температура сенсора PM",
+          "pmHumidity": "Вологість сенсора PM",
+          "pmVocIdx": "Індекс VOC",
+          "pmNoxIdx": "Індекс NOx",
+          "pmStatusFlags": "Прапорці стану сенсора PM"
+        },
+        "soilWaterMetrics": {
+          "soilPh": "pH ґрунту",
+          "ph": "pH",
+          "electricalConductivity": "Електропровідність",
+          "salinity": "Солоність",
+          "nitrogen": "Азот",
+          "phosphorus": "Фосфор",
+          "potassium": "Калій",
+          "nitrate": "Нітрати",
+          "ammonium": "Амоній",
+          "dissolvedOxygen": "Розчинений кисень",
+          "orp": "Окисно-відновний потенціал",
+          "chemicalOxygenDemand": "Хімічне споживання кисню",
+          "biochemicalOxygenDemand": "Біохімічне споживання кисню",
+          "turbidity": "Каламутність",
+          "solarIrradiance": "Сонячна радіація"
+        },
+        "powerMetrics": {
+          "channelVoltage": "Напруга каналу {{channel}}",
+          "channelCurrent": "Струм каналу {{channel}}"
+        },
+        "healthMetrics": {
+          "heartBpm": "Пульс",
+          "spO2": "SpO₂",
+          "temperature": "Температура тіла"
+        },
+        "localStats": {
+          "uptimeSeconds": "Час роботи",
+          "channelUtilization": "Завантаженість каналу",
+          "airUtilTx": "Завантаженість ефіру (TX)",
+          "noiseFloor": "Рівень шуму",
+          "numOnlineNodes": "Вузлів у мережі",
+          "numTotalNodes": "Усього вузлів",
+          "numPacketsTx": "Надіслано пакетів",
+          "numPacketsRx": "Отримано пакетів",
+          "numPacketsRxBad": "Отримано пошкоджених пакетів",
+          "numRxDupe": "Отримано дублікатів пакетів",
+          "numTxRelay": "Ретрансльовано пакетів",
+          "numTxRelayCanceled": "Скасовано ретрансляцій",
+          "numTxDropped": "Відкинуто пакетів (черга переповнена)",
+          "heapFreeBytes": "Вільна пам'ять (heap)",
+          "heapTotalBytes": "Усього пам'яті (heap)"
+        },
+        "trafficManagementStats": {
+          "packetsInspected": "Перевірено пакетів",
+          "positionDedupDrops": "Відкинуто дублікатів позицій",
+          "nodeinfoCacheHits": "Влучань у кеш NodeInfo",
+          "rateLimitDrops": "Відкинуто через ліміт частоти",
+          "unknownPacketDrops": "Відкинуто невідомих пакетів",
+          "hopExhaustedPackets": "Вичерпано ліміт стрибків",
+          "routerHopsPreserved": "Збережено стрибків маршрутизатора"
+        },
+        "hostMetrics": {
+          "uptimeSeconds": "Час роботи",
+          "freememBytes": "Вільна пам'ять",
+          "diskfree1Bytes": "Вільне місце на диску (/)",
+          "diskfree2Bytes": "Вільне місце на диску (додатково)",
+          "diskfree3Bytes": "Вільне місце на диску (третинно)",
+          "load": "Навантаження (1 / 5 / 15 хв)",
+          "userString": "Інформація"
+        }
+      }
+    },
+    "statusMessage": "Статус: ",
+    "signedTrue": "Підписує пакети (XEdDSA)"
   },
-  "pkiBackup": {
-    "loseKeysWarning": "If you lose your keys, you will need to reset your device.",
-    "secureBackup": "Its important to backup your public and private keys and store your backup securely!",
-    "footer": "=== END OF KEYS ===",
-    "header": "=== MESHTASTIC KEYS FOR {{longName}} ({{shortName}}) ===",
-    "privateKey": "Приватний Ключ:",
-    "publicKey": "Відкритий ключ:",
-    "fileName": "meshtastic_keys_{{longName}}_{{shortName}}.txt",
-    "title": "Резервні ключі"
-  },
-  "pkiBackupReminder": {
-    "description": "We recommend backing up your key data regularly. Would you like to back up now?",
-    "title": "Backup Reminder",
-    "remindLaterPrefix": "Remind me in",
-    "remindNever": "Never remind me",
-    "backupNow": "Зробити резервну копію"
+  "regionSetup": {
+    "title": "Встановіть ваш регіон",
+    "description": "На цьому пристрої не налаштовано регіон LoRa, тому він не зможе передавати, доки ви не виберете його.",
+    "cta": "Вибрати регіон"
   },
   "pkiRegenerate": {
-    "description": "Are you sure you want to regenerate key pair?",
-    "title": "Regenerate Key Pair"
+    "description": "Ви впевнені, що хочете перегенерувати пару ключів?",
+    "title": "Перегенерувати пару ключів"
   },
   "qr": {
-    "addChannels": "Додайте канали",
-    "replaceChannels": "Replace Channels",
-    "description": "The current LoRa configuration will also be shared.",
-    "sharableUrl": "Sharable URL",
-    "title": "Згенерувати QR-код"
+    "title": "Згенерувати QR-код",
+    "description": "Виберіть канали для поширення. Будь-хто з цим посиланням або кодом зможе користуватися цими каналами, тому діліться ними лише з людьми, яким довіряєте.",
+    "linkMode": "Що відбувається при скануванні коду",
+    "replaceChannels": "Замінити",
+    "addChannels": "Додати",
+    "replaceHint": "«Замінити» перезапише всі канали на їхньому радіопристрої цими та застосує ваші налаштування LoRa.",
+    "addHint": "«Додати» збереже їхні канали та налаштування LoRa й додасть ці. Посилання не містить налаштувань LoRa.",
+    "selectOne": "Виберіть принаймні один канал для поширення.",
+    "waitingForLora": "Очікування завантаження налаштувань LoRa цього радіопристрою. Посилання для заміни потребує їх, а для додавання — ні.",
+    "sharableUrl": "Посилання для поширення",
+    "shareTitle": "Канали Meshtastic"
   },
   "reboot": {
     "title": "Перезавантажити пристрій",
-    "description": "Reboot now or schedule a reboot of the connected node. Optionally, you can choose to reboot into OTA (Over-the-Air) mode.",
-    "ota": "Reboot into OTA mode",
-    "enterDelay": "Enter delay",
-    "scheduled": "Reboot has been scheduled",
-    "schedule": "Schedule reboot",
+    "description": "Перезавантажити зараз або запланувати перезавантаження під'єднаного вузла. За бажанням можна обрати перезавантаження в режим OTA (оновлення по повітрю).",
+    "ota": "Перезавантажити в режим OTA",
+    "enterDelay": "Введіть затримку",
+    "scheduled": "Перезавантаження заплановано",
+    "schedule": "Запланувати перезавантаження",
     "now": "Перезавантажити зараз",
-    "cancel": "Cancel scheduled reboot"
+    "cancel": "Скасувати заплановане перезавантаження"
   },
   "refreshKeys": {
     "description": {
-      "acceptNewKeys": "This will remove the node from device and request new keys.",
-      "keyMismatchReasonSuffix": ". This is due to the remote node's current public key does not match the previously stored key for this node.",
-      "unableToSendDmPrefix": "Your node is unable to send a direct message to node: "
+      "acceptNewKeys": "Це видалить вузол із пристрою та запросить нові ключі.",
+      "keyMismatchReasonSuffix": ". Причина в тому, що поточний публічний ключ віддаленого вузла не збігається з раніше збереженим ключем для цього вузла.",
+      "unableToSendDmPrefix": "Ваш вузол не може надіслати особисте повідомлення вузлу: "
     },
-    "acceptNewKeys": "Accept New Keys",
-    "title": "Keys Mismatch - {{identifier}}"
+    "acceptNewKeys": "Прийняти нові ключі",
+    "title": "Невідповідність ключів - {{identifier}}"
   },
   "removeNode": {
-    "description": "Are you sure you want to remove this Node?",
+    "description": "Ви впевнені, що хочете видалити цей вузол?",
     "title": "Видалити вузол?"
   },
   "shutdown": {
     "title": "Розклад вимкнення",
-    "description": "Turn off the connected node after x minutes."
+    "description": "Вимкнути під'єднаний вузол через x хвилин."
   },
   "traceRoute": {
-    "routeToDestination": "Route to destination:",
-    "routeBack": "Route back:"
+    "routeToDestination": "Маршрут до адресата:",
+    "routeBack": "Зворотний маршрут:"
   },
   "tracerouteResponse": {
-    "title": "Traceroute: {{identifier}}"
+    "title": "Маршрут: {{identifier}}"
   },
   "unsafeRoles": {
     "confirmUnderstanding": "Я знаю, що роблю",
-    "conjunction": " and the blog post about ",
-    "postamble": " and understand the implications of changing the role.",
+    "conjunction": " та публікацію в блозі про ",
+    "postamble": " і розумію наслідки зміни ролі.",
     "preamble": "Я прочитав(-ла) ",
-    "choosingRightDeviceRole": "Choosing The Right Device Role",
-    "deviceRoleDocumentation": "Device Role Documentation",
+    "choosingRightDeviceRole": "вибір правильної ролі пристрою",
+    "deviceRoleDocumentation": "документацію щодо ролей пристрою",
     "title": "Ви впевнені?"
   },
   "managedMode": {
     "confirmUnderstanding": "Я знаю, що роблю",
     "title": "Ви впевнені?",
-    "description": "Enabling Managed Mode blocks client applications (including the web client) from writing configurations to a radio. Once enabled, radio configurations can only be changed through Remote Admin messages. This setting is not required for remote node administration."
+    "description": "Увімкнення керованого режиму блокує клієнтським застосункам (включно з вебклієнтом) запис конфігурації на радіопристрій. Після увімкнення налаштування можна змінювати лише через повідомлення віддаленого адміністрування. Цей параметр не потрібен для віддаленого адміністрування інших вузлів."
   },
   "clientNotification": {
-    "title": "Client Notification",
-    "TraceRoute can only be sent once every 30 seconds": "TraceRoute can only be sent once every 30 seconds",
-    "Compromised keys were detected and regenerated.": "Compromised keys were detected and regenerated."
+    "title": "Сповіщення клієнта",
+    "TraceRoute can only be sent once every 30 seconds": "Трасування маршруту (TraceRoute) можна надсилати лише раз на 30 секунд",
+    "Compromised keys were detected and regenerated.": "Виявлено скомпрометовані ключі, їх було перегенеровано."
   },
   "resetNodeDb": {
-    "title": "Reset Node Database",
-    "description": "This will clear all nodes from the connected device's node database and clear all message history in the client. This cannot be undone. Are you sure you want to continue?",
-    "confirm": "Reset Node Database",
-    "failedTitle": "There was an error resetting the Node DB. Please try again."
+    "title": "Скинути базу вузлів",
+    "description": "Це очистить усі вузли з бази вузлів під'єднаного пристрою та видалить усю історію повідомлень у клієнті. Цю дію неможливо скасувати. Ви впевнені, що хочете продовжити?",
+    "confirm": "Скинути базу вузлів",
+    "failedTitle": "Сталася помилка під час скидання бази вузлів. Спробуйте ще раз."
   },
   "clearAllStores": {
-    "title": "Clear All Local Storage",
-    "description": "This will clear all locally stored data, including message history and node databases for all previously connected devices. This will require you to reconnect to your node once complete and cannot be undone. Are you sure you want to continue?",
-    "confirm": "Clear all local storage",
-    "failedTitle": "There was an error clearing local storage. Please try again."
+    "title": "Очистити все локальне сховище",
+    "description": "Це очистить усі локально збережені дані, включно з історією повідомлень та базами вузлів для всіх раніше під'єднаних пристроїв. Після завершення вам знадобиться повторно під'єднатися до вузла, і цю дію неможливо скасувати. Ви впевнені, що хочете продовжити?",
+    "confirm": "Очистити все локальне сховище",
+    "failedTitle": "Сталася помилка під час очищення локального сховища. Спробуйте ще раз."
   },
   "factoryResetDevice": {
-    "title": "Factory Reset Device",
-    "description": "This will factory reset the connected device, erasing all configurations and data on the device as well as all nodes and messages saved in the client. This cannot be undone. Are you sure you want to continue?",
-    "confirm": "Factory Reset Device",
-    "failedTitle": "There was an error performing the factory reset. Please try again."
+    "title": "Скинути пристрій до заводських налаштувань",
+    "description": "Це скине під'єднаний пристрій до заводських налаштувань, стерши всі конфігурації та дані на пристрої, а також усі вузли й повідомлення, збережені в клієнті. Цю дію неможливо скасувати. Ви впевнені, що хочете продовжити?",
+    "confirm": "Скинути пристрій до заводських налаштувань",
+    "failedTitle": "Сталася помилка під час заводського скидання. Спробуйте ще раз."
   },
   "factoryResetConfig": {
-    "title": "Factory Reset Config",
-    "description": "This will factory reset the configuration on the connected device, erasing all configurations on the device. This cannot be undone. Are you sure you want to continue?",
-    "confirm": "Factory Reset Config",
-    "failedTitle": "There was an error performing the factory reset. Please try again."
+    "title": "Скинути конфігурацію до заводської",
+    "description": "Це скине конфігурацію під'єднаного пристрою до заводських налаштувань, стерши всі параметри на пристрої. Цю дію неможливо скасувати. Ви впевнені, що хочете продовжити?",
+    "confirm": "Скинути конфігурацію до заводської",
+    "failedTitle": "Сталася помилка під час скидання конфігурації. Спробуйте ще раз."
+  },
+  "keyVerification": {
+    "continue": "Продовжити",
+    "cancel": "Скасувати",
+    "inform": {
+      "title": "Ключ верифікації",
+      "description": "Повідомте цей код безпеки {{name}}, щоб він/вона ввів(-ла) його на своєму пристрої:"
+    },
+    "request": {
+      "title": "Ключ верифікації",
+      "description": "Введіть код безпеки, показаний на пристрої {{name}}:",
+      "placeholder": "Код безпеки",
+      "submit": "Надіслати"
+    },
+    "final": {
+      "title": "Перевірити ключ",
+      "description": "Підтвердьте, що ці символи збігаються з тими, що показані на пристрої {{name}}:",
+      "verify": "Підтвердити",
+      "reject": "Не підтверджувати"
+    }
+  },
+  "lockdown": {
+    "title": "Радіопристрій заблоковано",
+    "description": "Цей радіопристрій перебуває в режимі блокування. Введіть парольну фразу, щоб розблокувати його. Його канали та вузли залишатимуться прихованими, доки ви цього не зробите.",
+    "provision": {
+      "title": "Встановіть парольну фразу блокування",
+      "description": "Цьому радіопристрою потрібна парольна фраза блокування, перш ніж ви зможете його використовувати. Встановлена тут фраза шифрує збережені налаштування, і надалі ви вводитимете її для розблокування пристрою.",
+      "warning": "Втрачену парольну фразу неможливо відновити. Режим блокування також назавжди блокує порт налагодження радіопристрою, навіть якщо вимкнути блокування пізніше.",
+      "submit": "Встановити фразу та розблокувати"
+    },
+    "failed": {
+      "title": "Не вдалося розблокувати",
+      "description": "Радіопристрій відхилив парольну фразу.",
+      "backoff": "Забагато спроб. Повторіть спробу через {{seconds}} с."
+    },
+    "reason": {
+      "label": "Причина: {{reason}}",
+      "needs_auth": "Для цього з'єднання потрібна парольна фраза",
+      "token_missing": "На радіопристрої не збережено токен розблокування",
+      "token_expired": "Термін дії попереднього розблокування закінчився",
+      "token_boots_zero": "У попереднього розблокування закінчилися перезавантаження",
+      "token_hmac_fail": "Збережене розблокування недійсне",
+      "token_dek_fail": "Збережене розблокування недійсне",
+      "token_wrong_size": "Збережене розблокування пошкоджене",
+      "token_bad_magic": "Збережене розблокування пошкоджене",
+      "not_provisioned": "Парольну фразу ще не встановлено"
+    },
+    "passphrase": {
+      "label": "Парольна фраза",
+      "confirmLabel": "Підтвердьте парольну фразу",
+      "length": "Використовуйте від 1 до 32 байтів.",
+      "mismatch": "Парольні фрази не збігаються."
+    },
+    "advanced": {
+      "label": "Розширені",
+      "boots": {
+        "label": "Перезавантажень до повторного блокування",
+        "description": "Радіопристрій залишається розблокованим протягом цієї кількості перезавантажень. 0 — значення пристрою за замовчуванням."
+      },
+      "validFor": {
+        "label": "Дійсне протягом (годин)",
+        "description": "0 означає без обмеження в часі."
+      },
+      "maxSession": {
+        "label": "Ліміт сесії (секунди)",
+        "description": "Максимальна тривалість сесії після кожного завантаження. 0 означає без обмежень."
+      }
+    },
+    "unlock": "Розблокувати",
+    "waiting": "Очікування радіопристрою…",
+    "disconnect": "Від'єднатись",
+    "disable": {
+      "title": "Вимкнути блокування?",
+      "description": "Радіопристрій розшифрує збережені налаштування, видалить парольну фразу та перезавантажиться з вимкненим блокуванням. Цю дію неможливо скасувати: щоб знову скористатися блокуванням, доведеться налаштувати його з нуля. Порт налагодження пристрою залишиться заблокованим.",
+      "confirmUnderstanding": "Я розумію, що цю дію неможливо скасувати",
+      "submit": "Вимкнути блокування"
+    }
+  },
+  "generateAdminKey": {
+    "title": "Згенерувати пару ключів адміністратора",
+    "description": "Цей радіопристрій отримає публічний ключ. Приватний ключ призначений для пристрою, який керуватиме цим.",
+    "privateKey": "Приватний ключ для керуючого радіопристрою",
+    "warningTitle": "Збережіть цей ключ зараз",
+    "warning": "Його більше не буде показано. Встановіть його як приватний ключ керуючого радіопристрою в Налаштування → Безпека. Це замінить ідентифікатор керуючого пристрою, тому інші повинні отримати його новий ключ, перш ніж зможуть надсилати йому особисті повідомлення.",
+    "saved": "Я зберіг(-ла) приватний ключ",
+    "use": "Використати цей ключ"
   }
 }

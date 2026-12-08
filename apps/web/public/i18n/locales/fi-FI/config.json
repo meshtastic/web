@@ -13,38 +13,60 @@
     "tabSecurity": "Turvallisuus"
   },
   "sidebar": {
-    "label": "Asetukset"
+    "label": "Asetukset",
+    "configuration": "Asetukset",
+    "backupRestore": "Varmuuskopiointi ja palautus",
+    "advanced": "Lisäasetukset",
+    "app": "Sovellus",
+    "information": "Tiedot"
+  },
+  "navigation": {
+    "user": "Käyttäjä",
+    "lora": "LoRa",
+    "channels": "Kanavat",
+    "security": "Turvallisuus",
+    "deviceConfiguration": "Laitteen asetukset",
+    "moduleConfiguration": "Moduulin asetukset",
+    "administration": "Ylläpito",
+    "deviceProfile": "Tuo / vie asetukset",
+    "firmwareUpdate": "Laiteohjelmiston päivitys",
+    "cleanNodeDb": "Tyhjennä radiotietokanta",
+    "debugPanel": "Vianmäärityspaneeli",
+    "appSettings": "Sovelluksen asetukset",
+    "messageFilter": "Viestisuodatin",
+    "about": "Tietoja",
+    "help": "Ohjeet ja dokumentaatio"
   },
   "device": {
-    "title": "Laitteen asetukset",
+    "title": "Laite",
     "description": "Laitteen asetukset",
     "buttonPin": {
       "description": "Painikkeen pinnin ohitus",
-      "label": "Painikkeen pinni"
+      "label": "Painikkeen GPIO-pinni"
     },
     "buzzerPin": {
       "description": "Summerin pinnin ohitus",
-      "label": "Summerin pinni"
+      "label": "Summerin GPIO-pinni"
     },
-    "disableTripleClick": {
-      "description": "Poista kolmoisklikkaus käytöstä",
-      "label": "Poista kolmoisklikkaus käytöstä"
+    "tripleClickAdHocPing": {
+      "label": "Kolmoisklikkaus Ad Hoc -pingille",
+      "description": "Lähetä sijainti ensisijaisella kanavalla, kun käyttäjäpainiketta painetaan kolme kertaa."
     },
     "doubleTapAsButtonPress": {
       "description": "Käsittele kaksoisnapautus painikkeen painalluksena",
-      "label": "Kaksoisnapautus painikkeen painalluksena"
+      "label": "Kaksoisnapautus painikkeena"
     },
-    "ledHeartbeatDisabled": {
-      "description": "Poista ledin vilkkuminen käytöstä",
-      "label": "Ledin vilkkuminen poistettu käytöstä"
+    "ledHeartbeat": {
+      "label": "Ledin valvontasignaali",
+      "description": "Ohjaa laitteen vilkkuvaa LED-merkkivaloa. Useimmissa laitteissa tällä ohjataan yhtä enintään neljästä LED-merkkivalosta. Latauksen ja GPS:n merkkivaloja ei voi ohjata."
     },
     "nodeInfoBroadcastInterval": {
       "description": "Kuinka usein laitteen tiedot lähetetään verkkoon",
       "label": "Laitteen tietojen lähetyksen aikaväli"
     },
     "posixTimezone": {
-      "description": "POSIX-aikavyöhykkeen merkkijono laitetta varten",
-      "label": "POSIX-aikavyöhyke"
+      "description": "Aikavyöhyke laitteen näytöllä ja lokissa käytettäville päivämäärille.",
+      "label": "Aikavyöhyke"
     },
     "rebroadcastMode": {
       "description": "Kuinka uudelleenlähetyksiä käsitellään",
@@ -52,40 +74,63 @@
     },
     "role": {
       "description": "Mikä rooli laitteella on mesh-verkossa",
-      "label": "Rooli"
+      "label": "Laitteen rooli"
+    },
+    "options": {
+      "label": "Valinnat",
+      "description": "Laitteen rooli, uudelleenlähetystila ja radiotietojen lähetysväli"
+    },
+    "hardware": {
+      "label": "Laitteisto",
+      "description": "Laitteistoon liittyvät kytkimet"
+    },
+    "timeZone": {
+      "label": "Aikavyöhyke",
+      "description": "POSIX-aikavyöhyke laitteen näytöllä ja lokissa näkyville päivämäärille"
+    },
+    "gpio": {
+      "label": "GPIO",
+      "description": "GPIO-nastojen määritysten ohitukset"
+    },
+    "useBrowserTimeZone": {
+      "label": "Käytä selaimen aikavyöhykettä"
     }
   },
   "bluetooth": {
-    "title": "Bluetooth asetukset",
+    "title": "Bluetooth",
     "description": "Bluetooth moduulin asetukset",
     "note": "Huomautus: Jotkin laitteet (ESP32) eivät voi käyttää bluetoothia sekä WiFiä samanaikaisesti.",
     "enabled": {
       "description": "Ota Bluetooth käyttöön tai poista käytöstä",
-      "label": "Käytössä"
+      "label": "Bluetooth käytössä"
     },
     "pairingMode": {
       "description": "PIN-koodin valinnan käyttäytyminen.",
       "label": "Paritustila"
     },
     "pin": {
-      "description": "Bluetooth PIN-koodi, jota käytetään pariliitettäessä",
-      "label": "PIN"
+      "description": "Kiinteän PIN-koodin tilassa pariliitokseen käytettävä PIN-koodi",
+      "label": "Kiinteä PIN-koodi"
+    },
+    "bluetoothConfig": {
+      "label": "Bluetooth asetukset",
+      "description": "Bluetooth-asetukset"
     }
   },
   "display": {
     "description": "Laitteen näytön asetukset",
-    "title": "Näyttöasetukset",
+    "title": "Näyttö",
     "headingBold": {
       "description": "Lihavoi otsikkoteksti",
       "label": "Lihavoitu otsikko"
     },
     "carouselDelay": {
       "description": "Kuinka nopeasti ikkunat kulkevat",
-      "label": "Karusellin Viive"
+      "label": "Karusellin aikaväli"
     },
     "compassNorthTop": {
       "description": "Kiinnitä pohjoinen kompassin yläreunaan",
-      "label": "Kompassin pohjoinen ylhäällä"
+      "label": "Osoita aina pohjoiseen"
     },
     "displayMode": {
       "description": "Näytön asettelun vaihtoehdot",
@@ -109,22 +154,34 @@
     },
     "screenTimeout": {
       "description": "Sammuta näyttö tämän ajan jälkeen",
-      "label": "Näytön aikakatkaisu"
+      "label": "Näytön päälläoloaika"
     },
     "twelveHourClock": {
-      "description": "Käytä 12 tunnin kelloa",
-      "label": "12 tunnin kello"
+      "description": "Näytä kellonaika 12 tunnin muodossa",
+      "label": "Käytä 12 tunnin kelloa"
     },
     "wakeOnTapOrMotion": {
       "description": "Herätä laite napauttamalla tai liikkeestä",
-      "label": "Herätä napauttamalla tai liikkeellä"
+      "label": "Herätä näyttö kosketuksella tai liikkeellä"
+    },
+    "deviceDisplay": {
+      "label": "Laitteen Näyttö",
+      "description": "Näytön suunta ja kello"
+    },
+    "advanced": {
+      "label": "Lisäasetukset",
+      "description": "Näytön lisäasetukset"
+    },
+    "compassOrientation": {
+      "label": "Kompassin suuntaus",
+      "description": "Kompassin suunta suhteessa näyttöön"
     }
   },
   "lora": {
-    "title": "Mesh-verkon asetukset",
-    "description": "LoRa-verkon asetukset",
+    "title": "LoRa",
+    "description": "LoRa-radion asetukset",
     "bandwidth": {
-      "description": "Kanavan kaistanleveys MHz",
+      "description": "Kanavan kaistanleveys kilohertseinä",
       "label": "Kaistanleveys"
     },
     "boostedRxGain": {
@@ -135,16 +192,19 @@
       "description": "Koodausnopeuden nimittäjä",
       "label": "Koodausnopeus"
     },
-    "frequencyOffset": {
-      "description": "Taajuuskorjaus kalibrointivirheiden korjaamiseksi",
-      "label": "Taajuuspoikkeama"
+    "codingRateOverride": {
+      "label": "Koodausnopeuden ohitus",
+      "description": "Lisää virheenkorjausta valitun esiasetuksen lisäksi. Suurempi koodausnopeuden arvo pidentää jokaisen paketin lähetysaikaa ja kuluttaa enemmän lähetysaika- ja kanavankäyttökiintiötä.",
+      "maxDescription": "Tämä esiasetus käyttää jo suurinta koodausnopeuden arvoa.",
+      "presetDefault": "Esiasetuksen oletus ({{rate}})",
+      "fraction": "4/{{rate}}"
     },
     "frequencySlot": {
-      "description": "LoRa-taajuuden kanavanumero",
+      "description": "Radiosi toimintataajuus määräytyy alueen, modeemin esiasetuksen ja tämän kentän perusteella. Kun arvo on 0, taajuuspaikka lasketaan automaattisesti ensisijaisen kanavan nimen perusteella, jolloin se poikkeaa julkisen oletuskanavan taajuuspaikasta.",
       "label": "Taajuuspaikka"
     },
     "hopLimit": {
-      "description": "Maksimimäärä hyppyjä",
+      "description": "Asettaa maksimihyppyjen määrän, oletus on 3. Hyppyjen määrän lisääminen kasvattaa myös ruuhkaa, joten sitä tulisi käyttää varoen. 0 hypyn lähettämät viestit eivät saa kuittauksia (ACK).",
       "label": "Hyppyraja"
     },
     "ignoreMqtt": {
@@ -152,8 +212,10 @@
       "label": "Ohita MQTT"
     },
     "modemPreset": {
-      "description": "Käytössä olevan modeemin esiasetus",
-      "label": "Modeemin esiasetus"
+      "description": "Saatavilla olevat modeemiesiasetukset, oletus on Long Fast.",
+      "descriptionForRegion": "Valitulla alueella sallitut esiasetukset. Alueen oletusasetus on merkitty.",
+      "defaultSuffix": "(oletus)",
+      "label": "Esiasetukset"
     },
     "okToMqtt": {
       "description": "Kun asetetaan arvoksi true, tämä asetus tarkoittaa, että käyttäjä hyväksyy paketin lähettämisen MQTT:lle. Jos asetetaan arvoksi false, etälaitteita pyydetään olemaan välittämättä paketteja MQTT:lle",
@@ -165,10 +227,15 @@
     },
     "overrideFrequency": {
       "description": "Käytä mukautettua taajuutta",
-      "label": "Mukautettu taajuus"
+      "label": "Taajuuden ohitus"
+    },
+    "paFanDisabled": {
+      "label": "PA tuuletin pois käytöstä",
+      "description": "Poista tehovahvistimen jäähdytystuuletin käytöstä"
     },
     "region": {
-      "description": "Asettaa alueen laitteelle",
+      "description": "Alue, jossa aiot käyttää radiolaitteitasi.",
+      "licensedOnlySuffix": "(vain radioamatööriluvan haltijoille)",
       "label": "Alue"
     },
     "spreadingFactor": {
@@ -198,11 +265,19 @@
     "radioSettings": {
       "label": "Radioasetukset",
       "description": "LoRa-laitteen asetukset"
+    },
+    "optionsCard": {
+      "label": "Valinnat",
+      "description": "LoRa-perusasetukset"
+    },
+    "advancedCard": {
+      "label": "Lisäasetukset",
+      "description": "LoRa-lisäasetukset"
     }
   },
   "network": {
-    "title": "WiFi-asetukset",
-    "description": "WiFi-radion asetukset",
+    "title": "Verkko",
+    "description": "Verkkoasetukset",
     "note": "Huomautus: Jotkin laitteet (ESP32) eivät voi käyttää sekä Bluetoothia että WiFiä samanaikaisesti.",
     "addressMode": {
       "description": "Osoitteen määrityksen valinta",
@@ -214,7 +289,7 @@
     },
     "ethernetEnabled": {
       "description": "Ota käyttöön tai poista käytöstä ethernet-portti",
-      "label": "Käytössä"
+      "label": "Ethernet käytössä"
     },
     "gateway": {
       "description": "Oletusyhdyskäytävä",
@@ -226,7 +301,7 @@
     },
     "psk": {
       "description": "Verkon salasana",
-      "label": "PSK"
+      "label": "Salasana"
     },
     "ssid": {
       "description": "Verkon nimi",
@@ -238,16 +313,17 @@
     },
     "wifiEnabled": {
       "description": "Ota WiFi käyttöön tai poista se käytöstä",
-      "label": "Käytössä"
+      "label": "WiFi käytössä"
     },
-    "meshViaUdp": {
-      "label": "Mesh UDP:n kautta"
+    "udpBroadcast": {
+      "label": "UDP-lähetys",
+      "description": "Ota käyttöön pakettien lähettäminen UDP:n kautta paikallisverkossa."
     },
     "ntpServer": {
-      "label": "NTP-palvelin"
+      "label": "NTP palvelin"
     },
     "rsyslogServer": {
-      "label": "Rsyslog-palvelin"
+      "label": "rsyslog-palvelin"
     },
     "ethernetConfigSettings": {
       "description": "Ethernet-portin asetukset",
@@ -268,54 +344,78 @@
     "udpConfigSettings": {
       "description": "UDP-yhdeyden asetukset",
       "label": "UDP-asetukset"
+    },
+    "wifiOptions": {
+      "label": "WiFi:n asetukset",
+      "description": "Wi-Fi-asetukset"
+    },
+    "ethernetOptionsCard": {
+      "label": "Verkon asetukset",
+      "description": "Ethernet-asetukset"
+    },
+    "advancedCard": {
+      "label": "Lisäasetukset",
+      "description": "NTP-, rsyslog- ja IPv4-tilan asetukset sekä osoitemääritysten ohitukset"
     }
   },
   "position": {
-    "title": "Sijainnin asetukset",
-    "description": "Sijaintimoduulin asetukset",
+    "title": "Sijainti",
+    "description": "Sijaintiasetukset",
     "broadcastInterval": {
-      "description": "Kuinka usein sijainti lähetetään mesh-verkon yli",
+      "description": "Suurin aikaväli, jonka aikana laite ei lähetä sijaintia.",
       "label": "Lähetyksen aikaväli"
     },
     "enablePin": {
-      "description": "GPS-moduulin käyttöönottopinnin korvaus",
-      "label": "Ota pinni käytöön"
+      "description": "GPS:n käyttöönoton GPIO-nastan määrityksen ohitus",
+      "label": "GPS EN GPIO-pinni"
     },
     "fixedPosition": {
       "description": "Älä raportoi GPS-sijaintia, vaan käytä manuaalisesti määritettyä sijaintia",
-      "label": "Kiinteä sijainti"
+      "label": "Kiinteä sijainti",
+      "latitude": {
+        "label": "Leveyspiiri",
+        "description": "Desimaaliasteet välillä -90–90 (esim. 37.7749)"
+      },
+      "longitude": {
+        "label": "Pituuspiiri",
+        "description": "Desimaaliasteet välillä -180–180 (esim. -122.4194)"
+      },
+      "altitude": {
+        "label": "Korkeus",
+        "description": "Valinnainen – anna korkeus merenpinnasta yksikössä {{unit}} (esim. 100). Jätä tyhjäksi, jos korkeus ei ole tiedossa. Lisää tarvittaessa antennin tai maston korkeus."
+      }
     },
     "gpsMode": {
       "description": "Määritä, onko laitteen GPS käytössä, pois päältä vai puuttuuko se kokonaan",
       "label": "GSP-tila"
     },
     "gpsUpdateInterval": {
-      "description": "Kuinka usein GPS-paikannus suoritetaan",
-      "label": "GPS-päivitysväli"
+      "description": "Kuinka usein GPS-sijaintia yritetään hakea (alle 10 sekunnin väli pitää GPS:n päällä).",
+      "label": "GPS-kyselyn aikaväli"
     },
     "positionFlags": {
-      "description": "Valinnaiset kentät, jotka voidaan sisällyttää sijaintiviesteihin. Mitä enemmän kenttiä valitaan, sitä suurempi viesti on, mikä johtaa pidempään lähetysaikaan ja suurempaan pakettihäviöriskiin.",
+      "description": "Sijaintiviesteihin sisällytettävät valinnaiset tiedot. Mitä enemmän tietoja sisällytetään, sitä suurempi viestistä tulee. Tämä pidentää lähetysaikaa ja lisää pakettihävikin riskiä.",
       "label": "Sijaintimerkinnät"
     },
     "receivePin": {
-      "description": "GPS-moduulin käyttöönottopinnin korvaus",
-      "label": "Vastaanoton pinni"
+      "description": "GPS:n vastaanoton GPIO-nastan määrityksen ohitus",
+      "label": "GPS vastaanoton GPIO-pinni"
     },
     "smartPositionEnabled": {
       "description": "Lähetä sijainti vain, kun sijainnissa on tapahtunut merkittävä muutos",
-      "label": "Ota älykäs sijainti käyttöön"
+      "label": "Älykäs sijainti"
     },
     "smartPositionMinDistance": {
-      "description": "Vähimmäisetäisyys (metreinä), joka on kuljettava ennen sijaintipäivityksen lähettämistä",
-      "label": "Älykkään sijainnin minimietäisyys"
+      "description": "Vähimmäisetäisyys metreinä, jonka muutos otetaan huomioon älykkäässä sijainnin lähetyksessä.",
+      "label": "Älykäs etäisyys"
     },
     "smartPositionMinInterval": {
-      "description": "Lyhin aikaväli (sekunteina), joka on kuluttava ennen sijaintipäivityksen lähettämistä",
-      "label": "Älykkään sijainnin vähimmäisetäisyys"
+      "description": "Nopein mahdollinen sijaintipäivitysten lähetysväli, kun minimietäisyys on täyttynyt.",
+      "label": "Älykäs aikaväli"
     },
     "transmitPin": {
-      "description": "GPS-moduulin käyttöönottopinnin korvaus",
-      "label": "Lähetyksen pinni"
+      "description": "GPS:n lähetyksen GPIO-nastan määrityksen ohitus",
+      "label": "GPS lähetyksen GPIO-pinni"
     },
     "intervalsSettings": {
       "description": "Kuinka usein sijaintipäivitykset lähetetään",
@@ -334,6 +434,23 @@
       "unset": "Ei yhdistetty",
       "vehicleHeading": "Ajoneuvon suunta",
       "vehicleSpeed": "Ajoneuvon nopeus"
+    },
+    "positionPacket": {
+      "label": "Sijainti Paketti",
+      "description": "Sijainnin lähetysasetukset"
+    },
+    "deviceGps": {
+      "label": "Laitteen GPS",
+      "description": "Laitteen GPS-asetukset"
+    },
+    "advancedDeviceGps": {
+      "label": "Laitteen GPS:n lisäasetukset",
+      "description": "GPS-laitteiston GPIO-nastojen määritysten ohitukset"
+    },
+    "useBrowserLocation": {
+      "label": "Käytä selaimen sijaintia",
+      "busy": "Haetaan sijaintia…",
+      "failed": "Selaimen sijaintia ei voitu hakea"
     }
   },
   "power": {
@@ -341,9 +458,13 @@
       "description": "Käytetään akun jännitteen lukeman säätämiseen",
       "label": "Korvaava AD-muuntimen kerroin"
     },
+    "adcOverrideEnabled": {
+      "label": "ADC-kertoimen ohitus",
+      "description": "Ohita akkujännitteen mittauksessa käytettävä ADC-kerroin"
+    },
     "ina219Address": {
       "description": "Akkunäytön INA219 osoite",
-      "label": "INA219 Osoite"
+      "label": "INA_2XX-akun valvontapiirin I2C-osoite"
     },
     "lightSleepDuration": {
       "description": "Kuinka kauan laite on kevyessä lepotilassa",
@@ -351,23 +472,23 @@
     },
     "minimumWakeTime": {
       "description": "Vähimmäisaika, jonka laite pysyy hereillä paketin vastaanoton jälkeen",
-      "label": "Minimi heräämisaika"
+      "label": "Vähimmäisherätyksen kesto"
     },
     "noConnectionBluetoothDisabled": {
       "description": "Jos laite ei saa Bluetooth-yhteyttä, BLE-radio poistetaan käytöstä tämän ajan kuluttua",
-      "label": "Ei yhteyttä. Bluetooth on pois käytöstä"
+      "label": "Bluetoothin odotusaika"
     },
     "powerSavingEnabled": {
       "description": "Valitse, jos laite saa virtaa matalavirtalähteestä (esim. aurinkopaneeli), jolloin virrankulutusta minimoidaan mahdollisimman paljon.",
-      "label": "Ota virransäästötila käyttöön"
+      "label": "Virransäästö"
     },
     "shutdownOnBatteryDelay": {
       "description": "Sammuta laite automaattisesti tämän ajan kuluttua akkukäytöllä, 0 tarkoittaa toistaiseksi päällä",
-      "label": "Viive laitteen sammuttamisessa akkukäytöllä"
+      "label": "Sammuta virran katketessa"
     },
     "superDeepSleepDuration": {
       "description": "Kuinka pitkään laite on supersyvässä lepotilassa",
-      "label": "Supersyvän lepotilan kesto"
+      "label": "Super-syväunen kesto"
     },
     "powerConfigSettings": {
       "description": "Virtamoduulin asetukset",
@@ -376,23 +497,22 @@
     "sleepSettings": {
       "description": "Virtamoduulin lepotila-asetukset",
       "label": "Lepotilan asetukset"
+    },
+    "powerConfig": {
+      "label": "Virran asetukset",
+      "description": "Virranhallinta- ja lepotila-asetukset"
     }
   },
   "security": {
     "description": "Turvallisuuskokoonpanon asetukset",
-    "title": "Turvallisuusasetukset",
-    "button_backupKey": "Varmuuskopioi avain",
-    "adminChannelEnabled": {
-      "description": "Salli saapuva laitteen ohjaus suojaamattoman vanhan admin-kanavan kautta",
-      "label": "Salli vanha admin ylläpitäjä"
-    },
+    "title": "Turvallisuus",
     "enableDebugLogApi": {
       "description": "Lähetä reaaliaikainen debug-loki sarjaportin kautta, katso ja vie laitteen lokitiedostot, joista sijaintitiedot on poistettu, Bluetoothin kautta",
-      "label": "Ota käyttöön virheenkorjauslokin API-rajapinta"
+      "label": "Vianetsintälokirajapinta käytössä"
     },
     "managed": {
       "description": "Jos tämä on käytössä, laitteen asetuksia voi muuttaa vain etäadmin-laitteen hallintaviestien kautta. Älä ota tätä käyttöön, ellei vähintään yhtä sopivaa etäadmin-laitetta ole määritetty ja julkinen avain ei ole tallennettu johonkin yllä olevista kentistä.",
-      "label": "Hallinnoitu"
+      "label": "Hallintatila"
     },
     "privateKey": {
       "description": "Käytetään jaetun avaimen luomiseen etälaitteen kanssa",
@@ -412,7 +532,7 @@
     },
     "serialOutputEnabled": {
       "description": "Sarjakonsoli Stream API:n yli",
-      "label": "Sarjaulostulo Käytössä"
+      "label": "Sarjaporttikonsoli"
     },
     "tertiaryAdminKey": {
       "description": "Kolmas julkinen avain, jolla on oikeus lähettää hallintaviestejä tälle laitteelle",
@@ -425,14 +545,67 @@
     "loggingSettings": {
       "description": "Kirjautumisen asetukset",
       "label": "Kirjautumisen asetukset"
+    },
+    "directMessageKey": {
+      "label": "Suoran viestin avain",
+      "description": "Yksityisviestien julkinen ja yksityinen avain"
+    },
+    "adminKeysCard": {
+      "label": "Ylläpitäjän avaimet",
+      "description": "Ylläpitäjän todennusavaimet"
+    },
+    "logsCard": {
+      "label": "Lokitiedot",
+      "description": "Lokiasetukset"
+    },
+    "administration": {
+      "label": "Ylläpito",
+      "description": "Hallittu tila ja lukitustila"
+    },
+    "packetSignaturesCard": {
+      "label": "Pakettien aitous",
+      "description": "Miten laite käsittelee vastaanottamiaan allekirjoitettuja ja allekirjoittamattomia paketteja (laiteohjelmisto 2.8+)"
+    },
+    "packetSignaturePolicy": {
+      "label": "Suojaustaso",
+      "compatible": "Yhteensopiva – Hyväksy allekirjoittamattomat paketit",
+      "compatibleDescription": "Hyväksy allekirjoittamaton liikenne parhaan yhteensopivuuden varmistamiseksi. Paketti hylätään kuitenkin, jos sen allekirjoitus voidaan tarkistaa ja se osoittautuu virheelliseksi.",
+      "balanced": "Tasapainoinen – Suosi todennettuja paketteja",
+      "balancedDescription": "Hylkää allekirjoittamattomat paketit radioilta, joiden tiedetään käyttävän allekirjoituksia, jotta suojausta ei voida kiertää.",
+      "strict": "Tiukka – Vaadi pakettien todentamista",
+      "strictDescription": "Näytä ja käsittele vain kryptografisesti todennetut mesh-paketit. Vanhemmat radiot ja ylikokoiset paketit eivät välttämättä enää toimi.",
+      "unsupported": "Tämä yhdistetty laite ei tue pakettien allekirjoitusten vahvistamista.",
+      "strictConfirm": {
+        "title": "Otetaanko tiukka tila käyttöön?",
+        "description": "Tiukka tila ohittaa kaikki etäverkon paketit, joita ei ole todennettu kryptografisesti. Vanhemmat laiteohjelmistot, lisensoidut tai ilman PKI-avaimia toimivat HAM-radiot sekä ylikokoiset paketit eivät välttämättä enää toimi. PKI-todennetut suoraviestit ovat edelleen käytettävissä.",
+        "confirm": "Ota tiukka tila käyttöön"
+      }
+    },
+    "lockdown": {
+      "label": "Lukituksen tila",
+      "description": "Salaa radioon tallennetut asetukset eikä anna sovellusten käyttää niitä ennen kuin lukitus avataan salasanalla.",
+      "status": "Tila",
+      "state": {
+        "off": "Pois",
+        "unlocked": "Lukitus avattu",
+        "locked": "Lukittu",
+        "needsProvision": "Ei määritetty",
+        "unlockFailed": "Lukituksen avaaminen epäonnistui"
+      },
+      "bootsRemaining": "Uudelleenkäynnistyksiä jäljellä: {{count}}",
+      "expires": "Vanhenee: {{date}}",
+      "lockNow": "Lukitse nyt",
+      "lockNowDescription": "Käynnistää radion uudelleen lukittuun tilaan. Tarvitset salasanan, jotta voit käyttää sitä uudelleen.",
+      "disable": "Poista lukitus",
+      "disableDescription": "Poistaa lukitustilan pysyvästi käytöstä. Edellyttää salasanaa."
     }
   },
   "user": {
-    "title": "Käyttäjäasetukset",
+    "title": "Käyttäjä",
     "description": "Aseta laitteen nimi ja tunnistetiedot",
     "longName": {
       "label": "Pitkä nimi",
-      "description": "Koko näyttönimi (1–40 merkkiä)",
+      "description": "Koko näyttönimesi, enintään 24 tavua. Emojit ja aksenttimerkkejä sisältävät kirjaimet vievät kukin enemmän kuin yhden tavun.",
       "validation": {
         "min": "Pitkässä nimessä on oltava vähintään 1 merkki",
         "max": "Pitkässä nimessä saa olla enintään 40 merkkiä"
@@ -440,19 +613,217 @@
     },
     "shortName": {
       "label": "Lyhytnimi",
-      "description": "Lyhytnimesi (2–4 merkkiä)",
+      "description": "Lyhennetty nimesi, enintään 4 tavua (2–4 kirjainta; yksi emoji vie koko tilan)",
       "validation": {
         "min": "Lyhytnimen on oltava vähintään 2 merkkiä pitkä",
-        "max": "Lyhytnimessä saa olla enintään 4 merkkiä"
+        "max": "Lyhyt nimi saa olla enintään 4 tavua. Emojit ja aksenttimerkkejä sisältävät kirjaimet vievät kukin enemmän kuin yhden tavun."
       }
     },
     "isUnmessageable": {
       "label": "Ei vastaanota viestejä",
-      "description": "Käytetään tunnistamaan valvomattomat tai infrastruktuurilaitteet, jotta viestintä ei olisi käytettävissä laitteille, jotka eivät koskaan vastaa."
+      "description": "Ei seurannassa tai toimii infrastruktuurilaitteena"
     },
     "isLicensed": {
       "label": "Lisensoitu radioamatööri (HAM)",
-      "description": "Ota käyttöön, jos olet luvanvarainen radioamatööri. Tämän asetuksen käyttöönotto poistaa salauksen käytöstä, eikä se ole yhteensopiva oletusarvoisen Meshtastic-verkon kanssa."
+      "description": "Jos otat tämän asetuksen käyttöön, salaus poistetaan käytöstä, eikä laite ole enää yhteensopiva oletusasetuksilla toimivan Meshtastic-verkon kanssa."
+    },
+    "userConfig": {
+      "label": "Käyttäjäasetukset",
+      "description": "Käyttäjätiedot ja radioamatöörilupa"
+    },
+    "nodeId": {
+      "label": "Laiteen ID",
+      "description": "Vain luku – laitteen määrittämä"
+    },
+    "hardwareModel": {
+      "label": "Laitteen malli",
+      "description": "Vain luku – laitteen ilmoittama"
+    },
+    "statusMessage": {
+      "label": "Tilaviesti",
+      "description": "Julkinen tilaviesti, joka lähetetään mesh-verkkoon aina sen muuttuessa ja 12 tunnin välein. Enintään 80 tavua."
     }
+  },
+  "sections": {
+    "userDescription": "Käyttäjätiedot ja radioamatöörilupa.",
+    "loraDescription": "Radioasetukset. Radiot voivat vastaanottaa toistensa lähetyksiä vain, kun niissä on käytössä sama alue ja modeemin esiasetus.",
+    "channelsDescription": "Enintään 8 kanavaa. Vain radiot, joissa on sama kanavan nimi ja salausavain, voivat lukea kanavan viestejä.",
+    "securityDescription": "Yksityisviesteissä ja etähallinnassa käytettävät avaimet.",
+    "deviceDescription": "Miten tämä radio toimii mesh-verkossa.",
+    "moduleDescription": "Valinnaiset ominaisuudet. Jokaisella moduulilla on omat asetuksensa.",
+    "administrationDescription": "Käynnistä yhdistetty radio uudelleen tai palauta sen asetukset.",
+    "backupDescription": "Tallenna radion asetukset tiedostoon tai palauta ne tiedostosta.",
+    "firmwareDescription": "Laiteohjelmisto asennetaan Meshtastic Web Flasher -työkalulla.",
+    "cleanNodesDescription": "Poista vanhat radiot, jotta radioluettelo ja kartta pysyvät ajan tasalla.",
+    "debugDescription": "Radion reaaliaikaiset lokit vianmääritystä varten.",
+    "appDescription": "Tämän sovelluksen asetukset. Ne tallennetaan selaimeen eivätkä muuta radion asetuksia.",
+    "messageFilterDescription": "Piilota saapuvat viestit, jotka sisältävät määrittämiäsi sanoja. Jokaisella radiolla on oma suodatuslistansa, joka tallennetaan tähän selaimeen.",
+    "aboutDescription": "Versiotiedot ja oikeudelliset tiedot.",
+    "helpDescription": "Ohjeet, vianmääritys ja yhteisö.",
+    "positionDescription": "GPS, kiinteä sijainti ja sijainnin jakamistiheys.",
+    "powerDescription": "Virransäästö ja automaattinen sammutus akun varauksen ollessa vähissä.",
+    "networkDescription": "Wi-Fi ja Ethernet niitä tukevissa radioissa.",
+    "displayDescription": "Näytön aikakatkaisu, mittayksiköt ja asettelu.",
+    "bluetoothDescription": "Pariliitostila ja PIN-koodi.",
+    "deviceRoleDescription": "Laitteen rooli, uudelleenlähetys ja muu toiminta."
+  },
+  "settingsLayout": {
+    "search": "Hae asetuksista",
+    "noResults": "Hakua ”{{query}}” vastaavia asetuksia ei löytynyt.",
+    "learnMore": "Lue lisää",
+    "learnMoreAbout": "Lisätietoja aiheesta {{section}} (avautuu uuteen välilehteen)",
+    "thisRadio": "tämä radio",
+    "backToSettings": "Takaisin asetuksiin",
+    "backTo": "Takaisin osioon {{section}}",
+    "open": "Avaa",
+    "otherDeviceSettings": "Muut laiteasetukset",
+    "sameLayout": "Sama asettelu kaikissa",
+    "modules": "Moduulit",
+    "moduleOn": "Käytössä · Määritä",
+    "moduleOff": "Pois käytöstä · Määritä",
+    "moduleConfigure": "Määritä",
+    "unsavedTitle": "Sinulla on tallentamattomia muutoksia",
+    "restartNote": "Asetusten tallentaminen käynnistää radion {{device}} uudelleen. Yhteys muodostuu automaattisesti muutaman sekunnin kuluttua.",
+    "savingTitle": "Saving changes",
+    "saveStage": {
+      "sending": "Sending your changes to {{device}}…",
+      "restarting": "{{device}} is restarting to apply them…",
+      "reconnecting": "Reconnecting to {{device}}…",
+      "loading": "Loading settings from {{device}}…"
+    },
+    "savedTitle": "Tallennettu",
+    "savedBack": "{{device}} is back with your changes.",
+    "saveUnreachable": "Your changes are saved, but {{device}} hasn't reconnected yet. Check it in Connections.",
+    "savedManaged": "Hallittu tila on käytössä. Radio {{device}} hyväksyy nyt muutoksia vain ylläpitäjäradioilta.",
+    "managedNotAloneTitle": "Tallenna hallittu tila erikseen",
+    "managedNotAloneDescription": "Kun hallittu tila otetaan käyttöön, radio {{device}} ei enää hyväksy tämän sovelluksen tekemiä muutoksia. Tallenna tai peruuta ensin muut muutokset ja ota hallittu tila käyttöön vasta sen jälkeen.",
+    "fixErrors": "Korjaa korostettujen kenttien virheet ennen tallentamista.",
+    "working": "Käsitellään…",
+    "opensInNewTab": "(avautuu uuteen välilehteen)"
+  },
+  "adminSection": {
+    "powerCard": "Virta",
+    "dangerZone": "Vaaralliset toiminnot",
+    "dangerZoneDescription": "Näitä toimintoja ei voi peruuttaa. Jokainen toiminto edellyttää erillistä vahvistusta."
+  },
+  "firmwareSection": {
+    "installedCard": "Asennettu",
+    "firmware": "Laiteohjelmisto",
+    "firmwareHelp": "Radion ilmoittama tieto.",
+    "hardware": "Laitteisto",
+    "notReported": "Ei vielä ilmoitettu",
+    "updateCard": "Päivitä",
+    "openFlasher": "Avaa Web Flasher",
+    "openFlasherHelp": "Avaa sivuston flasher.meshtastic.org uuteen välilehteen.",
+    "openFlasherHelpPreselect": "Avaa sivuston flasher.meshtastic.org uuteen välilehteen ja valitsee tämän radion laitteistomallin automaattisesti, jos se on mahdollista.",
+    "openFlasherAction": "Avaa laiteohjelmiston asennustyökalu",
+    "guide": "Laiteohjelmiston asennusohje",
+    "guideHelp": "Vaiheittaiset asennusohjeet eri laitteistomalleille.",
+    "dfuHelp": "nRF52-radiot voidaan siirtää DFU-tilaan hallinta-asetuksista ennen laiteohjelmiston asentamista."
+  },
+  "helpSection": {
+    "resourcesCard": "Resurssit",
+    "docs": "Käyttöohjeet",
+    "docsHelp": "Käyttöönotto-ohjeet ja kaikkien asetusten selitykset.",
+    "webClient": "Verkkosovelluksen käyttöohje",
+    "webClientHelp": "Sovelluksen toiminta radion yhdistämisestä viestien lähettämiseen.",
+    "gettingStarted": "Aloittaminen",
+    "gettingStartedHelp": "Ota uusi radio käyttöön ja liity paikalliseen mesh-verkkoon.",
+    "issues": "Ilmoita ongelmasta",
+    "issuesHelp": "Tee sovelluksesta virheilmoitus GitHubissa.",
+    "shortcutsCard": "Pikanäppäimet",
+    "commandMenu": "Komentovalikko",
+    "commandMenuHelp": "{{keys}} avaa komentovalikon mistä tahansa sovelluksen näkymästä.",
+    "goTo": "Go to {{page}}",
+    "show": "Näytä",
+    "openLink": "Avaa",
+    "walkthroughCard": "Aloittaminen",
+    "walkthrough": "Näytä aloitusopastus uudelleen",
+    "walkthroughHelp": "Käy uudelleen läpi radion yhdistäminen sekä nimen ja kanavien määrittäminen.",
+    "walkthroughAction": "Aloita",
+    "troubleshootingCard": "Vianetsintä",
+    "diagnostics": "Vianmääritys",
+    "diagnosticsAction": "Lataa",
+    "traces": "Jäljitystiedot",
+    "tracesHelp": "Tallentaa radiolle lähetettyjen pyyntöjen ajoitustiedot OpenTelemetry-tiedostoon (OTLP JSON), jota voidaan tarkastella esimerkiksi Jaegerilla tai Grafana Tempolla. Osoitetiedot poistetaan."
+  },
+  "appSection": {
+    "browserOnlyTitle": "Tallennetaan vain tähän selaimeen",
+    "browserOnlyDescription": "Tässä tehdyt muutokset tulevat voimaan heti eivätkä muuta radion asetuksia."
+  },
+  "aboutSection": {
+    "versionsCard": "Versiot",
+    "webClient": "Verkkosovellus",
+    "radioFirmware": "Radion laiteohjelmisto",
+    "hardware": "Laitteisto",
+    "legalCard": "Oikeudelliset tiedot"
+  },
+  "securitySection": {
+    "keysCard": "Avaimet",
+    "keysCardDescription": "Käytetään yksityisviesteihin ja viestien lähettäjän aitouden varmistamiseen.",
+    "remoteAdminCard": "Etähallinta",
+    "remoteAdminCardDescription": "Radiot, joilla on jokin näistä avaimista, voivat muuttaa tämän radion asetuksia.",
+    "accessCard": "Käyttöoikeudet",
+    "accessCardDescription": "Miten sovellukset voivat muodostaa yhteyden tähän radioon ja käyttää sen lokitietoja.",
+    "publicKeyHelp": "Jaetaan automaattisesti, jotta muut voivat lähettää sinulle salattuja yksityisviestejä.",
+    "privateKeyHelp": "Älä koskaan jaa tätä avainta. Jos luot uuden avaimen, muut eivät voi lähettää sinulle yksityisviestejä ennen kuin he ovat vastaanottaneet uuden avaimesi.",
+    "show": "Näytä",
+    "hide": "Piilota",
+    "edit": "Muokkaa",
+    "done": "Valmis",
+    "cancel": "Peruuta",
+    "adminKeyLabel": "Ylläpitäjän avain {{number}}",
+    "adminKeyHelp": "Radiot, joilla on tämä avain, voivat muuttaa tämän radion asetuksia etäyhteydellä.",
+    "newAdminKey": "Uusi ylläpitäjän avain",
+    "newAdminKeyHelp": "Liitä toisen radion julkinen avain (base64), valitse jokin radioistasi tai luo uusi avainpari.",
+    "addAdminKey": "Lisää ylläpitäjän avain",
+    "addAdminKeyHelp": "Enintään 3.",
+    "addKey": "+ Lisää avain",
+    "removeAdminKey": "Poista ylläpitäjän avain {{number}}",
+    "noAdminKeys": "Ylläpitäjän avaimia ei ole. Lisää avain ennen hallitun tilan käyttöönottoa.",
+    "removeAdminKeyTitle": "Poistetaanko ylläpitäjän avain {{number}}?",
+    "removeAdminKeyDescription": "Radio, jolla on tämä avain, ei voi enää muuttaa tämän radion asetuksia.",
+    "removeLastManagedKey": "Hallittu tila on käytössä, ja tämä on viimeinen ylläpitäjän avain. Et voi tallentaa muutoksia ennen kuin lisäät toisen avaimen tai poistat hallitun tilan käytöstä.",
+    "pickRadio": "Valitse radio",
+    "pickRadioTitle": "Valitse tätä radiota hallinnoiva radio",
+    "pickRadioDescription": "Käyttää valitun radion julkista avainta. Tallennuksen jälkeen kyseinen radio voi muuttaa tämän radion asetuksia etäyhteydellä, vaikka hallittu tila estäisi muutokset tästä sovelluksesta.",
+    "pickRadioSearch": "Hae radioita nimellä tai tunnuksella",
+    "pickRadioEmpty": "Muita radioita, joilla on julkinen avain, ei ole vielä saatavilla.",
+    "keyVerified": "Vahvistettu",
+    "generateKey": "Luo"
+  },
+  "remoteSettings": {
+    "banner": "Radion {{name}} etähallinta",
+    "bannerHelp": "Muutokset lähetetään radiolle {{name}} mesh-verkon kautta, yksi asetusosio kerrallaan.",
+    "exit": "Poistu",
+    "exitLabel": "Poistu radion {{name}} etäasetuksista",
+    "loading": "Ladataan tietoja radiolta {{name}}…",
+    "loadingHelp": "Vastausten saapuminen mesh-verkon kautta voi kestää jopa 30 sekuntia.",
+    "unreachableTitle": "Radio {{name}} ei vastaa",
+    "unreachableDescription": "Yritä uudelleen tai siirry lähemmäs. Jos vastaus saapuu viiveellä, se näkyy silti täällä.",
+    "unauthorizedTitle": "Radio {{name}} hylkäsi tämän radion yhteydenottopyynnön",
+    "unauthorizedDescription": "Tämän radion julkinen avain ei ole enää radion {{name}} ylläpitäjän avain. Tarkista ylläpitäjän käyttöoikeudet uudelleen radion tiedoista.",
+    "errorTitle": "Tietoja ei voitu ladata radiolta {{name}}",
+    "errorDescription": "Yritä hetken kuluttua uudelleen.",
+    "retry": "Yritä uudelleen",
+    "unavailableTitle": "Tätä radiota ei voi etähallita",
+    "notSetUp": "Tätä radiota ei ole määritetty hallitsemaan radiota {{name}}. Tarkista ensin ylläpitäjän käyttöoikeudet radion tiedoista.",
+    "noRadio": "Yhdistä radioon, jotta voit etähallita radiota {{name}}.",
+    "waiting": "Luetaan tämän radion avaimia…",
+    "openLocal": "Avaa tämän radion asetukset",
+    "restartNote": "Tallennettaessa jokainen muutettu asetusosio lähetetään erikseen radiolle {{name}}. Radio saattaa käynnistyä uudelleen muutosten käyttöönottamiseksi.",
+    "savedDescription": "Radio {{name}} saattaa käynnistyä uudelleen muutosten käyttöönottamiseksi.",
+    "partialTitle": "Kaikkia muutoksia ei tallennettu",
+    "partialDescription": "{{saved}} / {{total}} muutetusta asetusosiosta tallennettiin radiolle {{name}}. Loput muutokset ovat edelleen täällä, ja voit yrittää tallentaa ne uudelleen.",
+    "failedTitle": "Muutoksia ei voitu tallentaa radiolle {{name}}",
+    "failedUnreachable": "Radio {{name}} ei vastaa. Muutoksesi ovat edelleen tallessa. Yritä uudelleen tai siirry lähemmäs.",
+    "failedUnauthorized": "Radio {{name}} hylkäsi muutoksen, koska tällä radiolla ei ole enää sen ylläpitäjän oikeuksia.",
+    "failedError": "Radio {{name}} ei hyväksynyt muutosta. Muutoksesi ovat edelleen tallessa.",
+    "privateKeyRemote": "Säilytettiin radion {{name}} lähettämässä muodossa. Yksityistä avainta ei voi muuttaa etäyhteydellä.",
+    "securityLocked": "Radion {{name}} laiteohjelmisto ei välitä yksityistä avaintaan etähallinnan kautta. Siksi sen suojausasetuksia ei voi muuttaa etäyhteydellä ilman radion identiteetin vaihtamista."
+  },
+  "managedMode": {
+    "bannerTitle": "Tämä radio on hallitussa tilassa",
+    "bannerDescription": "Radio hyväksyy asetusmuutokset vain ylläpitäjäksi määritetyiltä radioilta. Täällä tehdyt muutokset ohitetaan, joten asetukset näytetään vain luku -tilassa."
   }
 }
