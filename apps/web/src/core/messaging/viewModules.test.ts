@@ -353,6 +353,14 @@ describe("tracerouteView", () => {
     });
   });
 
+  it("revives rxTime values restored from persisted JSON", () => {
+    const view = toTracerouteView({
+      ...packet,
+      rxTime: "1970-01-01T00:00:05.000Z",
+    });
+    expect(view.at).toEqual(new Date(5000));
+  });
+
   it("has no return path when none came back", () => {
     const view = toTracerouteView({
       ...packet,
