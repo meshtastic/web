@@ -175,9 +175,10 @@ class MeshtasticClient internal constructor(
         } catch (e: Throwable) {
             throw e.toJsError().unsafeCast<Throwable>()
         }
+        val id = handle.id.raw.toJsUint32()
         val js = jso<dynamic>()
-        js.id = handle.id.raw
-        js.outcome = scope.promise { handle.await().toJs(handle.id.raw) }
+        js.id = id
+        js.outcome = scope.promise { handle.await().toJs(id) }
         return js.unsafeCast<SendHandleJs>()
     }
 
