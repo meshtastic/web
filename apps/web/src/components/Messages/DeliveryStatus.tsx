@@ -33,7 +33,7 @@ export const DeliveryStatus = ({
     switch (line.kind) {
       case "delivered":
         return line.proven
-          ? t("bubble.deliveredProven")
+          ? t("status.recipientDeliveredProven")
           : t("bubble.delivered");
       case "proofFailed":
         return t("status.ackProofInvalid");
