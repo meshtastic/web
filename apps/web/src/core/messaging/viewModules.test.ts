@@ -353,6 +353,18 @@ describe("tracerouteView", () => {
     });
   });
 
+  it("revives rxTime restored from persisted JSON (string or number)", () => {
+    // Persisted-pre-Date-handler state surfaces rxTime as an ISO string or ms.
+    const fromString = toTracerouteView({
+      ...packet,
+      rxTime: "1970-01-01T00:00:05.000Z",
+    });
+    const fromNumber = toTracerouteView({ ...packet, rxTime: 5000 });
+    expect(fromString.at).toEqual(new Date(5000));
+    expect(fromNumber.at).toEqual(new Date(5000));
+    expect(fromString.at.getTime()).toBe(5000);
+  });
+
   it("has no return path when none came back", () => {
     const view = toTracerouteView({
       ...packet,

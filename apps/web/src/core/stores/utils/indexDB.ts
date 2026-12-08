@@ -55,7 +55,17 @@ const uint8ArrayHandler: Handler<Uint8Array, "Uint8Array", number[]> = {
   revive: (arr) => new Uint8Array(arr),
 };
 
-const defaultHandlers = [mapHandler, uint8ArrayHandler] as const;
+// Date handler. Without this, JSON.stringify turns a Date into an ISO string
+// and JSON.parse leaves it a string, so any `.getTime()` call on the revived
+// field (traceroute `rxTime`, message `rxTime`, etc.) throws at read time.
+const dateHandler: Handler<Date, "Date", number> = {
+  tag: "Date",
+  test: (val): val is Date => val instanceof Date,
+  serialize: (date) => date.getTime(),
+  revive: (ms) => new Date(ms),
+};
+
+const defaultHandlers = [mapHandler, uint8ArrayHandler, dateHandler] as const;
 
 function makeJson<H extends Handler<unknown, string, unknown>>(
   handlers: readonly H[],
@@ -65,10 +75,23 @@ function makeJson<H extends Handler<unknown, string, unknown>>(
     byTag.set(handler.tag, handler);
   }
 
-  const replacer = (_: string, value: unknown): unknown => {
+  const replacer = function (
+    this: Record<string, unknown>,
+    key: string,
+    value: unknown,
+  ): unknown {
+    // JSON.stringify runs `toJSON()` (e.g. Date -> ISO string) before the
+    // replacer sees it, so the Date handler has to look at the pre-toJSON
+    // value on `this[key]`. Non-Date handlers work on `value`.
+    const raw = this?.[key];
     for (const handler of handlers) {
-      if (handler.test(value)) {
-        const encoded = handler.serialize(value as never);
+      const probe = handler.test(raw)
+        ? raw
+        : handler.test(value)
+          ? value
+          : null;
+      if (probe !== null) {
+        const encoded = handler.serialize(probe as never);
         const envelope: Envelope<typeof handler.tag, typeof encoded> = {
           __datatype: handler.tag,
           value: encoded,

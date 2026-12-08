@@ -8,7 +8,12 @@ export interface TracerouteInput {
   readonly id: number;
   readonly from: number;
   readonly to: number;
-  readonly rxTime: Date;
+  /**
+   * Older persisted state (before the IndexedDB Date handler) kept `rxTime`
+   * as an ISO string, so accept the parsed form to avoid crashing on
+   * `rxTime.getTime()` when a user opens a conversation on a stale store.
+   */
+  readonly rxTime: Date | string | number;
   readonly data: {
     readonly route: readonly number[];
     readonly routeBack: readonly number[];
@@ -45,6 +50,8 @@ const sameItems = (a: readonly number[], b: readonly number[]): boolean =>
 export const toTracerouteView = (packet: TracerouteInput): TracerouteView => {
   const origin = packet.to;
   const destination = packet.from;
+  const at =
+    packet.rxTime instanceof Date ? packet.rxTime : new Date(packet.rxTime);
   const path = [origin, ...packet.data.route, destination];
   const hasReturn =
     packet.data.routeBack.length > 0 || packet.data.snrBack.length > 0;
@@ -54,7 +61,7 @@ export const toTracerouteView = (packet: TracerouteInput): TracerouteView => {
   return {
     id: packet.id,
     from: packet.from,
-    at: packet.rxTime,
+    at,
     path,
     snrTowards: packet.data.snrTowards.map(toDb),
     pathBack,
