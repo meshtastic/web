@@ -5,16 +5,15 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
   # build-and-package is a required check, so it has to report on the merge
   # queue's temporary branch too, or every queued PR waits for it and times out.
+  # No push trigger: merge_group already validates the commit that lands on main.
   merge_group:
-  push:
-    branches: [main]
 
 permissions:
   contents: read
 
 concurrency:
-  # A new push to a pull request cancels its older run. Merge queue and main
-  # runs each get their own group, so none is cancelled or left pending.
+  # A new push to a pull request cancels its older run. Merge queue runs get
+  # their own group keyed by run_id, so none is cancelled or left pending.
   group: ci-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
 
