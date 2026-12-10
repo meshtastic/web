@@ -34,7 +34,6 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ inputs.ref != '' && inputs.ref || github.ref }}
-          submodules: true
 
       # The requested ref may predate the shared setup action, so load it from
       # this workflow's own revision.

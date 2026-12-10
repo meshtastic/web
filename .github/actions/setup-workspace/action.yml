@@ -2,7 +2,7 @@ name: Set up workspace
 description: >-
   pnpm with the Node.js version from .nvmrc, the workspace's dependencies,
   and the Kotlin SDK (@meshtastic/sdk-kmp) built with JDK 21. Run after
-  actions/checkout with submodules, since the SDK is a submodule.
+  actions/checkout.
 
 inputs:
   build-sdk:

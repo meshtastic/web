@@ -21,8 +21,6 @@ jobs:
       CI: "true"
     steps:
       - uses: actions/checkout@v7
-        with:
-          submodules: true
 
       - name: Set up workspace
         uses: ./.github/actions/setup-workspace

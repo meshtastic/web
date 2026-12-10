@@ -94,12 +94,10 @@ All packages under `packages/` are private workspace packages. Packages released
 ### Setup
 
 ```bash
-git clone --recurse-submodules https://github.com/meshtastic/web.git
+git clone https://github.com/meshtastic/web.git
 cd web
 pnpm install
 ```
-
-If you cloned without `--recurse-submodules`, the SDK build runs `git submodule update --init` for you.
 
 ### Run the web client
 
