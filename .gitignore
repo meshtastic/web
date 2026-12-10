@@ -19,5 +19,6 @@ packages/protobufs/packages/ts/dist
 *.crt
 *.key
 
-# Claude Code session locks
-.claude/
+# Claude Code session state is local; settings.json is shared project config
+**/.claude/*
+!/.claude/settings.json
