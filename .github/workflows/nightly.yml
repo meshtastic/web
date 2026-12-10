@@ -9,6 +9,11 @@ permissions:
   contents: read
   packages: write
 
+concurrency:
+  # One nightly at a time; a fresh manual run supersedes any pending scheduled run.
+  group: nightly
+  cancel-in-progress: true
+
 env:
   REGISTRY_IMAGE: ghcr.io/${{ github.repository }}
 

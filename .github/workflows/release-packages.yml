@@ -12,6 +12,12 @@ on:
         required: false
         default: "patch"
 
+concurrency:
+  # One package release run at a time: the version-bump branch and npm publish
+  # both need a settled view of the registry.
+  group: release-packages
+  cancel-in-progress: false
+
 jobs:
   release:
     runs-on: ubuntu-latest

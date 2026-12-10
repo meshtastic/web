@@ -13,6 +13,11 @@ on:
       - "playwright.config.ts"
       - ".github/workflows/e2e.yml"
 
+concurrency:
+  # New push to a pull request cancels the older e2e run; manual runs stand alone.
+  group: e2e-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   e2e:
     runs-on: ubuntu-latest

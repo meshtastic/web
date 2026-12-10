@@ -4,6 +4,14 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+    groups:
+      # One PR per week for all action bumps instead of one PR per action.
+      github-actions:
+        patterns:
+          - "*"
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
@@ -11,6 +19,10 @@ updates:
     cooldown:
       default-days: 3 # 1 day after pnpm's cutoff, prevent a race
     open-pull-requests-limit: 10 # Increase PR limit
+    # Override dependabot's default "npm_and_yarn" prefix; this repo is pnpm only.
+    commit-message:
+      prefix: "pnpm"
+      include: "scope"
     groups:
       tanstack:
         patterns:
