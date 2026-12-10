@@ -36,3 +36,12 @@ plugins.withType<NodeJsRootPlugin> {
         reportNewPackageLock.set(false)
     }
 }
+
+// The worker core ships as a resource at the root of the sdk-storage-sqldelight js klib.
+val sqliteWorkerCore by tasks.registering(Sync::class) {
+    val klibs = configurations.named("jsRuntimeClasspath").map { cfg ->
+        cfg.incoming.artifactView { lenient(true) }.files.filter { it.name.startsWith("storage-sqldelight-js") }
+    }
+    from(klibs.map { files -> files.map { zipTree(it) } }) { include("sqlite-opfs-worker-core.mjs") }
+    into(layout.buildDirectory.dir("sqlite-worker-core"))
+}

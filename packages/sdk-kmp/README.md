@@ -47,8 +47,7 @@ fakes.
   `export JAVA_HOME=/opt/homebrew/opt/openjdk@21`. The Gradle wrapper is
   committed; Gradle itself is downloaded on first use.
 - Node.js on `PATH` (already required by the workspace); the Kotlin build and
-  the vendored SDK's `js` target use it for their own tooling.
-- The `vendor/meshtastic-sdk` submodule (see "SDK version" below).
+  the SDK's `js` target use it for their own tooling.
 
 ## Building
 
@@ -67,27 +66,15 @@ from a clean checkout once JDK 21 is installed.
 The SDK version is pinned once, in `gradle.properties`:
 
 ```properties
-meshtasticSdkVersion=0.2.1-spike-js-target-SNAPSHOT
+meshtasticSdkVersion=0.8.0
 ```
 
-The SDK's `js` target landed in
-[meshtastic/meshtastic-sdk#215](https://github.com/meshtastic/meshtastic-sdk/pull/215)
-but no release carries it yet, so the SDK compiles from source:
-`vendor/meshtastic-sdk` is a git submodule of `meshtastic/meshtastic-sdk`
-(see `.gitmodules` for the URL and branch it currently tracks; while an SDK
-change the web needs is in review, it can point at that change's branch), and `settings.gradle.kts` includes it as a composite build,
-substituting `org.meshtastic:sdk-core` and `sdk-testing` with the included
-`:core` and `:testing` projects. No Maven repository, local or remote, serves
-the SDK. `ensure-dist` and `build` run `git submodule update --init` when the
-submodule is missing; a fresh clone can also use
-`git clone --recurse-submodules`. CI checks it out with
-`actions/checkout`'s `submodules: true`. Dependabot proposes a submodule bump
-each week as the SDK's `main` moves, and CI builds this package against it. A
-bump that changes an API the facade uses fails that build; fix the facade on
-the Dependabot branch rather than merging it red. The version above is ignored
-while the submodule substitutes the SDK.
+`build.gradle.kts` resolves `org.meshtastic:sdk-core` and
+`org.meshtastic:sdk-storage-sqldelight` at that version from Maven Central
+(Gradle picks their `js` variants). To move to a newer SDK release, change the
+property; a release that changes an API the facade uses fails this package's
+build, so fix the facade in the same change.
 
-Once a release carries the `js` artifacts, the switch to Maven Central is: set
-`meshtasticSdkVersion` to the release, delete the `includeBuild` block from
-`settings.gradle.kts`, and remove the submodule
-(`git rm vendor/meshtastic-sdk` and its `.gitmodules` entry).
+The `sqliteWorkerCore` task extracts `sqlite-opfs-worker-core.mjs` from the
+`sdk-storage-sqldelight` artifact; `build` copies it into `dist/` as the
+`@meshtastic/sdk-kmp/sqlite-worker-core` export.

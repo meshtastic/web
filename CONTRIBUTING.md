@@ -26,12 +26,10 @@ Thank you for your interest in contributing to Meshtastic Web! We welcome contri
 Clone the repo and install dependencies:
 
 ```bash
-git clone --recurse-submodules https://github.com/meshtastic/web.git meshtastic-web
+git clone https://github.com/meshtastic/web.git meshtastic-web
 cd meshtastic-web
 pnpm install
 ```
-
-The SDK is built from source out of the `packages/sdk-kmp/vendor/meshtastic-sdk` submodule. If you cloned without `--recurse-submodules`, the SDK build initialises the submodule for you.
 
 ### Development
 
