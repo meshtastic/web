@@ -200,10 +200,16 @@ export function FilterControl({
   );
   const hwModelOptions = useMemo(
     () =>
-      Object.values(Protobuf.Mesh.HardwareModel).filter(
-        (v): v is number => typeof v === "number",
-      ),
-    [],
+      Object.values(Protobuf.Mesh.HardwareModel)
+        .filter((v): v is number => typeof v === "number")
+        .sort((a, b) =>
+          formatEnumLabel(
+            Protobuf.Mesh.HardwareModel[a] ?? "UNKNOWN",
+          ).localeCompare(
+            formatEnumLabel(Protobuf.Mesh.HardwareModel[b] ?? "UNKNOWN"),
+          ),
+        ),
+    [formatEnumLabel],
   );
 
   return (
