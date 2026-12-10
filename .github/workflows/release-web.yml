@@ -23,6 +23,12 @@ permissions:
   contents: write
   packages: write
 
+concurrency:
+  # Serialize per release tag (or ref for manual runs) so back-to-back triggers
+  # for the same release don't race on the shared GHCR tags.
+  group: release-web-${{ github.event.release.tag_name || inputs.tag_name || inputs.ref || github.run_id }}
+  cancel-in-progress: false
+
 env:
   REGISTRY_IMAGE: ghcr.io/${{ github.repository }}
 
