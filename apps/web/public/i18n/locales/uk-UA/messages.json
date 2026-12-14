@@ -185,7 +185,6 @@
     "deliveryDetails": "Деталі доставки",
     "retry": "Повторити",
     "delivered": "Доставлено",
-    "deliveredProven": "Доставлено · підтверджено",
     "heardBy_one": "Почуто {{count}} вузлом",
     "heardBy_other": "Почуто {{count}} вузлами",
     "waiting": "Очікування підтвердження",
