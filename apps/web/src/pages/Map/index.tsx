@@ -53,6 +53,7 @@ import { useAppStore } from "@core/stores";
 import {
   derivePins,
   nodeAtLngLat,
+  type PinLabelMode,
   pinLabelsAtZoom,
 } from "@core/nodes/mapPins.ts";
 import {
@@ -228,7 +229,7 @@ const MapPage = () => {
   const [popupState, setPopupState] = useState<PopupState | undefined>();
   const mapLayers = useAppStore((s) => s.mapLayers);
   const setMapLayers = useAppStore((s) => s.setMapLayers);
-  const { visibility, heatmapMode } = mapLayers;
+  const { visibility, heatmapMode, pinLabelMode } = mapLayers;
   const setHeatmapMode = (mode: HeatmapMode) =>
     setMapLayers({ ...mapLayers, heatmapMode: mode });
   const [snrHover, setSnrHover] = useState<SNRTooltipProps>();
@@ -451,6 +452,9 @@ const MapPage = () => {
   const toggle = (key: MapLayerKey) =>
     setMapLayers({ ...mapLayers, visibility: toggleLayer(visibility, key) });
 
+  const handlePinLabelModeChange = (mode: PinLabelMode) =>
+    setMapLayers({ ...mapLayers, pinLabelMode: mode });
+
   const map = mapRef?.getMap();
   const controls = (
     <MapControls
@@ -464,6 +468,8 @@ const MapPage = () => {
     <LayersControl
       visibility={visibility}
       onToggle={toggle}
+      pinLabelMode={pinLabelMode}
+      onPinLabelModeChange={handlePinLabelModeChange}
       heatmapMode={heatmapMode}
       onHeatmapModeChange={setHeatmapMode}
     />
@@ -655,6 +661,7 @@ const MapPage = () => {
             stacks={pinModel.stacks}
             rowsByNum={rowsByNum}
             zoomedIn={zoomedIn}
+            labelMode={pinLabelMode}
             matchingNums={matchingNums}
             onSelect={selectNode}
             onExpandStack={setExpandedCluster}

@@ -1,13 +1,16 @@
 import { NodeAvatar } from "@components/UI/NodeAvatar.tsx";
 import {
+  DEFAULT_PIN_LABEL_MODE,
   type MapPin,
   type MapStack,
+  type PinLabelMode,
   type PinTone,
-  showPinLabel,
+  pinPresentation,
 } from "@core/nodes/mapPins.ts";
 import type { NodeRow } from "@core/nodes/nodeRow.ts";
 import { cn } from "@core/utils/cn.ts";
-import { StarIcon } from "lucide-react";
+import { nodeAvatarColors } from "@core/utils/nodeIdentity.ts";
+import { ShieldKeyholeIcon, StarIcon } from "lucide-react";
 import { memo, useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Marker, type MarkerEvent } from "react-map-gl/maplibre";
@@ -20,6 +23,12 @@ const toneRing: Record<PinTone, string> = {
 
 /** Border (2px) + padding (3px) + half the xs avatar's 52px width. */
 const AVATAR_CENTER_PX = 31;
+
+/** Border (2px) + left padding (8px) + half the full-name pin's 12px dot. */
+const FULL_DOT_CENTER_PX = 16;
+
+/** Half the dot-only pin's 24px width (`size-6`). */
+const DOT_CENTER_PX = 12;
 
 /** Stops a marker click reaching the map, whose click clears the selection. */
 const swallow = (event: MarkerEvent<MouseEvent>) => {
@@ -40,7 +49,8 @@ interface PinProps {
   isSelf: boolean;
   isSelected: boolean;
   tone: PinTone;
-  withLabel: boolean;
+  showShortName: boolean;
+  showFullName: boolean;
   /** Not matching the list search: drawn faded. */
   dimmed: boolean;
   onSelect: (num: number) => void;
@@ -59,18 +69,31 @@ const Pin = memo(function Pin({
   isSelf,
   isSelected,
   tone,
-  withLabel,
+  showShortName,
+  showFullName,
   dimmed,
   onSelect,
 }: PinProps) {
+  const isDotOnly = !showShortName && !showFullName;
+  const isFullNameOnly = !showShortName && showFullName;
+  const dotColor =
+    !showShortName && !isSelf ? nodeAvatarColors(num).background : undefined;
+
+  const centerPx = showShortName
+    ? AVATAR_CENTER_PX
+    : showFullName
+      ? FULL_DOT_CENTER_PX
+      : DOT_CENTER_PX;
+
   return (
     <Marker
       longitude={lng}
       latitude={lat}
-      // Left-anchored so the avatar, not the whole pill, sits on the point
-      // whether or not the name is showing.
+      // react-map-gl reads `anchor` only on mount; keeping "left" across every
+      // mode and shifting by the active glyph's center keeps the pin on its
+      // GPS point without remounting markers when switching modes.
       anchor="left"
-      offset={[dx - AVATAR_CENTER_PX, dy]}
+      offset={[dx - centerPx, dy]}
       style={{ zIndex: isSelected ? 2 : isSelf ? 1 : 0 }}
       onClick={(event) => {
         swallow(event);
@@ -82,29 +105,71 @@ const Pin = memo(function Pin({
         type="button"
         tabIndex={-1}
         aria-label={name}
+        title={name}
         aria-pressed={isSelected}
         className={cn(
-          // Squircle ring concentric with the avatar: its 8px corner plus the
-          // 3px padding and 2px border.
-          "relative flex cursor-pointer items-center gap-1.5 rounded-avatar border-2 bg-surface p-[3px] [--avatar-r:13px] pointer-coarse:touch-target text-meta font-medium text-primary shadow-floating transition-opacity",
-          withLabel && "pr-2.5",
+          "relative flex cursor-pointer items-center border-2 bg-surface pointer-coarse:touch-target text-meta font-medium text-primary shadow-floating transition-opacity",
+          showShortName && [
+            // Squircle ring concentric with the avatar: its 8px corner plus
+            // the 3px padding and 2px border.
+            "gap-1.5 rounded-avatar p-[3px] [--avatar-r:13px]",
+            showFullName && "pr-2.5",
+          ],
+          isFullNameOnly && "min-h-7 gap-1.5 rounded-full py-1 pr-2.5 pl-2",
+          isDotOnly && "size-6 justify-center rounded-full p-[3px]",
           dimmed && "opacity-40",
           toneRing[tone],
         )}
       >
-        <NodeAvatar
-          initials={initials}
-          tone={isSelf ? { kind: "device" } : { kind: "node", nodeNum: num }}
-          size="xs"
-          adminAccess={hasAdminAccess}
-        >
-          {isFavorite ? (
-            <span className="absolute -top-1 -right-1 flex size-3.5 items-center justify-center rounded-full bg-surface text-warning">
-              <StarIcon aria-hidden="true" className="size-2.5 fill-current" />
-            </span>
-          ) : null}
-        </NodeAvatar>
-        {withLabel ? (
+        {showShortName ? (
+          <NodeAvatar
+            initials={initials}
+            tone={isSelf ? { kind: "device" } : { kind: "node", nodeNum: num }}
+            size="xs"
+            adminAccess={hasAdminAccess}
+          >
+            {isFavorite ? (
+              <span className="absolute -top-1 -right-1 flex size-3.5 items-center justify-center rounded-full bg-surface text-warning">
+                <StarIcon
+                  aria-hidden="true"
+                  className="size-2.5 fill-current"
+                />
+              </span>
+            ) : null}
+          </NodeAvatar>
+        ) : (
+          <>
+            <span
+              aria-hidden="true"
+              className={cn(
+                "shrink-0 rounded-full",
+                isDotOnly ? "size-full" : "size-3",
+                isSelf && "bg-device-avatar",
+              )}
+              style={dotColor ? { backgroundColor: dotColor } : undefined}
+            />
+            {isFavorite ? (
+              <span
+                aria-hidden="true"
+                className="absolute -top-1 -right-1 flex size-3.5 items-center justify-center rounded-full bg-surface text-warning"
+              >
+                <StarIcon
+                  aria-hidden="true"
+                  className="size-2.5 fill-current"
+                />
+              </span>
+            ) : null}
+            {hasAdminAccess ? (
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-1 -left-1 flex size-4 items-center justify-center rounded-full bg-surface text-accent"
+              >
+                <ShieldKeyholeIcon aria-hidden="true" className="size-3" />
+              </span>
+            ) : null}
+          </>
+        )}
+        {showFullName ? (
           <span aria-hidden="true" className="max-w-40 truncate">
             {name}
           </span>
@@ -119,6 +184,7 @@ interface StackProps {
   lng: number;
   lat: number;
   hiddenCount: number;
+  compact: boolean;
   onExpand: (key: string) => void;
 }
 
@@ -127,6 +193,7 @@ const StackBadge = memo(function StackBadge({
   lng,
   lat,
   hiddenCount,
+  compact,
   onExpand,
 }: StackProps) {
   const { t } = useTranslation("map");
@@ -135,7 +202,7 @@ const StackBadge = memo(function StackBadge({
       longitude={lng}
       latitude={lat}
       anchor="center"
-      offset={[20, -20]}
+      offset={compact ? [14, -14] : [20, -20]}
       style={{ zIndex: 3 }}
       onClick={(event) => {
         swallow(event);
@@ -169,8 +236,10 @@ export interface NodePinsProps {
   pins: readonly MapPin[];
   stacks: readonly MapStack[];
   rowsByNum: ReadonlyMap<number, NodeRow>;
-  /** Past the zoom where every pin shows its name. */
+  /** Past the zoom where every pin shows its name in `auto` mode. */
   zoomedIn: boolean;
+  /** Which name elements each pin displays. */
+  labelMode?: PinLabelMode;
   /** Nodes matching the list search; others are faded. All when undefined. */
   matchingNums?: ReadonlySet<number>;
   onSelect: (num: number) => void;
@@ -189,12 +258,14 @@ export const NodePins = ({
   stacks,
   rowsByNum,
   zoomedIn,
+  labelMode = DEFAULT_PIN_LABEL_MODE,
   matchingNums,
   onSelect,
   onExpandStack,
 }: NodePinsProps) => {
   const select = useStableCallback(onSelect);
   const expand = useStableCallback(onExpandStack);
+  const compactStack = labelMode === "dot";
   return (
     <>
       {pins.map((pin) => {
@@ -202,6 +273,11 @@ export const NodePins = ({
         if (!row) {
           return null;
         }
+        const { showShortName, showFullName } = pinPresentation(
+          pin,
+          zoomedIn,
+          labelMode,
+        );
         return (
           <Pin
             key={`${pin.clusterKey}-${pin.num}`}
@@ -217,7 +293,8 @@ export const NodePins = ({
             isSelf={pin.isSelf}
             isSelected={pin.isSelected}
             tone={pin.tone}
-            withLabel={showPinLabel(pin, zoomedIn)}
+            showShortName={showShortName}
+            showFullName={showFullName}
             dimmed={matchingNums !== undefined && !matchingNums.has(pin.num)}
             onSelect={select}
           />
@@ -230,6 +307,7 @@ export const NodePins = ({
           lng={stack.lngLat[0]}
           lat={stack.lngLat[1]}
           hiddenCount={stack.hiddenCount}
+          compact={compactStack}
           onExpand={expand}
         />
       ))}
