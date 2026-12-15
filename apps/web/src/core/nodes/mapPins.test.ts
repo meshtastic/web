@@ -6,11 +6,9 @@ import {
   makeClusterKey,
 } from "./cluster.ts";
 import {
-  DEFAULT_PIN_LABEL_MODE,
   derivePins,
   isPinLabelMode,
   nodeAtLngLat,
-  parsePinLabelMode,
   PIN_LABEL_MIN_ZOOM,
   PIN_LABEL_MODES,
   pinLabelsAtZoom,
@@ -164,15 +162,12 @@ describe("pinPresentation", () => {
     });
   });
 
-  it("parses stored modes and falls back to auto on invalid values", () => {
+  it("recognizes valid pin label modes", () => {
     for (const mode of PIN_LABEL_MODES) {
       expect(isPinLabelMode(mode)).toBe(true);
-      expect(parsePinLabelMode(mode)).toBe(mode);
     }
     expect(isPinLabelMode("invalid")).toBe(false);
     expect(isPinLabelMode(null)).toBe(false);
-    expect(parsePinLabelMode(null)).toBe(DEFAULT_PIN_LABEL_MODE);
-    expect(parsePinLabelMode("bogus")).toBe(DEFAULT_PIN_LABEL_MODE);
   });
 });
 

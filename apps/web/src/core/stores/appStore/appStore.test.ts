@@ -403,13 +403,18 @@ describe("AppStore – map layers", () => {
     const visibility = { ...defaultMapLayerSettings.visibility, heatmap: true };
     {
       const { useAppStore } = await hydratedStore(false);
-      useAppStore.getState().setMapLayers({ visibility, heatmapMode: "snr" });
+      useAppStore.getState().setMapLayers({
+        visibility,
+        heatmapMode: "snr",
+        pinLabelMode: "dot",
+      });
     }
     {
       const { useAppStore } = await hydratedStore(false);
       expect(useAppStore.getState().mapLayers).toEqual({
         visibility,
         heatmapMode: "snr",
+        pinLabelMode: "dot",
       });
     }
   });
@@ -450,6 +455,7 @@ describe("AppStore – map layers", () => {
           mapLayers: {
             visibility: { heatmap: true, waypoints: "no" },
             heatmapMode: "x",
+            pinLabelMode: "x",
           },
         },
         2,
@@ -457,6 +463,7 @@ describe("AppStore – map layers", () => {
     ).toEqual({
       visibility: { ...defaultMapLayerSettings.visibility, heatmap: true },
       heatmapMode: "density",
+      pinLabelMode: "auto",
     });
   });
 });

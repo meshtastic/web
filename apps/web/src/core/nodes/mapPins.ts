@@ -139,15 +139,9 @@ export type PinLabelMode = (typeof PIN_LABEL_MODES)[number];
 
 export const DEFAULT_PIN_LABEL_MODE: PinLabelMode = "auto";
 
-export const MAP_PIN_LABEL_MODE_STORAGE_KEY = "meshtastic:mapPinLabelMode:v1";
-
 export const isPinLabelMode = (value: unknown): value is PinLabelMode =>
   typeof value === "string" &&
   (PIN_LABEL_MODES as readonly string[]).includes(value);
-
-/** Parses a stored pin label mode; unknown or missing values fall back to `auto`. */
-export const parsePinLabelMode = (raw: string | null): PinLabelMode =>
-  isPinLabelMode(raw) ? raw : DEFAULT_PIN_LABEL_MODE;
 
 /**
  * Names on every pin clutter a zoomed-out map; show them once zoomed in,
