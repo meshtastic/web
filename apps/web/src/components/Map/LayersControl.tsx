@@ -94,7 +94,7 @@ export const LayersControl = ({
                   <SelectTrigger
                     id={pinLabelId}
                     aria-labelledby={pinLabelHeadingId}
-                    className="h-8 w-full px-2.5 text-help"
+                    className="h-8 min-h-11 w-full px-2.5 text-help"
                   >
                     <SelectValue />
                   </SelectTrigger>
