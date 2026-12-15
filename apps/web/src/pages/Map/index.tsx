@@ -51,11 +51,8 @@ import { createLogger } from "@core/log.ts";
 import { type MapLayerKey, toggleLayer } from "@core/nodes/mapLayers.ts";
 import { useAppStore } from "@core/stores";
 import {
-  DEFAULT_PIN_LABEL_MODE,
   derivePins,
-  MAP_PIN_LABEL_MODE_STORAGE_KEY,
   nodeAtLngLat,
-  parsePinLabelMode,
   type PinLabelMode,
   pinLabelsAtZoom,
 } from "@core/nodes/mapPins.ts";
@@ -108,17 +105,6 @@ const readSavedView = () => {
   } catch (error) {
     log.warn("failed to read saved map view", { error: String(error) });
     return undefined;
-  }
-};
-
-const readSavedPinLabelMode = (): PinLabelMode => {
-  try {
-    return parsePinLabelMode(
-      globalThis.localStorage?.getItem(MAP_PIN_LABEL_MODE_STORAGE_KEY) ?? null,
-    );
-  } catch (error) {
-    log.warn("failed to read saved pin label mode", { error: String(error) });
-    return DEFAULT_PIN_LABEL_MODE;
   }
 };
 
@@ -243,12 +229,9 @@ const MapPage = () => {
   const [popupState, setPopupState] = useState<PopupState | undefined>();
   const mapLayers = useAppStore((s) => s.mapLayers);
   const setMapLayers = useAppStore((s) => s.setMapLayers);
-  const { visibility, heatmapMode } = mapLayers;
+  const { visibility, heatmapMode, pinLabelMode } = mapLayers;
   const setHeatmapMode = (mode: HeatmapMode) =>
     setMapLayers({ ...mapLayers, heatmapMode: mode });
-  const [pinLabelMode, setPinLabelMode] = useState<PinLabelMode>(
-    readSavedPinLabelMode,
-  );
   const [snrHover, setSnrHover] = useState<SNRTooltipProps>();
   const [listOpen, setListOpen] = useState(false);
 
@@ -469,14 +452,8 @@ const MapPage = () => {
   const toggle = (key: MapLayerKey) =>
     setMapLayers({ ...mapLayers, visibility: toggleLayer(visibility, key) });
 
-  const handlePinLabelModeChange = useCallback((mode: PinLabelMode) => {
-    setPinLabelMode(mode);
-    try {
-      globalThis.localStorage?.setItem(MAP_PIN_LABEL_MODE_STORAGE_KEY, mode);
-    } catch (error) {
-      log.warn("failed to persist pin label mode", { error: String(error) });
-    }
-  }, []);
+  const handlePinLabelModeChange = (mode: PinLabelMode) =>
+    setMapLayers({ ...mapLayers, pinLabelMode: mode });
 
   const map = mapRef?.getMap();
   const controls = (

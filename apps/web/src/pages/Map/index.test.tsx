@@ -1,5 +1,6 @@
 import { loadMapTranslations } from "@components/Map/mapTestI18n.ts";
-import { MAP_PIN_LABEL_MODE_STORAGE_KEY } from "@core/nodes/mapPins.ts";
+import { defaultMapLayerSettings } from "@core/nodes/mapLayers.ts";
+import { useAppStore } from "@core/stores";
 import { makeNode, makeRow, NOW } from "@core/nodes/testNodes.ts";
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -126,6 +127,7 @@ describe("Map page", () => {
     env.mobile = false;
     env.params = {};
     localStorage.clear();
+    useAppStore.getState().setMapLayers(defaultMapLayerSettings);
     mapRef.easeTo.mockClear();
   });
 
@@ -221,7 +223,7 @@ describe("Map page", () => {
     await user.click(screen.getByRole("option", { name: "Short + full" }));
     expect(pin("Charlie Relay")).toHaveTextContent("CR");
     expect(pin("Charlie Relay")).toHaveTextContent("Charlie Relay");
-    expect(localStorage.getItem(MAP_PIN_LABEL_MODE_STORAGE_KEY)).toBe("both");
+    expect(useAppStore.getState().mapLayers.pinLabelMode).toBe("both");
 
     // Short only: hides full name even when the pin is selected.
     await user.click(pin("Charlie Relay"));
@@ -258,7 +260,7 @@ describe("Map page", () => {
       "data-offset",
       "-12,0",
     );
-    expect(localStorage.getItem(MAP_PIN_LABEL_MODE_STORAGE_KEY)).toBe("dot");
+    expect(useAppStore.getState().mapLayers.pinLabelMode).toBe("dot");
 
     // Restores the saved mode on remount.
     unmount();

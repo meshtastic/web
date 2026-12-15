@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   countVisibleLayers,
+  defaultMapLayerSettings,
   defaultVisibilityState,
   MAP_LAYER_KEYS,
+  parseMapLayerSettings,
   toggleLayer,
 } from "./mapLayers.ts";
 
@@ -35,5 +37,18 @@ describe("toggleLayer", () => {
 describe("countVisibleLayers", () => {
   it("counts visible layers", () => {
     expect(countVisibleLayers(defaultVisibilityState)).toBe(2);
+  });
+});
+
+describe("parseMapLayerSettings", () => {
+  it("keeps valid pin label modes and defaults malformed or missing values", () => {
+    expect(defaultMapLayerSettings.pinLabelMode).toBe("auto");
+    expect(parseMapLayerSettings({ pinLabelMode: "dot" }).pinLabelMode).toBe(
+      "dot",
+    );
+    expect(parseMapLayerSettings({ pinLabelMode: "x" }).pinLabelMode).toBe(
+      "auto",
+    );
+    expect(parseMapLayerSettings({}).pinLabelMode).toBe("auto");
   });
 });
