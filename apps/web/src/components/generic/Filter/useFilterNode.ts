@@ -31,6 +31,16 @@ const shallowEqualArray = <T>(a: T[], b: T[]): boolean => {
   return true;
 };
 
+const equalEnumSelections = (
+  a: readonly number[],
+  b: readonly number[],
+): boolean => {
+  const aSet = new Set(a);
+  const bSet = new Set(b);
+
+  return aSet.size === bSet.size && a.every((value) => bSet.has(value));
+};
+
 export function useFilterNode() {
   const defaultFilterValues = useMemo<FilterState>(
     () => ({
@@ -208,7 +218,7 @@ export function useFilterNode() {
         node.user?.role ?? Protobuf.Config.Config_DeviceConfig_Role.CLIENT;
       if (
         (node.user?.role === undefined &&
-          !shallowEqualArray(filterState.role, defaultFilterValues.role)) ||
+          !equalEnumSelections(filterState.role, defaultFilterValues.role)) ||
         !filterState.role.includes(role)
       ) {
         return false;
@@ -218,7 +228,7 @@ export function useFilterNode() {
         node.user?.hwModel ?? Protobuf.Mesh.HardwareModel.UNSET;
       if (
         (node.user?.hwModel === undefined &&
-          !shallowEqualArray(
+          !equalEnumSelections(
             filterState.hwModel,
             defaultFilterValues.hwModel,
           )) ||
@@ -239,6 +249,13 @@ export function useFilterNode() {
         : defaultFilterValues;
 
       for (const key of Object.keys(base) as (keyof FilterState)[]) {
+        if (key === "role" || key === "hwModel") {
+          if (!equalEnumSelections(current[key], base[key])) {
+            return true;
+          }
+          continue;
+        }
+
         const currentValue = current[key];
         const defaultValue = base[key];
 
