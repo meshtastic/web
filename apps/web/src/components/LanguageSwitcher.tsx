@@ -67,7 +67,10 @@ export default function LanguageSwitcher({
           </Subtle>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="center" className="w-48">
+      <DropdownMenuContent
+        align="center"
+        className="w-48 max-h-(--radix-dropdown-menu-content-available-height) overflow-y-auto"
+      >
         {getSupportedLangs.map((language) => (
           <DropdownMenuItem
             key={language.code}

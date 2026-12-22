@@ -51,7 +51,7 @@ function useLang() {
   );
 
   const getSupportedLangs = useMemo(
-    () => supportedLanguages.toSorted((a, b) => a.name.localeCompare(b.name)),
+    () => supportedLanguages.toSorted((a, b) => a.flag.localeCompare(b.flag)),
     [],
   );
 
