@@ -184,6 +184,85 @@ describe("useFilterNode", () => {
     });
   });
 
+  describe("enum selection order", () => {
+    it("ignores hardware selection order when detecting dirty state", () => {
+      const modified = {
+        ...defaultFilterValues,
+        hwModel: [...defaultFilterValues.hwModel].reverse(),
+      };
+
+      expect(isFilterDirty(modified)).toBe(false);
+    });
+
+    it("ignores role selection order when detecting dirty state", () => {
+      const modified = {
+        ...defaultFilterValues,
+        role: [...defaultFilterValues.role].reverse(),
+      };
+
+      expect(isFilterDirty(modified)).toBe(false);
+    });
+
+    it("includes nodes without user info when all hardware is selected", () => {
+      const node = createMockNode();
+      delete node.user;
+
+      expect(nodeFilter(node)).toBe(true);
+
+      expect(
+        nodeFilter(node, {
+          hwModel: [...defaultFilterValues.hwModel].reverse(),
+        }),
+      ).toBe(true);
+    });
+
+    it("includes nodes without user info when all roles are selected", () => {
+      const node = createMockNode();
+      delete node.user;
+
+      expect(nodeFilter(node)).toBe(true);
+
+      expect(
+        nodeFilter(node, {
+          role: [...defaultFilterValues.role].reverse(),
+        }),
+      ).toBe(true);
+    });
+
+    it("excludes nodes without user info when enum filters are restricted", () => {
+      const node = createMockNode();
+      delete node.user;
+
+      expect(
+        nodeFilter(node, {
+          hwModel: defaultFilterValues.hwModel.filter(
+            (model) => model !== Protobuf.Mesh.HardwareModel.HELTEC_V3,
+          ),
+        }),
+      ).toBe(false);
+
+      expect(
+        nodeFilter(node, {
+          role: defaultFilterValues.role.filter(
+            (role) =>
+              role !== Protobuf.Config.Config_DeviceConfig_Role.REPEATER,
+          ),
+        }),
+      ).toBe(false);
+    });
+
+    it("preserves order sensitivity for numeric ranges", () => {
+      const [min, max] = defaultFilterValues.snr;
+
+      expect(
+        isFilterDirty({
+          ...defaultFilterValues,
+          snr: [max, min],
+        }),
+      ).toBe(true);
+    });
+  });
+
   describe("default-boundary semantics", () => {
     const node = createMockNode();
 

@@ -8,6 +8,7 @@ import type { FilterState } from "@components/generic/Filter/useFilterNode.ts";
 import { TimeAgo } from "@components/generic/TimeAgo.tsx";
 import { Accordion } from "@components/UI/Accordion.tsx";
 import { Input } from "@components/UI/Input.tsx";
+import { useCollator } from "@components/Nodes/useCollator.ts";
 import {
   Popover,
   PopoverContent,
@@ -29,6 +30,14 @@ import {
 import { useTranslation } from "react-i18next";
 
 const DEBOUNCE_DELAY_MS = 250;
+
+function formatEnumLabel(label: string): string {
+  return label.replace(/_/g, " ");
+}
+
+function hwModelLabel(val: number): string {
+  return formatEnumLabel(Protobuf.Mesh.HardwareModel[val] ?? "UNKNOWN");
+}
 
 type PopoverContentProps = ComponentProps<typeof PopoverContent>;
 
@@ -186,11 +195,6 @@ export function FilterControl({
     [],
   );
 
-  const formatEnumLabel = useCallback(
-    (label: string): string => label.replace(/_/g, " "),
-    [],
-  );
-
   const roleOptions = useMemo(
     () =>
       Object.values(Protobuf.Config.Config_DeviceConfig_Role).filter(
@@ -198,12 +202,13 @@ export function FilterControl({
       ),
     [],
   );
+  const collator = useCollator({ numeric: true });
   const hwModelOptions = useMemo(
     () =>
-      Object.values(Protobuf.Mesh.HardwareModel).filter(
-        (v): v is number => typeof v === "number",
-      ),
-    [],
+      Object.values(Protobuf.Mesh.HardwareModel)
+        .filter((v): v is number => typeof v === "number")
+        .sort((a, b) => collator.compare(hwModelLabel(a), hwModelLabel(b))),
+    [collator],
   );
 
   return (
@@ -380,9 +385,7 @@ export function FilterControl({
                 filterState={filterState}
                 setFilterState={setFilterState}
                 options={hwModelOptions}
-                getLabel={(val) =>
-                  formatEnumLabel(Protobuf.Mesh.HardwareModel[val] ?? "UNKNOWN")
-                }
+                getLabel={hwModelLabel}
               />
             </FilterAccordionItem>
             <FilterAccordionItem label={t("advanced.label")}>

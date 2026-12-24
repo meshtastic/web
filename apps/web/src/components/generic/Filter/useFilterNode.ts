@@ -19,6 +19,25 @@ export type FilterState = {
   hopsUnknown: boolean | undefined;
 };
 
+export type EnumArrayKeys<T> = {
+  [K in keyof T]: T[K] extends number[]
+    ? number extends T[K]["length"]
+      ? K
+      : never
+    : never;
+}[keyof T];
+
+const enumFilterKeys = {
+  role: true,
+  hwModel: true,
+} satisfies Record<EnumArrayKeys<FilterState>, true>;
+
+function isEnumFilterKey(
+  key: keyof FilterState,
+): key is EnumArrayKeys<FilterState> {
+  return Object.hasOwn(enumFilterKeys, key);
+}
+
 const shallowEqualArray = <T>(a: T[], b: T[]): boolean => {
   if (a.length !== b.length) {
     return false;
@@ -29,6 +48,16 @@ const shallowEqualArray = <T>(a: T[], b: T[]): boolean => {
     }
   }
   return true;
+};
+
+const equalEnumSelections = (
+  a: readonly number[],
+  b: readonly number[],
+): boolean => {
+  const aSet = new Set(a);
+  const bSet = new Set(b);
+
+  return aSet.size === bSet.size && a.every((value) => bSet.has(value));
 };
 
 export function useFilterNode() {
@@ -208,7 +237,7 @@ export function useFilterNode() {
         node.user?.role ?? Protobuf.Config.Config_DeviceConfig_Role.CLIENT;
       if (
         (node.user?.role === undefined &&
-          !shallowEqualArray(filterState.role, defaultFilterValues.role)) ||
+          !equalEnumSelections(filterState.role, defaultFilterValues.role)) ||
         !filterState.role.includes(role)
       ) {
         return false;
@@ -218,7 +247,7 @@ export function useFilterNode() {
         node.user?.hwModel ?? Protobuf.Mesh.HardwareModel.UNSET;
       if (
         (node.user?.hwModel === undefined &&
-          !shallowEqualArray(
+          !equalEnumSelections(
             filterState.hwModel,
             defaultFilterValues.hwModel,
           )) ||
@@ -239,6 +268,13 @@ export function useFilterNode() {
         : defaultFilterValues;
 
       for (const key of Object.keys(base) as (keyof FilterState)[]) {
+        if (isEnumFilterKey(key)) {
+          if (!equalEnumSelections(current[key], base[key])) {
+            return true;
+          }
+          continue;
+        }
+
         const currentValue = current[key];
         const defaultValue = base[key];
 
