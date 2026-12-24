@@ -19,6 +19,25 @@ export type FilterState = {
   hopsUnknown: boolean | undefined;
 };
 
+export type EnumArrayKeys<T> = {
+  [K in keyof T]: T[K] extends number[]
+    ? number extends T[K]["length"]
+      ? K
+      : never
+    : never;
+}[keyof T];
+
+const enumFilterKeys = {
+  role: true,
+  hwModel: true,
+} satisfies Record<EnumArrayKeys<FilterState>, true>;
+
+function isEnumFilterKey(
+  key: keyof FilterState,
+): key is EnumArrayKeys<FilterState> {
+  return Object.hasOwn(enumFilterKeys, key);
+}
+
 const shallowEqualArray = <T>(a: T[], b: T[]): boolean => {
   if (a.length !== b.length) {
     return false;
@@ -249,7 +268,7 @@ export function useFilterNode() {
         : defaultFilterValues;
 
       for (const key of Object.keys(base) as (keyof FilterState)[]) {
-        if (key === "role" || key === "hwModel") {
+        if (isEnumFilterKey(key)) {
           if (!equalEnumSelections(current[key], base[key])) {
             return true;
           }

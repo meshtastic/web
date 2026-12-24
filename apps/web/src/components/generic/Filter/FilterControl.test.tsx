@@ -26,7 +26,7 @@ function TestFilterControl() {
 }
 
 describe("FilterControl", () => {
-  it("lists hardware filter options in alphabetical order", async () => {
+  it("lists all hardware filter options in natural alphabetical order", async () => {
     const user = userEvent.setup();
 
     render(<TestFilterControl />);
@@ -41,14 +41,35 @@ describe("FilterControl", () => {
       (checkbox) => checkbox.closest("label")?.textContent?.trim() ?? "",
     );
 
-    const expectedLabels = Object.values(Protobuf.Mesh.HardwareModel)
-      .filter((v): v is number => typeof v === "number")
-      .map((v) =>
-        (Protobuf.Mesh.HardwareModel[v] ?? "UNKNOWN").replace(/_/g, " "),
-      )
-      .sort((a, b) => a.localeCompare(b));
+    const hardwareModels = Object.values(Protobuf.Mesh.HardwareModel).filter(
+      (v): v is string => typeof v === "string",
+    );
 
-    expect(labels.length).toBeGreaterThan(0);
-    expect(labels).toEqual(expectedLabels);
+    // Every hardware model should appear exactly once.
+    expect(labels).toHaveLength(hardwareModels.length);
+    expect(new Set(labels.map((label) => label.replace(/ /g, "_")))).toEqual(
+      new Set(hardwareModels),
+    );
+
+    // Enum identifiers should be displayed as readable labels.
+    expect(labels).toContain("HELTEC V3");
+
+    // Model numbers should sort numerically.
+    expect(labels).toContain("RAK4631");
+    expect(labels).toContain("RAK11200");
+    expect(labels.indexOf("RAK4631")).toBeLessThan(labels.indexOf("RAK11200"));
+
+    // Each label should precede or equal the next label.
+    const collator = new Intl.Collator(i18n.language, {
+      sensitivity: "base",
+      numeric: true,
+    });
+
+    for (const [index, label] of labels.entries()) {
+      const next = labels[index + 1];
+      if (next !== undefined) {
+        expect(collator.compare(label, next)).toBeLessThanOrEqual(0);
+      }
+    }
   });
 });

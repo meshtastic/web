@@ -1,4 +1,7 @@
-import type { FilterState } from "@components/generic/Filter/useFilterNode.ts";
+import type {
+  EnumArrayKeys,
+  FilterState,
+} from "@components/generic/Filter/useFilterNode.ts";
 import {
   AccordionContent,
   AccordionHeader,
@@ -32,9 +35,6 @@ interface FilterSliderProps<K extends RangeKeys<FilterState>> {
   step?: number;
 }
 
-type EnumArrayKeys<T> = {
-  [K in keyof T]: T[K] extends number[] ? K : never;
-}[keyof T];
 interface FilterMultiProps<K extends EnumArrayKeys<FilterState>> {
   filterKey: K;
   options: number[];
