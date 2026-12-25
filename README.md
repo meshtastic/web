@@ -82,6 +82,10 @@ For how the SDK is wrapped, built and pinned, see [`packages/sdk-kmp/README.md`]
 
 All packages under `packages/` are private workspace packages. Packages released from this repository go to npm only, through the Release Packages workflow.
 
+## Self-host
+
+You can run the client on your own server with the published container image (`ghcr.io/meshtastic/web`) or the static build attached to each release. See [Self-host in the `apps/web` README](./apps/web/README.md#self-host) for the steps.
+
 ## Getting Started
 
 ### Prerequisites
