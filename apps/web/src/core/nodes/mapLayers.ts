@@ -1,3 +1,9 @@
+import {
+  DEFAULT_PIN_LABEL_MODE,
+  isPinLabelMode,
+  type PinLabelMode,
+} from "./mapPins.ts";
+
 /** Which overlays the map draws, and how toggling them interacts. */
 
 export const MAP_LAYER_KEYS = [
@@ -53,11 +59,13 @@ export type MapHeatmapMode = "density" | "snr";
 export interface MapLayerSettings {
   readonly visibility: VisibilityState;
   readonly heatmapMode: MapHeatmapMode;
+  readonly pinLabelMode: PinLabelMode;
 }
 
 export const defaultMapLayerSettings: MapLayerSettings = {
   visibility: defaultVisibilityState,
   heatmapMode: "density",
+  pinLabelMode: DEFAULT_PIN_LABEL_MODE,
 };
 
 /** Stored layer choices; a missing or malformed value keeps its default. */
@@ -65,7 +73,10 @@ export const parseMapLayerSettings = (value: unknown): MapLayerSettings => {
   if (typeof value !== "object" || value === null) {
     return defaultMapLayerSettings;
   }
-  const { visibility, heatmapMode } = value as Record<string, unknown>;
+  const { visibility, heatmapMode, pinLabelMode } = value as Record<
+    string,
+    unknown
+  >;
   const stored =
     typeof visibility === "object" && visibility !== null
       ? (visibility as Record<string, unknown>)
@@ -83,5 +94,8 @@ export const parseMapLayerSettings = (value: unknown): MapLayerSettings => {
       heatmapMode === "density" || heatmapMode === "snr"
         ? heatmapMode
         : defaultMapLayerSettings.heatmapMode,
+    pinLabelMode: isPinLabelMode(pinLabelMode)
+      ? pinLabelMode
+      : DEFAULT_PIN_LABEL_MODE,
   };
 };
