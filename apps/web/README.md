@@ -8,7 +8,11 @@ This is the `apps/web` package of the Meshtastic Web monorepo. For how the clien
 
 ## Self-host
 
-The client is published as a container image you can run with any OCI-compatible runtime, such as [Docker](https://www.docker.com/) or [Podman](https://podman.io/). The image serves the static build with nginx on port 8080.
+The client is a static site: every connection to a radio goes straight from the browser to the radio, so the server only hands out files. You can serve it with the published container image or from the static build attached to each release.
+
+### Run the container
+
+The image serves the build with nginx on port 8080. It works with any OCI-compatible runtime, such as [Docker](https://www.docker.com/) or [Podman](https://podman.io/).
 
 ```bash
 # With Docker
@@ -18,12 +22,60 @@ docker run -d -p 8080:8080 --restart always --name Meshtastic-Web ghcr.io/meshta
 podman run -d -p 8080:8080 --restart always --name Meshtastic-Web ghcr.io/meshtastic/web
 ```
 
-Each GitHub release also attaches `build.tar`, the gzipped static build, for serving from your own web server.
+Then open http://localhost:8080. Without a tag the image is `latest`, the newest stable release. To stay on a version, use a release tag such as `ghcr.io/meshtastic/web:2.8.3`, or `:2.8` to take patch releases only. See [Releases](#releases) for every tag.
+
+To update, pull the image and recreate the container:
+
+```bash
+docker pull ghcr.io/meshtastic/web
+docker rm -f Meshtastic-Web
+docker run -d -p 8080:8080 --restart always --name Meshtastic-Web ghcr.io/meshtastic/web
+```
+
+Saved connections, messages and nodes are kept in each browser, not on the server, so recreating the container loses nothing. They are tied to the address you open the client at: open it at a different host or port and you start empty.
+
+### HTTP or HTTPS
+
+Which connection types work depends on how the browser reaches the client, because browsers allow Bluetooth and USB only on a secure page (HTTPS, or `localhost`).
+
+| How you open the client | Wi-Fi / HTTP to the radio | Bluetooth and USB |
+|---|---|---|
+| `http://localhost:8080` on the machine running it | Yes | Yes |
+| `http://<server>:8080` from another device | Yes | No |
+| `https://<your host>` behind a TLS proxy | Yes, see below | Yes |
+
+From an HTTPS page, the radio's address decides what happens:
+
+- **`https://` radio:** the radio uses a self-signed certificate. Open the radio's address in a new tab once and accept the warning; the client walks you through it.
+- **`http://` radio:** Chrome and Edge ask for permission to reach your local network. Other browsers block it, so use the radio's `https://` address there.
+
+To serve over HTTPS, put a reverse proxy with a certificate in front of the container. For example, with [Caddy](https://caddyserver.com/), which obtains a certificate itself when the domain name points at the server and the server can be reached on ports 80 and 443:
+
+```caddyfile
+meshtastic.example.com {
+  reverse_proxy localhost:8080
+}
+```
+
+### Serving the build yourself
+
+Each GitHub release attaches `build.tar`, the gzipped static build, to serve from your own web server instead of the container. Whatever serves it, or any proxy in front of the container, must keep what the image's [nginx config](./infra/default.conf) does:
+
+- **Send these headers on every response.** Without them the browser keeps messages and nodes in memory only, and they are gone after a reload:
+
+  ```
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+  ```
+
+- **Serve `index.html` for any path that isn't a file**, so a reload on a page such as `/messages` works.
+- **Serve from the root of the host (`/`).** The build links its files from `/`, so a sub-path such as `/meshtastic/` doesn't work.
+- **Don't cache `index.html`.** The other files have content hashes in their names and can be cached for a long time. Caching `index.html` keeps browsers on the old version after an update.
 
 ## Releases
 
 - **Versioning:** releases follow Semantic Versioning (`Major.Minor.Patch`) and are tagged on GitHub as `vX.Y.Z`. The client shows the version of the tag it was built from.
-- **Image tags:** a stable release publishes `X.Y.Z`, `X.Y` and `X` tags; a pre-release publishes only its own version tag.
+- **Image tags:** a stable release publishes `X.Y.Z`, `vX.Y.Z`, `X.Y`, `X` and `latest`; a pre-release publishes only its own version, with and without the leading `v`. Every release also gets an immutable `sha-<short commit>` tag.
 - **Nightly builds:** an image is built from `main` every night and tagged `nightly`, plus an immutable `nightly-<version or date>-<sha>` tag for reproducibility.
 
 ```bash
