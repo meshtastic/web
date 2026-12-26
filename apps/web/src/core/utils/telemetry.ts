@@ -173,7 +173,7 @@ const FIELD_SPECS: Record<DisplayedTelemetryKind, FieldSpec[]> = {
     field("temperature", CELSIUS),
     field("relativeHumidity", PERCENT),
     field("barometricPressure", measure("hPa", 1)),
-    field("gasResistance", measure("MΩ", 2)),
+    field("gasResistance", measure("kΩ", 2)),
     field("iaq", count),
     field("voltage", VOLTS),
     field("current", MILLIAMPS),
