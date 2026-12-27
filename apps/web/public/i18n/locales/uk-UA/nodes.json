@@ -81,7 +81,7 @@
     "pluggedIn": "Живлення від мережі",
     "db": "{{value}} дБ",
     "volts": "{{value}} В",
-    "thisRadio": "Цей радіопристрій",
+    "thisRadio": "Цей пристрій",
     "heardAgo": "чутно {{time}}",
     "neverHeard": "ніколи не чутно",
     "favorite": "Обране",
