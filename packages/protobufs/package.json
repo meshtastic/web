@@ -23,6 +23,6 @@
   },
   "devDependencies": {
     "@bufbuild/protoc-gen-es": "^2.17.0",
-    "rimraf": "^6.1.5"
+    "rimraf": "^6.1.6"
   }
 }
