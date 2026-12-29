@@ -169,7 +169,7 @@ export const FilterMulti = <K extends EnumArrayKeys<FilterState>>({
               key={val}
               checked={selected.includes(val)}
               onChange={(checked) => toggleValue(val, checked)}
-              className="flex items-center gap-2"
+              className="relative flex items-center gap-2"
             >
               <span className="text-primary">{getLabel(val)}</span>
             </Checkbox>
