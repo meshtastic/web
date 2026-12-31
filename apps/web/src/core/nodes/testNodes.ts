@@ -22,6 +22,7 @@ export interface NodeSpec {
   snr?: number;
   hopsAway?: number;
   viaMqtt?: boolean;
+  viaUdp?: boolean;
   isFavorite?: boolean;
   isIgnored?: boolean;
   /** Degrees. */
@@ -77,7 +78,11 @@ export const makeNode = (spec: NodeSpec): NodeSource & { status?: string } => {
     isIgnored: spec.isIgnored ?? false,
     heardOnCurrentLora: spec.heardOnCurrentLora ?? true,
   });
-  return spec.status === undefined ? info : { ...info, status: spec.status };
+  return {
+    ...info,
+    viaUdp: spec.viaUdp ?? false,
+    ...(spec.status === undefined ? {} : { status: spec.status }),
+  };
 };
 
 export const testContext = (

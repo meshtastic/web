@@ -238,6 +238,7 @@ export const NodesTableRow = memo(function NodesTableRow({
                   isMuted: row.isMuted,
                   hasXeddsaSigned: row.hasXeddsaSigned,
                   viaMqtt: row.viaMqtt,
+                  viaUdp: row.viaUdp,
                   heardOnCurrentLora: !row.unheardOnCurrentLora,
                 }}
                 size={13}

@@ -21,6 +21,10 @@ describe("toNodeInfo", () => {
     expect(info.heardOnCurrentLora).toBe(false);
   });
 
+  it("carries the last live UDP transport onto the proto-shaped node", () => {
+    expect(toNodeInfo({ ...baseNode, viaUdp: true }).viaUdp).toBe(true);
+  });
+
   it("treats a node with no heardOnCurrentLora answer as heard", () => {
     // proto3 bools default to false, which would wrongly read as "unheard".
     const info = toNodeInfo(baseNode);

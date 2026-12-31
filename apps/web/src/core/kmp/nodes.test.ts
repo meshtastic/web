@@ -27,6 +27,21 @@ function heardFrom(from: number, rxTime: number): Protobuf.Mesh.MeshPacket {
   return create(Protobuf.Mesh.MeshPacketSchema, { from, rxTime, rxSnr: 5 });
 }
 
+function packetWithTransport(
+  from: number,
+  rxTime: number,
+  transportMechanism: Protobuf.Mesh.MeshPacket_TransportMechanism,
+  rxRssi?: number,
+): Protobuf.Mesh.MeshPacket {
+  return create(Protobuf.Mesh.MeshPacketSchema, {
+    from,
+    rxTime,
+    rxSnr: 5,
+    rxRssi,
+    transportMechanism,
+  });
+}
+
 class FakeNodesRepository implements NodesRepository {
   readonly rows = new Map<number, Node>();
   readonly batches: Node[][] = [];
@@ -135,6 +150,54 @@ describe("NodesClient publishing", () => {
     await Promise.resolve();
 
     expect(client.list.value.map((node) => node.num)).toEqual([4]);
+  });
+});
+
+describe("NodesClient UDP transport state", () => {
+  const transport = Protobuf.Mesh.MeshPacket_TransportMechanism;
+
+  it("marks a node whose packet arrived over multicast UDP", () => {
+    const client = new NodesClient(admin);
+    client.heard(
+      packetWithTransport(7, 100, transport.TRANSPORT_MULTICAST_UDP, -42),
+    );
+
+    expect(client.byNum(7)?.viaUdp).toBe(true);
+  });
+
+  it("clears the UDP state when a live LoRa packet arrives", () => {
+    const client = new NodesClient(admin);
+    client.heard(
+      packetWithTransport(7, 100, transport.TRANSPORT_MULTICAST_UDP, -42),
+    );
+    client.heard(packetWithTransport(7, 101, transport.TRANSPORT_LORA, -47));
+
+    expect(client.byNum(7)?.viaUdp).toBe(false);
+  });
+
+  it("keeps the UDP state when a node DB replay arrives", () => {
+    const client = new NodesClient(admin);
+    client.heard(
+      packetWithTransport(7, 100, transport.TRANSPORT_MULTICAST_UDP, -42),
+    );
+    client.heard(packetWithTransport(7, 101, transport.TRANSPORT_LORA));
+
+    expect(client.byNum(7)?.viaUdp).toBe(true);
+  });
+
+  it("keeps the UDP state when a NodeInfo update arrives", () => {
+    const client = new NodesClient(admin);
+    client.heard(
+      packetWithTransport(7, 100, transport.TRANSPORT_MULTICAST_UDP, -42),
+    );
+    client.applyChange({
+      kind: "added",
+      node: nodeBytes(7),
+      nodes: null,
+      nodeNum: 7,
+    });
+
+    expect(client.byNum(7)?.viaUdp).toBe(true);
   });
 });
 

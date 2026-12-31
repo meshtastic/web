@@ -89,10 +89,12 @@ function useNodeByNum(
 
 /**
  * The proto NodeInfo plus SDK-only fields the proto has no slot for.
- * `status` is the node's latest status message (NODE_STATUS_APP).
+ * `status` is the node's latest status message (NODE_STATUS_APP); `viaUdp`
+ * records the transport of its latest live packet.
  */
 export type NodeInfoWithStatus = Protobuf.Mesh.NodeInfo & {
   status?: string;
+  viaUdp?: boolean;
 };
 
 export function toNodeInfo(node: SdkNode): NodeInfoWithStatus {
@@ -115,6 +117,7 @@ export function toNodeInfo(node: SdkNode): NodeInfoWithStatus {
     // leaves it undefined only when it has no answer, so treat that as heard.
     heardOnCurrentLora: node.heardOnCurrentLora ?? true,
   });
+  info.viaUdp = node.viaUdp;
   if (node.status) {
     info.status = node.status;
   }

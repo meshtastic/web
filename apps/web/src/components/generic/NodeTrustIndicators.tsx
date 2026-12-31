@@ -4,8 +4,8 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@components/UI/Tooltip.tsx";
+import type { NodeInfoWithStatus } from "@core/hooks/useNodesAsProto.ts";
 import { cn } from "@core/utils/cn.ts";
-import type { Protobuf } from "@core/protobuf.ts";
 import type { LucideIcon } from "lucide-react";
 import { RadioTowerIcon, SignatureIcon, VolumeXIcon } from "lucide-react";
 import { createContext, type ReactNode, useContext } from "react";
@@ -25,17 +25,23 @@ export const TrustTooltipProvider = ({ children }: { children: ReactNode }) => (
 );
 
 type TrustNode = Pick<
-  Protobuf.Mesh.NodeInfo,
-  "num" | "isMuted" | "hasXeddsaSigned" | "heardOnCurrentLora" | "viaMqtt"
+  NodeInfoWithStatus,
+  | "num"
+  | "isMuted"
+  | "hasXeddsaSigned"
+  | "heardOnCurrentLora"
+  | "viaMqtt"
+  | "viaUdp"
 >;
 
 /**
  * True for a node the radio hasn't heard on its current LoRa settings.
- * Nodes seen only over MQTT are never "unheard": LoRa settings don't apply.
+ * Nodes seen only over MQTT or the UDP bridge are never "unheard": LoRa
+ * settings don't apply.
  * Firmware older than 2.8.1 doesn't report it, so every node counts as heard.
  */
 export const isNodeUnheardOnCurrentLora = (node: TrustNode): boolean =>
-  node.heardOnCurrentLora === false && !node.viaMqtt;
+  node.heardOnCurrentLora === false && !node.viaMqtt && !node.viaUdp;
 
 interface IndicatorProps {
   icon: LucideIcon;

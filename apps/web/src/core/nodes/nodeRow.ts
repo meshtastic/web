@@ -31,7 +31,7 @@ export type BatteryInfo =
   | { readonly kind: "pluggedIn" }
   | { readonly kind: "level"; readonly percent: number };
 
-/** The proto fields the row reads; `NodeInfoWithStatus` satisfies it. */
+/** The fields the row reads; `NodeInfoWithStatus` satisfies it. */
 export interface NodeSource {
   readonly num: number;
   readonly user?: Protobuf.Mesh.User;
@@ -40,6 +40,7 @@ export interface NodeSource {
   readonly snr: number;
   readonly lastHeard: number;
   readonly viaMqtt: boolean;
+  readonly viaUdp?: boolean;
   readonly hopsAway?: number;
   readonly isFavorite: boolean;
   readonly isIgnored: boolean;
@@ -77,6 +78,7 @@ export interface NodeRow {
   /** Undefined when unknown, and for the connected radio. */
   readonly hops?: number;
   readonly viaMqtt: boolean;
+  readonly viaUdp: boolean;
   /** Heard directly over LoRa (zero hops, not via MQTT). */
   readonly isDirect: boolean;
   /**
@@ -185,6 +187,7 @@ export function toNodeRow(node: NodeSource, ctx: NodeRowContext): NodeRow {
     hardware: enumLabel(hardwareName),
     hops: isSelf ? undefined : definedNumber(node.hopsAway),
     viaMqtt: node.viaMqtt,
+    viaUdp: node.viaUdp ?? false,
     isDirect: !isSelf && node.hopsAway === 0 && !node.viaMqtt,
     snr,
     snrQuality: snr === undefined ? undefined : snrQuality(snr, ctx.lora),
@@ -214,9 +217,10 @@ export function toNodeRow(node: NodeSource, ctx: NodeRowContext): NodeRow {
     hasXeddsaSigned: node.hasXeddsaSigned,
     isSelf,
     isMessageable: !isSelf && user?.isUnmessagable !== true,
-    // MQTT-only nodes don't depend on LoRa settings, and this radio is
-    // never "unheard" by itself.
-    unheardOnCurrentLora: !isSelf && !node.heardOnCurrentLora && !node.viaMqtt,
+    // MQTT-only and UDP-bridged nodes don't depend on LoRa settings, and
+    // this radio is never "unheard" by itself.
+    unheardOnCurrentLora:
+      !isSelf && !node.heardOnCurrentLora && !node.viaMqtt && !node.viaUdp,
     hasAdminAccess: !isSelf && (ctx.adminAccessNodes?.has(node.num) ?? false),
     status: nonEmpty(node.status),
   };

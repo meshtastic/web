@@ -13,6 +13,7 @@ const node = {
   hasXeddsaSigned: false,
   heardOnCurrentLora: true,
   viaMqtt: false,
+  viaUdp: false,
 };
 
 describe("isNodeUnheardOnCurrentLora", () => {
@@ -26,6 +27,13 @@ describe("isNodeUnheardOnCurrentLora", () => {
         ...node,
         heardOnCurrentLora: false,
         viaMqtt: true,
+      }),
+    ).toBe(false);
+    expect(
+      isNodeUnheardOnCurrentLora({
+        ...node,
+        heardOnCurrentLora: false,
+        viaUdp: true,
       }),
     ).toBe(false);
   });
