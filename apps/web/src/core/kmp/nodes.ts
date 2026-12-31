@@ -211,6 +211,7 @@ export class NodesClient {
       position: mapped.position ?? existing?.position,
       deviceMetrics: mapped.deviceMetrics ?? existing?.deviceMetrics,
       status: existing?.status,
+      viaUdp: existing?.viaUdp,
       heardOnCurrentLora:
         mapped.heardOnCurrentLora || !this.firmwareReportsHeard(),
     };
@@ -225,11 +226,22 @@ export class NodesClient {
   /** Every inbound packet with a time refreshes the sender's lastHeard and snr. */
   heard(packet: Protobuf.Mesh.MeshPacket): void {
     if (!packet.rxTime) return;
+    const transport = Protobuf.Mesh.MeshPacket_TransportMechanism;
+    const isNodeDbReplay =
+      packet.transportMechanism === transport.TRANSPORT_LORA &&
+      packet.rxRssi === undefined;
     this.patch(packet.from, {
       lastHeard: packet.rxTime,
       ...(packet.rxRssi !== undefined || packet.rxSnr !== 0
         ? { snr: packet.rxSnr }
         : {}),
+      ...(isNodeDbReplay
+        ? {}
+        : {
+            viaUdp:
+              packet.transportMechanism === transport.TRANSPORT_MULTICAST_UDP ||
+              packet.transportMechanism === transport.TRANSPORT_UNICAST_UDP,
+          }),
     });
   }
 

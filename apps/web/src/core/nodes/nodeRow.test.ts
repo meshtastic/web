@@ -139,6 +139,10 @@ describe("toNodeRow", () => {
         .unheardOnCurrentLora,
     ).toBe(false);
     expect(
+      makeRow({ num: 1, heardOnCurrentLora: false, viaUdp: true })
+        .unheardOnCurrentLora,
+    ).toBe(false);
+    expect(
       makeRow({ num: 5, heardOnCurrentLora: false }, { myNodeNum: 5 })
         .unheardOnCurrentLora,
     ).toBe(false);

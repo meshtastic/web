@@ -24,7 +24,7 @@ const UPSERT_CHUNK = 500;
  * NodeInfo fields are plain columns. `heardOnCurrentLora` is not stored:
  * it holds only for the LoRa settings the radio had when it said so, so a
  * cached node reads back without it (counted as heard) until the radio's
- * node DB arrives.
+ * node DB arrives. `viaUdp` is not stored either: it describes a live packet.
  */
 export class SqlocalNodesRepository implements NodesRepository {
   private readonly db: SqlocalDb;

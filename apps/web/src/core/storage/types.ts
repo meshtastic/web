@@ -187,6 +187,8 @@ export interface Node {
   readonly snr?: number;
   readonly channel?: number;
   readonly viaMqtt?: boolean;
+  /** Last live packet came over the UDP bridge (multicast or unicast); not stored. */
+  readonly viaUdp?: boolean;
   readonly hopsAway?: number;
   readonly isFavorite: boolean;
   readonly isIgnored: boolean;
